@@ -1,7 +1,7 @@
 # Haritaları tarayıcıda doğrular ve ekran görüntüsü alır
 import sys, json
 from playwright.sync_api import sync_playwright
-YUR = set(list('.,":bzkexM'))
+YUR = set(list('.,":bzkexMgLU'))
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 400, 'height': 860})

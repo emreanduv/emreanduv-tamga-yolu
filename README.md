@@ -21,10 +21,12 @@ src/
   motor.js     döngü, giriş (klavye/dokunma/oyun kolu), sahne yığını, diyalog ve seçim kutuları
   grafik.js    karolar, binalar (yurt, otağ, Darüşşifa, bedesten, tamga otağı), kişiler, yazı
   cizimler.js  Kurt Yolu ile ortak piksel çizimler
-  veri.js      9 tip, 51 hamle, 42 yaratık, eşyalar
+  veri.js      9 tip, 53 hamle, 45 yaratık, eşyalar
   savas.js     sıra tabanlı dövüş, kementle yakalama, deneyim, yeni hamle, dönüşüm
   dunya.js     harita: yürüme, peşinden gelen yoldaş, eğiticiler, uzun ot, basamaktan atlama
-  haritalar.js haritalar ve hikâye
+  haritalar.js haritalar ve hikâye (1. bölüm)
+  bolum2.js    Ergenekon bölümü
+  ileri.js     sonraki çağların kişileri
   menuler.js   menü, yoldaşlar, özet, heybe, Bitig, yiğit kartı, bedesten
   baslik.js    başlık ve Dede Korkut'un karşılaması
   ses.js       çip sesleri ve ezgiler (hepsi kodla)
@@ -57,7 +59,7 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 | Elite Four | Kurultay: Kam, Ozan, Alp, Bilge |
 
 1. **Orhun Obası** – Basat – YER (yapıldı)
-2. **Ergenekon** – demirciler – DEMİR (Kara Tümen'in mağarası)
+2. **Ergenekon** – Demirci Kayan – DEMİR (yapıldı: iki katlı karanlık mağara, Kara Tümen başbuğu, eriyen demir duvar, Kanat/Pul taşı seçimi, Ergenekon Vadisi, Tarhan ile 3. savaş, Demirci Obası)
 3. **İdil Kıyısı** – SU (sal ile nehir yolu)
 4. **Ötüken Ormanı** – AĞAÇ
 5. **Balballar Ovası** – KARA (Erlik gölgeleri, kam aynası)

@@ -10,7 +10,7 @@ import { HARITA } from './haritalar.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
 const TERS = { yukari: 'asagi', asagi: 'yukari', sol: 'sag', sag: 'sol' };
-const YURUNUR = new Set(['.', ',', '"', ':', 'b', 'z', 'k', 'e', 'x', 'M']);
+const YURUNUR = new Set(['.', ',', '"', ':', 'b', 'z', 'k', 'e', 'x', 'M', 'g', 'L', 'U']);
 
 export const W = { aktif: null };
 
@@ -43,7 +43,12 @@ export class Dunya {
     const d = D(); d.harita = ad; d.x = x; d.y = y; d.yon = yon;
   }
 
-  karo(x, y) { if (x < 0 || y < 0 || x >= this.gen || y >= this.yuk) return this.h.kenar || '#'; return this.satir[y][x]; }
+  karo(x, y) {
+    if (x < 0 || y < 0 || x >= this.gen || y >= this.yuk) return this.h.kenar || '#';
+    const c = this.satir[y][x];
+    // Bayraklara göre değişen karolar (ör. Ergenekon'da eriyen demir duvar)
+    return this.h.dinamik && this.h.dinamik[c] ? this.h.dinamik[c]() : c;
+  }
   kisiOrada(x, y) { return this.kisiler.find((k) => (k.x === x && k.y === y) || (k.hareket && k.x + k.hareket.dx === x && k.y + k.hareket.dy === y)); }
   gecilir(x, y, kisiYok = false) {
     const t = this.karo(x, y);
@@ -164,7 +169,8 @@ export class Dunya {
     // eğitici görüşü
     if (await this.egiticiBak()) return;
     // uzun ot
-    if (this.karo(p.x, p.y) === '"' && this.h.yabani && ayakta().length && Math.random() < 0.1) await this.karsilasma();
+    const zemin = this.karo(p.x, p.y);
+    if (this.h.yabani && ayakta().length && ((zemin === '"' && Math.random() < 0.1) || (this.h.magara && zemin === 'g' && Math.random() < 0.06))) await this.karsilasma();
   }
 
   async karsilasma() {
@@ -249,6 +255,7 @@ export class Dunya {
   async etkilesim() {
     const p = this.p, [dx, dy] = YON[p.yon];
     let x = p.x + dx, y = p.y + dy;
+    if (this.h.etkilesim && this.h.etkilesim[`${x},${y}`]) { await this.h.etkilesim[`${x},${y}`](this); return; }
     const t = this.karo(x, y);
     if (t === 'c') { x += dx; y += dy; }
     const k = this.kisiOrada(x, y);
@@ -343,6 +350,11 @@ export class Dunya {
     ctx.save(); ctx.scale(4 / 3, 4 / 3);
     this.dunyaCiz(ctx, GW * 3 / 4, GH * 3 / 4);
     ctx.restore();
+    if (this.h.karanlik) {
+      const g = ctx.createRadialGradient(GW / 2, GH / 2 - 6, 24, GW / 2, GH / 2 - 6, 130);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.55, 'rgba(10,6,2,0.45)'); g.addColorStop(1, 'rgba(10,6,2,0.92)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, GW, GH);
+    }
     if (this.bolgeYazi > 0) {
       const y = this.bolgeYazi > 100 ? -(this.bolgeYazi - 100) * 1.4 : this.bolgeYazi < 20 ? -(20 - this.bolgeYazi) * 1.4 : 0;
       kutu(ctx, 4, 4 + y, this.h.ad.length * 8 + 20, 24);

@@ -179,3 +179,44 @@ export const ESEK_R = { E: '#8a909a', n: '#e9e6dc' };
 export const HOCA = SAKALLI.map((r, i) => (i === 0 ? '...kkkkkk...' : i === 1 ? '..khHhHhHk..' : i === 2 ? '..khhhhhhk..' : r));
 // Uzun külahlı derviş
 export const DERVIS = TEMUR.map((r, i) => (i === 0 ? '....kkkk....' : i === 1 ? '....khhk....' : i === 2 ? '...khhhhk...' : r));
+
+// ---- 2. bölüm: demir yaratıkları ----
+export const KALKANCIK = [
+  '...kkkkkk...',
+  '..kNNNNNNk..',
+  '.kNMMMMMMNk.',
+  'kNMNNNNNNMNk',
+  'kNMNeNNeNMNk',
+  'kNMNNNNNNMNk',
+  'kNMNNyyNNMNk',
+  'kNMNNNNNNMNk',
+  '.kNMMMMMMNk.',
+  '..kNNNNNNk..',
+  '...kkkkkk...',
+  '...kk..kk...',
+];
+export const ORSCUK = [
+  'kkkkkkkkkkkk...',
+  'kNNNNNNNNNNNkk.',
+  'kMMMMMMMMMMMMNk',
+  '.kMMeMMMeMMMkk.',
+  '..kMMMMMMMMk...',
+  '...kkMMMMkk....',
+  '....kMMMMk.....',
+  '...kMMMMMMk....',
+  '..kMMMMMMMMk...',
+  '..kkkkkkkkkk...',
+];
+export const KORUKIYESI = [
+  '....ff......',
+  '...fFFf.....',
+  '..kkkkkkk...',
+  '.kTTTTTTTk..',
+  'kTTeTTTeTTkM',
+  'kTTTTTTTTTkM',
+  'kTTTTuuTTTkM',
+  '.kTTTTTTTk..',
+  '..kkTTTTk...',
+  '...kTTTk....',
+  '....kkk.....',
+];

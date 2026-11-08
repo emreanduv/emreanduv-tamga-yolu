@@ -75,6 +75,7 @@ const EZGI = {
   savas: ['A4 A4 C5 A4 D5 A4 E5 D5 C5 C5 E5 C5 G5 E5 D5 C5 A4 A4 C5 A4 D5 A4 E5 G5 A5 G5 E5 D5 E5 D5 C5 B4', 'A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 F2 F3 G2 G3 G2 G3 A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 G2 G3 E2 E3 E2 E3', 0.11],
   tamga: ['E5 E5 G5 E5 A5 G5 E5 D5 C5 C5 D5 E5 G5 - E5 - E5 E5 G5 E5 A5 C6 D6 C6 A5 G5 E5 D5 E5 - - -', 'A2 E3 A2 E3 A2 E3 A2 E3 C3 G3 C3 G3 G2 D3 G2 D3 F2 C3 F2 C3 D3 A3 D3 A3 E2 B2 E2 B2 A2 E3 A2 E3', 0.11],
   ic: ['C5 E5 G5 E5 F5 A5 G5 - E5 G5 C6 G5 A5 F5 G5 - C5 E5 G5 E5 F5 A5 G5 E5 D5 E5 F5 D5 C5 - - -', 'C3 - G2 - F2 - C3 - C3 - G2 - F2 - G2 - C3 - G2 - F2 - C3 - G2 - G2 - C3 - - -', 0.2],
+  magara: ['E4 - G4 - A4 - G4 E4 - D4 - E4 - - - B3 - D4 - E4 - G4 - A4 - B4 A4 G4 E4 - - - -', 'E2 - - - E2 - - - C2 - - - B1 - - - E2 - - - E2 - - - A1 - - - B1 - - -', 0.2],
   zafer: ['C5 E5 G5 C6 - G5 C6 - E5 G5 C6 E6 - C6 E6 - D6 C6 B5 G5 A5 B5 C6 - - - - -', 'C3 - G3 - C3 - G3 - C3 - G3 - C3 - G3 - G2 - D3 - G2 - C3 - - - - -', 0.13],
 };
 // Ezgiler tümüyle önceden dizilmez: yarım saniye ileriye bakan bir zamanlayıcı notaları azar azar dizer.

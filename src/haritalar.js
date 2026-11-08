@@ -10,7 +10,7 @@ import { bedesten } from './menuler.js';
 
 const b = () => D().bayrak;
 const KARSI = { bozboru: 'arslancik', aktay: 'bozboru', arslancik: 'aktay' };
-const rakipTur = () => KARSI[D().yoldasTur] || 'arslancik';
+export const rakipTur = () => KARSI[D().yoldasTur] || 'arslancik';
 const BESIK = { bozboru: 4, arslancik: 5, aktay: 6 };
 
 export const HARITA = {
@@ -327,7 +327,7 @@ export const HARITA = {
         await G.soyle('OTACI ANA: Şu ardıcı yakayım, şu merhemi süreyim...');
         SES.sifa(); for (let i = 0; i < 4; i++) { G.karanlik = 0.4; await G.bekle(8); G.karanlik = 0; await G.bekle(8); }
         hepsiniIyilestir();
-        D().sonOcak = { harita: 'sifaIc', x: 4, y: 6, donus: { harita: 'sogut', x: 6, y: 12, yon: 'asagi' } };
+        D().sonOcak = { harita: 'sifaIc', x: 4, y: 6, donus: { ...D().donus } };
         kaydet();
         await G.soyle('OTACI ANA: Yoldaşların sapasağlam! Yine gel.');
       } },
@@ -489,11 +489,7 @@ export const HARITA = {
     ],
     tetik: [
       { y: 15, kosul: () => b().tamga1 && !b().rakip2Bitti, f: async (w) => rakip2(w) },
-      { x: 10, y: 1, f: async (w) => {
-        await G.soyle('Mağaranın içi zifiri karanlık. Derinden demir sesleri geliyor...');
-        await G.soyle('Ergenekon\'a girmek için yolun bir sonraki bölümünü beklemelisin.');
-        await w.oyuncuYuru(['asagi']);
-      } },
+      { x: 10, y: 1, f: async (w) => { SES.kapi(); await w.isinla('ergenekon1', 10, 16, 'yukari'); } },
     ],
   },
 };
@@ -570,7 +566,8 @@ async function rakip2(w) {
   await w.egiticiDovus(t);
 }
 
-function bolumSonu() {
+export function bolumSonu(k = {}) {
+  const { baslik = 'BİRİNCİ YOL SONU', s1 = `${D().ad} ilk tamgasını aldı`, s2 = 've Kara Tümen\'i durdurdu.', sonraki = 'Ergenekon\'un kapısı artık açık!', tamga = 1 } = k;
   return new Promise((r) => {
     muzik('zafer');
     let t = 0;
@@ -580,12 +577,12 @@ function bolumSonu() {
         ctx.fillStyle = '#120d08'; ctx.fillRect(0, 0, GW, GH);
         const im = kalip('tamgaB', [
           '.kkkkk.', 'kzlllzk', 'klzlzlk', 'kllzllk', 'klzlzlk', 'kzlllzk', '.kkkkk.']);
-        ctx.drawImage(im, GW / 2 - 21, 30, 42, 42);
-        yaz(ctx, 'BİRİNCİ YOL SONU', GW / 2, 88, '#f6d37a', 8, 'center');
-        yaz(ctx, `${D().ad} ilk tamgasını aldı`, GW / 2, 110, '#f3e6c8', 7, 'center');
-        yaz(ctx, `ve Kara Tümen\'i durdurdu.`, GW / 2, 122, '#f3e6c8', 7, 'center');
+        for (let i = 0; i < tamga; i++) ctx.drawImage(im, GW / 2 - (tamga * 50 - 8) / 2 + i * 50, 30, 42, 42);
+        yaz(ctx, baslik, GW / 2, 88, '#f6d37a', 8, 'center');
+        yaz(ctx, s1, GW / 2, 110, '#f3e6c8', 7, 'center');
+        yaz(ctx, s2, GW / 2, 122, '#f3e6c8', 7, 'center');
         yaz(ctx, `Bitig: ${Object.keys(D().bitig.yakalanan).length} / ${Object.keys(YARATIK).length}`, GW / 2, 144, '#e0a83a', 7, 'center');
-        yaz(ctx, 'Ergenekon yolu yakında açılıyor.', GW / 2, 166, '#f3e6c8', 6, 'center');
+        yaz(ctx, sonraki, GW / 2, 166, '#f3e6c8', 6, 'center');
         if (t > 90 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, 196, '#e0a83a', 7, 'center');
       },
     };

@@ -4,6 +4,7 @@ import { baslat, dokunmaBagla, G } from './motor.js';
 import { Baslik } from './baslik.js';
 import { D, kaydet } from './durum.js';
 import { HARITA } from './haritalar.js';
+import './bolum2.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';

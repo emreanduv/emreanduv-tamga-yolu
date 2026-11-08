@@ -83,6 +83,8 @@ export const HAMLE = {
   nur:        { ad: 'NUR IŞIĞI',     tip: 'gok',   guc: 90, isabet: 100, pp: 10 },
   kafalev:    { ad: 'KAF ALEVİ',     tip: 'od',    guc: 100, isabet: 90, pp: 10 },
   tekme:      { ad: 'ÇİFTE TEKME',   tip: 'boz',   guc: 60, isabet: 95,  pp: 20 },
+  korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
+  ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
 };
 
 // ---- YARATIKLAR ----
@@ -209,6 +211,15 @@ export const YARATIK = {
   esek:      { ad: 'EŞEK', t: ['boz'], s: [60, 55, 55, 40], y: 190, xp: 60, c: C2.ESEK, r: C2.ESEK_R,
     h: [[1, 'carp'], [1, 'sertles'], [12, 'tekme']],
     b: 'İnatçı ama çok sadık. Sahibinin her yolculuğunu ondan iyi bilir.' },
+  kalkancik: { ad: 'KALKANCIK', t: ['demir'], s: [50, 40, 95, 30], y: 150, xp: 90, c: C2.KALKANCIK,
+    h: [[1, 'carp'], [1, 'kalkan'], [12, 'demirkafa'], [20, 'kafa']],
+    b: 'Ergenekon\'un ocaklarında bir kalkanın kendi kendine canlanmasıyla doğduğu anlatılır. Ok işlemez.' },
+  orscuk:    { ad: 'ÖRSÇÜK', t: ['demir', 'yer'], s: [60, 75, 85, 25], y: 90, xp: 130, c: C2.ORSCUK,
+    h: [[1, 'carp'], [1, 'sertles'], [12, 'demirkafa'], [18, 'ors']],
+    b: 'Yaşlı bir örsün ruhu. Üstünde ne kadar çok demir dövülmüşse o kadar güçlü olur.' },
+  korukiyesi: { ad: 'KÖRÜK İYESİ', t: ['od', 'yel'], s: [50, 60, 45, 65], y: 120, xp: 100, c: C2.KORUKIYESI,
+    h: [[1, 'kivilcim'], [1, 'kanat'], [12, 'korukufle'], [20, 'alev']],
+    b: 'Demirci ocaklarını üfleyen ruh. Yetmiş körüğün bir arada öttüğü gün dağın eridiği anlatılır.' },
   akgeyik:   { ad: 'AK GEYİK', t: ['agac', 'gok'], s: [80, 80, 75, 95], y: 3, xp: 250, c: C2.AKGEYIK,
     h: [[1, 'yaprak'], [1, 'boynuz'], [1, 'nur']],
     b: 'Kaybolan yolculara görünür, onları yurduna kadar götürür, sonra ormanda kaybolur.' },
@@ -224,7 +235,7 @@ export const YARATIK = {
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
   'dogancik', 'karakus', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 
@@ -236,6 +247,8 @@ export const ESYA = {
   kimiz:   { ad: 'KIMIZ',           fiyat: 300, a: 'Canı 50 yeniler.', savasta: true, can: 50 },
   tutsu:   { ad: 'ARDIÇ TÜTSÜSÜ',   fiyat: 150, a: 'Uykuyu ve zehri giderir.', savasta: true, arin: true },
   dirilt:  { ad: 'DİRİLİK SUYU',    fiyat: 800, a: 'Bayılan yoldaşı yarı canla kaldırır.', savasta: true, dirilt: true },
+  kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
+  pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },
 };
 
 // ---- YOLDAŞ NESNESİ ----

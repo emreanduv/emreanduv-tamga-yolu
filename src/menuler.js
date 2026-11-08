@@ -109,6 +109,7 @@ export function heybeAc(ayar = {}) {
         if (ayar.savasta) { kapat(s); bitti(id); return; }
         // dünyada kullanma
         if (ESYA[id].kement) { G.soyle('Kement yalnız yabani yoldaşa karşı savaşta atılır.'); return; }
+        if (ESYA[id].anahtar) { G.soyle(ESYA[id].a); return; }
         takimSec({ baslik: `${ESYA[id].ad} kime?`, iptal: true }).then((k) => {
           if (k < 0) return;
           const msg = esyaUygula(id, D().takim[k]);
@@ -255,7 +256,7 @@ export async function bedesten(mallar) {
         if (e === 0) { d.akce -= n * ESYA[id].fiyat; esyaEkle(id, n); SES.esya(); await G.soyle('Al bakalım, hayrını gör!'); }
       }
     } else {
-      const ids = Object.keys(d.heybe);
+      const ids = Object.keys(d.heybe).filter((k) => !ESYA[k].anahtar);
       if (!ids.length) { await G.soyle('Satacak bir şeyin yok.'); continue; }
       const i = await G.secim([...ids.map((k) => `${ESYA[k].ad} ×${d.heybe[k]}`), 'VAZGEÇ'], 0, 0);
       if (i >= ids.length) continue;
