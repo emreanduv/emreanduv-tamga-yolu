@@ -93,6 +93,7 @@ export const HAMLE = {
   cirpin:     { ad: 'ÇIRPINMA',      tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { bos: true } },
   ejderofke:  { ad: 'EJDER ÖFKESİ',  tip: 'su',    guc: 90, isabet: 90,  pp: 10 },
   yildirim:   { ad: 'YILDIRIM',      tip: 'gok',   guc: 95, isabet: 100, pp: 15, etki: { felc: 0.1 } },
+  zehirsac:   { ad: 'ZEHİR SAÇMA',   tip: 'kara',  guc: 0,  isabet: 85,  pp: 10, etki: { zehir: 1 } },
   korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
   ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
 };
@@ -263,6 +264,9 @@ export const YARATIK = {
   odkarsagi: { ad: 'OD KARSAĞI', t: ['od'], s: [65, 130, 60, 65, 110], y: 45, xp: 198, c: C2.KARSAK, r: C2.OD_KARSAK_R,
     h: [[1, 'kivilcim'], [1, 'carp'], [16, 'korpence'], [36, 'alev']],
     b: 'Yelesi ocak közü gibi yanar. Kış gecelerinde obaları ısıttığı anlatılır.' },
+  erlikgolgesi: { ad: 'ERLİK GÖLGESİ', t: ['kara'], s: [45, 50, 45, 95, 100], y: 45, xp: 126, c: C.GOLGE,
+    h: [[1, 'golgepence'], [1, 'gozdag'], [20, 'ninni'], [28, 'zehirsac'], [35, 'isirik']],
+    b: 'Yer altı dünyasından sızan bir gölge. Kurganlarda dolaşır, sıcak bir nefes duyunca kaybolur.' },
   kalkancik: { ad: 'KALKANCIK', t: ['demir'], s: [50, 40, 95, 30], y: 150, xp: 90, c: C2.KALKANCIK,
     h: [[1, 'carp'], [1, 'kalkan'], [12, 'demirkafa'], [20, 'kafa']],
     b: 'Ergenekon\'un ocaklarında bir kalkanın kendi kendine canlanmasıyla doğduğu anlatılır. Ok işlemez.' },
@@ -287,7 +291,7 @@ export const YARATIK = {
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
   'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 
@@ -316,6 +320,9 @@ export const ESYA = {
   tas_od:     { ad: 'OD TAŞI',              fiyat: 2100, tasi: true, a: 'Bazı yoldaşları dönüştürür. Dokununca ılık.' },
   og_kok:     { ad: 'ÖĞRETİ: KÖK SARMAL',   fiyat: 2000, ogret: 'kok',       a: 'Bir yoldaşa KÖK SARMAL öğretir. Bir kez kullanılır.' },
   ayna:       { ad: 'KAM AYNASI',           fiyat: 0, anahtar: true, a: 'Kamların bakır aynası. Gözle görülmeyen ruhları gösterir.' },
+  og_zehir:   { ad: 'ÖĞRETİ: ZEHİR SAÇMA',  fiyat: 2500, ogret: 'zehirsac',  a: 'Rakibi kesin zehirler. Bir kez kullanılır.' },
+  kopuz:      { ad: 'ESKİ KOPUZ',           fiyat: 0, anahtar: true, a: 'Ruh Ata\'nın kopuzu. Çalınca uyuyan her şey uyanır.' },
+  yuz:        { ad: 'YÜZ BİLGİSİ',          fiyat: 0, anahtar: true, a: 'Sal kurup suda yüzmeyi öğretir. Suya bakıp A tuşuna bas.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },

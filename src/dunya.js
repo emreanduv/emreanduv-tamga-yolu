@@ -53,6 +53,7 @@ export class Dunya {
   kisiOrada(x, y) { return this.kisiler.find((k) => (k.x === x && k.y === y) || (k.hareket && k.x + k.hareket.dx === x && k.y + k.hareket.dy === y)); }
   gecilir(x, y, kisiYok = false) {
     const t = this.karo(x, y);
+    if (t === '~' && D().salda) return !this.blok.has(`${x},${y}`);
     if (!YURUNUR.has(t) && !(t === 'v')) return false;
     if (t === 'v') return false;
     if (this.blok.has(`${x},${y}`)) return false;
@@ -83,6 +84,7 @@ export class Dunya {
       return;
     }
     if (!this.gecilir(nx, ny)) { if (this.carpmaSay-- <= 0) { SES.carpisma(); this.carpmaSay = 16; } return; }
+    if (d.salda && this.karo(nx, ny) !== '~') d.salda = false;
     this.yoldasTakip();
     if (this.h.ic && d.binekte) d.binekte = false;
     p.hareket = { dx, dy, t: 0, sure: d.binekte ? 6 : GIRIS.tutuluyor.b ? 8 : 14 };
@@ -171,9 +173,25 @@ export class Dunya {
       return;
     }
     // eğitici görüşü
-    if (await this.egiticiBak()) return;
+    if (await this.egiticiBak()) { for (let i = 0; i < 4 && await this.egiticiBak(); i++); return; }
     // uzun ot
+    // Sürek avı: adım sayacı
+    if (this.h.surek && d.surek) {
+      d.surek.adim--;
+      if (d.surek.adim <= 0) {
+        SES.unlem(); await G.soyle('BEKÇİ: Sürek avı süren doldu!'); d.surek = null;
+        await this.isinla(this.h.surekCikis.harita, this.h.surekCikis.x, this.h.surekCikis.y, 'asagi'); return;
+      }
+    }
     const zemin = this.karo(p.x, p.y);
+    if (d.salda && zemin === '~' && (this.h.balik || this.h.yabani) && ayakta().length && Math.random() < 0.06) {
+      const l = this.h.balik || this.h.yabani;
+      const top = l.reduce((s, x) => s + x[3], 0); let r = Math.random() * top, sec = l[0];
+      for (const x of l) { r -= x[3]; if (r <= 0) { sec = x; break; } }
+      SES.karsilasma(); await G.karart(0.15);
+      const s = savas({ yabani: { id: sec[0], lv: sec[1] + Math.floor(Math.random() * (sec[2] - sec[1] + 1)) } });
+      G.karanlik = 0; await this.savasSonu(await s); return;
+    }
     if (this.h.yabani && ayakta().length && ((zemin === '"' && Math.random() < 0.1) || (this.h.magara && zemin === 'g' && Math.random() < 0.06))) await this.karsilasma();
   }
 
@@ -185,7 +203,7 @@ export class Dunya {
     SES.karsilasma();
     for (let i = 0; i < 3; i++) { G.karanlik = 0.8; await G.bekle(4); G.karanlik = 0; await G.bekle(4); }
     await G.karart(0.15);
-    const s = savas({ yabani: { id: sec[0], lv } });
+    const s = savas({ yabani: { id: sec[0], lv }, surek: !!this.h.surek });
     G.karanlik = 0;
     await this.savasSonu(await s);
   }
@@ -283,7 +301,14 @@ export class Dunya {
       kaydet(); return;
     }
     if (t === 'f') { await this.fidanKes(x, y); return; }
-    if (t === '~') { await G.soyle('Su berrak ve serin. Dibinde çakıl taşları parlıyor.'); return; }
+    if (t === '~') {
+      if (D().heybe.yuz && D().tamgalar[4] && !D().salda) {
+        const c = await G.sor('Su derin. Sal kurup yüzülsün mü?', ['EVET', 'HAYIR']);
+        if (c === 0) { D().salda = true; D().binekte = false; SES.kapi(); await this.oyuncuYuru([this.p.yon]); }
+        return;
+      }
+      await G.soyle('Su berrak ve serin. Dibinde çakıl taşları parlıyor.'); return;
+    }
     if (t === 'o') { await G.soyle('Ocağın ateşi çıtırdıyor. Bu ateş hiç söndürülmemiş.'); return; }
     if (t === 'y') { await G.soyle('Yumuşacık keçe döşek. Uykun geldi ama yol bekliyor!'); return; }
     if (t === 's') { await G.soyle('Ağır bir sandık. İçinde kilimler ve eski bir yay var.'); return; }
@@ -421,7 +446,7 @@ export class Dunya {
     // varlıklar (y'ye göre sıralı)
     const varlik = [];
     for (const k of this.kisiler) varlik.push({ e: k, tur: 'kisi' });
-    if (D().takim.length && !this.yoldasGizli) varlik.push({ e: this.f, tur: 'yoldas' });
+    if (D().takim.length && !this.yoldasGizli && !D().salda && !this.h.surek) varlik.push({ e: this.f, tur: 'yoldas' });
     varlik.push({ e: this.p, tur: 'oyuncu' });
     varlik.sort((a, b) => this.pikselKonum(a.e)[1] - this.pikselKonum(b.e)[1]);
     for (const v of varlik) {
@@ -442,6 +467,7 @@ export class Dunya {
         const yurur = e.hareket && e.hareket.t > e.hareket.sure / 2 && !e.hareket.zipla;
         const kare2 = yurur ? (v.tur === 'oyuncu' ? (e.adim ? 1 : 2) : ((e.x + e.y) % 2) + 1) : '';
         const tur = v.tur === 'oyuncu' ? D().kisi : e.tanim.kisi;
+        if (v.tur === 'oyuncu' && D().salda) { ctx.fillStyle = '#5a3a1c'; ctx.fillRect(sx, sy + 8, 16, 7); ctx.fillStyle = '#a0703a'; for (let i = 0; i < 4; i++) ctx.fillRect(sx + 1 + i * 4, sy + 9, 3, 5); }
         if (v.tur === 'oyuncu' && D().binekte) {
           const at = kalip('y_aktay', YARATIK.aktay.c, null, e.yon === 'sag');
           ctx.drawImage(at, sx + 8 - at.width / 2, sy + 15 - at.height - z);

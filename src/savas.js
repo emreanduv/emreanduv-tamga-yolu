@@ -68,9 +68,41 @@ class Savas {
     }
   }
 
+  // ---- SÜREK AVI: kendi yoldaşın yok; kement, yem ve taşla avlanırsın ----
+  async surekAkis() {
+    const d = D(), m = this.dusman, Y = YARATIK[m.id];
+    muzik('savas'); gor(m.id);
+    SES.karsilasma(); this.dg.gor = 1; this.surekMod = true;
+    await this.bekle(20);
+    await this.yazB(`Yabani ${Y.ad} çıktı!`);
+    let kizgin = 0, yiyor = 0;
+    for (;;) {
+      this.mesaj = `KEMENT ×${d.surek ? d.surek.kement : 0}`; this.harf = 99;
+      const s = await this.menu('ana');
+      if (s === 0) {
+        if (!d.surek || d.surek.kement <= 0) { await this.yazB('Sürek kementin kalmadı!', 50); return this.bitir('kacti'); }
+        d.surek.kement--;
+        const carpan = kizgin > 0 ? 2 : yiyor > 0 ? 0.5 : 1;
+        if (await this.kementAt(carpan, 'surek')) return;
+      } else if (s === 1) {
+        await this.yazB(`${d.ad} yem attı!`, 35); await this.yazB(`${Y.ad} yemi yiyor!`, 40);
+        yiyor = 1 + Math.floor(Math.random() * 5); kizgin = 0;
+      } else if (s === 2) {
+        await this.yazB(`${d.ad} taş attı!`, 35); this.dg.sars = 12; SES.carp(false); await this.yazB(`${Y.ad} öfkelendi!`, 40);
+        kizgin = 1 + Math.floor(Math.random() * 5); yiyor = 0;
+      } else { SES.basamak(); await this.yazB('Sıvıştın!', 40); return this.bitir('kacti'); }
+      // kaçış
+      let kac = Math.min(255, m.hiz * 2) / 256;
+      if (kizgin > 0) { kac *= 2; kizgin--; } else if (yiyor > 0) { kac /= 4; yiyor--; }
+      if (Math.random() < kac) { await this.yazB(`Yabani ${Y.ad} kaçtı!`, 50); return this.bitir('kacti'); }
+      if (!d.surek || d.surek.kement <= 0) { await this.yazB('Sürek kementin bitti!', 50); return this.bitir('kacti'); }
+    }
+  }
+
   // ---- AKIŞ ----
   async akis() {
     const d = D();
+    if (this.ayar.surek) return this.surekAkis();
     muzik(this.ayar.egitici ? (this.ayar.egitici.tamga ? 'tamga' : 'savas') : 'savas');
     gor(this.dusman.id);
     this.dg.gor = 0; this.bg.gor = 0;
@@ -111,6 +143,7 @@ class Savas {
         const e = ESYA[id];
         if (e.kement) {
           if (this.ayar.egitici) { await this.yazB('Başkasının yoldaşına kement atılmaz!', 60); continue; }
+          if (this.ayar.yakalanamaz) { await this.yazB('Bir ruh kementle yakalanmaz!', 60); continue; }
           esyaKullan(id);
           const sonuc = await this.kementAt(e.kement, id);
           if (sonuc) return;
@@ -341,7 +374,7 @@ class Savas {
   async kementAt(guc, esyaId) {
     const d = this.dusman;
     SES.firlat();
-    await this.yazB(`${D().ad}, ${ESYA[esyaId].ad} fırlattı!`, 25);
+    await this.yazB(`${D().ad}, ${esyaId === 'surek' ? 'SÜREK KEMENTİ' : ESYA[esyaId].ad} fırlattı!`, 25);
     this.dg.kement = { t: 0 };
     for (let i = 0; i < 20; i++) { this.dg.kement.t = i / 20; await this.bekle(1); }
     this.dg.kement.t = 1; this.dg.gor = 0;
@@ -408,13 +441,14 @@ class Savas {
       if (t >= 1) { ctx.fillStyle = '#e0a83a'; ctx.fillRect(x + sx - 1, y - 14, 2, 4); }
     }
     // biz
-    const b = this.biz;
+    const b = this.surekMod ? null : this.biz;
     if (b && this.bg.gor && !(this.bg.yanip && (this.bg.yanip >> 2) % 2)) {
       const im = kalip('y_' + b.id, YARATIK[b.id].c, YARATIK[b.id].r, true);
       const s = Math.max(2, Math.floor(64 / Math.max(im.width, im.height)));
       const sx = this.bg.sars ? Math.sin(this.bg.sars) * 3 : 0;
       ctx.drawImage(im, 62 - im.width * s / 2 + sx, 160 - im.height * s, im.width * s, im.height * s);
     }
+    if (this.surekMod) { const im = kisiKalip(D().kisi, 'yukari'); ctx.drawImage(im, 62 - im.width * 2.5, 160 - im.height * 5, im.width * 5, im.height * 5); }
     // bilgi kutuları
     if (d && this.dg.gor) {
       kutu(ctx, 6, 8, 118, 34);
@@ -440,7 +474,7 @@ class Savas {
     if (this.mod === 'ana') {
       for (const [i, sl] of sar(this.mesaj, 12).slice(0, 2).entries()) yaz(ctx, sl, 10, 186 + i * 16);
       kutu(ctx, 112, 174, 128, 50);
-      ['SAVAŞ', 'HEYBE', 'YOLDAŞ', 'KAÇ'].forEach((t, i) => yaz(ctx, t, 128 + (i % 2) * 58, 186 + (i >> 1) * 16));
+      (this.surekMod ? ['KEMENT', 'YEM', 'TAŞ', 'KAÇ'] : ['SAVAŞ', 'HEYBE', 'YOLDAŞ', 'KAÇ']).forEach((t, i) => yaz(ctx, t, 128 + (i % 2) * 58, 186 + (i >> 1) * 16));
       ok(ctx, 120 + (this.secili % 2) * 58, 186 + (this.secili >> 1) * 16);
     } else if (this.mod === 'hamle') {
       kutu(ctx, 0, 112, 110, 62, true);

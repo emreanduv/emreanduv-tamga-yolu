@@ -152,6 +152,7 @@ function karolariUret() {
   KAROLAR['e'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#6b1a14', 1, 3, 14, 10); px(x, R.kilim, 2, 4, 12, 8); px(x, R.kilimA, 4, 7, 8, 2); });
   KAROLAR['c'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 0, 0, 16, 16); px(x, '#8a8a80', 1, 1, 14, 14); px(x, '#a0a098', 1, 1, 14, 2); });
   KAROLAR['x'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); px(x, '#2a2a30', 0, 7, 16, 1); px(x, '#2a2a30', 7, 0, 1, 7); px(x, '#2a2a30', 3, 8, 1, 8); px(x, '#2a2a30', 12, 8, 1, 8); });
+  KAROLAR['I'] = KAROLAR['x'];
   KAROLAR['_'] = karo((x) => { px(x, '#000', 0, 0, 16, 16); });
 }
 
