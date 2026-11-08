@@ -21,7 +21,11 @@
 
 ## Android yükleme (imza) anahtarı — KAYBETME
 - `tamgayolu-upload.jks`, alias `tamgayolu`; şifre `SIFRE-OKU.txt` içinde. İkisi de git dışında, Emre'de saklı.
-- İmzalama: Actions → "Android" (hedef `play`) → `builds` dalındaki imzasız `.aab`:
+- CI'da otomatik imza: depoya iki sır eklenince (Settings → Secrets and variables → Actions) her Android derlemesi imzalı çıkar:
+  - `ANDROID_KEYSTORE_B64`: `ANDROID_KEYSTORE_B64.txt` dosyasının içeriği
+  - `ANDROID_KEYSTORE_SIFRE`: `SIFRE-OKU.txt` içindeki şifre
+  Quest .apk'si zipalign + apksigner ile, Play .aab'si jarsigner ile imzalanır; çıktılar `builds` dalında birikir.
+- Elle imzalama (sırlar yoksa): `builds` dalındaki imzasız `.aab`:
   `jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore tamgayolu-upload.jks paket.aab tamgayolu`
 - 0.14.0 imzalı paketi hazır (sürüm kodu 1).
 
