@@ -285,3 +285,44 @@ export const IDILEJDERI = [
   '...........kBBBkBk',
   '............kkkkk.',
 ];
+
+// ---- 4. bölüm: gök yaratıkları ----
+export const SIMSEKCIK = [
+  '....kk....',
+  '...kzzk...',
+  '.kkzyyzkk.',
+  'kzyyyyyyzk',
+  'kzyeyyeyzk',
+  'kzyyuuyyzk',
+  '.kzyyyyzk.',
+  '..kzkkzk..',
+  '..kz..zk..',
+  '...k..k...',
+];
+export const YILDIRIMIYESI = [
+  '......k.......',
+  '.....kzk...k..',
+  '..k.kzyzk.kzk.',
+  '.kzkzyyyzkzyk.',
+  '.kzyyyyyyyyzk.',
+  'kzyyByyyyByyzk',
+  'kzyyeyyyyeyyzk',
+  'kzyyyyyyyyyyzk',
+  '.kzyyykkyyyzk.',
+  '..kzyyyyyyzk..',
+  '.kzkzyyyyzkzk.',
+  'kzk.kzyyzk.kzk',
+  'kk...kzzk...kk',
+  '......kk......',
+];
+export const BULUTCUK = [
+  '....kkkk......',
+  '..kkiiiikkkk..',
+  '.kiiiiiiiiiik.',
+  'kiiiIiiiiIiiik',
+  'kiiieiiiieiiik',
+  'kIiiiiuuiiiiIk',
+  '.kIIiiiiiiIIk.',
+  '..kkIIIIIIkk..',
+  '....kz..zk....',
+];

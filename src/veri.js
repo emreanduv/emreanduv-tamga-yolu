@@ -92,6 +92,7 @@ export const HAMLE = {
   tozlar:     { ad: 'ÇİÇEK TOZU',    tip: 'agac',  guc: 0,  isabet: 75,  pp: 15, etki: { uyku: true } },
   cirpin:     { ad: 'ÇIRPINMA',      tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { bos: true } },
   ejderofke:  { ad: 'EJDER ÖFKESİ',  tip: 'su',    guc: 90, isabet: 90,  pp: 10 },
+  yildirim:   { ad: 'YILDIRIM',      tip: 'gok',   guc: 95, isabet: 100, pp: 15, etki: { felc: 0.1 } },
   korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
   ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
 };
@@ -235,6 +236,15 @@ export const YARATIK = {
   idilejderi: { ad: 'İDİL EJDERİ', t: ['su', 'yel'], s: [95, 125, 79, 81, 100], y: 45, xp: 214, c: C2.IDILEJDERI,
     h: [[1, 'isirik'], [20, 'ejderofke'], [25, 'gozdag'], [32, 'dalga'], [41, 'kasirga']],
     b: 'Irmağın en derin yerinde uyur. Öfkelenince taşkınlar koparır; balıkçılar onun bir zamanlar küçücük bir balık olduğuna inanmaz.' },
+  simsekcik: { ad: 'ŞİMŞEKÇİK', t: ['gok'], s: [40, 45, 40, 90, 60], y: 190, xp: 66, c: C2.SIMSEKCIK,
+    ev: [24, 'yildirimiyesi'], h: [[1, 'carp'], [1, 'gokcarp'], [9, 'gokpence'], [17, 'sertles'], [26, 'yildirim']],
+    b: 'Fırtınalı gecelerde gökten düşen kıvılcımdan doğar. Tüyleri hep diken dikendir.' },
+  yildirimiyesi: { ad: 'YILDIRIM İYESİ', t: ['gok'], s: [60, 70, 60, 105, 85], y: 75, xp: 150, c: C2.YILDIRIMIYESI,
+    h: [[1, 'gokpence'], [1, 'gokcarp'], [26, 'yildirim'], [35, 'gokgurultu']],
+    b: 'Kam davullarının sesine benzer bir gürültüyle gelir. Dokunduğu demir günlerce titrer.' },
+  bulutcuk:  { ad: 'BULUTÇUK', t: ['gok', 'yel'], s: [50, 40, 50, 70, 70], y: 150, xp: 90, c: C2.BULUTCUK,
+    h: [[1, 'kanat'], [1, 'gokcarp'], [14, 'gokpence'], [22, 'basdondur'], [30, 'kasirga']],
+    b: 'Yaz göğünde tek başına dolaşan küçük bir bulut. Kızınca içinden çatırtılar gelir.' },
   kalkancik: { ad: 'KALKANCIK', t: ['demir'], s: [50, 40, 95, 30], y: 150, xp: 90, c: C2.KALKANCIK,
     h: [[1, 'carp'], [1, 'kalkan'], [12, 'demirkafa'], [20, 'kafa']],
     b: 'Ergenekon\'un ocaklarında bir kalkanın kendi kendine canlanmasıyla doğduğu anlatılır. Ok işlemez.' },
@@ -259,7 +269,7 @@ export const YARATIK = {
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
   'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 
@@ -280,6 +290,9 @@ export const ESYA = {
   kulce:      { ad: 'ALTIN KÜLÇE',          fiyat: 10000, a: 'Pırıl pırıl bir altın külçe. Pazarda iyi para eder.' },
   olta:       { ad: 'ESKİ OLTA',            fiyat: 0, anahtar: true, olta: true, a: 'Suya bakarken kullanılır. Bakalım ne vuracak?' },
   gemibelgesi: { ad: 'GEMİ BELGESİ',        fiyat: 0, anahtar: true, a: 'Kara Tümen\'in büyük gemisindeki şölene davetiye. Bilge Kayra verdi.' },
+  og_yildirim: { ad: 'ÖĞRETİ: YILDIRIM',    fiyat: 3000, ogret: 'yildirim',  a: 'Bir yoldaşa YILDIRIM öğretir. Bir kez kullanılır.' },
+  kes:        { ad: 'KES BİLGİSİ',          fiyat: 0, anahtar: true, a: 'Yolu kapatan fidanları kesmeyi öğretir. Fidana bakıp A tuşuna bas.' },
+  binek:      { ad: 'BİNEK AT',             fiyat: 0, anahtar: true, binek: true, a: 'Açık havada heybeden kullanınca ata binersin, yine kullanınca inersin.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },

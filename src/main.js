@@ -7,6 +7,7 @@ import { HARITA } from './haritalar.js';
 import './acilis.js';
 import './bolum2.js';
 import './bolum3.js';
+import './bolum4.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';

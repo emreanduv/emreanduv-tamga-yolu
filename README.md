@@ -27,6 +27,7 @@ src/
   haritalar.js haritalar ve hikâye (1. bölüm)
   bolum2.js    Ergenekon bölümü
   bolum3.js    İdil bölümü
+  bolum4.js    İtil Limanı bölümü
   acilis.js    Yeşil Oba ve Kayın Ormanı
   ileri.js     sonraki çağların kişileri
   menuler.js   menü, yoldaşlar, özet, heybe, Bitig, yiğit kartı, bedesten
@@ -61,14 +62,15 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 | Mewtwo / Mew | Evren / Ak Geyik |
 | Elite Four | Kurultay: Kam, Ozan, Alp, Bilge |
 
-1. **Orhun Obası** – Basat – YER (yapıldı)
-2. **Ergenekon** – Demirci Kayan – DEMİR (yapıldı: iki katlı karanlık mağara, Kara Tümen başbuğu, eriyen demir duvar, Kanat/Pul taşı seçimi, Ergenekon Vadisi, Tarhan ile 3. savaş, Demirci Obası)
-3. **İdil** – Aysu Hatun – SU (yapıldı: kayıkçı, Beş Yiğit Köprüsü ve altın külçe, Tarhan ile 4. savaş, kalan yavrunun hediye edilmesi, eski olta ve Balıkçık → İdil Ejderi, Kıyı Yolu, Bilge Kayra ve gemi belgesi)
-4. **Ötüken Ormanı** – AĞAÇ
-5. **Balballar Ovası** – KARA (Erlik gölgeleri, kam aynası)
-6. **Kaşgar** – geçiş çağı: ilk kümbetler, Hoca, Derviş ve Ahi Usta burada belirmeye başlar – GÖK
-7. **Malazgirt Ovası** – akıncılar – YEL
-8. **Karaçor Han'ın sarayı** – OD
+1. **Orhun Obası** (Pewter) – Basat – YER ✔
+2. **Ergenekon** (Ay Dağı) – Demirci Kayan – DEMİR ✔
+3. **İdil** (Cerulean, Nugget Köprüsü, Bill) – Aysu Hatun – SU ✔
+4. **İtil Limanı** (Vermilion, S.S. Anne, KES, bisiklet) – Toygar Bey – GÖK ✔ (çömlek bulmacası)
+5. **Ötüken Ormanı** (Celadon) – AĞAÇ
+6. **Balballar Ovası** (Lavender + Fuchsia; Erlik gölgeleri, kam aynası, Safari'nin karşılığı sürek avı) – KARA
+7. **Kaşgar** (Saffron; Kara Tümen'in kalesi, geçiş çağı: kümbetler, Hoca, Derviş, Ahi) – YEL
+8. **Yeşil Oba'nın kilitli otağı** (Viridian) – Karaçor Han – OD
+Sonra Kurultay (Elite Four) ve şampiyon Tarhan; jenerikten sonra 1923 basamaklı yol.
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 

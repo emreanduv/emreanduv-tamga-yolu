@@ -45,7 +45,8 @@ export class Dunya {
 
   karo(x, y) {
     if (x < 0 || y < 0 || x >= this.gen || y >= this.yuk) return this.h.kenar || '#';
-    const c = this.satir[y][x];
+    let c = this.satir[y][x];
+    if (c === 'f' && D().kesilen && D().kesilen[`${this.ad},${x},${y}`]) c = '.';
     // Bayraklara göre değişen karolar (ör. Ergenekon'da eriyen demir duvar)
     return this.h.dinamik && this.h.dinamik[c] ? this.h.dinamik[c]() : c;
   }
@@ -83,7 +84,8 @@ export class Dunya {
     }
     if (!this.gecilir(nx, ny)) { if (this.carpmaSay-- <= 0) { SES.carpisma(); this.carpmaSay = 16; } return; }
     this.yoldasTakip();
-    p.hareket = { dx, dy, t: 0, sure: GIRIS.tutuluyor.b ? 8 : 14 };
+    if (this.h.ic && d.binekte) d.binekte = false;
+    p.hareket = { dx, dy, t: 0, sure: d.binekte ? 6 : GIRIS.tutuluyor.b ? 8 : 14 };
     d.x = nx; d.y = ny;
   }
   arkaGuncelle() { this.ortakGuncelle(true); }
@@ -157,8 +159,9 @@ export class Dunya {
     // çıkış paspası
     if (this.karo(p.x, p.y) === 'e' && d.donus) { SES.kapi(); await this.isinla(d.donus.harita, d.donus.x, d.donus.y, 'asagi'); return; }
     // geçişler
-    const g = (this.h.gecis || []).find((g) => g.x === p.x && g.y === p.y);
-    if (g) { await this.isinla(g.hedef, g.hx ?? p.x, g.hy, g.yon || p.yon); return; }
+    const g = (this.h.gecis || []).find((g) => g.x === p.x && g.y === p.y && (!g.kosul || g.kosul()));
+    if (g) {
+      if (g.donus) d.donus = { ...g.donus }; await this.isinla(g.hedef, g.hx ?? p.x, g.hy, g.yon || p.yon); return; }
     // tetikler
     for (const t of this.h.tetik || []) {
       if (t.x != null && t.x !== p.x) continue;
@@ -279,6 +282,7 @@ export class Dunya {
       await G.soyle(`${D().ad}, ${es.n > 1 ? es.n + ' ' : ''}${ESYA[es.esya].ad} buldu!`);
       kaydet(); return;
     }
+    if (t === 'f') { await this.fidanKes(x, y); return; }
     if (t === '~') { await G.soyle('Su berrak ve serin. Dibinde çakıl taşları parlıyor.'); return; }
     if (t === 'o') { await G.soyle('Ocağın ateşi çıtırdıyor. Bu ateş hiç söndürülmemiş.'); return; }
     if (t === 'y') { await G.soyle('Yumuşacık keçe döşek. Uykun geldi ama yol bekliyor!'); return; }
@@ -304,6 +308,24 @@ export class Dunya {
     }
     SES.tik();
     await G.soyle(s);
+  }
+
+  async fidanKes(x, y) {
+    const d = D();
+    if (!d.heybe.kes || !d.tamgalar[2]) { await G.soyle('Yolu kapatan genç bir fidan. Kesilebilir gibi duruyor.'); return; }
+    const m = d.takim.find((k) => k.can > 0);
+    const c = await G.sor(`Fidan yolu kapatıyor. ${YARATIK[m.id].ad} kessin mi?`, ['EVET', 'HAYIR']);
+    if (c !== 0) return;
+    SES.carp(false);
+    d.kesilen = d.kesilen || {}; d.kesilen[`${this.ad},${x},${y}`] = true; kaydet();
+    await G.soyle(`${YARATIK[m.id].ad} fidanı kesti!`);
+  }
+
+  binekDegis() {
+    const d = D();
+    if (this.h.ic) return G.soyle('Burada ata binilmez!');
+    d.binekte = !d.binekte; SES.kapi();
+    return G.soyle(d.binekte ? `${d.ad} atına bindi!` : `${d.ad} atından indi.`);
   }
 
   // ---- olta ----
@@ -420,6 +442,13 @@ export class Dunya {
         const yurur = e.hareket && e.hareket.t > e.hareket.sure / 2 && !e.hareket.zipla;
         const kare2 = yurur ? (v.tur === 'oyuncu' ? (e.adim ? 1 : 2) : ((e.x + e.y) % 2) + 1) : '';
         const tur = v.tur === 'oyuncu' ? D().kisi : e.tanim.kisi;
+        if (v.tur === 'oyuncu' && D().binekte) {
+          const at = kalip('y_aktay', YARATIK.aktay.c, null, e.yon === 'sag');
+          ctx.drawImage(at, sx + 8 - at.width / 2, sy + 15 - at.height - z);
+          const ust = kisiKalip(tur, e.yon, '');
+          ctx.drawImage(ust, 0, 0, ust.width, 11, sx + 8 - Math.floor(ust.width / 2), sy - 6 - z, ust.width, 11);
+          continue;
+        }
         const im = kisiKalip(tur, e.yon, kare2);
         ctx.drawImage(im, sx + 8 - Math.floor(im.width / 2), sy - 3 - z);
       }

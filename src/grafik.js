@@ -60,6 +60,8 @@ export const KISI_RENK = {
   arici:  { r: '#e0a83a', R: '#f6d37a', h: '#1a120a', H: '#3a2a1c', y: '#1a120a' },
   aysu:   { r: '#2f5f8f', R: '#7fb8e0', h: '#1a120a', H: '#3a2a1c', y: '#dfe9f2' },
   kayikci: { r: '#5a3a1c', R: '#7a5230', h: '#e9e6dc', H: '#c8c8d0', y: '#3f7fb5' },
+  denizci: { r: '#e9e6dc', R: '#3f7fb5', h: '#2f5f8f', H: '#3f7fb5', y: '#e9e6dc' },
+  kaptan: { r: '#1a2a4a', R: '#2f3f6a', h: '#e9e6dc', H: '#ffffff', y: '#e0a83a' },
   kam:    { r: '#3a2f52', R: '#6a4a9a', h: '#1a120a', H: '#5a3a1c', y: '#e0a83a' },
   kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
@@ -133,6 +135,8 @@ function karolariUret() {
   KAROLAR['L'] = karo((x) => { magZemin(x); px(x, '#1a120a', 2, 2, 12, 12); px(x, '#000', 3, 3, 10, 10); for (let j = 3; j < 13; j += 3) px(x, '#a0703a', 5, j, 6, 1); px(x, '#a0703a', 5, 3, 1, 10); px(x, '#a0703a', 10, 3, 1, 10); });
   KAROLAR['U'] = karo((x) => { magZemin(x); px(x, '#7a5230', 4, 0, 2, 16); px(x, '#7a5230', 10, 0, 2, 16); for (let j = 1; j < 16; j += 3) px(x, '#c89050', 4, j, 8, 1); });
   KAROLAR['D'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5f66', 1, 1, 14, 6); px(x, '#5a5f66', 1, 9, 14, 6); px(x, '#8a909a', 1, 1, 14, 1); px(x, '#8a909a', 1, 9, 14, 1); for (const [a, b] of [[3, 4], [12, 4], [3, 12], [12, 12]]) px(x, '#c8c8d0', a, b, 1, 1); px(x, '#a8322a', 0, 7, 16, 1); });
+  KAROLAR['f'] = karo((x) => { cimTaban(x); px(x, R.govde, 7, 10, 2, 5); x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 8, 5, 0, 7); x.fill(); x.fillStyle = '#5fa040'; x.beginPath(); x.arc(8, 7.5, 4, 0, 7); x.fill(); px(x, '#9ad04a', 6, 5, 2, 2); });
+  KAROLAR['p'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 10, 6, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#b8693a'; x.beginPath(); x.ellipse(8, 10, 5, 4.5, 0, 0, 7); x.fill(); px(x, R.kk, 4, 3, 8, 3); px(x, '#c87a4a', 5, 4, 6, 1); px(x, '#e0a83a', 4, 10, 8, 1); });
   KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
   KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
   // iç mekân
