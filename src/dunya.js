@@ -7,6 +7,7 @@ import { SES, muzik } from './ses.js';
 import { savas } from './savas.js';
 import { startMenu } from './menuler.js';
 import { HARITA } from './haritalar.js';
+import { ipucu, bostaKontrol, bekleyenVar } from './rehber.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
 const TERS = { yukari: 'asagi', asagi: 'yukari', sol: 'sag', sag: 'sol' };
@@ -37,7 +38,7 @@ export class Dunya {
     this.p = { x, y, yon, hareket: null, adim: 0 };
     const [dx, dy] = YON[TERS[yon]];
     this.f = { x: this.gecilir(x + dx, y + dy) ? x + dx : x, y: this.gecilir(x + dx, y + dy) ? y + dy : y, yon, hareket: null };
-    this.unlem = null; this.hisirti = null; this.kilit = false; this.donusBekle = 0; this.carpmaSay = 0;
+    this.unlem = null; this.hisirti = null; this.kilit = false; this.rehberSay = 0; this.donusBekle = 0; this.carpmaSay = 0;
     this.bolgeYazi = h.ad && !h.ic ? 120 : 0;
     muzik(h.muzik);
     const d = D(); d.harita = ad; d.x = x; d.y = y; d.yon = yon;
@@ -70,6 +71,7 @@ export class Dunya {
     const p = this.p;
     if (p.hareket) return;
     const d = D();
+    if (++this.rehberSay % 30 === 0 && !G.karanlik && bekleyenVar()) { this.kilitli(() => bostaKontrol()); return; }
     if (GIRIS.basildi.start) { SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } if (this.ucusBekle) { this.ucusBekle = false; await this.ucus(); } }); return; }
     if (GIRIS.basildi.a) { this.kilitli(() => this.etkilesim()); return; }
     const yon = ['yukari', 'asagi', 'sol', 'sag'].find((y) => GIRIS.tutuluyor[y]);
@@ -203,6 +205,7 @@ export class Dunya {
   }
 
   async karsilasma() {
+    await ipucu('savas');
     const l = this.h.yabani, top = l.reduce((s, x) => s + x[3], 0);
     let r = Math.random() * top, sec = l[0];
     for (const x of l) { r -= x[3]; if (r <= 0) { sec = x; break; } }
@@ -270,6 +273,7 @@ export class Dunya {
 
   async egiticiDovus(k) {
     const e = k.tanim.egitici;
+    await ipucu('savas');
     if (e.once) for (const t of [].concat(e.once)) await G.soyle(t);
     const sonuc = await savas({ egitici: { ...e, kisi: k.tanim.kisi, ad: e.ad || k.tanim.ad }, kaybedilebilir: e.kaybedilebilir });
     await this.savasSonu(sonuc, e);

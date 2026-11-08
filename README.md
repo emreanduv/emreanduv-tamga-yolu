@@ -81,6 +81,10 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 
+## Oyuncu rehberi (Kurt Yolu 1.1 ile aynı paket)
+- İlk karşılaşmada ipucu kartları (ANLADIM / REHBERİ KAPAT), başlıkta ve MENÜ → AYARLAR'da NASIL OYNANIR.
+- AYARLAR: ses, puan ver (yalnız telefonda; 1. ve 4. tamgada ve şampiyonlukta, en çok iki kez sorulur), arkadaşına öner, bize yaz (sürüm ve ilerleme hazır yazılı e-posta), verilerimi sil.
+
 ## Savaş kuralları (birinci nesil gibi)
 - SALDIRI / SAVUNMA / ÖZEL / HIZ. OD, SU, AĞAÇ ve GÖK hamleleri ÖZEL'i, diğerleri SALDIRI ve SAVUNMA'yı kullanır.
 - Durumlar: uyku, zehir, yanık (saldırı yarıya iner), felç (hız dörtte bire iner, bazen kıpırdayamaz), donma, sersemlik.
