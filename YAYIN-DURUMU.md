@@ -16,5 +16,14 @@
 - iOS/Android projelerini sıfırdan kurmak: `npx cap add ios && npx cap add android && python3 araclar/yerel-yamalar.py`
 - Testçiler: TestFlight ve Google Play kapalı test listeleri (Kurt Yolu ile aynı kişiler)
 
-## Bekleyen ilk adım
-GitHub'da boş bir `emreanduv/tamga-yolu` deposu açılınca kod oraya gönderilir; derleme akışları oradan çalışır.
+## Depo
+`emreanduv/emreanduv-tamga-yolu` (özel). Derleme akışları elle çalıştırılır (Actions → workflow_dispatch).
+
+## Android yükleme (imza) anahtarı — KAYBETME
+- `tamgayolu-upload.jks`, alias `tamgayolu`; şifre `SIFRE-OKU.txt` içinde. İkisi de git dışında, Emre'de saklı.
+- İmzalama: Actions → "Android" (hedef `play`) → `builds` dalındaki imzasız `.aab`:
+  `jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore tamgayolu-upload.jks paket.aab tamgayolu`
+- 0.14.0 imzalı paketi hazır (sürüm kodu 1).
+
+## iOS
+`ASC_KEY_P8` sırrı bu depoya eklenmeli (Kurt Yolu'ndaki .p8 dosyasının içeriği; Settings → Secrets and variables → Actions). App Store Connect'te `com.anduv.tamgayolu` kaydı açılmalı. Sonra Actions → "iOS" çalışır ve TestFlight'a yükler.
