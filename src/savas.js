@@ -1,12 +1,13 @@
 // Sıra tabanlı dövüş: hamleler, tip üstünlüğü, kementle yakalama, deneyim, yeni hamle ve dönüşüm
 import { G, GIRIS } from './motor.js';
 import { GW, GH, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
-import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas } from './veri.js';
+import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
 import { D, gor, yakala, esyaKullan, ayakta } from './durum.js';
 import { SES, muzik } from './ses.js';
 import { takimSec, heybeAc } from './menuler.js';
 
 const kademe = (k) => (k >= 0 ? (2 + k) / 2 : 2 / (2 - k));
+const etkinHiz = (m, K) => m.hiz * kademe(K.hiz) * (m.durum === 'felc' ? 0.25 : 1);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
 export function savas(ayar) { return new Promise((r) => G.ekle(new Savas(ayar, r))); }
@@ -145,7 +146,7 @@ class Savas {
       // Düşmanın seçimi ve sıra
       const dh = this.dusmanSec();
       const bizOnce = eylem.tur !== 'hamle' || (eylem.h.id !== 'carp' && HAMLE[eylem.h.id].once) ||
-        (!HAMLE[dh.id].once && (this.biz.hiz * kademe(this.bizK.hiz) > this.dusman.hiz * kademe(this.dK.hiz) || (this.biz.hiz * kademe(this.bizK.hiz) === this.dusman.hiz * kademe(this.dK.hiz) && Math.random() < 0.5)));
+        (!HAMLE[dh.id].once && (etkinHiz(this.biz, this.bizK) > etkinHiz(this.dusman, this.dK) || (etkinHiz(this.biz, this.bizK) === etkinHiz(this.dusman, this.dK) && Math.random() < 0.5)));
       const sira = bizOnce ? ['b', 'd'] : ['d', 'b'];
       for (const k of sira) {
         if (k === 'b' && eylem.tur === 'hamle') { if (await this.saldir(this.biz, this.dusman, eylem.h)) break; }
@@ -153,10 +154,10 @@ class Savas {
       }
       // Tur sonu zehir
       for (const m of [this.biz, this.dusman]) {
-        if (m.can > 0 && m.durum === 'zehir') {
-          await this.yazB(`${this.adOf(m)} zehirden acı çekiyor!`, 40);
+        if (m.can > 0 && (m.durum === 'zehir' || m.durum === 'yanik')) {
+          await this.yazB(`${this.adOf(m)} ${m.durum === 'zehir' ? 'zehirden' : 'yanıktan'} acı çekiyor!`, 40);
           (m === this.biz ? this.bg : this.dg).yanip = 20;
-          await this.canAnim(m, m.can - Math.max(1, Math.floor(m.maxCan / 8)));
+          await this.canAnim(m, m.can - Math.max(1, Math.floor(m.maxCan / 16)));
         }
       }
       // Bayılmalar
@@ -173,7 +174,7 @@ class Savas {
       const H = HAMLE[h.id];
       let p = H.guc ? H.guc * etki(H.tip, YARATIK[this.biz.id].t) * (YARATIK[this.dusman.id].t.includes(H.tip) ? 1.5 : 1) : 35;
       if (H.etki && H.etki.sifa && this.dusman.can > this.dusman.maxCan * 0.5) p = 0;
-      if (H.etki && ((H.etki.dAtk && this.bizK.atk <= -2) || (H.etki.dDef && this.bizK.def <= -2) || (H.etki.kDef && this.dK.def >= 2) || (H.etki.kAtk && this.dK.atk >= 2) || (H.etki.uyku && this.biz.durum) || (H.etki.dHiz && this.bizK.hiz <= -2))) p = 5;
+      if (H.etki && ((H.etki.dAtk && this.bizK.atk <= -2) || (H.etki.dDef && this.bizK.def <= -2) || (H.etki.kDef && this.dK.def >= 2) || (H.etki.kAtk && this.dK.atk >= 2) || (H.etki.uyku && this.biz.durum) || ((H.etki.felc === 1 || H.etki.yanik === 1) && this.biz.durum) || (H.etki.sersem === 1 && this.biz.sersem > 0) || (H.etki.dHiz && this.bizK.hiz <= -2))) p = 5;
       p *= 0.6 + Math.random() * 0.8;
       if (p > enP) { enP = p; en = h; }
     }
@@ -190,6 +191,25 @@ class Savas {
       if (--s.uyku <= 0) { s.durum = null; await this.yazB(`${this.adOf(s)} uyandı!`, 40); }
       else { await this.yazB(`${this.adOf(s)} derin uykuda...`, 40); return false; }
     }
+    if (s.durum === 'donma') {
+      if (Math.random() < 0.1) { s.durum = null; await this.yazB(`${this.adOf(s)} çözüldü!`, 40); }
+      else { await this.yazB(`${this.adOf(s)} donmuş, kıpırdayamıyor!`, 40); return false; }
+    }
+    if (s.durum === 'felc' && Math.random() < 0.25) { await this.yazB(`${this.adOf(s)} felç! Kıpırdayamıyor!`, 40); return false; }
+    if (s.sersem > 0) {
+      s.sersem--;
+      if (s.sersem <= 0) await this.yazB(`${this.adOf(s)} kendine geldi!`, 35);
+      else {
+        await this.yazB(`${this.adOf(s)} sersemlemiş!`, 30);
+        if (Math.random() < 0.5) {
+          const z = Math.max(1, Math.floor(Math.floor(Math.floor((2 * s.lv) / 5 + 2) * 40 * s.atk / s.def) / 50) + 2);
+          await this.yazB('Şaşırıp kendine vurdu!', 35);
+          (sBiz ? this.bg : this.dg).yanip = 20; SES.carp(false);
+          await this.canAnim(s, s.can - z);
+          return s.can <= 0;
+        }
+      }
+    }
     hm.pp = Math.max(0, hm.pp - 1);
     await this.yazB(`${this.adOf(s)}, ${H.ad} kullandı!`, 35);
     if (Math.random() * 100 >= H.isabet) { await this.yazB('Ama ıskaladı!', 40); return false; }
@@ -197,7 +217,9 @@ class Savas {
     if (H.guc > 0) {
       const tc = etki(H.tip, YARATIK[h.id].t);
       if (tc === 0) { await this.yazB(`${this.adOf(h)} hiç etkilenmedi!`, 45); return false; }
-      const A = s.atk * kademe(sK.atk), Df = h.def * kademe(hK.def);
+      const ozel = OZEL_TIP.has(H.tip);
+      const A = ozel ? s.ozel : s.atk * kademe(sK.atk) * (s.durum === 'yanik' ? 0.5 : 1);
+      const Df = ozel ? h.ozel : h.def * kademe(hK.def);
       let z = Math.floor(Math.floor(Math.floor((2 * s.lv) / 5 + 2) * H.guc * A / Df) / 50) + 2;
       if (YARATIK[s.id].t.includes(H.tip)) z *= 1.5;
       z *= tc;
@@ -209,7 +231,8 @@ class Savas {
       if (kritik) await this.yazB('Kritik vuruş!', 35);
       if (tc > 1) await this.yazB('Çok etkili!', 40);
       else if (tc < 1) await this.yazB('Pek etkili olmadı...', 40);
-      if (e.zehir && h.can > 0 && !h.durum && Math.random() < e.zehir) { h.durum = 'zehir'; await this.yazB(`${this.adOf(h)} zehirlendi!`, 45); }
+      if (h.durum === 'donma' && H.tip === 'od' && h.can > 0) { h.durum = null; await this.yazB(`${this.adOf(h)} ateşle çözüldü!`, 40); }
+      if (h.can > 0) await this.yanEtki(h, e);
       return h.can <= 0;
     }
     // durum hamleleri
@@ -223,6 +246,11 @@ class Savas {
       if (h.durum) await this.yazB('Ama bir şey olmadı!', 40);
       else { h.durum = 'uyku'; h.uyku = rnd(1, 3); await this.yazB(`${this.adOf(h)} uykuya daldı!`, 45); }
     }
+    if (e.felc === 1 || e.yanik === 1 || e.sersem === 1) {
+      const once = h.durum, onceS = h.sersem;
+      await this.yanEtki(h, e);
+      if (h.durum === once && h.sersem === onceS) await this.yazB('Ama bir şey olmadı!', 40);
+    }
     if (e.sifa) {
       if (s.can >= s.maxCan) await this.yazB('Canı zaten dolu!', 40);
       else { SES.sifa(); await this.canAnim(s, s.can + Math.floor(s.maxCan * e.sifa)); await this.yazB(`${this.adOf(s)} iyileşti!`, 40); }
@@ -230,9 +258,20 @@ class Savas {
     return false;
   }
 
+  // Hasarın ya da durum hamlesinin yan etkisi: zehir, yanık, felç, donma, sersemlik
+  async yanEtki(h, e) {
+    const t = YARATIK[h.id].t;
+    if (e.zehir && !h.durum && Math.random() < e.zehir) { h.durum = 'zehir'; await this.yazB(`${this.adOf(h)} zehirlendi!`, 45); }
+    if (e.yanik && !h.durum && !t.includes('od') && Math.random() < e.yanik) { h.durum = 'yanik'; await this.yazB(`${this.adOf(h)} yandı!`, 45); }
+    if (e.felc && !h.durum && Math.random() < e.felc) { h.durum = 'felc'; await this.yazB(`${this.adOf(h)} felç oldu! Kolay kolay kıpırdayamaz!`, 50); }
+    if (e.donma && !h.durum && !t.includes('su') && Math.random() < e.donma) { h.durum = 'donma'; await this.yazB(`${this.adOf(h)} dondu!`, 45); }
+    if (e.sersem && !(h.sersem > 0) && Math.random() < e.sersem) { h.sersem = rnd(2, 5); await this.yazB(`${this.adOf(h)} sersemledi!`, 45); }
+  }
+
   async degis(m) {
     await this.yazB(`${this.bAd()}, dön!`, 30);
     this.bg.gor = 0; await this.bekle(10);
+    this.biz.sersem = 0;
     this.biz = m; this.katilan.add(m); this.bizK = { atk: 0, def: 0, hiz: 0 }; this.ekCan.b = m.can;
     await this.yazB(`Haydi ${this.bAd()}!`, 30);
     this.bg.gor = 1;
@@ -306,7 +345,7 @@ class Savas {
     for (let i = 0; i < 20; i++) { this.dg.kement.t = i / 20; await this.bekle(1); }
     this.dg.kement.t = 1; this.dg.gor = 0;
     const H = d.maxCan, h = d.can;
-    let a = ((3 * H - 2 * h) * YARATIK[d.id].y * guc * (d.durum ? 1.5 : 1)) / (3 * H);
+    let a = ((3 * H - 2 * h) * YARATIK[d.id].y * guc * (d.durum === 'uyku' || d.durum === 'donma' ? 2 : d.durum ? 1.5 : 1)) / (3 * H);
     let sallanma = 0;
     if (a >= 255) sallanma = 4;
     else { const b = 1048560 / Math.sqrt(Math.sqrt(16711680 / Math.max(1, a))); while (sallanma < 4 && Math.random() * 65536 < b) sallanma++; }
@@ -431,8 +470,8 @@ export function canCubugu(ctx, x, y, w, oran) {
 }
 function durumEtiket(ctx, m, x, y) {
   if (!m.durum) return;
-  const t = m.durum === 'uyku' ? 'UYK' : 'ZHR';
-  ctx.fillStyle = m.durum === 'uyku' ? '#5a5f66' : '#6a4a9a'; ctx.fillRect(x, y - 1, 26, 9);
+  const t = { uyku: 'UYK', zehir: 'ZHR', felc: 'FLÇ', yanik: 'YNK', donma: 'DNM' }[m.durum] || '';
+  ctx.fillStyle = { uyku: '#5a5f66', zehir: '#6a4a9a', felc: '#b8893e', yanik: '#c94a35', donma: '#3f7fb5' }[m.durum] || '#5a5f66'; ctx.fillRect(x, y - 1, 26, 9);
   yaz(ctx, t, x + 2, y, '#fff', 7);
 }
 

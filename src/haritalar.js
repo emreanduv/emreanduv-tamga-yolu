@@ -356,7 +356,7 @@ export const HARITA = {
           await G.soyle(`${D().ad}, KOPUZ TELİ aldı!`);
           await G.soyle('PAZARCI: Dede Korkut\'a selamımı söyle!'); kaydet(); return;
         }
-        const MAL = { yesilOba: ['kement', 'ot', 'tutsu'], sogut: ['kement', 'ot', 'tutsu', 'kimiz'], demirciObasi: ['kement', 'akement', 'ot', 'kimiz', 'tutsu', 'dirilt'] };
+        const MAL = { yesilOba: ['kement', 'ot', 'tutsu'], sogut: ['kement', 'ot', 'tutsu', 'kimiz', 'og_sertles'], demirciObasi: ['kement', 'akement', 'ot', 'kimiz', 'tutsu', 'dirilt', 'og_gokcarp', 'og_kafa'] };
         await bedesten(MAL[oba] || ['kement', 'ot', 'tutsu', 'kimiz', 'dirilt']);
       } },
       { id: 'musteri', kisi: 'avci', x: 6, y: 4, gez: true, soz: 'Kement ne kadar çok olursa o kadar iyi! Her yoldaş ilk atışta yakalanmaz.' },
@@ -424,6 +424,8 @@ export const HARITA = {
             SES.yakalandi();
             await G.soyle(`BASAT: Al bu YER TAMGASI\'nı. Artık ${D().ad}, Basat\'ın onayını taşıyor!`);
             await G.soyle(`${D().ad}, YER TAMGASI\'nı aldı!`);
+            esyaEkle('og_kayaat', 1); SES.esya();
+            await G.soyle('BASAT: Bu da ÖĞRETİ: KAYA FIRLAT. Bir yoldaşına kaya fırlatmayı öğretir. Heybeden kullan!');
             await G.soyle('BASAT: Kuzeydeki muhafıza tamganı göster. Kızılkaya Yolu sana açık.');
             await G.soyle('BASAT: Toplam sekiz tamga var. Hepsini toplayan Kurultay\'a çağrılır derler...');
           } } },

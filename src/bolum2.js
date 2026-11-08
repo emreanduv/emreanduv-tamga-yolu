@@ -256,6 +256,8 @@ Object.assign(HARITA, {
             SES.yakalandi();
             await G.soyle('DEMİRCİ KAYAN: Al bu DEMİR TAMGASI\'nı. Ocağımda senin için dövdüm.');
             await G.soyle(`${D().ad}, DEMİR TAMGASI'nı aldı!`);
+            esyaEkle('og_demir', 1); SES.esya();
+            await G.soyle('DEMİRCİ KAYAN: Bir de ÖĞRETİ: DEMİR KAFA al. Ocakta dövülmüş bir hamledir!');
             await G.soyle('DEMİRCİ KAYAN: İdil\'in suyu derin, akıntısı serttir. Sal yapmayı bilen birini bul.');
             kaydet();
             await bolumSonu({ baslik: 'İKİNCİ YOL SONU', s1: `${D().ad} DEMİR TAMGASI'nı aldı`, s2: 've Ergenekon\'dan yol açtı.', sonraki: 'Sırada İdil Kıyısı ve SU tamgası var.', tamga: 2 });

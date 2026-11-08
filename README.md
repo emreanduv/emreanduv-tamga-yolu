@@ -70,6 +70,12 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 
+## Savaş kuralları (birinci nesil gibi)
+- SALDIRI / SAVUNMA / ÖZEL / HIZ. OD, SU, AĞAÇ ve GÖK hamleleri ÖZEL'i, diğerleri SALDIRI ve SAVUNMA'yı kullanır.
+- Durumlar: uyku, zehir, yanık (saldırı yarıya iner), felç (hız dörtte bire iner, bazen kıpırdayamaz), donma, sersemlik.
+- Öğreti taşları (TM): tamga liderleri verir, pazarlarda satılır; bir kez kullanılır.
+- Ağıl sandığı (Pokémon'daki bilgisayar kutuları): Otacı yurtlarında.
+
 ## Sırada
 - Ergenekon mağarası ve 2. tamga, ağıldan yoldaş alma, takma ad
 - Capacitor ile iOS / Android paketleri (Kurt Yolu'ndaki kurulumla aynı), Steam ve Quest için masaüstü/VR kabuğu

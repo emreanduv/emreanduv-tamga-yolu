@@ -27,6 +27,8 @@ const T = {
   gok:   { kara: 2, yel: 2, demir: 0.5, gok: 0.5 },
   kara:  { gok: 2, boz: 2, od: 0.5, kara: 0.5, demir: 0.5 },  // ateş ve demir kötülüğü kovar
 };
+// Birinci nesildeki gibi: fiziksel tipler SALDIRI/SAVUNMA, özel tipler ÖZEL istatistiğini kullanır
+export const OZEL_TIP = new Set(['od', 'su', 'agac', 'gok']);
 export function etki(saldiri, tipler) {
   return tipler.reduce((c, t) => c * ((T[saldiri] && T[saldiri][t]) ?? 1), 1);
 }
@@ -41,13 +43,16 @@ export const HAMLE = {
   hirla:      { ad: 'HIRLAMA',       tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { dAtk: -1 } },
   kisner:     { ad: 'KİŞNEME',       tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { dAtk: -1 } },
   ulu:        { ad: 'ULUMA',         tip: 'gok',   guc: 0,  isabet: 100, pp: 30, etki: { kAtk: 1 } },
-  gokpence:   { ad: 'GÖK PENÇE',     tip: 'gok',   guc: 50, isabet: 100, pp: 25 },
+  gokpence:   { ad: 'GÖK PENÇE',     tip: 'gok',   guc: 50, isabet: 100, pp: 25, etki: { felc: 0.1 } },
+  gokcarp:    { ad: 'GÖK ÇARPMASI',  tip: 'gok',   guc: 0,  isabet: 90,  pp: 20, etki: { felc: 1 } },
+  basdondur:  { ad: 'BAŞ DÖNDÜRME',  tip: 'yel',   guc: 0,  isabet: 75,  pp: 10, etki: { sersem: 1 } },
+  korsacma:   { ad: 'KOR SAÇMA',     tip: 'od',    guc: 0,  isabet: 75,  pp: 15, etki: { yanik: 1 } },
   aykurt:     { ad: 'AY ULUMASI',    tip: 'gok',   guc: 80, isabet: 100, pp: 15 },
-  gokgurultu: { ad: 'GÖK GÜRÜLTÜSÜ', tip: 'gok',   guc: 100, isabet: 85, pp: 10 },
+  gokgurultu: { ad: 'GÖK GÜRÜLTÜSÜ', tip: 'gok',   guc: 100, isabet: 85, pp: 10, etki: { felc: 0.3 } },
   yeltoynak:  { ad: 'YEL TOYNAK',    tip: 'yel',   guc: 45, isabet: 100, pp: 25 },
   kanat:      { ad: 'KANAT ÇIRP',    tip: 'yel',   guc: 40, isabet: 100, pp: 35 },
   pike:       { ad: 'PİKE',          tip: 'yel',   guc: 70, isabet: 95,  pp: 15 },
-  kasirga:    { ad: 'KASIRGA',       tip: 'yel',   guc: 80, isabet: 95,  pp: 15 },
+  kasirga:    { ad: 'KASIRGA',       tip: 'yel',   guc: 80, isabet: 95,  pp: 15, etki: { sersem: 0.2 } },
   gokkanat:   { ad: 'GÖK KANAT',     tip: 'gok',   guc: 90, isabet: 100, pp: 10 },
   yaprak:     { ad: 'YAPRAK OKU',    tip: 'agac',  guc: 45, isabet: 100, pp: 25 },
   kok:        { ad: 'KÖK SARMAL',    tip: 'agac',  guc: 60, isabet: 95,  pp: 20 },
@@ -57,8 +62,8 @@ export const HAMLE = {
   kayaat:     { ad: 'KAYA FIRLAT',   tip: 'yer',   guc: 50, isabet: 90,  pp: 20 },
   sertles:    { ad: 'SERTLEŞ',       tip: 'yer',   guc: 0,  isabet: 100, pp: 30, etki: { kDef: 1 } },
   sarsinti:   { ad: 'YER SARSINTISI',tip: 'yer',   guc: 90, isabet: 100, pp: 10 },
-  kivilcim:   { ad: 'KIVILCIM',      tip: 'od',    guc: 40, isabet: 100, pp: 25 },
-  alev:       { ad: 'ALEV DİLİ',     tip: 'od',    guc: 75, isabet: 100, pp: 15 },
+  kivilcim:   { ad: 'KIVILCIM',      tip: 'od',    guc: 40, isabet: 100, pp: 25, etki: { yanik: 0.1 } },
+  alev:       { ad: 'ALEV DİLİ',     tip: 'od',    guc: 75, isabet: 100, pp: 15, etki: { yanik: 0.1 } },
   demirkafa:  { ad: 'DEMİR KAFA',    tip: 'demir', guc: 60, isabet: 100, pp: 20 },
   kalkan:     { ad: 'KALKAN',        tip: 'demir', guc: 0,  isabet: 100, pp: 15, etki: { kDef: 2 } },
   golgepence: { ad: 'GÖLGE PENÇE',   tip: 'kara',  guc: 50, isabet: 100, pp: 25 },
@@ -78,7 +83,7 @@ export const HAMLE = {
   sicra:      { ad: 'SIÇRAYIŞ',      tip: 'boz',   guc: 55, isabet: 100, pp: 20, once: true },
   igne:       { ad: 'İĞNE',          tip: 'agac',  guc: 35, isabet: 100, pp: 30, etki: { zehir: 0.3 } },
   bal:        { ad: 'BAL SUNMA',     tip: 'agac',  guc: 0,  isabet: 100, pp: 10, etki: { sifa: 0.5 } },
-  ayaz:       { ad: 'AYAZ',          tip: 'su',    guc: 65, isabet: 100, pp: 20 },
+  ayaz:       { ad: 'AYAZ',          tip: 'su',    guc: 65, isabet: 100, pp: 20, etki: { donma: 0.15 } },
   boynuz:     { ad: 'BOYNUZ',        tip: 'boz',   guc: 65, isabet: 100, pp: 20 },
   nur:        { ad: 'NUR IŞIĞI',     tip: 'gok',   guc: 90, isabet: 100, pp: 10 },
   kafalev:    { ad: 'KAF ALEVİ',     tip: 'od',    guc: 100, isabet: 90, pp: 10 },
@@ -96,7 +101,7 @@ const AK = { g: '#dfe6ef', G: '#ffffff', k: '#3a4250', w: '#ffffff' };
 const YELAT_R = { E: '#8a909a', e: '#5a5f66' };
 export const YARATIK = {
   bozboru:   { no: 1, ad: 'BOZBÖRÜ', t: ['gok'], s: [45, 52, 43, 60], y: 45, xp: 64, c: C.YAVRU,
-    ev: [16, 'gokboru'], h: [[1, 'tirmala'], [1, 'hirla'], [8, 'gokpence'], [12, 'isirik'], [15, 'ulu'], [20, 'aykurt'], [30, 'gokgurultu']],
+    ev: [16, 'gokboru'], h: [[1, 'tirmala'], [1, 'hirla'], [8, 'gokpence'], [11, 'gokcarp'], [12, 'isirik'], [15, 'ulu'], [20, 'aykurt'], [30, 'gokgurultu']],
     b: 'Yolunu kaybedenleri bozkırda bulup obaya döndürdüğü anlatılır. Sahibinden bir adım geri kalmaz.' },
   gokboru:   { no: 2, ad: 'GÖKBÖRÜ', t: ['gok'], s: [65, 72, 58, 78], y: 45, xp: 142, c: C.KURT,
     ev: [32, 'akboru'], h: [[1, 'tirmala'], [1, 'gokpence'], [12, 'isirik'], [15, 'ulu'], [20, 'aykurt'], [30, 'gokgurultu']],
@@ -105,7 +110,7 @@ export const YARATIK = {
     h: [[1, 'gokpence'], [1, 'aykurt'], [30, 'gokgurultu'], [40, 'kafa']],
     b: 'Yol göstericilerin en ulusu. Ak kürkü karanlıkta ay gibi parlar.' },
   aktay:     { no: 4, ad: 'AKTAY', t: ['yel'], s: [44, 50, 45, 62], y: 45, xp: 64, c: C.AT,
-    ev: [16, 'yelati'], h: [[1, 'carp'], [1, 'kisner'], [8, 'yeltoynak'], [12, 'dortnala'], [20, 'kasirga'], [28, 'kafa']],
+    ev: [16, 'yelati'], h: [[1, 'carp'], [1, 'kisner'], [8, 'yeltoynak'], [12, 'dortnala'], [14, 'basdondur'], [20, 'kasirga'], [28, 'kafa']],
     b: 'Doğduğu gün ayağa kalkar, üçüncü gün rüzgârla yarışır. Sahibine sadakati dillere destandır.' },
   yelati:    { no: 5, ad: 'YELATI', t: ['yel'], s: [64, 70, 60, 80], y: 45, xp: 142, c: C.AT, r: YELAT_R,
     ev: [32, 'tulpar'], h: [[1, 'carp'], [1, 'yeltoynak'], [12, 'dortnala'], [20, 'kasirga'], [28, 'kafa']],
@@ -125,10 +130,10 @@ export const YARATIK = {
   suiyesi:   { no: 10, ad: 'SU İYESİ', t: ['su'], s: [48, 48, 50, 45], y: 190, xp: 64, c: C.SUIYESI,
     h: [[1, 'carp'], [1, 'suserp'], [12, 'gozdag'], [18, 'dalga']],
     b: 'Pınarların ve derelerin bekçisi. Suyu bulandıranı çabuk unutmaz.' },
-  kayaiyesi: { no: 11, ad: 'KAYA İYESİ', t: ['yer'], s: [40, 70, 80, 20], y: 190, xp: 60, c: C.KAYAIYESI,
+  kayaiyesi: { no: 11, ad: 'KAYA İYESİ', t: ['yer'], s: [40, 70, 80, 20, 30], y: 190, xp: 60, c: C.KAYAIYESI,
     ev: [25, 'tepegoz'], h: [[1, 'carp'], [1, 'sertles'], [8, 'kayaat'], [20, 'kafa'], [28, 'sarsinti']],
     b: 'Dağ yamaçlarında taş gibi uyur. Üzerine basan yolcuyu bir silkinmede yere serer.' },
-  tepegoz:   { no: 12, ad: 'TEPEGÖZ', t: ['yer', 'boz'], s: [80, 100, 90, 30], y: 45, xp: 175, c: C.TEPEGOZ,
+  tepegoz:   { no: 12, ad: 'TEPEGÖZ', t: ['yer', 'boz'], s: [80, 100, 90, 30, 40], y: 45, xp: 175, c: C.TEPEGOZ,
     h: [[1, 'kayaat'], [1, 'kafa'], [28, 'sarsinti']],
     b: 'Alnının ortasında tek gözü olan dev. Gözündeki yara iyileşirse yumuşar derler.' },
   alkarisi:  { no: 13, ad: 'ALKARISI', t: ['kara', 'su'], s: [45, 50, 40, 55], y: 90, xp: 90, c: C.ALKARISI,
@@ -158,13 +163,13 @@ export const YARATIK = {
   kariyesi:  { no: 21, ad: 'KAR İYESİ', t: ['su'], s: [55, 55, 60, 50], y: 120, xp: 100, c: C.KARIYESI,
     h: [[1, 'suserp'], [1, 'sertles'], [20, 'dalga']],
     b: 'Tipinin içinden çıkar. Dağın sessizliğini bozmayan yolcuya yol açar.' },
-  kumejderi: { no: 22, ad: 'KUM EJDERİ', t: ['yer'], s: [65, 80, 70, 50], y: 60, xp: 160, c: C.KUMEJDERI,
+  kumejderi: { no: 22, ad: 'KUM EJDERİ', t: ['yer'], s: [65, 80, 70, 50, 45], y: 60, xp: 160, c: C.KUMEJDERI,
     h: [[1, 'kayaat'], [1, 'isirik'], [30, 'sarsinti']],
     b: 'Kızgın kumların altında yüzer gibi ilerler. Kuyuların yerini yalnız o bilir.' },
   evren:     { no: 23, ad: 'EVREN', t: ['od', 'gok'], s: [80, 100, 80, 80], y: 3, xp: 270, c: C.EVREN,
     h: [[1, 'alev'], [1, 'gokpence'], [1, 'gokgurultu']],
     b: 'Yeri göğü saran büyük ejder. Görenin pek azı başkasına anlatabilmiştir.' },
-  bugra:     { no: 24, ad: 'BUĞRA', t: ['boz'], s: [75, 70, 60, 35], y: 90, xp: 120, c: C.BUGRA,
+  bugra:     { no: 24, ad: 'BUĞRA', t: ['boz'], s: [75, 70, 60, 35, 40], y: 90, xp: 120, c: C.BUGRA,
     h: [[1, 'carp'], [1, 'sertles'], [16, 'kafa']],
     b: 'Kervanların en güçlü erkek devesi. Bir hafta susuz yürür, yükünü hiç bırakmaz.' },
   yelbegen:  { no: 25, ad: 'YELBEGEN', t: ['kara', 'yer'], s: [90, 105, 80, 40], y: 15, xp: 230, c: C.YELBEGEN,
@@ -172,7 +177,7 @@ export const YARATIK = {
     b: 'Yedi başlı dev. Başlarından biri uyusa öbürleri nöbet tutar.' },
 
   arslancik: { ad: 'ARSLANCIK', t: ['od'], s: [42, 56, 40, 62], y: 45, xp: 64, c: C2.ARSLANCIK,
-    ev: [16, 'arslan'], h: [[1, 'tirmala'], [1, 'kukre'], [8, 'kivilcim'], [12, 'isirik'], [17, 'korpence'], [22, 'alev'], [30, 'gunes']],
+    ev: [16, 'arslan'], h: [[1, 'tirmala'], [1, 'kukre'], [8, 'kivilcim'], [12, 'isirik'], [14, 'korsacma'], [17, 'korpence'], [22, 'alev'], [30, 'gunes']],
     b: 'Yelesi daha yeni çıkmaya başlar. Kükremeye çalışınca ağzından kıvılcım saçılır.' },
   arslan:    { ad: 'ARSLAN', t: ['od'], s: [62, 78, 56, 78], y: 45, xp: 142, c: C2.ARSLAN,
     ev: [32, 'uluarslan'], h: [[1, 'tirmala'], [1, 'kivilcim'], [12, 'isirik'], [17, 'korpence'], [22, 'alev'], [30, 'gunes']],
@@ -195,7 +200,7 @@ export const YARATIK = {
   hudhud:    { ad: 'HÜDHÜD', t: ['yel', 'gok'], s: [50, 55, 45, 75], y: 45, xp: 120, c: C2.HUDHUD,
     h: [[1, 'kanat'], [1, 'tac'], [12, 'gaga'], [20, 'nur']],
     b: 'Tepeliği taç gibi açılan haberci kuş. Kuşları uzak bir dağa, büyük bir buluşmaya götürdüğü anlatılır.' },
-  bozayi:    { ad: 'BOZAYI', t: ['yer', 'boz'], s: [75, 75, 60, 35], y: 90, xp: 130, c: C2.BOZAYI,
+  bozayi:    { ad: 'BOZAYI', t: ['yer', 'boz'], s: [75, 75, 60, 35, 40], y: 90, xp: 130, c: C2.BOZAYI,
     h: [[1, 'carp'], [1, 'hirla'], [10, 'kucak'], [18, 'kayaat']],
     b: 'Dağların yalnız gezgini. Kışı uyuyarak geçirir, baharda balın kokusuna uyanır.' },
   pars:      { ad: 'PARS', t: ['kara', 'boz'], s: [55, 75, 45, 85], y: 75, xp: 130, c: C2.PARS,
@@ -210,7 +215,7 @@ export const YARATIK = {
   tosbaga:   { ad: 'TOSBAĞA', t: ['su', 'yer'], s: [60, 45, 90, 20], y: 150, xp: 80, c: C2.TOSBAGA,
     h: [[1, 'carp'], [1, 'kalkan'], [10, 'suserp'], [20, 'dalga']],
     b: 'Yavaş ama hiç durmadan yürür. Sırtındaki desenlerin eski bir haritayı gösterdiği söylenir.' },
-  esek:      { ad: 'EŞEK', t: ['boz'], s: [60, 55, 55, 40], y: 190, xp: 60, c: C2.ESEK, r: C2.ESEK_R,
+  esek:      { ad: 'EŞEK', t: ['boz'], s: [60, 55, 55, 40, 40], y: 190, xp: 60, c: C2.ESEK, r: C2.ESEK_R,
     h: [[1, 'carp'], [1, 'sertles'], [12, 'tekme']],
     b: 'İnatçı ama çok sadık. Sahibinin her yolculuğunu ondan iyi bilir.' },
   ipekcik:   { ad: 'İPEKÇİK', t: ['agac'], s: [45, 30, 35, 45], y: 255, xp: 39, c: C2.IPEKCIK,
@@ -258,6 +263,11 @@ export const ESYA = {
   kimiz:   { ad: 'KIMIZ',           fiyat: 300, a: 'Canı 50 yeniler.', savasta: true, can: 50 },
   tutsu:   { ad: 'ARDIÇ TÜTSÜSÜ',   fiyat: 150, a: 'Uykuyu ve zehri giderir.', savasta: true, arin: true },
   dirilt:  { ad: 'DİRİLİK SUYU',    fiyat: 800, a: 'Bayılan yoldaşı yarı canla kaldırır.', savasta: true, dirilt: true },
+  og_kayaat:  { ad: 'ÖĞRETİ: KAYA FIRLAT',  fiyat: 1500, ogret: 'kayaat',    a: 'Bir yoldaşa KAYA FIRLAT öğretir. Bir kez kullanılır.' },
+  og_demir:   { ad: 'ÖĞRETİ: DEMİR KAFA',   fiyat: 2000, ogret: 'demirkafa', a: 'Bir yoldaşa DEMİR KAFA öğretir. Bir kez kullanılır.' },
+  og_kafa:    { ad: 'ÖĞRETİ: KAFA ATMA',    fiyat: 2500, ogret: 'kafa',      a: 'Bir yoldaşa KAFA ATMA öğretir. Bir kez kullanılır.' },
+  og_gokcarp: { ad: 'ÖĞRETİ: GÖK ÇARPMASI', fiyat: 1500, ogret: 'gokcarp',   a: 'Rakibi felç eder. Bir kez kullanılır.' },
+  og_sertles: { ad: 'ÖĞRETİ: SERTLEŞ',      fiyat: 1000, ogret: 'sertles',   a: 'Savunmayı yükseltir. Bir kez kullanılır.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },
@@ -273,6 +283,8 @@ export function hesapla(m) {
   const eskiMax = m.maxCan || 0;
   m.maxCan = Math.floor((bc * 2 * m.lv) / 100) + m.lv + 10;
   m.atk = f(ba); m.def = f(bs); m.hiz = f(bh);
+  const bo = d.s[4] ?? Math.round((ba + bs) / 2 + (d.t.some((t) => OZEL_TIP.has(t)) ? 10 : -5));
+  m.ozel = f(bo);
   if (m.can == null) m.can = m.maxCan;
   else if (eskiMax && m.can > 0) m.can = Math.min(m.maxCan, m.can + (m.maxCan - eskiMax));
   return m;
@@ -287,3 +299,10 @@ export function yeniYoldas(id, lv) {
 }
 
 export const ad = (m) => YARATIK[m.id].ad;
+
+// Öğreti taşıyla öğrenilebilir mi: hamlenin tipi yoldaşın tiplerinden biriyse ya da BOZ ise
+export function ogrenebilir(m, hamleId) {
+  const t = HAMLE[hamleId].tip;
+  const yakin = { yer: ['demir'], demir: ['yer'], gok: ['yel'], yel: ['gok'] };
+  return t === 'boz' || YARATIK[m.id].t.some((x) => x === t || (yakin[x] || []).includes(t));
+}

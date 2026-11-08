@@ -1,10 +1,10 @@
 // Menüler: Start menüsü, yoldaş takımı, özet, heybe, Bitig, yiğit kartı, bedesten
 import { G, GIRIS } from './motor.js';
 import { GW, GH, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
-import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye } from './veri.js';
+import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye, ogrenebilir } from './veri.js';
 import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
-import { canCubugu, esyaUygula } from './savas.js';
+import { canCubugu, esyaUygula, hamleOgret } from './savas.js';
 import * as C from './cizimler.js';
 
 const yukariAsagi = (i, n) => {
@@ -52,7 +52,7 @@ export function takimSec(ayar = {}) {
           yaz(ctx, ':S' + m.lv, 232, y + 3, '#1a120a', 8, 'right');
           canCubugu(ctx, 42, y + 18, 110, m.can / m.maxCan);
           yaz(ctx, `${m.can}/${m.maxCan}`, 232, y + 16, '#1a120a', 7, 'right');
-          if (m.durum) yaz(ctx, m.durum === 'uyku' ? 'UYK' : 'ZHR', 160, y + 3, '#6a4a9a', 7);
+          if (m.durum) yaz(ctx, { uyku: 'UYK', zehir: 'ZHR', felc: 'FLÇ', yanik: 'YNK', donma: 'DNM' }[m.durum], 160, y + 3, '#6a4a9a', 7);
         });
         ok(ctx, 6, 8 + i * 28);
         kutu(ctx, 0, GH - 34, GW, 34);
@@ -79,7 +79,7 @@ export function ozet(m) {
         canCubugu(ctx, 92, 70, 110, m.can / m.maxCan);
         yaz(ctx, `${m.can}/${m.maxCan}`, 236, 68, '#1a120a', 7, 'right');
         kutu(ctx, 4, 88, 108, 70);
-        [['SALDIRI', m.atk], ['SAVUNMA', m.def], ['HIZ', m.hiz]].forEach(([a, v], i) => { yaz(ctx, a, 10, 96 + i * 14, '#1a120a', 7); yaz(ctx, String(v), 106, 96 + i * 14, '#1a120a', 7, 'right'); });
+        [['SALDIRI', m.atk], ['SAVUNMA', m.def], ['ÖZEL', m.ozel], ['HIZ', m.hiz]].forEach(([a, v], i) => { yaz(ctx, a, 10, 94 + i * 11, '#1a120a', 7); yaz(ctx, String(v), 106, 94 + i * 11, '#1a120a', 7, 'right'); });
         yaz(ctx, 'SONRAKİ SV.', 10, 138, '#a0703a', 6); yaz(ctx, String(Math.max(0, xpSeviye(m.lv + 1) - m.xp)), 106, 146, '#1a120a', 7, 'right');
         kutu(ctx, 116, 88, 120, 70);
         m.hamle.forEach((h, i) => { yaz(ctx, HAMLE[h.id].ad, 122, 94 + i * 16, '#1a120a', 7); yaz(ctx, `${h.pp}/${HAMLE[h.id].pp}`, 230, 102 + i * 16, '#a0703a', 6, 'right'); });
@@ -110,6 +110,19 @@ export function heybeAc(ayar = {}) {
         // dünyada kullanma
         if (ESYA[id].kement) { G.soyle('Kement yalnız yabani yoldaşa karşı savaşta atılır.'); return; }
         if (ESYA[id].anahtar) { G.soyle(ESYA[id].a); return; }
+        if (ESYA[id].ogret) {
+          const h = ESYA[id].ogret;
+          takimSec({ baslik: `${HAMLE[h].ad} kime öğretilsin?`, iptal: true }).then(async (k) => {
+            if (k < 0) return;
+            const m = D().takim[k];
+            if (!ogrenebilir(m, h)) { await G.soyle(`${YARATIK[m.id].ad} bunu öğrenemez.`); return; }
+            if (m.hamle.some((x) => x.id === h)) { await G.soyle(`${YARATIK[m.id].ad} bunu zaten biliyor.`); return; }
+            const once = m.hamle.map((x) => x.id).join();
+            await hamleOgret(m, h, (t) => G.soyle(t));
+            if (m.hamle.map((x) => x.id).join() !== once) { esyaKullan(id); kaydet(); }
+          });
+          return;
+        }
         takimSec({ baslik: `${ESYA[id].ad} kime?`, iptal: true }).then((k) => {
           if (k < 0) return;
           const msg = esyaUygula(id, D().takim[k]);
