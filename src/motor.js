@@ -1,0 +1,189 @@
+// Oyun motoru: döngü, giriş (dokunma / klavye / oyun kolu), sahne yığını, diyalog ve seçim kutuları
+import { GW, GH, kutu, yaz, ok, sar } from './grafik.js';
+import { SES } from './ses.js';
+
+export const OLCEK = 3;
+
+// ---- GİRİŞ ----
+const TUSLAR = ['yukari', 'asagi', 'sol', 'sag', 'a', 'b', 'start'];
+const basili = {}, onceki = {};
+export const GIRIS = { basildi: {}, tutuluyor: {} };
+const KLAVYE = {
+  ArrowUp: 'yukari', KeyW: 'yukari', ArrowDown: 'asagi', KeyS: 'asagi', ArrowLeft: 'sol', KeyA: 'sol', ArrowRight: 'sag', KeyD: 'sag',
+  KeyZ: 'a', Space: 'a', KeyJ: 'a', KeyX: 'b', Backspace: 'b', KeyK: 'b', Escape: 'b', Enter: 'start', ShiftRight: 'start',
+};
+const klavye = {}, tik = {};
+// Çok kısa basışlar iki kare arasında kaybolmasın diye en az bir kare boyunca basılı sayılır
+addEventListener('keydown', (e) => { const t = KLAVYE[e.code]; if (t) { klavye[t] = true; if (!e.repeat) tik[t] = true; e.preventDefault(); } });
+addEventListener('keyup', (e) => { const t = KLAVYE[e.code]; if (t) { klavye[t] = false; e.preventDefault(); } });
+addEventListener('blur', () => { for (const k in klavye) klavye[k] = false; });
+
+const dokunma = {};
+export function dokunmaBagla() {
+  for (const el of document.querySelectorAll('[data-tus]')) {
+    const t = el.dataset.tus;
+    const bas = (e) => { e.preventDefault(); dokunma[t] = (dokunma[t] || 0) + 1; tik[t] = true; el.classList.add('basili'); SES.uyandir(); };
+    const birak = (e) => { e.preventDefault(); dokunma[t] = 0; el.classList.remove('basili'); };
+    el.addEventListener('pointerdown', bas); el.addEventListener('pointerup', birak);
+    el.addEventListener('pointercancel', birak); el.addEventListener('pointerleave', birak);
+  }
+  // Yön haçında parmağı kaydırınca yön değişsin
+  const hac = document.getElementById('hac');
+  if (hac) {
+    const yonBul = (e) => {
+      const r = hac.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      if (Math.hypot(dx, dy) < r.width * 0.12) return null;
+      return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'sag' : 'sol') : (dy > 0 ? 'asagi' : 'yukari');
+    };
+    const temizle = () => { for (const y of ['yukari', 'asagi', 'sol', 'sag']) dokunma['h_' + y] = 0; };
+    hac.addEventListener('pointerdown', (e) => { e.preventDefault(); hac.setPointerCapture(e.pointerId); temizle(); const y = yonBul(e); if (y) { dokunma['h_' + y] = 1; tik[y] = true; } SES.uyandir(); });
+    hac.addEventListener('pointermove', (e) => { if (!e.buttons && e.pointerType === 'mouse') return; const y = yonBul(e); temizle(); if (y) dokunma['h_' + y] = 1; });
+    const bit = (e) => { e.preventDefault(); temizle(); };
+    hac.addEventListener('pointerup', bit); hac.addEventListener('pointercancel', bit);
+  }
+}
+
+function kolOku() {
+  const k = {};
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const p of pads) {
+    if (!p) continue;
+    const b = (i) => p.buttons[i] && p.buttons[i].pressed;
+    const ax = p.axes[0] || 0, ay = p.axes[1] || 0;
+    if (b(12) || ay < -0.5) k.yukari = true;
+    if (b(13) || ay > 0.5) k.asagi = true;
+    if (b(14) || ax < -0.5) k.sol = true;
+    if (b(15) || ax > 0.5) k.sag = true;
+    if (b(0)) k.a = true;
+    if (b(1)) k.b = true;
+    if (b(9) || b(3)) k.start = true;
+  }
+  return k;
+}
+
+function girisGuncelle() {
+  const kol = kolOku();
+  for (const t of TUSLAR) {
+    basili[t] = !!(klavye[t] || tik[t] || dokunma[t] || dokunma['h_' + t] || kol[t]);
+    tik[t] = false;
+    GIRIS.basildi[t] = basili[t] && !onceki[t];
+    GIRIS.tutuluyor[t] = basili[t];
+    onceki[t] = basili[t];
+  }
+}
+
+// ---- SAHNE YIĞINI ----
+export const G = {
+  sahneler: [],
+  kare: 0,
+  karanlik: 0,
+  ekle(s) { this.sahneler.push(s); s.gir && s.gir(); return s; },
+  cikar(s) { const i = this.sahneler.indexOf(s); if (i >= 0) this.sahneler.splice(i, 1); },
+  ust() { return this.sahneler[this.sahneler.length - 1]; },
+  degistir(s) { this.sahneler = []; this.ekle(s); },
+  bekle(kare) { return new Promise((r) => { const s = { opak: false, n: kare, guncelle() { if (--this.n <= 0) { G.cikar(this); r(); } }, ciz() {} }; G.ekle(s); }); },
+  async karart(hiz = 0.1) { while (this.karanlik < 1) { this.karanlik = Math.min(1, this.karanlik + hiz); await this.bekle(1); } },
+  async ac(hiz = 0.1) { while (this.karanlik > 0) { this.karanlik = Math.max(0, this.karanlik - hiz); await this.bekle(1); } },
+  // Metin gösterir, A ile sayfa sayfa ilerler
+  soyle(metin, ayar = {}) { return new Promise((r) => this.ekle(new Diyalog(metin, r, ayar))); },
+  // Metin + seçenek kutusu; seçilen sırayı döndürür (B ile vazgeçince son seçenek)
+  async sor(metin, secenekler, ayar = {}) {
+    const d = new Diyalog(metin, () => {}, { tut: true, ...ayar });
+    this.ekle(d);
+    await d.yazildi;
+    const i = await new Promise((r) => this.ekle(new Secim(secenekler, r, ayar.secimX, ayar.secimY)));
+    this.cikar(d);
+    return i;
+  },
+  secim(secenekler, x, y, iptal = true) { return new Promise((r) => this.ekle(new Secim(secenekler, r, x, y, iptal))); },
+};
+
+// ---- DİYALOG ----
+const HARF = 26;
+export class Diyalog {
+  constructor(metin, bitti, ayar = {}) {
+    this.opak = false;
+    this.satirlar = sar(metin, HARF);
+    this.bitti = bitti; this.ayar = ayar;
+    this.sayfa = 0; this.harf = 0;
+    this.yazildi = new Promise((r) => (this.yazildiR = r));
+  }
+  sayfaSatir() { return this.satirlar.slice(this.sayfa * 2, this.sayfa * 2 + 2); }
+  guncelle() {
+    const toplam = this.sayfaSatir().join('').length;
+    const sonSayfa = (this.sayfa + 1) * 2 >= this.satirlar.length;
+    if (this.harf < toplam) {
+      this.harf += GIRIS.tutuluyor.a || GIRIS.tutuluyor.b ? 4 : 1.5;
+      if (this.harf >= toplam && sonSayfa) this.yazildiR();
+      return;
+    }
+    if (this.ayar.tut && sonSayfa) { this.yazildiR(); return; }
+    if (this.ayar.otomatik && sonSayfa) { if (++this.sayac > this.ayar.otomatik) this.kapat(); return; }
+    if (GIRIS.basildi.a || GIRIS.basildi.b) {
+      SES.tik();
+      if (sonSayfa) this.kapat();
+      else { this.sayfa++; this.harf = 0; }
+    }
+  }
+  kapat() { G.cikar(this); this.bitti(); }
+  ciz(ctx) {
+    const y = GH - 50;
+    kutu(ctx, 0, y, GW, 50);
+    let kalan = this.harf;
+    this.sayfaSatir().forEach((s, i) => { const p = s.slice(0, Math.max(0, Math.floor(kalan))); kalan -= s.length; yaz(ctx, p, 10, y + 12 + i * 16); });
+    const toplam = this.sayfaSatir().join('').length;
+    if (this.harf >= toplam && !this.ayar.tut && !this.ayar.otomatik && (G.kare >> 4) % 2) { ctx.save(); ctx.translate(GW - 14, y + 38); ctx.rotate(Math.PI / 2); ok(ctx, -3, -3); ctx.restore(); }
+  }
+}
+Diyalog.prototype.sayac = 0;
+
+// ---- SEÇİM KUTUSU ----
+export class Secim {
+  constructor(secenekler, bitti, x, y, iptal = true) {
+    this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = 0; this.iptal = iptal;
+    this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
+    this.h = secenekler.length * 16 + 12;
+    this.x = x ?? GW - this.w; this.y = y ?? GH - 50 - this.h;
+  }
+  guncelle() {
+    if (GIRIS.basildi.yukari) { this.i = (this.i + this.s.length - 1) % this.s.length; SES.tik(); }
+    if (GIRIS.basildi.asagi) { this.i = (this.i + 1) % this.s.length; SES.tik(); }
+    if (GIRIS.basildi.a) { SES.tik(); G.cikar(this); this.bitti(this.i); }
+    else if (GIRIS.basildi.b && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.s.length - 1); }
+  }
+  ciz(ctx) {
+    kutu(ctx, this.x, this.y, this.w, this.h);
+    this.s.forEach((s, i) => yaz(ctx, s, this.x + 16, this.y + 8 + i * 16));
+    ok(ctx, this.x + 6, this.y + 8 + this.i * 16);
+  }
+}
+
+// ---- ANA DÖNGÜ ----
+export function baslat(tuvalEl) {
+  const ctx = tuvalEl.getContext('2d');
+  tuvalEl.width = GW * OLCEK; tuvalEl.height = GH * OLCEK;
+  let son = performance.now(), birikim = 0;
+  const ADIM = 1000 / 60;
+  function dongu(t) {
+    birikim += Math.min(100, t - son); son = t;
+    while (birikim >= ADIM) {
+      birikim -= ADIM;
+      girisGuncelle();
+      G.kare++;
+      const ust = G.ust();
+      if (ust && ust.guncelle) ust.guncelle();
+      // Arka planda çalışan sahneler (ör. dünya animasyonu)
+      for (const s of G.sahneler) if (s !== ust && s.arkaGuncelle) s.arkaGuncelle();
+    }
+    ctx.setTransform(OLCEK, 0, 0, OLCEK, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, GW, GH);
+    let bas = 0;
+    for (let i = G.sahneler.length - 1; i >= 0; i--) if (G.sahneler[i].opak) { bas = i; break; }
+    for (let i = bas; i < G.sahneler.length; i++) G.sahneler[i].ciz && G.sahneler[i].ciz(ctx);
+    if (G.karanlik > 0) { ctx.fillStyle = `rgba(0,0,0,${G.karanlik})`; ctx.fillRect(0, 0, GW, GH); }
+    requestAnimationFrame(dongu);
+  }
+  requestAnimationFrame(dongu);
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tamga-yolu",
+  "version": "0.1.0",
+  "description": "Tamga Yolu. Bir Mr. Anduv! yapımıdır.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "Mr. Anduv!",
+  "devDependencies": {
+    "vite": "^8.3.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@fontsource/press-start-2p": "^5.3.0",
+    "@fontsource/silkscreen": "^5.3.0"
+  },
+  "type": "module",
+  "private": true
+}

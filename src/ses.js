@@ -1,0 +1,95 @@
+// Küçük çip sesi: kare dalga efektleri ve döngülü ezgiler (dosya yok, hepsi kodla)
+let ac = null, ana = null, muzikKazanc = null;
+let acik = true;
+try { acik = localStorage.getItem('tamga-ses') !== '0'; } catch (e) { /* */ }
+
+function hazir() {
+  if (ac) return true;
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    ana = ac.createGain(); ana.gain.value = acik ? 0.5 : 0; ana.connect(ac.destination);
+    muzikKazanc = ac.createGain(); muzikKazanc.gain.value = 0.35; muzikKazanc.connect(ana);
+    return true;
+  } catch (e) { return false; }
+}
+
+function nota(frek, bas, sure, { tip = 'square', ses = 0.15, hedef = ana, kay = 0 } = {}) {
+  if (!ac || !frek) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = tip; o.frequency.setValueAtTime(frek, bas);
+  if (kay) o.frequency.exponentialRampToValueAtTime(Math.max(30, frek + kay), bas + sure);
+  g.gain.setValueAtTime(ses, bas); g.gain.exponentialRampToValueAtTime(0.001, bas + sure);
+  o.connect(g); g.connect(hedef); o.start(bas); o.stop(bas + sure + 0.02);
+}
+function gurultu(bas, sure, ses = 0.2) {
+  if (!ac) return;
+  const n = ac.createBuffer(1, ac.sampleRate * sure, ac.sampleRate), d = n.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n;
+  g.gain.setValueAtTime(ses, bas); g.gain.exponentialRampToValueAtTime(0.001, bas + sure);
+  s.connect(g); g.connect(ana); s.start(bas);
+}
+const F = (n) => 440 * Math.pow(2, (n - 69) / 12);
+const NOT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+// "A4 C5 E5 -" gibi dizileri frekansa çevirir (b: bemol, #: diyez, -: sus)
+function coz(dizi) {
+  return dizi.split(/\s+/).filter(Boolean).map((t) => {
+    if (t === '-') return 0;
+    const m = t.match(/^([A-G])([#b]?)(\d)$/); if (!m) return 0;
+    return F(12 * (+m[3] + 1) + NOT[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0));
+  });
+}
+function dizi(notalar, aralik, opt) { if (!hazir()) return; const t = ac.currentTime; coz(notalar).forEach((f, i) => nota(f, t + i * aralik, aralik * 0.95, opt)); }
+
+export const SES = {
+  uyandir() { if (hazir() && ac.state === 'suspended') ac.resume(); },
+  acikMi: () => acik,
+  degistir() {
+    acik = !acik; try { localStorage.setItem('tamga-ses', acik ? '1' : '0'); } catch (e) { /* */ }
+    if (hazir()) ana.gain.value = acik ? 0.5 : 0; return acik;
+  },
+  tik() { if (hazir()) nota(1200, ac.currentTime, 0.04, { ses: 0.06 }); },
+  carp(guclu) { if (!hazir()) return; const t = ac.currentTime; gurultu(t, guclu ? 0.25 : 0.12, guclu ? 0.35 : 0.2); nota(180, t, 0.15, { kay: -120, ses: 0.15 }); },
+  carpisma() { if (hazir()) nota(90, ac.currentTime, 0.08, { ses: 0.1 }); },
+  basamak() { if (hazir()) nota(300, ac.currentTime, 0.12, { kay: -200, ses: 0.08, tip: 'triangle' }); },
+  kapi() { dizi('C5 G4', 0.06, { ses: 0.08 }); },
+  karsilasma() { dizi('A5 G5 A5 G5 A5 G5 A5 G5 E6', 0.04, { ses: 0.08 }); },
+  sallan() { if (hazir()) nota(220, ac.currentTime, 0.1, { kay: 120, ses: 0.1, tip: 'triangle' }); },
+  firlat() { if (hazir()) nota(400, ac.currentTime, 0.3, { kay: 600, ses: 0.08 }); },
+  yakalandi() { dizi('C5 E5 G5 C6 - G5 C6', 0.1, { ses: 0.1 }); },
+  seviye() { dizi('C5 E5 G5 E5 G5 C6', 0.08, { ses: 0.1 }); },
+  sifa() { dizi('E5 G5 A5 - E5 G5 A5 C6 - A5 C6 E6', 0.1, { ses: 0.08, tip: 'triangle' }); },
+  esya() { dizi('G5 C6 E6 G6', 0.07, { ses: 0.08 }); },
+  bayildi() { dizi('E4 D4 C4 A3', 0.12, { ses: 0.1, tip: 'triangle' }); },
+  unlem() { dizi('E6 B6', 0.05, { ses: 0.08 }); },
+};
+
+// ---- EZGİLER ----
+// [melodi, bas, aralık(sn)] — hepsi bu oyun için yazıldı
+const EZGI = {
+  baslik: ['A4 C5 D5 E5 - G5 E5 D5 C5 D5 E5 - - - A4 C5 D5 E5 - G5 A5 G5 E5 D5 C5 - - - - -', 'A2 - E3 - A2 - E3 - C3 - G3 - A2 - E3 - A2 - E3 - C3 - G3 - D3 - A2 - - -', 0.2],
+  oba: ['E5 G5 A5 G5 E5 D5 E5 - G5 A5 C6 A5 G5 E5 D5 - E5 G5 A5 C6 D6 C6 A5 G5 E5 D5 C5 D5 E5 - - -', 'A2 - E3 - A2 - E3 - C3 - G3 - C3 - G3 - F2 - C3 - F2 - C3 - G2 - D3 - A2 - E3 -', 0.18],
+  yol: ['A4 - C5 D5 E5 - E5 D5 C5 - A4 - G4 A4 C5 - D5 - E5 G5 A5 - G5 E5 D5 - C5 D5 E5 - - -', 'A2 A2 E3 A2 A2 A2 E3 A2 C3 C3 G3 C3 G2 G2 D3 G2 D3 D3 A3 D3 F2 F2 C3 F2 E2 E2 B2 E2 A2 A2 E3 A2', 0.15],
+  savas: ['A4 A4 C5 A4 D5 A4 E5 D5 C5 C5 E5 C5 G5 E5 D5 C5 A4 A4 C5 A4 D5 A4 E5 G5 A5 G5 E5 D5 E5 D5 C5 B4', 'A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 F2 F3 G2 G3 G2 G3 A2 A3 A2 A3 A2 A3 A2 A3 F2 F3 G2 G3 E2 E3 E2 E3', 0.11],
+  tamga: ['E5 E5 G5 E5 A5 G5 E5 D5 C5 C5 D5 E5 G5 - E5 - E5 E5 G5 E5 A5 C6 D6 C6 A5 G5 E5 D5 E5 - - -', 'A2 E3 A2 E3 A2 E3 A2 E3 C3 G3 C3 G3 G2 D3 G2 D3 F2 C3 F2 C3 D3 A3 D3 A3 E2 B2 E2 B2 A2 E3 A2 E3', 0.11],
+  ic: ['C5 E5 G5 E5 F5 A5 G5 - E5 G5 C6 G5 A5 F5 G5 - C5 E5 G5 E5 F5 A5 G5 E5 D5 E5 F5 D5 C5 - - -', 'C3 - G2 - F2 - C3 - C3 - G2 - F2 - G2 - C3 - G2 - F2 - C3 - G2 - G2 - C3 - - -', 0.2],
+  zafer: ['C5 E5 G5 C6 - G5 C6 - E5 G5 C6 E6 - C6 E6 - D6 C6 B5 G5 A5 B5 C6 - - - - -', 'C3 - G3 - C3 - G3 - C3 - G3 - C3 - G3 - G2 - D3 - G2 - C3 - - - - -', 0.13],
+};
+let calan = null, zamanlayici = null;
+export function muzik(ad) {
+  if (calan === ad) return;
+  calan = ad;
+  clearTimeout(zamanlayici);
+  if (!ad || !EZGI[ad]) return;
+  const cal = () => {
+    if (calan !== ad) return;
+    if (!hazir()) { zamanlayici = setTimeout(cal, 500); return; }
+    const [m, b, a] = EZGI[ad];
+    const t = ac.currentTime + 0.05;
+    const mm = coz(m), bb = coz(b);
+    mm.forEach((f, i) => nota(f, t + i * a, a * 0.9, { ses: 0.07, hedef: muzikKazanc }));
+    bb.forEach((f, i) => nota(f, t + i * a, a * 0.95, { ses: 0.09, hedef: muzikKazanc, tip: 'triangle' }));
+    if (ad !== 'zafer') zamanlayici = setTimeout(cal, mm.length * a * 1000);
+  };
+  cal();
+}

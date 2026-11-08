@@ -1,0 +1,223 @@
+// Çizim yardımcıları: piksel kalıplar, karolar, binalar, yazı ve kutular
+import * as C from './cizimler.js';
+
+export const GW = 240, GH = 224, KARO = 16;
+export const FONT = '"Press Start 2P", monospace';
+
+const onbellek = new Map();
+function tuval(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+// Harf ızgarasından tuval (1 hücre = 1 piksel)
+export function kalip(anahtar, harita, renk = null, ayna = false) {
+  const k = anahtar + (ayna ? '_ayna' : '');
+  if (onbellek.has(k)) return onbellek.get(k);
+  const h = harita.length, w = Math.max(...harita.map((r) => r.length));
+  const c = tuval(w, h), x = c.getContext('2d');
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const ch = harita[j][i];
+    if (!ch || ch === '.') continue;
+    const r = (renk && renk[ch]) || C.P[ch];
+    if (!r) continue;
+    x.fillStyle = r; x.fillRect(ayna ? w - 1 - i : i, j, 1, 1);
+  }
+  onbellek.set(k, c);
+  return c;
+}
+
+// ---- KİŞİLER (4 yön + yürüme) ----
+const sat = (g, i, s) => { const n = g.slice(); n[i] = s; return n; };
+function yonler(taban) {
+  const asagi = taban;
+  let yukari = sat(taban, 3, '...khhhhk...'); yukari = sat(yukari, 4, '...khhhhk...'); yukari = sat(yukari, 5, '....khhk....');
+  let yan = sat(taban, 4, '...ksssek...'); yan = sat(yan, 5, '....kssk....');
+  const adim = (g, sol) => {
+    let n = sat(g, 13, sol ? '...kc..bk...' : '...kb..ck...');
+    n = sat(n, 14, sol ? '...k...cck..' : '..kcc...k...');
+    return n;
+  };
+  return { asagi, yukari, yan, asagi1: adim(asagi, true), asagi2: adim(asagi, false), yukari1: adim(yukari, true), yukari2: adim(yukari, false), yan1: adim(yan, true), yan2: adim(yan, false) };
+}
+export const KISI_RENK = {
+  temur:  null,
+  aybike: { r: '#2f6f6a', R: '#3f8f88', h: '#2a1a12', H: '#4a2e1c', y: '#e0a83a' },
+  tarhan: { r: '#5a3a80', R: '#7a5a98', h: '#c9a24a', H: '#e0c070' },
+  ana:    { r: '#8a2a4a', R: '#b84a6a', h: '#e9e6dc', H: '#ffffff' },
+  basat:  { r: '#3f6b2a', R: '#5a8f3a', h: '#c9a24a', H: '#e0c070' },
+  avci:   { r: '#6b4423', R: '#8a5a2e', h: '#3a2a1c', H: '#5a4030' },
+  kiz:    { r: '#b8892e', R: '#e0a83a', h: '#2a1a12', H: '#3a2a1c', y: '#a8322a' },
+  yasli:  { r: '#5a5f66', R: '#8a909a', h: '#dfe6ef', H: '#ffffff' },
+  satici: { r: '#2f5f8f', R: '#3f7fb5', h: '#1a120a', H: '#3a2a1c' },
+  sifaci: { r: '#e9e6dc', R: '#ffffff', h: '#3f7fb5', H: '#7fb8e0', y: '#3f7fb5' },
+  cocuk:  { r: '#c94a35', R: '#e0602a', h: '#6b4423', H: '#8a5a2e' },
+  er:     { r: '#2b2b33', R: '#a8322a', h: '#1a120a', H: '#3a2a1c', y: '#8d8d86' },
+};
+const TEMUR_Y = yonler(C.TEMUR);
+const ONCU_Y = yonler(C.ONCU);
+export function kisiKalip(tur, yon, kare) {
+  if (tur === 'korkut') return kalip('korkut', C.KORKUT, null, yon === 'sol');
+  const y = tur === 'oncu' ? ONCU_Y : TEMUR_Y;
+  const ana = yon === 'sol' || yon === 'sag' ? 'yan' : yon;
+  const ad = ana + (kare ? kare : '');
+  return kalip('k_' + tur + '_' + ad, y[ad], tur === 'oncu' ? null : KISI_RENK[tur], yon === 'sol');
+}
+
+// ---- KAROLAR ----
+const R = {
+  cim: '#88c070', cimK: '#6aa850', cimA: '#a8d888',
+  ot: '#4e9a3a', otK: '#2f6b24', otA: '#7cc05a',
+  yol: '#e0c890', yolK: '#c8a870',
+  su: '#4a90d0', suA: '#90c8f0', suK: '#3070b0',
+  agac: '#2f7a3a', agacA: '#4fa050', agacK: '#1d4f26', govde: '#6b4423',
+  cit: '#a0703a', citK: '#6b4423',
+  kaya: '#8a8a80', kayaA: '#b0b0a8', kayaK: '#5a5a54',
+  ucurum: '#b07848', ucurumK: '#7a5030', ucurumA: '#d0a070',
+  zemin: '#c8a070', zeminK: '#a88050', duvar: '#e8d8b0', duvarK: '#b89868',
+  kilim: '#a8322a', kilimA: '#e0a83a', kilimK: '#6b1a14',
+  kk: '#1a120a',
+};
+function karo(ciz) { const c = tuval(16, 16); ciz(c.getContext('2d')); return c; }
+const px = (x, r, x0, y0, w = 1, h = 1) => { x.fillStyle = r; x.fillRect(x0, y0, w, h); };
+function cimTaban(x) { px(x, R.cim, 0, 0, 16, 16); for (const [a, b] of [[2, 3], [10, 1], [6, 9], [13, 12], [3, 13]]) { px(x, R.cimK, a, b, 1, 2); px(x, R.cimK, a + 1, b + 1); } }
+
+export const KAROLAR = {};
+function karolariUret() {
+  KAROLAR['.'] = karo(cimTaban);
+  KAROLAR[','] = karo((x) => { cimTaban(x); for (const [a, b, r] of [[3, 3, '#f0f0f0'], [11, 4, '#e04a3a'], [6, 11, '#f6d37a'], [12, 12, '#f0f0f0']]) { px(x, r, a - 1, b, 3, 1); px(x, r, a, b - 1, 1, 3); px(x, '#e0a83a', a, b); } });
+  for (const f of [0, 1]) KAROLAR['"' + f] = karo((x) => {
+    px(x, R.ot, 0, 0, 16, 16);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
+      const bx = i * 4 + (j ? 2 : 0) + (f && j ? 1 : 0), by = j * 8;
+      px(x, R.otK, bx, by + 5, 1, 3); px(x, R.otA, bx + 1, by + 1, 1, 6); px(x, R.otK, bx + 2, by + 3, 1, 5); px(x, R.otA, bx + 2, by + 2);
+    }
+  });
+  KAROLAR[':'] = karo((x) => { px(x, R.yol, 0, 0, 16, 16); for (const [a, b] of [[3, 4], [11, 2], [7, 10], [13, 13], [2, 12]]) px(x, R.yolK, a, b, 2, 1); });
+  KAROLAR['#'] = karo((x) => {
+    cimTaban(x);
+    px(x, R.govde, 6, 11, 4, 5); px(x, R.kk, 6, 15, 4, 1);
+    x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 7, 7.5, 0, 7); x.fill();
+    x.fillStyle = R.agac; x.beginPath(); x.arc(8, 6.5, 6.5, 0, 7); x.fill();
+    x.fillStyle = R.agacA; x.beginPath(); x.arc(6, 4.5, 3, 0, 7); x.fill();
+    px(x, R.agacK, 9, 8, 2, 1); px(x, R.agacK, 4, 9, 2, 1);
+  });
+  for (const f of [0, 1]) KAROLAR['~' + f] = karo((x) => {
+    px(x, R.su, 0, 0, 16, 16);
+    for (const [a, b] of [[2, 3], [9, 7], [4, 12], [12, 13]]) { px(x, R.suA, (a + f * 2) % 16, b, 4, 1); px(x, R.suK, (a + f * 2 + 1) % 16, b + 1, 3, 1); }
+  });
+  KAROLAR['='] = karo((x) => { cimTaban(x); px(x, R.citK, 0, 5, 16, 1); px(x, R.cit, 0, 4, 16, 1); px(x, R.citK, 0, 10, 16, 1); px(x, R.cit, 0, 9, 16, 1); for (const a of [1, 9]) { px(x, R.citK, a, 2, 4, 12); px(x, R.cit, a + 1, 2, 2, 11); } });
+  KAROLAR['r'] = karo((x) => { cimTaban(x); x.fillStyle = R.kayaK; x.beginPath(); x.ellipse(8, 9, 7.5, 6, 0, 0, 7); x.fill(); x.fillStyle = R.kaya; x.beginPath(); x.ellipse(8, 8.5, 6.5, 5, 0, 0, 7); x.fill(); px(x, R.kayaA, 4, 5, 4, 2); });
+  KAROLAR['v'] = karo((x) => { cimTaban(x); px(x, R.ucurumK, 0, 11, 16, 3); px(x, R.ucurum, 0, 10, 16, 2); px(x, R.ucurumA, 0, 10, 16, 1); px(x, R.cimK, 0, 14, 16, 2); });
+  KAROLAR['^'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); px(x, R.ucurumK, 0, 12, 16, 4); px(x, R.ucurumA, 2, 2, 5, 2); px(x, R.ucurumA, 9, 6, 4, 2); px(x, R.ucurumK, 6, 7, 3, 2); px(x, R.ucurumK, 11, 1, 2, 2); });
+  KAROLAR['b'] = karo((x) => { px(x, '#8a5a2e', 0, 0, 16, 16); for (let i = 0; i < 16; i += 4) { px(x, '#b07a40', 0, i, 16, 3); px(x, '#5a3a1c', 0, i + 3, 16, 1); } px(x, R.citK, 0, 0, 1, 16); px(x, R.citK, 15, 0, 1, 16); });
+  KAROLAR['T'] = karo((x) => { cimTaban(x); px(x, R.citK, 7, 9, 2, 6); px(x, R.kk, 1, 2, 14, 8); px(x, R.cit, 2, 3, 12, 6); px(x, '#c89050', 3, 4, 10, 1); px(x, R.citK, 4, 6, 8, 1); });
+  KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
+  KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
+  // iç mekân
+  KAROLAR['z'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.zeminK, 0, 7, 16, 1); px(x, R.zeminK, 0, 15, 16, 1); px(x, R.zeminK, 5, 0, 1, 7); px(x, R.zeminK, 11, 8, 1, 7); });
+  KAROLAR['k'] = karo((x) => { px(x, R.kilim, 0, 0, 16, 16); px(x, R.kilimK, 0, 0, 16, 1); px(x, R.kilimA, 7, 2, 2, 12); px(x, R.kilimA, 2, 7, 12, 2); px(x, R.kilimK, 7, 7, 2, 2); px(x, R.kilimA, 2, 2, 2, 2); px(x, R.kilimA, 12, 2, 2, 2); px(x, R.kilimA, 2, 12, 2, 2); px(x, R.kilimA, 12, 12, 2, 2); });
+  KAROLAR['w'] = karo((x) => { px(x, R.duvar, 0, 0, 16, 16); px(x, R.duvarK, 0, 13, 16, 3); for (let i = 0; i < 16; i += 4) { px(x, R.duvarK, i, 0, 1, 13); } px(x, R.kilim, 0, 3, 16, 2); px(x, R.kilimA, 0, 4, 16, 1); });
+  KAROLAR['m'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 3, 14, 10); px(x, '#8a5a2e', 2, 4, 12, 7); px(x, '#b07a40', 2, 4, 12, 2); px(x, R.kk, 2, 13, 2, 2); px(x, R.kk, 12, 13, 2, 2); });
+  KAROLAR['o'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 1, 6, 14, 9); px(x, '#8a8a80', 2, 7, 12, 2); px(x, '#e0602a', 4, 3, 8, 5); px(x, '#f6b04a', 6, 2, 4, 5); px(x, '#fff2c0', 7, 4, 2, 2); });
+  KAROLAR['s'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 4, 14, 11); px(x, '#a0703a', 2, 5, 12, 9); px(x, '#e0a83a', 2, 8, 12, 1); px(x, '#e0a83a', 7, 9, 2, 2); });
+  KAROLAR['y'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 1, 14, 14); px(x, '#3f7fb5', 2, 2, 12, 12); px(x, '#e9e6dc', 3, 2, 10, 4); px(x, '#7fb8e0', 2, 8, 12, 1); });
+  KAROLAR['e'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#6b1a14', 1, 3, 14, 10); px(x, R.kilim, 2, 4, 12, 8); px(x, R.kilimA, 4, 7, 8, 2); });
+  KAROLAR['c'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 0, 0, 16, 16); px(x, '#8a8a80', 1, 1, 14, 14); px(x, '#a0a098', 1, 1, 14, 2); });
+  KAROLAR['x'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); px(x, '#2a2a30', 0, 7, 16, 1); px(x, '#2a2a30', 7, 0, 1, 7); px(x, '#2a2a30', 3, 8, 1, 8); px(x, '#2a2a30', 12, 8, 1, 8); });
+  KAROLAR['_'] = karo((x) => { px(x, '#000', 0, 0, 16, 16); });
+}
+
+export function karoCiz(ctx, ch, x, y, kare) {
+  let k = KAROLAR[ch];
+  if (ch === '"' || ch === '~') k = KAROLAR[ch + kare];
+  if (!k) k = KAROLAR['.'];
+  ctx.drawImage(k, x, y);
+}
+// Uzun otun karakterin alt yarısını örtmesi
+export function otOrtu(ctx, x, y, kare) { ctx.drawImage(KAROLAR['"' + kare], 0, 8, 16, 8, x, y + 8, 16, 8); }
+
+// ---- BİNALAR ----
+// Her bina: gen, yuk (karo), kapı alt sıranın ortasında
+export const BINA_OLCU = { yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3] };
+const binaOnb = {};
+export function binaCiz(ctx, tur, x, y) {
+  if (!binaOnb[tur]) binaOnb[tur] = binaUret(tur);
+  ctx.drawImage(binaOnb[tur], x, y - (binaOnb[tur].height - BINA_OLCU[tur][1] * 16));
+}
+function binaUret(tur) {
+  const [w, h] = BINA_OLCU[tur];
+  const W = w * 16, H = h * 16 + 8;
+  const c = tuval(W, H), x = c.getContext('2d');
+  const kapi = (kx, ky, renk = '#3a2a1c') => { px(x, R.kk, kx - 1, ky - 1, 18, 17); px(x, renk, kx, ky, 16, 16); px(x, '#e0a83a', kx + 7, ky + 7, 2, 2); };
+  if (tur === 'yurt' || tur === 'otag' || tur === 'ev') {
+    const keçe = tur === 'ev' ? '#d8c8a0' : '#efe6d0', golge = '#c8b890';
+    const bant = tur === 'otag' ? '#2f5f8f' : tur === 'ev' ? '#5f8f3a' : '#a8322a';
+    x.fillStyle = R.kk; x.beginPath(); x.ellipse(W / 2, 8 + H * 0.42, W / 2, H * 0.42 + 1, 0, Math.PI, 0); x.fill();
+    x.fillRect(0, 8 + H * 0.42 - 1, W, H - (8 + H * 0.42) + 1);
+    x.fillStyle = keçe; x.beginPath(); x.ellipse(W / 2, 8 + H * 0.42, W / 2 - 1, H * 0.42, 0, Math.PI, 0); x.fill();
+    x.fillRect(1, 8 + H * 0.42, W - 2, H - (8 + H * 0.42) - 1);
+    x.fillStyle = golge; x.fillRect(1, H - 6, W - 2, 5);
+    // örgü bantları
+    x.fillStyle = bant; x.fillRect(1, 8 + H * 0.42, W - 2, 4);
+    x.fillStyle = '#e0a83a'; for (let i = 3; i < W - 3; i += 6) x.fillRect(i, 9 + H * 0.42, 2, 2);
+    x.strokeStyle = '#a89878'; x.lineWidth = 1;
+    for (let i = 1; i < 4; i++) { x.beginPath(); x.ellipse(W / 2, 8 + H * 0.42, (W / 2 - 1) * (i / 4), H * 0.42, 0, Math.PI, 0); x.stroke(); }
+    // tepelik
+    px(x, R.kk, W / 2 - 4, 6, 8, 4); px(x, '#a0703a', W / 2 - 3, 7, 6, 2);
+    if (tur === 'otag') { px(x, R.kk, W / 2 - 1, 0, 2, 8); px(x, '#e0a83a', W / 2 - 1, 0, 2, 2); px(x, '#a8322a', W / 2 + 1, 1, 7, 4); px(x, '#c94a35', W / 2 + 1, 1, 7, 1); }
+    kapi(W / 2 - 8, H - 16, tur === 'otag' ? '#2f5f8f' : '#a8322a');
+  } else {
+    // taş yapılar
+    const tas = tur === 'sifa' ? '#e8e0d0' : tur === 'tamga' ? '#c8b088' : '#d8c8a8', tasK = '#9a8a70';
+    const govdeY = tur === 'bedesten' ? 18 : 24;
+    px(x, R.kk, 0, govdeY - 1, W, H - govdeY + 1); px(x, tas, 1, govdeY, W - 2, H - govdeY - 1);
+    for (let j = govdeY + 5; j < H - 2; j += 6) { px(x, tasK, 1, j, W - 2, 1); for (let i = (j / 6) % 2 ? 4 : 10; i < W - 2; i += 12) px(x, tasK, i, j - 5, 1, 5); }
+    if (tur === 'sifa') {
+      x.fillStyle = R.kk; x.beginPath(); x.arc(W / 2, govdeY, 21, Math.PI, 0); x.fill();
+      x.fillStyle = '#3f7fb5'; x.beginPath(); x.arc(W / 2, govdeY, 20, Math.PI, 0); x.fill();
+      x.fillStyle = '#7fb8e0'; x.beginPath(); x.arc(W / 2 - 6, govdeY - 8, 6, 0, 7); x.fill();
+      px(x, R.kk, W / 2 - 1, govdeY - 26, 2, 6); px(x, '#e0a83a', W / 2 - 2, govdeY - 28, 4, 3);
+      // çini pencereler
+      for (const cx of [10, W - 10]) { px(x, R.kk, cx - 6, govdeY + 2, 12, 12); px(x, '#e9e6dc', cx - 5, govdeY + 3, 10, 10); px(x, '#3f7fb5', cx - 1, govdeY + 4, 2, 8); px(x, '#3f7fb5', cx - 4, govdeY + 7, 8, 2); px(x, '#7fb8e0', cx - 3, govdeY + 5, 2, 2); px(x, '#7fb8e0', cx + 1, govdeY + 9, 2, 2); }
+    } else if (tur === 'bedesten') {
+      for (let i = 0; i < 3; i++) { const cx = 14 + i * 26; x.fillStyle = R.kk; x.beginPath(); x.arc(cx, govdeY, 12, Math.PI, 0); x.fill(); x.fillStyle = '#8a909a'; x.beginPath(); x.arc(cx, govdeY, 11, Math.PI, 0); x.fill(); x.fillStyle = '#b0b8c0'; x.fillRect(cx - 6, govdeY - 8, 4, 3); }
+      px(x, '#3f7fb5', 2, govdeY + 2, W - 4, 4); for (let i = 2; i < W - 2; i += 8) px(x, '#e9e6dc', i, govdeY + 2, 4, 4);
+    } else {
+      px(x, R.kk, 0, govdeY - 9, W, 9); px(x, '#a0703a', 1, govdeY - 8, W - 2, 7);
+      for (let i = 2; i < W; i += 8) px(x, R.kk, i, govdeY - 13, 4, 5), px(x, '#a0703a', i + 1, govdeY - 12, 2, 4);
+      // tamga işareti
+      x.drawImage(kalip('tamga', C.TAMGA), W / 2 - 4, govdeY + 4);
+      px(x, '#a8322a', 6, govdeY, 8, 20); px(x, '#e0a83a', 6, govdeY + 18, 8, 2); px(x, '#a8322a', W - 14, govdeY, 8, 20); px(x, '#e0a83a', W - 14, govdeY + 18, 8, 2);
+    }
+    // kemerli kapı
+    const kx = W / 2 - 8, ky = H - 16;
+    x.fillStyle = R.kk; x.beginPath(); x.arc(W / 2, ky + 2, 9, Math.PI, 0); x.fill(); x.fillRect(kx - 1, ky + 2, 18, 14);
+    x.fillStyle = '#3a2a1c'; x.beginPath(); x.arc(W / 2, ky + 2, 8, Math.PI, 0); x.fill(); x.fillRect(kx, ky + 2, 16, 14);
+  }
+  return c;
+}
+
+// ---- YAZI VE KUTU ----
+export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') {
+  ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
+  ctx.fillText(metin, x, y);
+}
+export function kutu(ctx, x, y, w, h, koyu = false) {
+  ctx.fillStyle = '#1a120a'; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = koyu ? '#3b2614' : '#f3e6c8'; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  ctx.fillStyle = koyu ? '#e0a83a' : '#a0703a'; ctx.fillRect(x + 2, y + 2, w - 4, 1); ctx.fillRect(x + 2, y + h - 3, w - 4, 1); ctx.fillRect(x + 2, y + 2, 1, h - 4); ctx.fillRect(x + w - 3, y + 2, 1, h - 4);
+}
+export function ok(ctx, x, y, renk = '#1a120a') { ctx.fillStyle = renk; for (let i = 0; i < 4; i++) ctx.fillRect(x + i, y + i, 1, 7 - i * 2); }
+
+// Kelime kaydırma (Press Start 2P her harf 8px → genişlik/8 harf)
+export function sar(metin, harf) {
+  const satirlar = [];
+  for (const parca of metin.split('\n')) {
+    let s = '';
+    for (const k of parca.split(' ')) {
+      if ((s + (s ? ' ' : '') + k).length > harf) { if (s) satirlar.push(s); s = k; } else s += (s ? ' ' : '') + k;
+    }
+    satirlar.push(s);
+  }
+  return satirlar;
+}
+
+export function hazirla() { karolariUret(); }

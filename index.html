@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120d08">
+<title>Tamga Yolu</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { margin: 0; height: 100%; background: #120d08; overflow: hidden; touch-action: none; font-family: "Press Start 2P", monospace; }
+  #kabuk { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    background: radial-gradient(ellipse at top, #3b2614 0%, #24170c 60%, #120d08 100%); }
+  #cerceve { width: min(100%, calc((100vh - 280px) * 240 / 224), 720px); padding: 8px; border-radius: 10px 10px 34px 10px;
+    background: #1a120a; border: 2px solid #e0a83a; box-shadow: 0 0 0 4px #3b2614, 0 8px 30px #000a; }
+  #ekran { width: 100%; aspect-ratio: 240 / 224; display: block; image-rendering: pixelated; border-radius: 4px; background: #000; }
+  #imza { color: #e0a83a; font-size: 8px; margin: 8px 0 0; letter-spacing: 1px; opacity: .8; }
+  #kontrol { flex: 1; width: min(100%, 460px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; align-items: center; min-height: 200px; }
+  #hac { position: relative; width: 150px; height: 150px; justify-self: center; touch-action: none; }
+  #hac .k { position: absolute; background: #2a1e14; border: 2px solid #5a3a1c; }
+  #hac .y { left: 50px; top: 0; width: 50px; height: 150px; border-radius: 8px; }
+  #hac .x { top: 50px; left: 0; width: 150px; height: 50px; border-radius: 8px; }
+  #hac .m { left: 52px; top: 52px; width: 46px; height: 46px; border: none; background: #2a1e14; border-radius: 0; }
+  #hac i { position: absolute; width: 0; height: 0; border: 9px solid transparent; }
+  #hac .iy { left: 66px; top: 10px; border-bottom-color: #e0a83a; }
+  #hac .ia { left: 66px; bottom: 10px; border-top-color: #e0a83a; }
+  #hac .is { top: 66px; left: 10px; border-right-color: #e0a83a; }
+  #hac .ig { top: 66px; right: 10px; border-left-color: #e0a83a; }
+  #ab { position: relative; width: 160px; height: 130px; justify-self: center; }
+  .dug { position: absolute; width: 66px; height: 66px; border-radius: 50%; background: #a8322a; border: 3px solid #e0a83a;
+    color: #f6d37a; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #6b1a14; touch-action: none; }
+  .dug.basili, .kucuk.basili { transform: translateY(3px); box-shadow: 0 1px 0 #6b1a14; filter: brightness(1.2); }
+  #a { right: 4px; top: 8px; } #b { left: 4px; top: 54px; }
+  #alt { grid-column: 1 / span 2; display: flex; justify-content: center; gap: 28px; padding-bottom: 8px; }
+  .kucuk { padding: 8px 14px; border-radius: 14px; background: #3b2614; border: 2px solid #5a3a1c; color: #e0a83a; font-size: 8px; box-shadow: 0 3px 0 #120d08; touch-action: none; }
+  #ipucu { display: none; color: #c8a870; font-size: 8px; line-height: 2; text-align: center; margin-top: 14px; }
+  @media (hover: hover) and (pointer: fine) {
+    #kontrol { display: none; }
+    #ipucu { display: block; }
+    #cerceve { width: min(100%, calc((100vh - 120px) * 240 / 224), 900px); }
+  }
+  @media (orientation: landscape) and (pointer: coarse) {
+    #kabuk { flex-direction: row; justify-content: center; gap: 12px; }
+    #cerceve { width: min(60vw, calc((100vh - 30px) * 240 / 224)); }
+    #kontrol { position: fixed; inset: 0; pointer-events: none; display: block; width: auto; }
+    #hac { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 30px; pointer-events: auto; }
+    #ab { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: 40px; pointer-events: auto; }
+    #alt { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; pointer-events: auto; }
+    #imza { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="kabuk">
+  <div id="cerceve"><canvas id="ekran" width="720" height="672"></canvas></div>
+  <div id="ipucu">YÖN: OKLAR / WASD · A: Z / BOŞLUK · B: X (BASILI: KOŞ) · MENÜ: ENTER<br>OYUN KOLU DA ÇALIŞIR</div>
+  <div id="kontrol">
+    <div id="hac"><div class="k y"></div><div class="k x"></div><div class="k m"></div><i class="iy"></i><i class="ia"></i><i class="is"></i><i class="ig"></i></div>
+    <div id="ab"><div class="dug" id="b" data-tus="b">B</div><div class="dug" id="a" data-tus="a">A</div></div>
+    <div id="alt"><div class="kucuk" data-tus="start">MENÜ</div></div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
