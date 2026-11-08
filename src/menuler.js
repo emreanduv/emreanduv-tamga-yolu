@@ -4,7 +4,7 @@ import { GW, GH, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
 import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye, ogrenebilir } from './veri.js';
 import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
-import { canCubugu, esyaUygula, hamleOgret } from './savas.js';
+import { canCubugu, esyaUygula, hamleOgret, donustur } from './savas.js';
 import * as C from './cizimler.js';
 import { W } from './dunya.js';
 
@@ -113,6 +113,15 @@ export function heybeAc(ayar = {}) {
         if (ESYA[id].binek) { kapat(s); bitti(null); if (W.aktif) { W.aktif.menuKapat = true; W.aktif.binekDegis(); } return; }
         if (ESYA[id].olta) { kapat(s); bitti(null); W.aktif && W.aktif.kilit === true && (W.aktif.oltaBekle = true); return; }
         if (ESYA[id].anahtar) { G.soyle(ESYA[id].a); return; }
+        if (ESYA[id].tasi) {
+          takimSec({ baslik: `${ESYA[id].ad} kime?`, iptal: true }).then(async (k) => {
+            if (k < 0) return;
+            const m = D().takim[k], hedef = YARATIK[m.id].tas && YARATIK[m.id].tas[id];
+            if (!hedef) { await G.soyle('Bir şey olmadı.'); return; }
+            esyaKullan(id); await donustur(m, hedef); kaydet();
+          });
+          return;
+        }
         if (ESYA[id].ogret) {
           const h = ESYA[id].ogret;
           takimSec({ baslik: `${HAMLE[h].ad} kime öğretilsin?`, iptal: true }).then(async (k) => {

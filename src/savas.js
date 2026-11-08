@@ -506,9 +506,9 @@ export async function hamleOgret(m, h, yazF) {
 }
 
 // Dönüşüm sahnesi
-export function donustur(m) {
+export function donustur(m, hedef) {
   return new Promise((r) => {
-    const eskiId = m.id, yeniId = YARATIK[m.id].ev[1];
+    const eskiId = m.id, yeniId = hedef || YARATIK[m.id].ev[1];
     const s = {
       opak: true, t: 0, yazi: `Ne? ${YARATIK[eskiId].ad} değişiyor!`,
       guncelle() {

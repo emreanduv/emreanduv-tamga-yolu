@@ -28,6 +28,7 @@ src/
   bolum2.js    Ergenekon bölümü
   bolum3.js    İdil bölümü
   bolum4.js    İtil Limanı bölümü
+  bolum5.js    Kaya Tüneli, Balballar, Ötüken
   acilis.js    Yeşil Oba ve Kayın Ormanı
   ileri.js     sonraki çağların kişileri
   menuler.js   menü, yoldaşlar, özet, heybe, Bitig, yiğit kartı, bedesten
@@ -66,7 +67,7 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 2. **Ergenekon** (Ay Dağı) – Demirci Kayan – DEMİR ✔
 3. **İdil** (Cerulean, Nugget Köprüsü, Bill) – Aysu Hatun – SU ✔
 4. **İtil Limanı** (Vermilion, S.S. Anne, KES, bisiklet) – Toygar Bey – GÖK ✔ (çömlek bulmacası)
-5. **Ötüken Ormanı** (Celadon) – AĞAÇ
+5. **Ötüken** (Rock Tunnel, Lavender, Route 8, Celadon: Büyük Pazar, evrim taşları, Kopuz Evi altında gizli yer, Karaçor Han, Kam Aynası, Karsak) – Aygül Hatun – AĞAÇ ✔
 6. **Balballar Ovası** (Lavender + Fuchsia; Erlik gölgeleri, kam aynası, Safari'nin karşılığı sürek avı) – KARA
 7. **Kaşgar** (Saffron; Kara Tümen'in kalesi, geçiş çağı: kümbetler, Hoca, Derviş, Ahi) – YEL
 8. **Yeşil Oba'nın kilitli otağı** (Viridian) – Karaçor Han – OD

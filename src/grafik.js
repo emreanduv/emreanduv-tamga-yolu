@@ -71,6 +71,7 @@ const HOCA_Y = yonler(C2.HOCA), DERVIS_Y = yonler(C2.DERVIS), SAKALLI_Y = yonler
 const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, kam: DERVIS_Y, ahi: SAKALLI_Y };
 export function kisiKalip(tur, yon, kare) {
   if (tur === 'korkut') return kalip('korkut', C.KORKUT, null, yon === 'sol');
+  if (tur === 'karacor') return kalip('karacor', C.KARACOR, null, yon === 'sol');
   // "y:esek" gibi: kişi yerine bir yaratık (ör. Hoca'nın eşeği)
   if (tur.startsWith('y:')) { const id = tur.slice(2); return kalip('y_' + id, YARATIK[id].c, YARATIK[id].r, yon === 'sol'); }
   const y = TABAN[tur] || TEMUR_Y;
@@ -137,6 +138,7 @@ function karolariUret() {
   KAROLAR['D'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5f66', 1, 1, 14, 6); px(x, '#5a5f66', 1, 9, 14, 6); px(x, '#8a909a', 1, 1, 14, 1); px(x, '#8a909a', 1, 9, 14, 1); for (const [a, b] of [[3, 4], [12, 4], [3, 12], [12, 12]]) px(x, '#c8c8d0', a, b, 1, 1); px(x, '#a8322a', 0, 7, 16, 1); });
   KAROLAR['f'] = karo((x) => { cimTaban(x); px(x, R.govde, 7, 10, 2, 5); x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 8, 5, 0, 7); x.fill(); x.fillStyle = '#5fa040'; x.beginPath(); x.arc(8, 7.5, 4, 0, 7); x.fill(); px(x, '#9ad04a', 6, 5, 2, 2); });
   KAROLAR['p'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 10, 6, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#b8693a'; x.beginPath(); x.ellipse(8, 10, 5, 4.5, 0, 0, 7); x.fill(); px(x, R.kk, 4, 3, 8, 3); px(x, '#c87a4a', 5, 4, 6, 1); px(x, '#e0a83a', 4, 10, 8, 1); });
+  KAROLAR['n'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); for (let j = 0; j < 4; j++) { px(x, R.kk, 1, j * 4, 14, 1); px(x, j % 2 ? '#8a5a2e' : '#a0703a', 1, j * 4 + 1, 14, 3); } px(x, R.kk, 0, 0, 1, 16); px(x, R.kk, 15, 0, 1, 16); });
   KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
   KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
   // iç mekân
@@ -164,7 +166,7 @@ export function otOrtu(ctx, x, y, kare) { ctx.drawImage(KAROLAR['"' + kare], 0, 
 
 // ---- BİNALAR ----
 // Her bina: gen, yuk (karo), kapı alt sıranın ortasında
-export const BINA_OLCU = { yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
+export const BINA_OLCU = { kurgan: [7, 4], yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
 const binaOnb = {};
 export function binaCiz(ctx, tur, x, y) {
   if (!binaOnb[tur]) binaOnb[tur] = binaUret(tur);
@@ -175,6 +177,14 @@ function binaUret(tur) {
   const W = w * 16, H = h * 16 + 8;
   const c = tuval(W, H), x = c.getContext('2d');
   const kapi = (kx, ky, renk = '#3a2a1c') => { px(x, R.kk, kx - 1, ky - 1, 18, 17); px(x, renk, kx, ky, 16, 16); px(x, '#e0a83a', kx + 7, ky + 7, 2, 2); };
+  if (tur === 'kurgan') {
+    x.fillStyle = R.kk; x.beginPath(); x.ellipse(W / 2, H, W / 2, H - 2, 0, Math.PI, 0); x.fill();
+    x.fillStyle = '#7a5a3a'; x.beginPath(); x.ellipse(W / 2, H, W / 2 - 1, H - 3, 0, Math.PI, 0); x.fill();
+    x.fillStyle = '#5f8f3a'; x.beginPath(); x.ellipse(W / 2, H - 6, W / 2 - 8, H - 14, 0, Math.PI, 0); x.fill();
+    for (const bx of [4, 14, W - 18, W - 8]) { px(x, R.kk, bx, H - 22, 6, 22); px(x, '#8a8a80', bx + 1, H - 21, 4, 20); px(x, R.kk, bx + 2, H - 17, 2, 2); }
+    px(x, R.kk, W / 2 - 9, H - 18, 18, 18); px(x, '#1a1426', W / 2 - 8, H - 17, 16, 17);
+    return c;
+  }
   if (tur === 'yurt' || tur === 'otag' || tur === 'ev' || tur === 'otaci' || tur === 'pazar') {
     const keçe = tur === 'ev' ? '#d8c8a0' : '#efe6d0', golge = '#c8b890';
     const bant = tur === 'otag' ? '#2f5f8f' : tur === 'ev' || tur === 'otaci' ? '#4f9a3a' : tur === 'pazar' ? '#3f7fb5' : '#a8322a';

@@ -326,3 +326,51 @@ export const BULUTCUK = [
   '..kkIIIIIIkk..',
   '....kz..zk....',
 ];
+
+// ---- 5. bölüm: Ötüken ----
+export const FIDANCIK = [
+  '...kk.kk...',
+  '..kVVkVVk..',
+  '..kVvVvVk..',
+  '...kVVVk...',
+  '....kTk....',
+  '..kkTTTkk..',
+  '.kTTTTTTTk.',
+  '.kTeTTTeTk.',
+  '.kTTTuTTTk.',
+  '..kTTTTTk..',
+  '..kk...kk..',
+];
+export const ULUCINAR = [
+  '...kkkkkkkk...',
+  '..kVVvVVvVVk..',
+  '.kVvVVoVVvVVk.',
+  'kVVoVvVVvVoVVk',
+  'kVvVVVoVVVVvVk',
+  '.kVVvVVVvVVVk.',
+  '..kkkTTTTkkk..',
+  '....kTTTTk....',
+  '...kTeTTeTk...',
+  '...kTTTTTTk...',
+  '...kTTuuTTk...',
+  '..kTTTTTTTTk..',
+  '.kTk.kTTk.kTk.',
+  'kTk..kTTk..kTk',
+  'kk...kkkk...kk',
+];
+export const KARSAK = [
+  'kk.......kk...',
+  'kDk.....kDk...',
+  'kDdkkkkkdDk...',
+  'kDDDDDDDDDk...',
+  'kDeDDDDDeDk...',
+  '.kDDnDDDDk....',
+  '..kwwwDDDDkkk.',
+  '..kDDDDDDDDDdk',
+  '..kDDDDDDDDkdk',
+  '..kDk.kDk..kk.',
+  '..kk..kk......',
+];
+export const SU_KARSAK_R = { D: '#3f7fb5', d: '#7fb8e0', w: '#dfe9f2' };
+export const GOK_KARSAK_R = { D: '#e0a83a', d: '#f6d37a', w: '#ffffff' };
+export const OD_KARSAK_R = { D: '#c94a35', d: '#f6b04a', w: '#f6d37a' };

@@ -10,7 +10,7 @@ import { HARITA } from './haritalar.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
 const TERS = { yukari: 'asagi', asagi: 'yukari', sol: 'sag', sag: 'sol' };
-const YURUNUR = new Set(['.', ',', '"', ':', 'b', 'z', 'k', 'e', 'x', 'M', 'g', 'L', 'U']);
+const YURUNUR = new Set(['.', ',', '"', ':', 'b', 'z', 'k', 'e', 'x', 'M', 'g', 'L', 'U', 'n']);
 
 export const W = { aktif: null };
 
