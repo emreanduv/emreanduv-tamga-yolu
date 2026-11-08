@@ -338,6 +338,8 @@ export const ESYA = {
   yuz:        { ad: 'YÜZ BİLGİSİ',          fiyat: 0, anahtar: true, a: 'Sal kurup suda yüzmeyi öğretir. Suya bakıp A tuşuna bas.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
+  balkaymak: { ad: 'BALLI KAYMAK',  fiyat: 1200, a: 'Canı 200 yeniler.', savasta: true, can: 200 },
+  derman:    { ad: 'DERMAN',        fiyat: 2500, a: 'Canı tümüyle yeniler.', savasta: true, can: 999 },
   tuy:       { ad: 'KARTAL TÜYÜ',   fiyat: 0, anahtar: true, ucus: true, a: 'Açık havada kullanınca YEL ya da GÖK tipi yoldaşın seni uğradığın obalara uçurur.' },
   og_sarsinti: { ad: 'ÖĞRETİ: YER SARSINTISI', fiyat: 4000, ogret: 'sarsinti', a: 'Bir yoldaşa YER SARSINTISI öğretir. Bir kez kullanılır.' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },

@@ -31,6 +31,7 @@ src/
   bolum5.js    Kaya Tüneli, Balballar, Ötüken
   bolum6.js    Kurgan, KARA tamgası, Tepegöz, Sürek Avı, YÜZ
   bolum7.js    Kaşgar, Kara Tümen kalesi, YEL tamgası
+  bolum9.js    Kurultay Yolu, Kurultay Mağarası, dört bilge, şampiyon Tarhan, Şeref Defteri, jenerik
   bolum8.js    Bilgi Evi (taşları canlandırma), Kartal Tüyü (uçuş), OD otağı, Karaçor Han
   acilis.js    Yeşil Oba ve Kayın Ormanı
   ileri.js     sonraki çağların kişileri
@@ -74,7 +75,8 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 6. **Balballar Ovası** (Pokémon Tower → 3 katlı kurgan, Ruh Ata, Eski Kopuz; Snorlax → uyuyan Tepegöz; Safari → Sürek Avı; Surf → YÜZ ve sal; Koga → görünmez duvarlı otağ) – Karabuğa Bey – KARA ✔
 7. **Kaşgar** (Saffron: susamış nöbetçi ve kımız, Silph Co. → 3 katlı Kara Tümen kalesi, Demir Anahtar, Tarhan 6, Karaçor Han 2, Lapras → Kaşgar Hanı'nın Kar İyesi; Sabrina → ışınlanma taşlı otağ; geçiş çağı: Darüşşifa, bedesten, kümbet, Hoca, Derviş, Ahi) – Şahin Bey – YEL ✔
 8. **Yeşil Oba'nın kilitli otağı** (Cinnabar laboratuvarı → Kaşgar'ın Bilgi Evi: Kanat Taşı → TAŞKANAT, Pul Taşı → PULCUK / KAYA KABUK; Fly → Kuşçu Baba'nın Kartal Tüyü; Viridian otağı → kaydıran oklu OD otağı, Giovanni → Karaçor Han ve ALAZ KURT, Kara Tümen dağılır) – Karaçor Han – OD ✔
-Sonra Kurultay (Elite Four) ve şampiyon Tarhan; jenerikten sonra 1923 basamaklı yol.
+9. **Kurultay** (22. ve 23. yol → Kurultay Yolu, Tarhan 7 ve tamga bekçisi; Victory Road → Kurultay Mağarası; Indigo Plateau → Kurultay otağı; Elite Four → Ozan (SU), Alp (YER), Kam (KARA), Bilge (GÖK); şampiyon Tarhan; Hall of Fame → Şeref Defteri; jenerik) ✔
+Sırada: jenerikten sonra açılan 1923 basamaklı yol.
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 

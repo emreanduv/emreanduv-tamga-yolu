@@ -23,7 +23,7 @@ Object.assign(HARITA, {
       '#.........::.........#',
       '#.........::.........#',
       '#.........::.........#',
-      '#..::::::::::::::::..#',
+      ':::::::::::::::::::..#',
       '#.........::.........#',
       '#.~~~~....::.........#',
       '#.~~~~....::.........#',
@@ -42,6 +42,7 @@ Object.assign(HARITA, {
     gecis: [
       { x: 10, y: 19, hedef: 'kayinYolu', hy: 1, yon: 'asagi' }, { x: 11, y: 19, hedef: 'kayinYolu', hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'kayinOrmani', hy: 28, yon: 'yukari' },
+      { x: 0, y: 12, hedef: 'kurultayYolu', hx: 16, hy: 22, yon: 'sol' },
     ],
     kisiler: [
       { id: 'yasliyol', kisi: 'yasli', x: 10, y: 2, yon: 'asagi', gorunur: () => !b().bitig,

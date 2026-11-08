@@ -231,6 +231,7 @@ export class Dunya {
     const o = d.sonOcak;
     if (o.donus) d.donus = o.donus;
     this.yukle(o.harita, o.x, o.y, 'yukari');
+    if (this.h.girince && this.h.ic) await this.h.girince(this);
     kaydet();
     await G.ac(0.05);
     await G.soyle(o.harita === 'yurtIc' ? 'Anan yoldaşlarının yaralarını sardı. "Kendine dikkat et, yavrum."' : 'Otacı Ana yoldaşlarını iyileştirdi. Akçenin yarısını yolda düşürdün...');
