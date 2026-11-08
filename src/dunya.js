@@ -199,7 +199,7 @@ export class Dunya {
       const s = savas({ yabani: { id: sec[0], lv: sec[1] + Math.floor(Math.random() * (sec[2] - sec[1] + 1)) } });
       G.karanlik = 0; await this.savasSonu(await s); return;
     }
-    if (this.h.yabani && ayakta().length && ((zemin === '"' && Math.random() < 0.1) || (this.h.magara && zemin === 'g' && Math.random() < 0.06))) await this.karsilasma();
+    if (this.h.yabani && ayakta().length && ((zemin === '"' && Math.random() < 0.1) || (this.h.magara && zemin === 'g' && Math.random() < 0.06) || (this.h.yolOrani && zemin === 'n' && Math.random() < this.h.yolOrani))) await this.karsilasma();
   }
 
   async karsilasma() {
@@ -460,6 +460,7 @@ export class Dunya {
       g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.55, 'rgba(10,6,2,0.45)'); g.addColorStop(1, 'rgba(10,6,2,0.92)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, GW, GH);
     }
+    if (this.h.hud) this.h.hud(ctx, this);
     if (this.bolgeYazi > 0) {
       const y = this.bolgeYazi > 100 ? -(this.bolgeYazi - 100) * 1.4 : this.bolgeYazi < 20 ? -(20 - this.bolgeYazi) * 1.4 : 0;
       kutu(ctx, 4, 4 + y, this.h.ad.length * 8 + 20, 24);

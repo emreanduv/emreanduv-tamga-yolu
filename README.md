@@ -31,6 +31,7 @@ src/
   bolum5.js    Kaya Tüneli, Balballar, Ötüken
   bolum6.js    Kurgan, KARA tamgası, Tepegöz, Sürek Avı, YÜZ
   bolum7.js    Kaşgar, Kara Tümen kalesi, YEL tamgası
+  bolum10.js   Korkut'un Yolu: 1923 basamak, efsaneler, Dede Korkut
   bolum9.js    Kurultay Yolu, Kurultay Mağarası, dört bilge, şampiyon Tarhan, Şeref Defteri, jenerik
   bolum8.js    Bilgi Evi (taşları canlandırma), Kartal Tüyü (uçuş), OD otağı, Karaçor Han
   acilis.js    Yeşil Oba ve Kayın Ormanı
@@ -76,7 +77,7 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 7. **Kaşgar** (Saffron: susamış nöbetçi ve kımız, Silph Co. → 3 katlı Kara Tümen kalesi, Demir Anahtar, Tarhan 6, Karaçor Han 2, Lapras → Kaşgar Hanı'nın Kar İyesi; Sabrina → ışınlanma taşlı otağ; geçiş çağı: Darüşşifa, bedesten, kümbet, Hoca, Derviş, Ahi) – Şahin Bey – YEL ✔
 8. **Yeşil Oba'nın kilitli otağı** (Cinnabar laboratuvarı → Kaşgar'ın Bilgi Evi: Kanat Taşı → TAŞKANAT, Pul Taşı → PULCUK / KAYA KABUK; Fly → Kuşçu Baba'nın Kartal Tüyü; Viridian otağı → kaydıran oklu OD otağı, Giovanni → Karaçor Han ve ALAZ KURT, Kara Tümen dağılır) – Karaçor Han – OD ✔
 9. **Kurultay** (22. ve 23. yol → Kurultay Yolu, Tarhan 7 ve tamga bekçisi; Victory Road → Kurultay Mağarası; Indigo Plateau → Kurultay otağı; Elite Four → Ozan (SU), Alp (YER), Kam (KARA), Bilge (GÖK); şampiyon Tarhan; Hall of Fame → Şeref Defteri; jenerik) ✔
-Sırada: jenerikten sonra açılan 1923 basamaklı yol.
+10. **Korkut'un Yolu** (oyun sonrası): Dede Korkut'un otağından açılan 1923 basamak. 20 kat; her 25 basamakta bir yiğit, her 100 basamakta eski bir tanıdık (tamga beyleri, Karaçor, bilgeler, Tarhan...), her katın sahanlığında Otacı. Efsaneler: 552 Ak Geyik, 777 Hüma, 1071 Zümrüdüanka, 1299 Alaz Kurt, 1453 Evren. 1923. basamakta Dede Korkut ✔
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 
