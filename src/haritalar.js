@@ -1,4 +1,4 @@
-// Haritalar, kişiler ve hikâye akışı (1. bölüm: Ak Oba → Kayın Yolu → Söğüt Obası → Kızılkaya Yolu)
+// Haritalar, kişiler ve hikâye akışı (1. bölüm, İslam öncesi bozkır: Ak Oba → Kayın Yolu → Orhun Obası → Kızılkaya Yolu)
 // Karolar: . çimen  , çiçek  " uzun ot  : yol  # ağaç  ~ su  = çit  r kaya  v basamak (yalnız aşağı atlanır)
 //          ^ yar  M mağara  T tabela  b köprü | iç: w duvar z zemin k kilim e çıkış m masa o ocak s sandık y döşek c tezgâh/taş x taş zemin
 import { G, GIRIS } from './motor.js';
@@ -72,13 +72,13 @@ export const HARITA = {
     ],
     kisiler: [
       { id: 'oba1', kisi: 'yasli', x: 7, y: 10, gez: true, soz: 'Yoldaşı olmayan yiğit, kanadı olmayan kuş gibidir derler.' },
-      { id: 'asik', kisi: 'asik', x: 8, y: 3, yon: 'asagi', konus: async () => {
-        await G.soyle('AŞIK: Dur hele, bir türkü çalayım sana.');
+      { id: 'ozan', kisi: 'asik', x: 8, y: 3, yon: 'asagi', konus: async () => {
+        await G.soyle('OZAN: Dur hele, kopuzumla bir boy söyleyeyim sana.');
         SES.turku(); muzik(null);
         await G.soyle('♪ Yol uzundur, gönül birdir, yoldaşınla aşılır...');
         await G.soyle('♪ Kurt da gelir, at da gelir, seven ile paylaşılır!');
         await G.bekle(60); muzik('oba');
-        await G.soyle('AŞIK: Türkümü beğendiysen yolda başkalarına da söyle!');
+        await G.soyle('OZAN: Beğendiysen yolda başkalarına da söyle! Ozanın sözü dilden dile yürür.');
       } },
       { id: 'oba2', kisi: 'cocuk', x: 16, y: 8, gez: true, soz: () => (b().yoldas ? 'Vay! Senin de yoldaşın var artık! Peşinden hiç ayrılmıyor!' : 'Uzun otlara yoldaşsız girme! Yabani yoldaşlar saldırır!') },
     ],
@@ -206,12 +206,12 @@ export const HARITA = {
       '#########.::.#######',
       '##########::########',
     ],
-    tabela: { '5,18': 'KAYIN YOLU\nKuzey: Söğüt Obası\nGüney: Ak Oba' },
+    tabela: { '5,18': 'KAYIN YOLU\nKuzey: Orhun Obası\nGüney: Ak Oba' },
     gecis: [
       { x: 10, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' }, { x: 11, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' }, { x: 11, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' },
     ],
-    yabani: [['dogancik', 2, 4, 30], ['iye', 2, 4, 18], ['balarisi', 2, 4, 14], ['suiyesi', 3, 5, 14], ['vankedisi', 3, 5, 8], ['alkarisi', 3, 5, 7], ['leylek', 3, 5, 5], ['kangalcik', 4, 5, 5], ['esek', 3, 4, 3], ['hudhud', 5, 5, 1]],
+    yabani: [['dogancik', 2, 4, 30], ['iye', 2, 4, 18], ['balarisi', 2, 4, 14], ['suiyesi', 3, 5, 14], ['vankedisi', 3, 5, 8], ['alkarisi', 3, 5, 7], ['leylek', 3, 5, 5], ['kangalcik', 4, 5, 5], ['esek', 3, 4, 4]],
     esyalar: [
       { id: 'r1a', x: 18, y: 4, esya: 'ot' },
       { id: 'r1b', x: 1, y: 23, esya: 'kement', n: 2 },
@@ -222,13 +222,13 @@ export const HARITA = {
         egitici: { gorus: 4, para: 80, takim: [['dogancik', 4], ['dogancik', 5]], once: 'AVCI ERDEM: Avcı gözünden kimse kaçamaz! Yoldaşını göster!', yenilgi: 'AVCI ERDEM: Doğancıklarım bile seni göremedi!' } },
       { id: 'kiz1', kisi: 'kiz', ad: 'KIMIZCI AYÇA', x: 7, y: 23, yon: 'sag', soz: 'KIMIZCI AYÇA: SU yoldaşları YER tipine karşı çok güçlüdür. Bunu unutma!',
         egitici: { gorus: 4, para: 100, takim: [['suiyesi', 5], ['iye', 5]], once: 'KIMIZCI AYÇA: Kımızımı içmeden geçmek yok! Önce bir savaşalım!', yenilgi: 'KIMIZCI AYÇA: Peki peki, kımız da senin olsun!' } },
-      { id: 'dervis', kisi: 'dervis', x: 16, y: 8, yon: 'asagi', konus: async () => {
-        if (!b().dervisTutsu) {
-          await G.soyle('DERVİŞ: Yolda olan yorulmaz evlat. Yoldaşını incitmeyen hiç yalnız kalmaz.');
-          await G.soyle('DERVİŞ: Al şu ardıç tütsülerini. Uyuyan uyanır, zehirlenen ferahlar.');
-          esyaEkle('tutsu', 2); b().dervisTutsu = true; SES.esya();
+      { id: 'kam', kisi: 'kam', x: 16, y: 8, yon: 'asagi', konus: async () => {
+        if (!b().kamTutsu) {
+          await G.soyle('KAM: Gök Tengri\'nin altında her canın bir iyesi vardır. Saygı gösteren yolunu bulur.');
+          await G.soyle('KAM: Al şu ardıç dallarını. Yakınca kötü ruhlar kaçar, uyuyan uyanır, zehirlenen ferahlar.');
+          esyaEkle('tutsu', 2); b().kamTutsu = true; SES.esya();
           await G.soyle(`${D().ad}, 2 ARDIÇ TÜTSÜSÜ aldı!`); kaydet();
-        } else await G.soyle('DERVİŞ: Ağacın meyvesi dalındadır, yiğidin meyvesi yoldaşındadır.');
+        } else await G.soyle('KAM: Ormanın iyesine selam ver, suyun iyesine selam ver. Hiçbiri seni incitmez.');
       } },
       { id: 'yasli1', kisi: 'yasli', x: 6, y: 18, yon: 'asagi', konus: async () => {
         if (!b().yasliOt) {
@@ -241,9 +241,9 @@ export const HARITA = {
     ],
   },
 
-  // ---------------- SÖĞÜT OBASI ----------------
+  // ---------------- ORHUN OBASI ----------------
   sogut: {
-    ad: 'SÖĞÜT OBASI', muzik: 'oba', kenar: '#',
+    ad: 'ORHUN OBASI', muzik: 'oba', kenar: '#',
     karo: [
       '##########:#############',
       '##########:#############',
@@ -259,7 +259,7 @@ export const HARITA = {
       '#.........::...........#',
       '#..::::::::::::::::::..#',
       '#.........::...........#',
-      '#.T.......::......,....#',
+      '#.T.......::..Y...,....#',
       '#.........::...........#',
       '#.........::...........#',
       '#.........::...........#',
@@ -270,13 +270,14 @@ export const HARITA = {
     ],
     binalar: [
       { tur: 'tamga', x: 13, y: 2, hedef: 'tamgaIc', hx: 5, hy: 12 },
-      { tur: 'sifa', x: 4, y: 8, hedef: 'sifaIc', hx: 4, hy: 6 },
-      { tur: 'bedesten', x: 14, y: 9, hedef: 'bedestenIc', hx: 4, hy: 5 },
+      { tur: 'otaci', x: 4, y: 8, hedef: 'sifaIc', hx: 4, hy: 6 },
+      { tur: 'pazar', x: 14, y: 9, hedef: 'bedestenIc', hx: 4, hy: 5 },
       { tur: 'ev', x: 2, y: 15, hedef: 'evIc1', hx: 3, hy: 5 },
       { tur: 'ev', x: 14, y: 15, hedef: 'evIc2', hx: 3, hy: 5 },
     ],
     tabela: {
-      '2,14': 'SÖĞÜT OBASI\nSöğütlerin gölgesinde yorgun yolcuların konak yeri.',
+      '2,14': 'ORHUN OBASI\nIrmak kıyısında, taş yazıtların gölgesinde konaklayan oba.',
+      '14,14': 'Dikili taşta eski harflerle kazınmış satırlar var. Dokununca içine bir güç doluyor.',
       '20,5': 'BASAT\'IN TAMGA OTAĞI\nYer gibi sağlam, kaya gibi sert!',
       '20,7': 'MR. ANDUV!\nKURT YOLU · MALAZGİRT AKINCILARI · KAPTAN MECİT',
     },
@@ -287,29 +288,28 @@ export const HARITA = {
     kisiler: [
       { id: 'muhafiz', kisi: 'er', x: 10, y: 2, yon: 'asagi', gorunur: () => !b().tamga1, soz: 'MUHAFIZ: Kızılkaya Yolu tehlikeli. Basat\'ın tamgası olmayanı geçiremem.' },
       { id: 'cocuk2', kisi: 'cocuk', x: 8, y: 13, gez: true, soz: 'Basat\'ın yoldaşları YER tipi! SU ya da AĞAÇ hamleleriyle git, diyorlar.' },
-      { id: 'hoca', kisi: 'hoca', ad: 'HOCA', x: 13, y: 14, yon: 'asagi', konus: async () => {
-        if (!b().hocaKement) {
-          await G.soyle('HOCA: Gel evlat gel! Bir gün göle maya çalıyordum. Görenler "Ya tutmazsa?" dediler.');
-          await G.soyle('HOCA: Ben de "Ya tutarsa!" dedim. Kementini de öyle at. Ya tutarsa!');
-          esyaEkle('kement', 3); b().hocaKement = true; SES.esya();
+      { id: 'yazici', kisi: 'yasli', ad: 'TAŞ YAZICI', x: 13, y: 14, yon: 'asagi', konus: async () => {
+        if (!b().yaziciKement) {
+          await G.soyle('TAŞ YAZICI: Bu taşa atalarımızın sözünü kazıyorum. Dinle:');
+          await G.soyle('"Üstte mavi gök çökmedikçe, altta yağız yer delinmedikçe, ilini, töreni kim bozabilir?"');
+          await G.soyle('TAŞ YAZICI: Söz taşta kalır, kement yiğidin elinde. Al şunları!');
+          esyaEkle('kement', 3); b().yaziciKement = true; SES.esya();
           await G.soyle(`${D().ad}, 3 KEMENT aldı!`); kaydet(); return;
         }
         const l = [
-          'HOCA: Eşeğe ters bindim diye gülerler. Ben hem gittiğim yolu görürüm, hem geldiğim yolu unutmam!',
-          'HOCA: Komşuya kazan verdim, yanında küçük bir kazanla geri getirdi. Yoldaşına iyi bakarsan sana fazlasıyla döner!',
-          'HOCA: Düğüne eski kaftanla gittim, kimse yüzüme bakmadı. Kürkle gittim, baş köşeye oturttular. Ye kürküm ye! Yoldaşlar ise kürke değil yüreğe bakar.',
-          'HOCA: Kazan ölürse ölür evlat! Ama yoldaşın bayılırsa Darüşşifa\'ya koş.',
+          'TAŞ YAZICI: Atalar yazdı ki: aç kalanı doyurmak, az olanı çoğaltmak beyin işidir. Yoldaşın da böyle bil.',
+          'TAŞ YAZICI: Taş sabırla kazınır. Yoldaş da sabırla büyür.',
+          'TAŞ YAZICI: Kara Tümen töreyi bozmaya çalışıyor. Ama yazılan söz silinmez!',
         ];
         await G.soyle(l[Math.floor(Math.random() * l.length)]);
       } },
-      { id: 'hocaesek', kisi: 'y:esek', x: 14, y: 14, yon: 'sol', sabitYon: true, konus: async () => { SES.anirma(); await G.soyle('Hoca\'nın eşeği sana ters ters baktı ve anırdı! Aİİİ-AAA!'); } },
-      { id: 'nine', kisi: 'nine', x: 20, y: 13, gez: true, soz: 'Mavi kubbeli yapı Darüşşifa. Şifacı yoldaşlarını karşılıksız iyileştirir.' },
+      { id: 'nine', kisi: 'nine', x: 20, y: 13, gez: true, soz: 'Yeşil şeritli yurt Otacı Ana\'nın yurdu. Yoldaşlarını karşılıksız iyileştirir.' },
       { id: 'tuccar', kisi: 'satici', x: 7, y: 4, gez: true, soz: 'Takımda en çok altı yoldaş olur. Fazlası Ak Oba\'daki ağıla gider.' },
     ],
   },
 
   sifaIc: {
-    ad: 'DARÜŞŞİFA', ic: true, muzik: 'ic', kenar: '_',
+    ad: 'OTACI YURDU', ic: true, muzik: 'ic', kenar: '_',
     karo: [
       'wwwwwwwww',
       'wwwwwwwww',
@@ -322,21 +322,21 @@ export const HARITA = {
     ],
     kisiler: [
       { id: 'sifaci', kisi: 'sifaci', x: 4, y: 2, yon: 'asagi', konus: async () => {
-        const c = await G.sor('ŞİFACI: Darüşşifa\'ya hoş geldin! Yoldaşlarını iyileştirelim mi?', ['EVET', 'HAYIR']);
-        if (c !== 0) { await G.soyle('ŞİFACI: Yolun açık olsun!'); return; }
-        await G.soyle('ŞİFACI: Biraz bekle...');
+        const c = await G.sor('OTACI ANA: Hoş geldin yavrum! Otlarım hazır. Yoldaşlarını iyileştirelim mi?', ['EVET', 'HAYIR']);
+        if (c !== 0) { await G.soyle('OTACI ANA: Yolun açık olsun!'); return; }
+        await G.soyle('OTACI ANA: Şu ardıcı yakayım, şu merhemi süreyim...');
         SES.sifa(); for (let i = 0; i < 4; i++) { G.karanlik = 0.4; await G.bekle(8); G.karanlik = 0; await G.bekle(8); }
         hepsiniIyilestir();
         D().sonOcak = { harita: 'sifaIc', x: 4, y: 6, donus: { harita: 'sogut', x: 6, y: 12, yon: 'asagi' } };
         kaydet();
-        await G.soyle('ŞİFACI: Yoldaşların sapasağlam! Yine gel.');
+        await G.soyle('OTACI ANA: Yoldaşların sapasağlam! Yine gel.');
       } },
-      { id: 'sifa2', kisi: 'yasli', x: 1, y: 5, gez: true, soz: 'Bayılırsan son uğradığın Darüşşifa\'da gözünü açarsın. Ama akçenin yarısı yolda kalır!' },
+      { id: 'sifa2', kisi: 'yasli', x: 1, y: 5, gez: true, soz: 'Bayılırsan son uğradığın Otacı yurdunda gözünü açarsın. Ama akçenin yarısı yolda kalır!' },
     ],
   },
 
   bedestenIc: {
-    ad: 'BEDESTEN', ic: true, muzik: 'ic', kenar: '_',
+    ad: 'PAZAR', ic: true, muzik: 'ic', kenar: '_',
     karo: [
       'wwwwwwwww',
       'wwwwwwwww',
@@ -361,7 +361,7 @@ export const HARITA = {
           await G.soyle('KADIN: Yolcu musun? Al şu kımızı, taze yaptım. Yoldaşın içerse canlanır!');
           esyaEkle('kimiz', 1); b().kimizHediye = true; SES.esya();
           await G.soyle(`${D().ad}, KIMIZ aldı!`); kaydet();
-        } else await G.soyle('KADIN: Kımız iyi geldi mi? Söğüt\'ün kımızı meşhurdur!');
+        } else await G.soyle('KADIN: Kımız iyi geldi mi? Orhun\'un kımızı meşhurdur!');
       } },
     ],
   },
@@ -369,13 +369,13 @@ export const HARITA = {
     ad: 'EV', ic: true, muzik: 'ic', kenar: '_',
     karo: ['wwwwwwww', 'wwwwwwww', 'szzzzozz', 'zzkkkkzz', 'yzkkkkzz', 'zzkkkkzz', 'zzzezzzz'],
     kisiler: [
-      { id: 'ahi', kisi: 'ahi', x: 5, y: 4, yon: 'asagi', konus: async () => {
-        if (!b().ahiSu) {
-          await G.soyle('AHİ USTA: Elin açık, kapın açık, sofran açık olsun. Bu üçünü tutan yiğit hiçbir yolda aç kalmaz.');
-          await G.soyle('AHİ USTA: Kara Tümen\'e karşı yola çıkanı eli boş göndermeyiz. Al bunu.');
-          esyaEkle('dirilt', 1); b().ahiSu = true; SES.esya();
+      { id: 'demirci', kisi: 'ahi', x: 5, y: 4, yon: 'asagi', konus: async () => {
+        if (!b().demirciSu) {
+          await G.soyle('DEMİRCİ USTA: Atalarımız Ergenekon\'da demir dağı eritip yol açmış. Demir sabırla dövülür, yiğit de.');
+          await G.soyle('DEMİRCİ USTA: Kara Tümen\'e karşı yola çıkanı eli boş göndermem. Al bunu.');
+          esyaEkle('dirilt', 1); b().demirciSu = true; SES.esya();
           await G.soyle(`${D().ad}, DİRİLİK SUYU aldı!`); kaydet();
-        } else await G.soyle('AHİ USTA: Dilin, elin, belin doğru olsun. Gerisi kendiliğinden gelir.');
+        } else await G.soyle('DEMİRCİ USTA: Örsüm her sabah öter. Demircinler de sesine koşar gelir!');
       } },
       { id: 'adam', kisi: 'satici', x: 2, y: 3, gez: true, soz: ['ADAM: Kara Tümen diye bir çete türedi. Yoldaşları zorla topluyorlarmış.', 'ADAM: Başlarında Karaçor Han varmış. Kızılkaya\'daki mağarada görülmüşler...'] },
     ],
@@ -481,9 +481,9 @@ export const HARITA = {
             w.gizle('kara1');
             b().bolum1 = true;
             muzik(null);
-            await G.soyle('Tam o sırada gökte altın kanatlı bir kuş süzüldü...');
-            await G.soyle('Gölgesi bir anlığına omzuna düştü. Bu HÜMA kuşuydu! Gölgesi kime düşerse onun bahtı açılırmış.');
-            gor('huma'); kaydet();
+            await G.soyle('Tam o sırada uzaktaki kayalığın üstünde bembeyaz bir geyik belirdi...');
+            await G.soyle('Bir an sana baktı, sonra sisin içinde kayboldu. Bu AK GEYİK\'ti! Yolunu kaybedene görünürmüş.');
+            gor('akgeyik'); kaydet();
             await bolumSonu();
           } } },
     ],
@@ -551,7 +551,7 @@ HARITA.otagIc.kisiler[1].egitici.kazaninca = async (w, sonuc) => {
   await G.soyle('DEDE KORKUT: Bunlar da KEMENT. Yabani yoldaşa atarsan seninle gelir. Önce biraz yormayı unutma!');
   esyaEkle('kement', 5); SES.esya();
   await G.soyle(`${D().ad}, 5 KEMENT aldı!`);
-  await G.soyle('DEDE KORKUT: Kuzeyde, Kayın Yolu\'nun ötesinde Söğüt Obası var. Orada Basat\'ın tamgasını kazan.');
+  await G.soyle('DEDE KORKUT: Kuzeyde, Kayın Yolu\'nun ötesinde Orhun Obası var. Orada Basat\'ın tamgasını kazan.');
   await G.soyle('DEDE KORKUT: Sekiz tamgayı toplayan yiğidin adını ben koyarım, türküsünü ben söylerim!');
   D().sonOcak = { harita: 'yurtIc', x: 3, y: 5, donus: { harita: 'akOba', x: 4, y: 7, yon: 'asagi' } };
   kaydet();

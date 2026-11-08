@@ -57,12 +57,13 @@ export const KISI_RENK = {
   asik:   { r: '#2f5f8f', R: '#3f7fb5', h: '#1a120a', H: '#3a2a1c', y: '#c9a24a' },
   nine:   { r: '#5a3a80', R: '#7a5a98', h: '#a8322a', H: '#c94a35', y: '#e0a83a' },
   ahi:    { r: '#6b4423', R: '#a0703a', h: '#5a5f66', H: '#8a909a', y: '#e9e6dc' },
+  kam:    { r: '#3a2f52', R: '#6a4a9a', h: '#1a120a', H: '#5a3a1c', y: '#e0a83a' },
   kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
 const TEMUR_Y = yonler(C.TEMUR);
 const ONCU_Y = yonler(C.ONCU);
 const HOCA_Y = yonler(C2.HOCA), DERVIS_Y = yonler(C2.DERVIS), SAKALLI_Y = yonler(C.SAKALLI);
-const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, ahi: SAKALLI_Y };
+const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, kam: DERVIS_Y, ahi: SAKALLI_Y };
 export function kisiKalip(tur, yon, kare) {
   if (tur === 'korkut') return kalip('korkut', C.KORKUT, null, yon === 'sol');
   // "y:esek" gibi: kişi yerine bir yaratık (ör. Hoca'nın eşeği)
@@ -121,6 +122,7 @@ function karolariUret() {
   KAROLAR['^'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); px(x, R.ucurumK, 0, 12, 16, 4); px(x, R.ucurumA, 2, 2, 5, 2); px(x, R.ucurumA, 9, 6, 4, 2); px(x, R.ucurumK, 6, 7, 3, 2); px(x, R.ucurumK, 11, 1, 2, 2); });
   KAROLAR['b'] = karo((x) => { px(x, '#8a5a2e', 0, 0, 16, 16); for (let i = 0; i < 16; i += 4) { px(x, '#b07a40', 0, i, 16, 3); px(x, '#5a3a1c', 0, i + 3, 16, 1); } px(x, R.citK, 0, 0, 1, 16); px(x, R.citK, 15, 0, 1, 16); });
   KAROLAR['T'] = karo((x) => { cimTaban(x); px(x, R.citK, 7, 9, 2, 6); px(x, R.kk, 1, 2, 14, 8); px(x, R.cit, 2, 3, 12, 6); px(x, '#c89050', 3, 4, 10, 1); px(x, R.citK, 4, 6, 8, 1); });
+  KAROLAR['Y'] = karo((x) => { cimTaban(x); px(x, R.kk, 4, 0, 8, 16); px(x, '#8a8a80', 5, 1, 6, 14); px(x, '#b0b0a8', 5, 1, 2, 14); for (let j = 3; j < 13; j += 3) { px(x, R.kk, 6, j, 1, 2); px(x, R.kk, 8, j, 2, 1); px(x, R.kk, 9, j + 1, 1, 1); } px(x, '#5a5a54', 3, 14, 10, 2); });
   KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
   KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
   // iç mekân
@@ -148,7 +150,7 @@ export function otOrtu(ctx, x, y, kare) { ctx.drawImage(KAROLAR['"' + kare], 0, 
 
 // ---- BİNALAR ----
 // Her bina: gen, yuk (karo), kapı alt sıranın ortasında
-export const BINA_OLCU = { yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3] };
+export const BINA_OLCU = { yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
 const binaOnb = {};
 export function binaCiz(ctx, tur, x, y) {
   if (!binaOnb[tur]) binaOnb[tur] = binaUret(tur);
@@ -159,9 +161,9 @@ function binaUret(tur) {
   const W = w * 16, H = h * 16 + 8;
   const c = tuval(W, H), x = c.getContext('2d');
   const kapi = (kx, ky, renk = '#3a2a1c') => { px(x, R.kk, kx - 1, ky - 1, 18, 17); px(x, renk, kx, ky, 16, 16); px(x, '#e0a83a', kx + 7, ky + 7, 2, 2); };
-  if (tur === 'yurt' || tur === 'otag' || tur === 'ev') {
+  if (tur === 'yurt' || tur === 'otag' || tur === 'ev' || tur === 'otaci' || tur === 'pazar') {
     const keçe = tur === 'ev' ? '#d8c8a0' : '#efe6d0', golge = '#c8b890';
-    const bant = tur === 'otag' ? '#2f5f8f' : tur === 'ev' ? '#5f8f3a' : '#a8322a';
+    const bant = tur === 'otag' ? '#2f5f8f' : tur === 'ev' || tur === 'otaci' ? '#4f9a3a' : tur === 'pazar' ? '#3f7fb5' : '#a8322a';
     x.fillStyle = R.kk; x.beginPath(); x.ellipse(W / 2, 8 + H * 0.42, W / 2, H * 0.42 + 1, 0, Math.PI, 0); x.fill();
     x.fillRect(0, 8 + H * 0.42 - 1, W, H - (8 + H * 0.42) + 1);
     x.fillStyle = keçe; x.beginPath(); x.ellipse(W / 2, 8 + H * 0.42, W / 2 - 1, H * 0.42, 0, Math.PI, 0); x.fill();
@@ -175,7 +177,9 @@ function binaUret(tur) {
     // tepelik
     px(x, R.kk, W / 2 - 4, 6, 8, 4); px(x, '#a0703a', W / 2 - 3, 7, 6, 2);
     if (tur === 'otag') { px(x, R.kk, W / 2 - 1, 0, 2, 8); px(x, '#e0a83a', W / 2 - 1, 0, 2, 2); px(x, '#a8322a', W / 2 + 1, 1, 7, 4); px(x, '#c94a35', W / 2 + 1, 1, 7, 1); }
-    kapi(W / 2 - 8, H - 16, tur === 'otag' ? '#2f5f8f' : '#a8322a');
+    kapi(W / 2 - 8, H - 16, tur === 'otag' ? '#2f5f8f' : tur === 'otaci' ? '#3f6b2a' : '#a8322a');
+    if (tur === 'otaci') for (const ox of [10, W - 16]) { px(x, R.kk, ox + 2, H - 22, 2, 3); px(x, '#5f8f3a', ox, H - 19, 6, 8); px(x, '#9ad04a', ox + 1, H - 18, 2, 5); px(x, '#e0a83a', ox + 3, H - 15, 2, 2); }
+    if (tur === 'pazar') { for (let i = 0; i < W; i += 8) { px(x, i % 16 ? '#e9e6dc' : '#3f7fb5', i, H - 24, 8, 6); px(x, R.kk, i, H - 18, 8, 1); } px(x, '#e0a83a', 6, H - 14, 8, 6); px(x, '#a8322a', W - 14, H - 14, 8, 6); }
   } else {
     // taş yapılar
     const tas = tur === 'sifa' ? '#e8e0d0' : tur === 'tamga' ? '#c8b088' : '#d8c8a8', tasK = '#9a8a70';

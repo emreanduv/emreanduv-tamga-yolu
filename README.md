@@ -36,6 +36,37 @@ Ak Oba → Dede Korkut'un otağı (yoldaş seçimi, Tarhan ile ilk savaş, Bitig
 Kayın Yolu (uzun ot, 2 eğitici, eşyalar) → Söğüt Obası (Darüşşifa, bedesten, evler) →
 Basat'ın Tamga Otağı (YER TAMGASI) → Kızılkaya Yolu (Tarhan ile ikinci savaş, Kara Tümen) → bölüm sonu.
 
+## Yol haritası: sekiz tamga, üç çağ
+Oyun tarihin akışıyla ilerler: İslam öncesi bozkır ve mitoloji → geçiş çağı → Türk-İslam sentezi.
+Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kervansaray, darüşşifa.
+
+| Pokémon RBY'deki işlev | Tamga Yolu karşılığı |
+|---|---|
+| Profesör Oak | Bilge Dede Korkut (iki çağın arasındaki köprü) |
+| Rakip Gary | Tarhan (hep seninkine üstün yoldaşı alır; Kurultay'ın şampiyonu olur) |
+| Team Rocket / Giovanni | Kara Tümen / Karaçor Han (son tamga liderinin de kendisi) |
+| Poké Ball / Pokédex | Kement / Bitig |
+| Pokémon Center / Mart | Otacı yurdu ve pazar → sonraki çağda Darüşşifa ve bedesten |
+| Yolu kapatan Snorlax | Uyuyan Tepegöz; Dede Korkut'un kopuzuyla uyanır |
+| Lavender hayalet kulesi + Silph Scope | Balballar Ovası'nda Erlik gölgeleri + Kam aynası (kuzgu) |
+| HM'ler (Cut/Surf/Strength/Fly) | Töre bilgileri: KES, YÜZ, İT, UÇ (Tulpar ile) |
+| Bisiklet | Binek at |
+| Safari Zone | Sürek avı bozkırı |
+| Efsanevi kuşlar | Karakuş, Zümrüdüanka, Hüma |
+| Mewtwo / Mew | Evren / Ak Geyik |
+| Elite Four | Kurultay: Kam, Ozan, Alp, Bilge |
+
+1. **Orhun Obası** – Basat – YER (yapıldı)
+2. **Ergenekon** – demirciler – DEMİR (Kara Tümen'in mağarası)
+3. **İdil Kıyısı** – SU (sal ile nehir yolu)
+4. **Ötüken Ormanı** – AĞAÇ
+5. **Balballar Ovası** – KARA (Erlik gölgeleri, kam aynası)
+6. **Kaşgar** – geçiş çağı: ilk kümbetler, Hoca, Derviş ve Ahi Usta burada belirmeye başlar – GÖK
+7. **Malazgirt Ovası** – akıncılar – YEL
+8. **Karaçor Han'ın sarayı** – OD
+
+`src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
+
 ## Sırada
 - Ergenekon mağarası ve 2. tamga, ağıldan yoldaş alma, takma ad
 - Capacitor ile iOS / Android paketleri (Kurt Yolu'ndaki kurulumla aynı), Steam ve Quest için masaüstü/VR kabuğu

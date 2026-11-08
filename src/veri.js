@@ -185,7 +185,7 @@ export const YARATIK = {
   vankedisi: { ad: 'VAN KEDİSİ', t: ['su', 'boz'], s: [45, 50, 40, 70], y: 120, xp: 75, c: C2.VANKEDISI,
     h: [[1, 'tirmala'], [1, 'suserp'], [10, 'mirla'], [16, 'dalga']],
     b: 'Bir gözü gök mavisi, öbürü kehribar. Kediler sudan kaçar ama o gölde yüzmeye bayılır.' },
-  leylek:    { ad: 'HACI LEYLEK', t: ['yel', 'su'], s: [55, 55, 50, 55], y: 120, xp: 90, c: C2.LEYLEK, r: C2.LEYLEK_R,
+  leylek:    { ad: 'LEYLEK', t: ['yel', 'su'], s: [55, 55, 50, 55], y: 120, xp: 90, c: C2.LEYLEK, r: C2.LEYLEK_R,
     h: [[1, 'kanat'], [1, 'gaga'], [14, 'suserp'], [22, 'kasirga']],
     b: 'Her yıl uzak diyarlara gidip döner. Damına yuva yaptığı eve uğur getirdiğine inanılır.' },
   hudhud:    { ad: 'HÜDHÜD', t: ['yel', 'gok'], s: [50, 55, 45, 75], y: 45, xp: 120, c: C2.HUDHUD,

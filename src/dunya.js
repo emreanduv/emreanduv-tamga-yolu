@@ -198,7 +198,7 @@ export class Dunya {
     this.yukle(o.harita, o.x, o.y, 'yukari');
     kaydet();
     await G.ac(0.05);
-    await G.soyle(o.harita === 'yurtIc' ? 'Anan yoldaşlarının yaralarını sardı. "Kendine dikkat et, yavrum."' : 'Darüşşifa\'daki şifacı yoldaşlarını iyileştirdi. Akçenin yarısını yolda düşürdün...');
+    await G.soyle(o.harita === 'yurtIc' ? 'Anan yoldaşlarının yaralarını sardı. "Kendine dikkat et, yavrum."' : 'Otacı Ana yoldaşlarını iyileştirdi. Akçenin yarısını yolda düşürdün...');
   }
 
   async egiticiBak() {
@@ -264,7 +264,7 @@ export class Dunya {
     if (this.f.x === x && this.f.y === y && D().takim.length) { await this.yoldasKonus(); return; }
     const anah = `${x},${y}`;
     if (this.h.etkilesim && this.h.etkilesim[anah]) { await this.h.etkilesim[anah](this); return; }
-    if (t === 'T' && this.h.tabela && this.h.tabela[anah]) { SES.tik(); await G.soyle(this.h.tabela[anah]); return; }
+    if ((t === 'T' || t === 'Y') && this.h.tabela && this.h.tabela[anah]) { SES.tik(); await G.soyle(this.h.tabela[anah]); return; }
     const es = this.esyaOrada(x, y);
     if (es) {
       D().alinan[es.id] = true; esyaEkle(es.esya, es.n || 1); SES.esya();
@@ -282,7 +282,7 @@ export class Dunya {
     this.f.yon = TERS[this.p.yon];
     const o = m.can / m.maxCan;
     let s;
-    if (m.can <= 0) s = `${ad} bitkin. Darüşşifa'ya götürmelisin.`;
+    if (m.can <= 0) s = `${ad} bitkin. Otacı Ana\'ya götürmelisin.`;
     else if (m.durum === 'zehir') s = `${ad} titriyor. Zehir canını yakıyor...`;
     else if (o < 0.4) s = `${ad} yorgun ama senden ayrılmıyor.`;
     else {

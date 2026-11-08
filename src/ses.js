@@ -77,21 +77,57 @@ const EZGI = {
   ic: ['C5 E5 G5 E5 F5 A5 G5 - E5 G5 C6 G5 A5 F5 G5 - C5 E5 G5 E5 F5 A5 G5 E5 D5 E5 F5 D5 C5 - - -', 'C3 - G2 - F2 - C3 - C3 - G2 - F2 - G2 - C3 - G2 - F2 - C3 - G2 - G2 - C3 - - -', 0.2],
   zafer: ['C5 E5 G5 C6 - G5 C6 - E5 G5 C6 E6 - C6 E6 - D6 C6 B5 G5 A5 B5 C6 - - - - -', 'C3 - G3 - C3 - G3 - C3 - G3 - C3 - G3 - G2 - D3 - G2 - C3 - - - - -', 0.13],
 };
-let calan = null, zamanlayici = null;
+// Ezgiler tümüyle önceden dizilmez: yarım saniye ileriye bakan bir zamanlayıcı notaları azar azar dizer.
+// Ezgi değişince eskisinin kendi ses düğümü hemen kısılır ve dizilmiş notaları durdurulur,
+// böylece sahne geçişlerinde iki ezgi üst üste binmez.
+let calan = null, parca = null, canli = 0;
+export const muzikBilgi = () => ({ calan, canli });
+function parcaDurdur(p) {
+  if (!p) return;
+  clearInterval(p.zaman);
+  if (!ac) return;
+  const t = ac.currentTime;
+  p.kazanc.gain.cancelScheduledValues(t);
+  p.kazanc.gain.setValueAtTime(p.kazanc.gain.value, t);
+  p.kazanc.gain.linearRampToValueAtTime(0, t + 0.06);
+  for (const o of p.osc) { try { o.stop(t + 0.07); } catch (e) { /* zaten durmuş */ } }
+  setTimeout(() => { try { p.kazanc.disconnect(); } catch (e) { /* */ } }, 200);
+}
 export function muzik(ad) {
   if (calan === ad) return;
   calan = ad;
-  clearTimeout(zamanlayici);
+  parcaDurdur(parca); parca = null;
   if (!ad || !EZGI[ad]) return;
-  const cal = () => {
-    if (calan !== ad) return;
-    if (!hazir()) { zamanlayici = setTimeout(cal, 500); return; }
+  const p = { ad, osc: [], zaman: null, i: 0, bas: null, kazanc: null };
+  parca = p;
+  const kur = () => {
+    if (parca !== p) return;
+    if (!hazir()) { setTimeout(kur, 400); return; }
+    p.kazanc = ac.createGain(); p.kazanc.gain.value = 1; p.kazanc.connect(muzikKazanc);
     const [m, b, a] = EZGI[ad];
-    const t = ac.currentTime + 0.05;
-    const mm = coz(m), bb = coz(b);
-    mm.forEach((f, i) => nota(f, t + i * a, a * 0.9, { ses: 0.07, hedef: muzikKazanc }));
-    bb.forEach((f, i) => nota(f, t + i * a, a * 0.95, { ses: 0.09, hedef: muzikKazanc, tip: 'triangle' }));
-    if (ad !== 'zafer') zamanlayici = setTimeout(cal, mm.length * a * 1000);
+    const mm = coz(m), bb = coz(b), n = mm.length, tek = ad === 'zafer';
+    p.bas = ac.currentTime + 0.08;
+    const diz = () => {
+      if (parca !== p) return;
+      const ufuk = ac.currentTime + 0.5;
+      while (p.bas + p.i * a < ufuk) {
+        if (tek && p.i >= n) { clearInterval(p.zaman); return; }
+        const t = p.bas + p.i * a, k = p.i % n;
+        const ekle = (f, o) => {
+          if (!f) return;
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = o.tip; osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(o.ses, t); g.gain.exponentialRampToValueAtTime(0.001, t + o.sure);
+          osc.connect(g); g.connect(p.kazanc); osc.start(t); osc.stop(t + o.sure + 0.02);
+          canli++; p.osc.push(osc); osc.onended = () => { canli--; const j = p.osc.indexOf(osc); if (j >= 0) p.osc.splice(j, 1); };
+        };
+        ekle(mm[k], { tip: 'square', ses: 0.07, sure: a * 0.9 });
+        ekle(bb[k], { tip: 'triangle', ses: 0.09, sure: a * 0.95 });
+        p.i++;
+      }
+    };
+    diz();
+    p.zaman = setInterval(diz, 120);
   };
-  cal();
+  kur();
 }

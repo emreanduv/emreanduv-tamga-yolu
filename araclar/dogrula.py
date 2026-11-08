@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     pg.screenshot(path='/tmp/baslik.png')
     H = pg.evaluate('''() => { const o = {}; for (const [k, h] of Object.entries(window.__T.HARITA)) o[k] = { karo: h.karo, binalar: h.binalar || [], gecis: h.gecis || [], kisiler: (h.kisiler||[]).map(x=>({id:x.id,x:x.x,y:x.y})), tabela: Object.keys(h.tabela||{}), esyalar: h.esyalar||[] }; return o; }''')
-    OL = {'yurt': [5,3], 'otag': [7,4], 'sifa': [5,4], 'bedesten': [5,3], 'tamga': [7,4], 'ev': [5,3]}
+    OL = {'yurt': [5,3], 'otag': [7,4], 'sifa': [5,4], 'bedesten': [5,3], 'tamga': [7,4], 'ev': [5,3], 'otaci': [5,4], 'pazar': [5,3]}
     def t(m, x, y):
         k = H[m]['karo']
         if y < 0 or y >= len(k) or x < 0 or x >= len(k[0]): return '?'
@@ -40,7 +40,7 @@ with sync_playwright() as p:
             if t(m, k['x'], k['y']) not in YUR or (k['x'],k['y']) in blok: print(f"{m}: kişi {k['id']} yürünmez yerde {t(m,k['x'],k['y'])}")
         for tb in h['tabela']:
             x, y = map(int, tb.split(','))
-            if t(m, x, y) != 'T': print(f'{m}: tabela {tb} T değil')
+            if t(m, x, y) not in 'TY': print(f'{m}: tabela {tb} T değil')
         for e in h['esyalar']:
             if t(m, e['x'], e['y']) not in YUR: print(f"{m}: eşya {e['id']} yürünmez yerde")
     print('hatalar:', hatalar)

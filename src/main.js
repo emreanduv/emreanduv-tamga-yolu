@@ -7,6 +7,7 @@ import { HARITA } from './haritalar.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
+import { muzik, muzikBilgi } from './ses.js';
 
 async function ac() {
   try { await document.fonts.load('8px "Press Start 2P"', 'ĞŞİığşçöüÇÖÜ'); } catch (e) { /* yazı tipi yedeği */ }
@@ -16,6 +17,6 @@ async function ac() {
   G.degistir(new Baslik());
   // Uygulama arka plana atılınca kaydet (telefonda oyun kapanabilir)
   document.addEventListener('visibilitychange', () => { if (document.hidden && D().takim.length) kaydet(); });
-  window.__G = G; window.__D = D; window.__T = { HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla };
+  window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla };
 }
 ac();
