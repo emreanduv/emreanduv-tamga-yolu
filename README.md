@@ -26,6 +26,8 @@ src/
   dunya.js     harita: yürüme, peşinden gelen yoldaş, eğiticiler, uzun ot, basamaktan atlama
   haritalar.js haritalar ve hikâye (1. bölüm)
   bolum2.js    Ergenekon bölümü
+  bolum3.js    İdil bölümü
+  acilis.js    Yeşil Oba ve Kayın Ormanı
   ileri.js     sonraki çağların kişileri
   menuler.js   menü, yoldaşlar, özet, heybe, Bitig, yiğit kartı, bedesten
   baslik.js    başlık ve Dede Korkut'un karşılaması
@@ -61,7 +63,7 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 
 1. **Orhun Obası** – Basat – YER (yapıldı)
 2. **Ergenekon** – Demirci Kayan – DEMİR (yapıldı: iki katlı karanlık mağara, Kara Tümen başbuğu, eriyen demir duvar, Kanat/Pul taşı seçimi, Ergenekon Vadisi, Tarhan ile 3. savaş, Demirci Obası)
-3. **İdil Kıyısı** – SU (sal ile nehir yolu)
+3. **İdil** – Aysu Hatun – SU (yapıldı: kayıkçı, Beş Yiğit Köprüsü ve altın külçe, Tarhan ile 4. savaş, kalan yavrunun hediye edilmesi, eski olta ve Balıkçık → İdil Ejderi, Kıyı Yolu, Bilge Kayra ve gemi belgesi)
 4. **Ötüken Ormanı** – AĞAÇ
 5. **Balballar Ovası** – KARA (Erlik gölgeleri, kam aynası)
 6. **Kaşgar** – geçiş çağı: ilk kümbetler, Hoca, Derviş ve Ahi Usta burada belirmeye başlar – GÖK

@@ -67,7 +67,7 @@ export class Dunya {
     const p = this.p;
     if (p.hareket) return;
     const d = D();
-    if (GIRIS.basildi.start) { SES.tik(); this.kilitli(() => startMenu()); return; }
+    if (GIRIS.basildi.start) { SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } }); return; }
     if (GIRIS.basildi.a) { this.kilitli(() => this.etkilesim()); return; }
     const yon = ['yukari', 'asagi', 'sol', 'sag'].find((y) => GIRIS.tutuluyor[y]);
     if (!yon) { this.donusBekle = 0; return; }
@@ -304,6 +304,24 @@ export class Dunya {
     }
     SES.tik();
     await G.soyle(s);
+  }
+
+  // ---- olta ----
+  async balikTut() {
+    const [dx, dy] = YON[this.p.yon];
+    if (this.karo(this.p.x + dx, this.p.y + dy) !== '~' || !this.h.balik) { await G.soyle('Burada olta atılmaz. Suya dönük durmalısın.'); return; }
+    await G.soyle(`${D().ad} oltayı suya attı...`, {});
+    await G.bekle(40 + Math.floor(Math.random() * 60));
+    if (Math.random() < 0.3) { await G.soyle('Hiçbir şey vurmadı...'); return; }
+    SES.unlem(); await G.soyle('Oo! Bir şey vurdu!');
+    const l = this.h.balik, top = l.reduce((s, x) => s + x[3], 0);
+    let r = Math.random() * top, sec = l[0];
+    for (const x of l) { r -= x[3]; if (r <= 0) { sec = x; break; } }
+    const lv = sec[1] + Math.floor(Math.random() * (sec[2] - sec[1] + 1));
+    await G.karart(0.15);
+    const s = savas({ yabani: { id: sec[0], lv } });
+    G.karanlik = 0;
+    await this.savasSonu(await s);
   }
 
   // ---- senaryo yardımcıları ----

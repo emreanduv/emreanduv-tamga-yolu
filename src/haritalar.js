@@ -356,7 +356,7 @@ export const HARITA = {
           await G.soyle(`${D().ad}, KOPUZ TELİ aldı!`);
           await G.soyle('PAZARCI: Dede Korkut\'a selamımı söyle!'); kaydet(); return;
         }
-        const MAL = { yesilOba: ['kement', 'ot', 'tutsu'], sogut: ['kement', 'ot', 'tutsu', 'kimiz', 'og_sertles'], demirciObasi: ['kement', 'akement', 'ot', 'kimiz', 'tutsu', 'dirilt', 'og_gokcarp', 'og_kafa'] };
+        const MAL = { yesilOba: ['kement', 'ot', 'tutsu'], sogut: ['kement', 'ot', 'tutsu', 'kimiz', 'og_sertles'], demirciObasi: ['kement', 'akement', 'ot', 'kimiz', 'tutsu', 'dirilt', 'og_gokcarp', 'og_kafa'], idilObasi: ['kement', 'akement', 'ot', 'kimiz', 'tutsu', 'dirilt', 'og_gokcarp', 'og_sertles'] };
         await bedesten(MAL[oba] || ['kement', 'ot', 'tutsu', 'kimiz', 'dirilt']);
       } },
       { id: 'musteri', kisi: 'avci', x: 6, y: 4, gez: true, soz: 'Kement ne kadar çok olursa o kadar iyi! Her yoldaş ilk atışta yakalanmaz.' },

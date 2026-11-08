@@ -236,6 +236,7 @@ class Savas {
       return h.can <= 0;
     }
     // durum hamleleri
+    if (e.bos) { await this.yazB('Ama hiçbir şey olmadı!', 45); return false; }
     if (e.dAtk) { if (hK.atk <= -6) await this.yazB(`${this.adOf(h)} saldırısı daha fazla düşmez!`, 45); else { hK.atk = Math.max(-6, hK.atk + e.dAtk); await this.yazB(`${this.adOf(h)} saldırısı düştü!`, 45); } }
     if (e.dDef) { if (hK.def <= -6) await this.yazB(`${this.adOf(h)} savunması daha fazla düşmez!`, 45); else { hK.def = Math.max(-6, hK.def + e.dDef); await this.yazB(`${this.adOf(h)} savunması düştü!`, 45); } }
     if (e.dHiz) { if (hK.hiz <= -6) await this.yazB(`${this.adOf(h)} daha fazla yavaşlamaz!`, 45); else { hK.hiz = Math.max(-6, hK.hiz + e.dHiz); await this.yazB(`${this.adOf(h)} yavaşladı!`, 45); } }

@@ -90,6 +90,8 @@ export const HAMLE = {
   tekme:      { ad: 'ÇİFTE TEKME',   tip: 'boz',   guc: 60, isabet: 95,  pp: 20 },
   ipek:       { ad: 'İPEK AĞI',      tip: 'agac',  guc: 0,  isabet: 95,  pp: 40, etki: { dHiz: -1 } },
   tozlar:     { ad: 'ÇİÇEK TOZU',    tip: 'agac',  guc: 0,  isabet: 75,  pp: 15, etki: { uyku: true } },
+  cirpin:     { ad: 'ÇIRPINMA',      tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { bos: true } },
+  ejderofke:  { ad: 'EJDER ÖFKESİ',  tip: 'su',    guc: 90, isabet: 90,  pp: 10 },
   korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
   ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
 };
@@ -227,6 +229,12 @@ export const YARATIK = {
   ipekkelebegi: { ad: 'İPEK KELEBEĞİ', t: ['agac', 'yel'], s: [60, 45, 50, 70], y: 45, xp: 160, c: C2.IPEKKELEBEGI,
     h: [[1, 'kanat'], [10, 'tozlar'], [10, 'yaprak'], [14, 'ipek'], [20, 'kasirga']],
     b: 'Kanatları ipek gibi parlar. Uçtuğu yere bereket getirdiğine inanılır.' },
+  balikcik:  { ad: 'BALIKÇIK', t: ['su'], s: [20, 10, 55, 80, 20], y: 255, xp: 20, c: C2.BALIKCIK,
+    ev: [20, 'idilejderi'], h: [[1, 'cirpin'], [15, 'carp']],
+    b: 'Dünyanın en işe yaramaz yoldaşı diye bilinir. Bütün gün çırpınır durur. Ama sabredene büyük bir sır saklar.' },
+  idilejderi: { ad: 'İDİL EJDERİ', t: ['su', 'yel'], s: [95, 125, 79, 81, 100], y: 45, xp: 214, c: C2.IDILEJDERI,
+    h: [[1, 'isirik'], [20, 'ejderofke'], [25, 'gozdag'], [32, 'dalga'], [41, 'kasirga']],
+    b: 'Irmağın en derin yerinde uyur. Öfkelenince taşkınlar koparır; balıkçılar onun bir zamanlar küçücük bir balık olduğuna inanmaz.' },
   kalkancik: { ad: 'KALKANCIK', t: ['demir'], s: [50, 40, 95, 30], y: 150, xp: 90, c: C2.KALKANCIK,
     h: [[1, 'carp'], [1, 'kalkan'], [12, 'demirkafa'], [20, 'kafa']],
     b: 'Ergenekon\'un ocaklarında bir kalkanın kendi kendine canlanmasıyla doğduğu anlatılır. Ok işlemez.' },
@@ -251,7 +259,7 @@ export const YARATIK = {
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
   'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 
@@ -268,6 +276,10 @@ export const ESYA = {
   og_kafa:    { ad: 'ÖĞRETİ: KAFA ATMA',    fiyat: 2500, ogret: 'kafa',      a: 'Bir yoldaşa KAFA ATMA öğretir. Bir kez kullanılır.' },
   og_gokcarp: { ad: 'ÖĞRETİ: GÖK ÇARPMASI', fiyat: 1500, ogret: 'gokcarp',   a: 'Rakibi felç eder. Bir kez kullanılır.' },
   og_sertles: { ad: 'ÖĞRETİ: SERTLEŞ',      fiyat: 1000, ogret: 'sertles',   a: 'Savunmayı yükseltir. Bir kez kullanılır.' },
+  og_dalga:   { ad: 'ÖĞRETİ: DALGA',        fiyat: 2000, ogret: 'dalga',     a: 'Bir yoldaşa DALGA öğretir. Bir kez kullanılır.' },
+  kulce:      { ad: 'ALTIN KÜLÇE',          fiyat: 10000, a: 'Pırıl pırıl bir altın külçe. Pazarda iyi para eder.' },
+  olta:       { ad: 'ESKİ OLTA',            fiyat: 0, anahtar: true, olta: true, a: 'Suya bakarken kullanılır. Bakalım ne vuracak?' },
+  gemibelgesi: { ad: 'GEMİ BELGESİ',        fiyat: 0, anahtar: true, a: 'Kara Tümen\'in büyük gemisindeki şölene davetiye. Bilge Kayra verdi.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },

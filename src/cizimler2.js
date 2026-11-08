@@ -257,3 +257,31 @@ export const IPEKKELEBEGI = [
   'kppk......kppk',
   '.kk........kk.',
 ];
+
+// ---- İdil: işe yaramaz balık ve onun dönüştüğü ejder ----
+export const BALIKCIK = [
+  '....kkkk.....',
+  '..kkUUUUkk.kk',
+  '.kUUzUUUUUkUk',
+  'kUUezUUUUUUUk',
+  'kUnUUUzzUUkUk',
+  '.kUUUzzzzUk.k',
+  '..kkUUUUkk...',
+  '....kkkk.....',
+];
+export const IDILEJDERI = [
+  '..kk..............',
+  '.kBBk.kk..........',
+  'kBzBBkCBk.........',
+  'kBeBBBCBk.........',
+  'kUUBBBBk..........',
+  '.kkkBBBk..kkkk....',
+  '...kCBBBkkBBBBk...',
+  '...kCCBBBBBCCBBk..',
+  '....kCCBBBBBBCBk..',
+  '.....kkCBBBBBBBk..',
+  '.......kkkCCBBBk..',
+  '..........kBBBk.kk',
+  '...........kBBBkBk',
+  '............kkkkk.',
+];

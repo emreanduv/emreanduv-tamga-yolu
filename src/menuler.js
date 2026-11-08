@@ -6,6 +6,7 @@ import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
 import { canCubugu, esyaUygula, hamleOgret } from './savas.js';
 import * as C from './cizimler.js';
+import { W } from './dunya.js';
 
 const yukariAsagi = (i, n) => {
   if (GIRIS.basildi.yukari) { SES.tik(); return (i + n - 1) % n; }
@@ -109,6 +110,7 @@ export function heybeAc(ayar = {}) {
         if (ayar.savasta) { kapat(s); bitti(id); return; }
         // dünyada kullanma
         if (ESYA[id].kement) { G.soyle('Kement yalnız yabani yoldaşa karşı savaşta atılır.'); return; }
+        if (ESYA[id].olta) { kapat(s); bitti(null); W.aktif && W.aktif.kilit === true && (W.aktif.oltaBekle = true); return; }
         if (ESYA[id].anahtar) { G.soyle(ESYA[id].a); return; }
         if (ESYA[id].ogret) {
           const h = ESYA[id].ogret;
@@ -248,6 +250,7 @@ export async function startMenu() {
     const f = sec[i][1];
     if (!f) return;
     await f();
+    if (W.aktif && W.aktif.oltaBekle) return;
     if (sec[i][0].startsWith('SES')) continue;
   }
 }
