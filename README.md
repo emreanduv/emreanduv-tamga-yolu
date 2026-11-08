@@ -30,6 +30,7 @@ src/
   bolum4.js    İtil Limanı bölümü
   bolum5.js    Kaya Tüneli, Balballar, Ötüken
   bolum6.js    Kurgan, KARA tamgası, Tepegöz, Sürek Avı, YÜZ
+  bolum7.js    Kaşgar, Kara Tümen kalesi, YEL tamgası
   acilis.js    Yeşil Oba ve Kayın Ormanı
   ileri.js     sonraki çağların kişileri
   menuler.js   menü, yoldaşlar, özet, heybe, Bitig, yiğit kartı, bedesten
@@ -70,7 +71,7 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 4. **İtil Limanı** (Vermilion, S.S. Anne, KES, bisiklet) – Toygar Bey – GÖK ✔ (çömlek bulmacası)
 5. **Ötüken** (Rock Tunnel, Lavender, Route 8, Celadon: Büyük Pazar, evrim taşları, Kopuz Evi altında gizli yer, Karaçor Han, Kam Aynası, Karsak) – Aygül Hatun – AĞAÇ ✔
 6. **Balballar Ovası** (Pokémon Tower → 3 katlı kurgan, Ruh Ata, Eski Kopuz; Snorlax → uyuyan Tepegöz; Safari → Sürek Avı; Surf → YÜZ ve sal; Koga → görünmez duvarlı otağ) – Karabuğa Bey – KARA ✔
-7. **Kaşgar** (Saffron; Kara Tümen'in kalesi, geçiş çağı: kümbetler, Hoca, Derviş, Ahi) – YEL
+7. **Kaşgar** (Saffron: susamış nöbetçi ve kımız, Silph Co. → 3 katlı Kara Tümen kalesi, Demir Anahtar, Tarhan 6, Karaçor Han 2, Lapras → Kaşgar Hanı'nın Kar İyesi; Sabrina → ışınlanma taşlı otağ; geçiş çağı: Darüşşifa, bedesten, kümbet, Hoca, Derviş, Ahi) – Şahin Bey – YEL ✔
 8. **Yeşil Oba'nın kilitli otağı** (Viridian) – Karaçor Han – OD
 Sonra Kurultay (Elite Four) ve şampiyon Tarhan; jenerikten sonra 1923 basamaklı yol.
 

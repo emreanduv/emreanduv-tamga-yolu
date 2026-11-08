@@ -321,6 +321,7 @@ export const ESYA = {
   og_kok:     { ad: 'ÖĞRETİ: KÖK SARMAL',   fiyat: 2000, ogret: 'kok',       a: 'Bir yoldaşa KÖK SARMAL öğretir. Bir kez kullanılır.' },
   ayna:       { ad: 'KAM AYNASI',           fiyat: 0, anahtar: true, a: 'Kamların bakır aynası. Gözle görülmeyen ruhları gösterir.' },
   og_zehir:   { ad: 'ÖĞRETİ: ZEHİR SAÇMA',  fiyat: 2500, ogret: 'zehirsac',  a: 'Rakibi kesin zehirler. Bir kez kullanılır.' },
+  demiranahtar: { ad: 'DEMİR ANAHTAR',      fiyat: 0, anahtar: true, a: 'Kara Tümen kalesinin demir kapılarını açar.' },
   kopuz:      { ad: 'ESKİ KOPUZ',           fiyat: 0, anahtar: true, a: 'Ruh Ata\'nın kopuzu. Çalınca uyuyan her şey uyanır.' },
   yuz:        { ad: 'YÜZ BİLGİSİ',          fiyat: 0, anahtar: true, a: 'Sal kurup suda yüzmeyi öğretir. Suya bakıp A tuşuna bas.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },

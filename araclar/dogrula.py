@@ -1,7 +1,7 @@
 # Haritaları tarayıcıda doğrular ve ekran görüntüsü alır
 import sys, json
 from playwright.sync_api import sync_playwright
-YUR = set(list('.,":bzkexMgLUfnI'))
+YUR = set(list('.,":bzkexMgLUfnIq'))
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 400, 'height': 860})
@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500)
     pg.screenshot(path='/tmp/baslik.png')
     H = pg.evaluate('''() => { const o = {}; for (const [k, h] of Object.entries(window.__T.HARITA)) o[k] = { karo: h.karo, binalar: h.binalar || [], gecis: h.gecis || [], kisiler: (h.kisiler||[]).map(x=>({id:x.id,x:x.x,y:x.y})), tabela: Object.keys(h.tabela||{}), esyalar: h.esyalar||[] }; return o; }''')
-    OL = {'yurt': [5,3], 'otag': [7,4], 'sifa': [5,4], 'bedesten': [5,3], 'tamga': [7,4], 'ev': [5,3], 'otaci': [5,4], 'pazar': [5,3], 'kurgan': [7,4]}
+    OL = {'yurt': [5,3], 'otag': [7,4], 'sifa': [5,4], 'bedesten': [5,3], 'tamga': [7,4], 'ev': [5,3], 'otaci': [5,4], 'pazar': [5,3], 'kurgan': [7,4], 'kale': [7,5], 'kumbet': [3,3]}
     def t(m, x, y):
         k = H[m]['karo']
         if y < 0 or y >= len(k) or x < 0 or x >= len(k[0]): return '?'

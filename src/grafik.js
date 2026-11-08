@@ -139,6 +139,7 @@ function karolariUret() {
   KAROLAR['f'] = karo((x) => { cimTaban(x); px(x, R.govde, 7, 10, 2, 5); x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 8, 5, 0, 7); x.fill(); x.fillStyle = '#5fa040'; x.beginPath(); x.arc(8, 7.5, 4, 0, 7); x.fill(); px(x, '#9ad04a', 6, 5, 2, 2); });
   KAROLAR['p'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 10, 6, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#b8693a'; x.beginPath(); x.ellipse(8, 10, 5, 4.5, 0, 0, 7); x.fill(); px(x, R.kk, 4, 3, 8, 3); px(x, '#c87a4a', 5, 4, 6, 1); px(x, '#e0a83a', 4, 10, 8, 1); });
   KAROLAR['n'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); for (let j = 0; j < 4; j++) { px(x, R.kk, 1, j * 4, 14, 1); px(x, j % 2 ? '#8a5a2e' : '#a0703a', 1, j * 4 + 1, 14, 3); } px(x, R.kk, 0, 0, 1, 16); px(x, R.kk, 15, 0, 1, 16); });
+  KAROLAR['q'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 9, 7, 5, 0, 0, 7); x.fill(); x.fillStyle = '#6a4a9a'; x.beginPath(); x.ellipse(8, 9, 6, 4, 0, 0, 7); x.fill(); x.fillStyle = '#c8a8f0'; x.beginPath(); x.ellipse(8, 8, 3, 2, 0, 0, 7); x.fill(); });
   KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
   KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
   // iç mekân
@@ -167,7 +168,7 @@ export function otOrtu(ctx, x, y, kare) { ctx.drawImage(KAROLAR['"' + kare], 0, 
 
 // ---- BİNALAR ----
 // Her bina: gen, yuk (karo), kapı alt sıranın ortasında
-export const BINA_OLCU = { kurgan: [7, 4], yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
+export const BINA_OLCU = { kale: [7, 5], kumbet: [3, 3], kurgan: [7, 4], yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
 const binaOnb = {};
 export function binaCiz(ctx, tur, x, y) {
   if (!binaOnb[tur]) binaOnb[tur] = binaUret(tur);
@@ -178,6 +179,15 @@ function binaUret(tur) {
   const W = w * 16, H = h * 16 + 8;
   const c = tuval(W, H), x = c.getContext('2d');
   const kapi = (kx, ky, renk = '#3a2a1c') => { px(x, R.kk, kx - 1, ky - 1, 18, 17); px(x, renk, kx, ky, 16, 16); px(x, '#e0a83a', kx + 7, ky + 7, 2, 2); };
+  if (tur === 'kumbet') {
+    px(x, R.kk, 2, 18, W - 4, H - 18); px(x, '#d8c8a8', 3, 19, W - 6, H - 20);
+    for (let i = 5; i < W - 5; i += 6) px(x, '#9a8a70', i, 20, 1, H - 22);
+    x.fillStyle = R.kk; x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W - 1, 19); x.lineTo(1, 19); x.fill();
+    x.fillStyle = '#3f7fb5'; x.beginPath(); x.moveTo(W / 2, 2); x.lineTo(W - 3, 18); x.lineTo(3, 18); x.fill();
+    px(x, '#7fb8e0', W / 2 - 4, 8, 3, 8);
+    px(x, R.kk, W / 2 - 5, H - 13, 10, 13); px(x, '#3a2a1c', W / 2 - 4, H - 12, 8, 12);
+    return c;
+  }
   if (tur === 'kurgan') {
     x.fillStyle = R.kk; x.beginPath(); x.ellipse(W / 2, H, W / 2, H - 2, 0, Math.PI, 0); x.fill();
     x.fillStyle = '#7a5a3a'; x.beginPath(); x.ellipse(W / 2, H, W / 2 - 1, H - 3, 0, Math.PI, 0); x.fill();
@@ -207,7 +217,7 @@ function binaUret(tur) {
     if (tur === 'pazar') { for (let i = 0; i < W; i += 8) { px(x, i % 16 ? '#e9e6dc' : '#3f7fb5', i, H - 24, 8, 6); px(x, R.kk, i, H - 18, 8, 1); } px(x, '#e0a83a', 6, H - 14, 8, 6); px(x, '#a8322a', W - 14, H - 14, 8, 6); }
   } else {
     // taş yapılar
-    const tas = tur === 'sifa' ? '#e8e0d0' : tur === 'tamga' ? '#c8b088' : '#d8c8a8', tasK = '#9a8a70';
+    const tas = tur === 'sifa' ? '#e8e0d0' : tur === 'tamga' ? '#c8b088' : tur === 'kale' ? '#6a6460' : '#d8c8a8', tasK = tur === 'kale' ? '#3a3632' : '#9a8a70';
     const govdeY = tur === 'bedesten' ? 18 : 24;
     px(x, R.kk, 0, govdeY - 1, W, H - govdeY + 1); px(x, tas, 1, govdeY, W - 2, H - govdeY - 1);
     for (let j = govdeY + 5; j < H - 2; j += 6) { px(x, tasK, 1, j, W - 2, 1); for (let i = (j / 6) % 2 ? 4 : 10; i < W - 2; i += 12) px(x, tasK, i, j - 5, 1, 5); }
@@ -217,7 +227,12 @@ function binaUret(tur) {
       x.fillStyle = '#7fb8e0'; x.beginPath(); x.arc(W / 2 - 6, govdeY - 8, 6, 0, 7); x.fill();
       px(x, R.kk, W / 2 - 1, govdeY - 26, 2, 6); px(x, '#e0a83a', W / 2 - 2, govdeY - 28, 4, 3);
       // çini pencereler
-      for (const cx of [10, W - 10]) { px(x, R.kk, cx - 6, govdeY + 2, 12, 12); px(x, '#e9e6dc', cx - 5, govdeY + 3, 10, 10); px(x, '#3f7fb5', cx - 1, govdeY + 4, 2, 8); px(x, '#3f7fb5', cx - 4, govdeY + 7, 8, 2); px(x, '#7fb8e0', cx - 3, govdeY + 5, 2, 2); px(x, '#7fb8e0', cx + 1, govdeY + 9, 2, 2); }
+      for (const cx of [10, W - 10]) {
+        // kemerli pencere: sivri kemer ve içinde baklava desenli çini
+        x.fillStyle = R.kk; x.beginPath(); x.moveTo(cx - 5, govdeY + 14); x.lineTo(cx - 5, govdeY + 6); x.lineTo(cx, govdeY + 1); x.lineTo(cx + 5, govdeY + 6); x.lineTo(cx + 5, govdeY + 14); x.fill();
+        x.fillStyle = '#2f5f8f'; x.beginPath(); x.moveTo(cx - 4, govdeY + 13); x.lineTo(cx - 4, govdeY + 6); x.lineTo(cx, govdeY + 2); x.lineTo(cx + 4, govdeY + 6); x.lineTo(cx + 4, govdeY + 13); x.fill();
+        x.fillStyle = '#7fb8e0'; x.beginPath(); x.moveTo(cx, govdeY + 5); x.lineTo(cx + 2, govdeY + 8); x.lineTo(cx, govdeY + 11); x.lineTo(cx - 2, govdeY + 8); x.fill();
+      }
     } else if (tur === 'bedesten') {
       for (let i = 0; i < 3; i++) { const cx = 14 + i * 26; x.fillStyle = R.kk; x.beginPath(); x.arc(cx, govdeY, 12, Math.PI, 0); x.fill(); x.fillStyle = '#8a909a'; x.beginPath(); x.arc(cx, govdeY, 11, Math.PI, 0); x.fill(); x.fillStyle = '#b0b8c0'; x.fillRect(cx - 6, govdeY - 8, 4, 3); }
       px(x, '#3f7fb5', 2, govdeY + 2, W - 4, 4); for (let i = 2; i < W - 2; i += 8) px(x, '#e9e6dc', i, govdeY + 2, 4, 4);
@@ -225,8 +240,9 @@ function binaUret(tur) {
       px(x, R.kk, 0, govdeY - 9, W, 9); px(x, '#a0703a', 1, govdeY - 8, W - 2, 7);
       for (let i = 2; i < W; i += 8) px(x, R.kk, i, govdeY - 13, 4, 5), px(x, '#a0703a', i + 1, govdeY - 12, 2, 4);
       // tamga işareti
-      x.drawImage(kalip('tamga', C.TAMGA), W / 2 - 4, govdeY + 4);
-      px(x, '#a8322a', 6, govdeY, 8, 20); px(x, '#e0a83a', 6, govdeY + 18, 8, 2); px(x, '#a8322a', W - 14, govdeY, 8, 20); px(x, '#e0a83a', W - 14, govdeY + 18, 8, 2);
+      if (tur === 'kale') { for (const tx of [0, W - 14]) { px(x, R.kk, tx, govdeY - 22, 14, 22); px(x, '#5a5450', tx + 1, govdeY - 21, 12, 21); px(x, R.kk, tx + 5, govdeY - 15, 4, 6); } }
+      else x.drawImage(kalip('tamga', C.TAMGA), W / 2 - 4, govdeY + 4);
+      px(x, tur === 'kale' ? '#1a1426' : '#a8322a', 6, govdeY, 8, 20); px(x, '#e0a83a', 6, govdeY + 18, 8, 2); px(x, tur === 'kale' ? '#1a1426' : '#a8322a', W - 14, govdeY, 8, 20); px(x, '#e0a83a', W - 14, govdeY + 18, 8, 2);
     }
     // kemerli kapı
     const kx = W / 2 - 8, ky = H - 16;

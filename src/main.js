@@ -10,6 +10,7 @@ import './bolum3.js';
 import './bolum4.js';
 import './bolum5.js';
 import './bolum6.js';
+import './bolum7.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
