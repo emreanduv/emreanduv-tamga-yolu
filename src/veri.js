@@ -285,13 +285,25 @@ export const YARATIK = {
   huma:      { ad: 'HÜMA', t: ['gok', 'yel'], s: [100, 95, 95, 100], y: 3, xp: 300, c: C2.HUMA, r: C2.HUMA_R,
     h: [[1, 'gokkanat'], [1, 'kasirga'], [1, 'nur']],
     b: 'Hiç konmadan uçan altın kanatlı kuş. Gölgesi kimin üstüne düşerse onun bahtı açılır.' },
+  taskanat:  { ad: 'TAŞKANAT', t: ['yer', 'yel'], s: [80, 105, 65, 130, 60], y: 45, xp: 202, c: C2.TASKANAT, r: C2.TASKANAT_R,
+    h: [[1, 'kanat'], [1, 'isirik'], [33, 'pike'], [38, 'kayaat'], [45, 'sarsinti']],
+    b: 'Ergenekon dağı erimeden önce göklerde uçarmış. Taşlaşmış yumurtasından bilginlerin sabrıyla yeniden doğdu.' },
+  pulcuk:    { ad: 'PULCUK', t: ['yer', 'su'], s: [35, 80, 100, 35, 55], y: 45, xp: 99, c: C2.PULCUK,
+    ev: [40, 'kayakabuk'], h: [[1, 'suserp'], [1, 'sertles'], [34, 'kayaat'], [39, 'dalga']],
+    b: 'Dağların deniz olduğu çağdan kalma. Kabuğundaki halkaları sayan, dünyanın yaşını bilirmiş.' },
+  kayakabuk: { ad: 'KAYA KABUK', t: ['yer', 'su'], s: [70, 115, 125, 55, 70], y: 45, xp: 199, c: C2.PULCUK, r: C2.KAYAKABUK_R,
+    h: [[1, 'suserp'], [1, 'kayaat'], [40, 'dalga'], [46, 'sarsinti']],
+    b: 'Kabuğu kaya kadar sert, pençesi kılıç kadar keskin. Kadim denizlerin bekçisi olduğu anlatılır.' },
+  alazkurt:  { ad: 'ALAZ KURT', t: ['od', 'kara'], s: [80, 105, 70, 95, 90], y: 25, xp: 210, c: C.KURT, r: C2.ALAZKURT_R,
+    h: [[1, 'isirik'], [1, 'korpence'], [30, 'alev'], [40, 'golgepence'], [48, 'gunes']],
+    b: 'Gözlerinde kor yanan kara kurt. Yolunu kaybetmiş bir börünün öfkesinden doğduğu söylenir.' },
 };
 
 // Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
   'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'taskanat', 'pulcuk', 'kayakabuk', 'alazkurt', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 
@@ -326,6 +338,8 @@ export const ESYA = {
   yuz:        { ad: 'YÜZ BİLGİSİ',          fiyat: 0, anahtar: true, a: 'Sal kurup suda yüzmeyi öğretir. Suya bakıp A tuşuna bas.' },
   kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
+  tuy:       { ad: 'KARTAL TÜYÜ',   fiyat: 0, anahtar: true, ucus: true, a: 'Açık havada kullanınca YEL ya da GÖK tipi yoldaşın seni uğradığın obalara uçurur.' },
+  og_sarsinti: { ad: 'ÖĞRETİ: YER SARSINTISI', fiyat: 4000, ogret: 'sarsinti', a: 'Bir yoldaşa YER SARSINTISI öğretir. Bir kez kullanılır.' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },
 };
 

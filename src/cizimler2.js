@@ -374,3 +374,33 @@ export const KARSAK = [
 export const SU_KARSAK_R = { D: '#3f7fb5', d: '#7fb8e0', w: '#dfe9f2' };
 export const GOK_KARSAK_R = { D: '#e0a83a', d: '#f6d37a', w: '#ffffff' };
 export const OD_KARSAK_R = { D: '#c94a35', d: '#f6b04a', w: '#f6d37a' };
+
+// ---- 8. bölüm: Ergenekon taşlarından canlanan kadim yoldaşlar, Karaçor'un alaz kurdu ----
+export const TASKANAT = [
+  'k..............k',
+  'gk............kg',
+  'Ggk..kkkkk...kgG',
+  'GGgkkgGGGGGkkgGG',
+  '.GgggGGeGGwwkgG.',
+  '..kgggGGGGkwkg..',
+  '...kgggGGGgkk...',
+  '....kgggggggk...',
+  '.....kgk.kgk....',
+  '.....kk..kk.....',
+];
+export const TASKANAT_R = { g: '#8a7a96', G: '#b8a8c4', w: '#e9e6dc' };
+export const PULCUK = [
+  '....kkkk....',
+  '..kkdddDkk..',
+  '.kdDDkkDDdk.',
+  'kdDkkddkkDdk',
+  'kDkdDkkDdkDk',
+  'kDkdkzzkdkDk',
+  'kDDkddddkDDk',
+  '.kBBkkkkBBk.',
+  'kBeBBBBBBeBk',
+  '.kBkBkkBkBk.',
+  '..k.k..k.k..',
+];
+export const KAYAKABUK_R = { d: '#8d8d86', D: '#45454f', B: '#2a5a8a', z: '#e04a3a' };
+export const ALAZKURT_R = { g: '#2b2b33', G: '#45454f', w: '#e0602a', e: '#f6b04a', n: '#f6b04a' };

@@ -33,7 +33,7 @@ Object.assign(HARITA, {
       '##########::##########',
     ],
     binalar: [
-      { tur: 'tamga', x: 13, y: 2, hedef: 'tamgaIc', hx: 5, hy: 12, kilit: () => !b().tamga7, kilitSoz: 'TAMGA OTAĞI\nKapı kilitli. Otağın beyi uzun zamandır ortalarda görünmüyor...' },
+      { tur: 'tamga', x: 13, y: 2, hedef: 'odIc', hx: 6, hy: 12, kilit: () => !b().tamga7, kilitSoz: 'TAMGA OTAĞI\nKapı kilitli. Otağın beyi uzun zamandır ortalarda görünmüyor...' },
       { tur: 'otaci', x: 3, y: 8, hedef: 'sifaIc', hx: 4, hy: 6 },
       { tur: 'pazar', x: 14, y: 9, hedef: 'bedestenIc', hx: 4, hy: 5 },
       { tur: 'ev', x: 14, y: 13, hedef: 'evIc4', hx: 3, hy: 5 },
@@ -51,7 +51,7 @@ Object.assign(HARITA, {
         await G.soyle('YAŞLI: Önce yabaniyi biraz hırpala. Canı azaldıkça kement daha kolay tutar.');
         await G.soyle('YAŞLI: Uyuyan ya da zehirlenen yoldaş da kemente daha kolay gelir. Hadi, ormana!');
       } },
-      { id: 'ycocuk', kisi: 'cocuk', x: 7, y: 4, gez: true, soz: 'Şu kilitli otağ kimin biliyor musun? Kimse bilmiyor! Kapısı hep kapalı.' },
+      { id: 'ycocuk', kisi: 'cocuk', x: 7, y: 4, gez: true, soz: () => (b().tamga8 ? 'Otağın beyi Karaçor muymuş? Hiç inanamadım! Ama artık gitmiş, iyi ki gitmiş!' : b().tamga7 ? 'Otağın kapısı açılmış! İçeriden kor kokusu geliyor...' : 'Şu kilitli otağ kimin biliyor musun? Kimse bilmiyor! Kapısı hep kapalı.') },
       { id: 'ykiz', kisi: 'kiz', x: 18, y: 17, gez: true, soz: 'Kuzeydeki Kayın Ormanı\'nda arıcılar yaşar. Yoldaşları küçük ama inatçıdır!' },
     ],
   },

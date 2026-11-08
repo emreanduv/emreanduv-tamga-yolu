@@ -602,7 +602,8 @@ export function bolumSonu(k = {}) {
         ctx.fillStyle = '#120d08'; ctx.fillRect(0, 0, GW, GH);
         const im = kalip('tamgaB', [
           '.kkkkk.', 'kzlllzk', 'klzlzlk', 'kllzllk', 'klzlzlk', 'kzlllzk', '.kkkkk.']);
-        for (let i = 0; i < tamga; i++) ctx.drawImage(im, GW / 2 - (tamga * 50 - 8) / 2 + i * 50, 30, 42, 42);
+        const ad = Math.min(50, Math.floor((GW - 12) / tamga)), bo = Math.min(42, ad - 4);
+        for (let i = 0; i < tamga; i++) ctx.drawImage(im, GW / 2 - (tamga * ad - (ad - bo)) / 2 + i * ad, 30 + (42 - bo) / 2, bo, bo);
         yaz(ctx, baslik, GW / 2, 88, '#f6d37a', 8, 'center');
         yaz(ctx, s1, GW / 2, 110, '#f3e6c8', 7, 'center');
         yaz(ctx, s2, GW / 2, 122, '#f3e6c8', 7, 'center');

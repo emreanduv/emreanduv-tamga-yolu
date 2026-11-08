@@ -41,6 +41,7 @@ export class Dunya {
     this.bolgeYazi = h.ad && !h.ic ? 120 : 0;
     muzik(h.muzik);
     const d = D(); d.harita = ad; d.x = x; d.y = y; d.yon = yon;
+    if (!h.ic) d.bayrak['ugr_' + ad] = true;
   }
 
   karo(x, y) {
@@ -69,7 +70,7 @@ export class Dunya {
     const p = this.p;
     if (p.hareket) return;
     const d = D();
-    if (GIRIS.basildi.start) { SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } }); return; }
+    if (GIRIS.basildi.start) { SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } if (this.ucusBekle) { this.ucusBekle = false; await this.ucus(); } }); return; }
     if (GIRIS.basildi.a) { this.kilitli(() => this.etkilesim()); return; }
     const yon = ['yukari', 'asagi', 'sol', 'sag'].find((y) => GIRIS.tutuluyor[y]);
     if (!yon) { this.donusBekle = 0; return; }
@@ -149,6 +150,12 @@ export class Dunya {
   async adimBitti() {
     const p = this.p, d = D();
     const ana = `${p.x},${p.y}`;
+    // kaydıran oklar (OD otağının bulmacası)
+    if (this.h.kay && this.h.kay[ana]) {
+      await this.kaydir(this.h.kay[ana]);
+      for (let i = 0; i < 4 && await this.egiticiBak(); i++);
+      return;
+    }
     // kapı
     const b = this.kapilar[ana];
     if (b && b.kilit && b.kilit()) { await G.soyle(b.kilitSoz || 'Kapı kilitli.'); await this.oyuncuYuru(['asagi']); return; }
@@ -353,6 +360,37 @@ export class Dunya {
     return G.soyle(d.binekte ? `${d.ad} atına bindi!` : `${d.ad} atından indi.`);
   }
 
+  async kaydir(yon) {
+    SES.basamak();
+    const don = ['asagi', 'sol', 'yukari', 'sag'];
+    for (let n = 0; n < 80; n++) {
+      const [dx, dy] = YON[yon];
+      if (!this.gecilir(this.p.x + dx, this.p.y + dy)) break;
+      this.p.yon = don[n % 4]; this.yoldasTakip();
+      await new Promise((r) => { this.yuruyusR = r; this.p.hareket = { dx, dy, t: 0, sure: 6 }; });
+      const y2 = this.h.kay[`${this.p.x},${this.p.y}`];
+      if (y2) yon = y2;
+    }
+    this.p.yon = yon;
+  }
+
+  // ---- uçuş (Kartal Tüyü) ----
+  async ucus() {
+    const d = D();
+    if (this.h.ic || this.h.magara || this.h.surek || this.h.karanlik) { await G.soyle('Burada uçulmaz. Açık göğün altına çık!'); return; }
+    const m = d.takim.find((k) => k.can > 0 && YARATIK[k.id].t.some((t) => t === 'yel' || t === 'gok'));
+    if (!m) { await G.soyle('KARTAL TÜYÜ hafifçe titredi... Takımında ayakta bir YEL ya da GÖK yoldaşı olmalı.'); return; }
+    const l = ucusYerleri().filter((y) => d.bayrak['ugr_' + y.ad] && y.ad !== this.ad);
+    if (!l.length) { await G.soyle('Henüz uçulacak başka bir oba yok.'); return; }
+    const i = await G.secim([...l.map((y) => y.isim), 'VAZGEÇ'], 4, 4);
+    if (i >= l.length) return;
+    const y = l[i];
+    d.salda = false; d.binekte = false;
+    SES.yakalandi();
+    await G.soyle(`${YARATIK[m.id].ad} kanatlandı! ${y.isim} yönüne uçuluyor...`);
+    await this.isinla(y.ad, y.x, y.y, 'asagi');
+  }
+
   // ---- olta ----
   async balikTut() {
     const [dx, dy] = YON[this.p.yon];
@@ -487,4 +525,18 @@ export class Dunya {
       ctx.fillStyle = '#c94a35'; ctx.fillRect(sx + 3, sy + 2, 3, 4); ctx.fillRect(sx + 3, sy + 7, 3, 2);
     }
   }
+}
+
+// Uçulabilecek yerler: Otacı yurdu olan obalar (kapının önüne inilir) ve Ak Oba
+export function ucusYerleri() {
+  const l = [];
+  for (const [ad, h] of Object.entries(HARITA)) {
+    if (h.ic) continue;
+    const b = (h.binalar || []).find((b) => b.tur === 'otaci' || b.tur === 'sifa' || b.hedef === 'yurtIc');
+    if (!b) continue;
+    const [w, hh] = BINA_OLCU[b.tur];
+    l.push({ ad, isim: h.ad, x: b.x + Math.floor(w / 2), y: b.y + hh });
+  }
+  const once = ['akOba', 'yesilOba', 'sogut'];
+  return l.sort((a, b) => (once.indexOf(a.ad) + 1 || 99) - (once.indexOf(b.ad) + 1 || 99));
 }

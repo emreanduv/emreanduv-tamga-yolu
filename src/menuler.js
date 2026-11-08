@@ -112,6 +112,7 @@ export function heybeAc(ayar = {}) {
         if (ESYA[id].kement) { G.soyle('Kement yalnız yabani yoldaşa karşı savaşta atılır.'); return; }
         if (ESYA[id].binek) { kapat(s); bitti(null); if (W.aktif) { W.aktif.menuKapat = true; W.aktif.binekDegis(); } return; }
         if (ESYA[id].olta) { kapat(s); bitti(null); W.aktif && W.aktif.kilit === true && (W.aktif.oltaBekle = true); return; }
+        if (ESYA[id].ucus) { kapat(s); bitti(null); W.aktif && W.aktif.kilit === true && (W.aktif.ucusBekle = true); return; }
         if (ESYA[id].anahtar) { G.soyle(ESYA[id].a); return; }
         if (ESYA[id].tasi) {
           takimSec({ baslik: `${ESYA[id].ad} kime?`, iptal: true }).then(async (k) => {
@@ -260,7 +261,7 @@ export async function startMenu() {
     const f = sec[i][1];
     if (!f) return;
     await f();
-    if (W.aktif && (W.aktif.oltaBekle || W.aktif.menuKapat)) { if (W.aktif.menuKapat) W.aktif.menuKapat = false; return; }
+    if (W.aktif && (W.aktif.oltaBekle || W.aktif.ucusBekle || W.aktif.menuKapat)) { if (W.aktif.menuKapat) W.aktif.menuKapat = false; return; }
     if (sec[i][0].startsWith('SES')) continue;
   }
 }
