@@ -1,0 +1,13 @@
+"AppBuild"
+{
+	"AppID" "APPID"
+	"Desc" "Tamga Yolu"
+	"ContentRoot" "./icerik/"
+	"BuildOutput" "./cikti/"
+	"Depots"
+	{
+		"DEPOT_WIN"   { "FileMapping" { "LocalPath" "windows/*" "DepotPath" "." "recursive" "1" } }
+		"DEPOT_MAC"   { "FileMapping" { "LocalPath" "mac/*" "DepotPath" "." "recursive" "1" } }
+		"DEPOT_LINUX" { "FileMapping" { "LocalPath" "linux/*" "DepotPath" "." "recursive" "1" } }
+	}
+}

@@ -76,6 +76,9 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 - Öğreti taşları (TM): tamga liderleri verir, pazarlarda satılır; bir kez kullanılır.
 - Ağıl sandığı (Pokémon'daki bilgisayar kutuları): Otacı yurtlarında.
 
+## Mağazalar
+App Store, Google Play, Meta Quest (Horizon Store), Steam (Windows/Mac/Linux); her birinde 1,99 USD. Ayrıntı: `YAYIN-DURUMU.md`.
+
 ## Sırada
 - Ergenekon mağarası ve 2. tamga, ağıldan yoldaş alma, takma ad
 - Capacitor ile iOS / Android paketleri (Kurt Yolu'ndaki kurulumla aynı), Steam ve Quest için masaüstü/VR kabuğu

@@ -1,3 +1,10 @@
 node_modules/
 dist/
 .DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+ios/App/build/
+imza-anahtari/
+*.jks
+*.keystore

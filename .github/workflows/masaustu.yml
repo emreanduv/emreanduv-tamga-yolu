@@ -1,0 +1,39 @@
+name: Masaüstü (Steam - Windows / Mac / Linux)
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Sürüm adı (ör. 1.0.0)"
+        default: "1.0.0"
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - name: Oyunu masaüstü kabuğuna koy
+        shell: bash
+        run: mkdir -p masaustu/oyun && cp dist/index.html masaustu/oyun/
+      - name: Paketle (Steam için klasör çıktısı)
+        working-directory: masaustu
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npm pkg set version=${{ inputs.version_name }}
+          npx electron-builder --dir --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tamga-yolu-${{ runner.os }}-${{ inputs.version_name }}
+          path: masaustu/cikti/*-unpacked/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: tamga-yolu-macOS-${{ inputs.version_name }}
+          path: masaustu/cikti/mac*/

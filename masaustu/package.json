@@ -1,0 +1,26 @@
+{
+  "name": "tamga-yolu-masaustu",
+  "productName": "Tamga Yolu",
+  "version": "0.6.0",
+  "description": "Tamga Yolu. Bir Mr. Anduv! yapımıdır.",
+  "author": "Mr. Anduv!",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "baslat": "electron .",
+    "paketle": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.anduv.tamgayolu",
+    "productName": "Tamga Yolu",
+    "files": ["main.cjs", "oyun/**"],
+    "directories": { "output": "cikti" },
+    "win": { "target": "dir", "icon": "ikon.png" },
+    "mac": { "target": "dir", "icon": "ikon.png", "category": "public.app-category.role-playing-games" },
+    "linux": { "target": "dir", "icon": "ikon.png", "category": "Game" }
+  }
+}
