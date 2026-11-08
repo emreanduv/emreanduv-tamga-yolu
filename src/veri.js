@@ -1,5 +1,6 @@
 // Tamga Yolu — tipler, hamleler, yaratıklar ve eşyalar
 import * as C from './cizimler.js';
+import * as C2 from './cizimler2.js';
 
 // ---- TİPLER ----
 export const TIP = {
@@ -17,11 +18,11 @@ export const TIP = {
 // saldıran → savunan: çarpan (yazılmayan 1)
 const T = {
   boz:   { demir: 0.5, kara: 0.5 },
-  od:    { agac: 2, demir: 2, su: 0.5, yer: 0.5, od: 0.5 },
+  od:    { agac: 2, demir: 2, gok: 2, su: 0.5, yer: 0.5, od: 0.5 },   // od göğü tutuşturur
   su:    { od: 2, yer: 2, su: 0.5, agac: 0.5 },
   agac:  { su: 2, yer: 2, od: 0.5, yel: 0.5, agac: 0.5, demir: 0.5 },
   yer:   { od: 2, demir: 2, agac: 0.5, yel: 0.5 },
-  yel:   { agac: 2, kara: 2, demir: 0.5, yer: 0.5 },
+  yel:   { agac: 2, kara: 2, od: 2, demir: 0.5, yer: 0.5 },          // yel odu söndürür
   demir: { kara: 2, yel: 2, od: 0.5, su: 0.5, demir: 0.5 },   // kötü ruhlar demirden korkar
   gok:   { kara: 2, yel: 2, demir: 0.5, gok: 0.5 },
   kara:  { gok: 2, boz: 2, od: 0.5, kara: 0.5, demir: 0.5 },  // ateş ve demir kötülüğü kovar
@@ -65,6 +66,23 @@ export const HAMLE = {
   ninni:      { ad: 'NİNNİ',         tip: 'kara',  guc: 0,  isabet: 60,  pp: 15, etki: { uyku: true } },
   zehirdis:   { ad: 'ZEHİRLİ DİŞ',   tip: 'kara',  guc: 35, isabet: 100, pp: 25, etki: { zehir: 0.3 } },
   gozdag:     { ad: 'GÖZ DAĞI',      tip: 'kara',  guc: 0,  isabet: 100, pp: 30, etki: { dDef: -1 } },
+  kukre:      { ad: 'KÜKREME',       tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { dAtk: -1 } },
+  korpence:   { ad: 'KOR PENÇE',     tip: 'od',    guc: 55, isabet: 100, pp: 25 },
+  gunes:      { ad: 'GÜNEŞ YELESİ',  tip: 'od',    guc: 95, isabet: 90,  pp: 10 },
+  havla:      { ad: 'HAVLAMA',       tip: 'boz',   guc: 0,  isabet: 100, pp: 40, etki: { dAtk: -1 } },
+  bekci:      { ad: 'BEKÇİ DİŞİ',    tip: 'yer',   guc: 60, isabet: 100, pp: 20 },
+  mirla:      { ad: 'MIRLAMA',       tip: 'boz',   guc: 0,  isabet: 100, pp: 10, etki: { sifa: 0.5 } },
+  gaga:       { ad: 'GAGA DARBESİ',  tip: 'yel',   guc: 60, isabet: 100, pp: 20 },
+  tac:        { ad: 'TAÇ AÇMA',      tip: 'gok',   guc: 0,  isabet: 100, pp: 30, etki: { dDef: -1 } },
+  kucak:      { ad: 'AYI KUCAĞI',    tip: 'boz',   guc: 75, isabet: 90,  pp: 15 },
+  sicra:      { ad: 'SIÇRAYIŞ',      tip: 'boz',   guc: 55, isabet: 100, pp: 20, once: true },
+  igne:       { ad: 'İĞNE',          tip: 'agac',  guc: 35, isabet: 100, pp: 30, etki: { zehir: 0.3 } },
+  bal:        { ad: 'BAL SUNMA',     tip: 'agac',  guc: 0,  isabet: 100, pp: 10, etki: { sifa: 0.5 } },
+  ayaz:       { ad: 'AYAZ',          tip: 'su',    guc: 65, isabet: 100, pp: 20 },
+  boynuz:     { ad: 'BOYNUZ',        tip: 'boz',   guc: 65, isabet: 100, pp: 20 },
+  nur:        { ad: 'NUR IŞIĞI',     tip: 'gok',   guc: 90, isabet: 100, pp: 10 },
+  kafalev:    { ad: 'KAF ALEVİ',     tip: 'od',    guc: 100, isabet: 90, pp: 10 },
+  tekme:      { ad: 'ÇİFTE TEKME',   tip: 'boz',   guc: 60, isabet: 95,  pp: 20 },
 };
 
 // ---- YARATIKLAR ----
@@ -148,8 +166,67 @@ export const YARATIK = {
   yelbegen:  { no: 25, ad: 'YELBEGEN', t: ['kara', 'yer'], s: [90, 105, 80, 40], y: 15, xp: 230, c: C.YELBEGEN,
     h: [[1, 'kayaat'], [1, 'golgepence'], [1, 'sarsinti']],
     b: 'Yedi başlı dev. Başlarından biri uyusa öbürleri nöbet tutar.' },
+
+  arslancik: { ad: 'ARSLANCIK', t: ['od'], s: [42, 56, 40, 62], y: 45, xp: 64, c: C2.ARSLANCIK,
+    ev: [16, 'arslan'], h: [[1, 'tirmala'], [1, 'kukre'], [8, 'kivilcim'], [12, 'isirik'], [17, 'korpence'], [22, 'alev'], [30, 'gunes']],
+    b: 'Yelesi daha yeni çıkmaya başlar. Kükremeye çalışınca ağzından kıvılcım saçılır.' },
+  arslan:    { ad: 'ARSLAN', t: ['od'], s: [62, 78, 56, 78], y: 45, xp: 142, c: C2.ARSLAN,
+    ev: [32, 'uluarslan'], h: [[1, 'tirmala'], [1, 'kivilcim'], [12, 'isirik'], [17, 'korpence'], [22, 'alev'], [30, 'gunes']],
+    b: 'Kapı taşlarına, kale burçlarına kazınan yiğitlik işareti. Yelesi güneş gibi parlar.' },
+  uluarslan: { ad: 'ULU ARSLAN', t: ['od', 'gok'], s: [82, 100, 74, 94], y: 45, xp: 220, c: C2.ARSLAN, r: C2.ULU_ARSLAN_R,
+    h: [[1, 'korpence'], [1, 'alev'], [30, 'gunes'], [40, 'kafa']],
+    b: 'Sırtında güneşi taşıdığı söylenir. Kükremesi yedi vadide yankılanır.' },
+  kangalcik: { ad: 'KANGALCIK', t: ['boz'], s: [50, 50, 50, 45], y: 120, xp: 60, c: C2.KANGALCIK, r: C2.KANGAL_R,
+    ev: [20, 'kangal'], h: [[1, 'carp'], [1, 'havla'], [9, 'isirik'], [15, 'bekci']],
+    b: 'Sürünün en küçük bekçisi. Daha yavruyken kurda bile kafa tutar.' },
+  kangal:    { ad: 'KANGAL', t: ['boz', 'yer'], s: [80, 80, 75, 60], y: 60, xp: 160, c: C2.KANGAL, r: C2.KANGAL_R,
+    h: [[1, 'isirik'], [1, 'havla'], [15, 'bekci'], [26, 'kafa']],
+    b: 'Kara maskeli büyük bekçi. Sürüye yaklaşanı uzaktan sezer, bir kez havlar, ikinciye gerek kalmaz.' },
+  vankedisi: { ad: 'VAN KEDİSİ', t: ['su', 'boz'], s: [45, 50, 40, 70], y: 120, xp: 75, c: C2.VANKEDISI,
+    h: [[1, 'tirmala'], [1, 'suserp'], [10, 'mirla'], [16, 'dalga']],
+    b: 'Bir gözü gök mavisi, öbürü kehribar. Kediler sudan kaçar ama o gölde yüzmeye bayılır.' },
+  leylek:    { ad: 'HACI LEYLEK', t: ['yel', 'su'], s: [55, 55, 50, 55], y: 120, xp: 90, c: C2.LEYLEK, r: C2.LEYLEK_R,
+    h: [[1, 'kanat'], [1, 'gaga'], [14, 'suserp'], [22, 'kasirga']],
+    b: 'Her yıl uzak diyarlara gidip döner. Damına yuva yaptığı eve uğur getirdiğine inanılır.' },
+  hudhud:    { ad: 'HÜDHÜD', t: ['yel', 'gok'], s: [50, 55, 45, 75], y: 45, xp: 120, c: C2.HUDHUD,
+    h: [[1, 'kanat'], [1, 'tac'], [12, 'gaga'], [20, 'nur']],
+    b: 'Tepeliği taç gibi açılan haberci kuş. Kuşları uzak bir dağa, büyük bir buluşmaya götürdüğü anlatılır.' },
+  bozayi:    { ad: 'BOZAYI', t: ['yer', 'boz'], s: [75, 75, 60, 35], y: 90, xp: 130, c: C2.BOZAYI,
+    h: [[1, 'carp'], [1, 'hirla'], [10, 'kucak'], [18, 'kayaat']],
+    b: 'Dağların yalnız gezgini. Kışı uyuyarak geçirir, baharda balın kokusuna uyanır.' },
+  pars:      { ad: 'PARS', t: ['kara', 'boz'], s: [55, 75, 45, 85], y: 75, xp: 130, c: C2.PARS,
+    h: [[1, 'tirmala'], [1, 'gozdag'], [10, 'sicra'], [18, 'golgepence']],
+    b: 'Benekli dağ kedisi. Kayalıklarda gölge gibi süzülür, avını hiç ses çıkarmadan bekler.' },
+  balarisi:  { ad: 'BALARISI', t: ['agac', 'yel'], s: [35, 45, 35, 70], y: 190, xp: 50, c: C2.BALARISI,
+    h: [[1, 'igne'], [1, 'kanat'], [10, 'bal']],
+    b: 'Çiçekten çiçeğe koşar. Kovanına zarar gelmedikçe kimseyi sokmaz.' },
+  karakoncolos: { ad: 'KARAKONCOLOS', t: ['kara', 'su'], s: [60, 65, 55, 50], y: 75, xp: 120, c: C2.KARAKONCOLOS,
+    h: [[1, 'golgepence'], [1, 'gozdag'], [12, 'ayaz'], [20, 'ninni']],
+    b: 'Zemheri gecelerinde kapıları çalar. Sorusuna doğru cevap vereni rahat bırakır.' },
+  tosbaga:   { ad: 'TOSBAĞA', t: ['su', 'yer'], s: [60, 45, 90, 20], y: 150, xp: 80, c: C2.TOSBAGA,
+    h: [[1, 'carp'], [1, 'kalkan'], [10, 'suserp'], [20, 'dalga']],
+    b: 'Yavaş ama hiç durmadan yürür. Sırtındaki desenlerin eski bir haritayı gösterdiği söylenir.' },
+  esek:      { ad: 'EŞEK', t: ['boz'], s: [60, 55, 55, 40], y: 190, xp: 60, c: C2.ESEK, r: C2.ESEK_R,
+    h: [[1, 'carp'], [1, 'sertles'], [12, 'tekme']],
+    b: 'İnatçı ama çok sadık. Sahibinin her yolculuğunu ondan iyi bilir.' },
+  akgeyik:   { ad: 'AK GEYİK', t: ['agac', 'gok'], s: [80, 80, 75, 95], y: 3, xp: 250, c: C2.AKGEYIK,
+    h: [[1, 'yaprak'], [1, 'boynuz'], [1, 'nur']],
+    b: 'Kaybolan yolculara görünür, onları yurduna kadar götürür, sonra ormanda kaybolur.' },
+  anka:      { ad: 'ZÜMRÜDÜANKA', t: ['od', 'gok'], s: [100, 105, 90, 95], y: 3, xp: 300, c: C2.ANKA,
+    h: [[1, 'gokkanat'], [1, 'kafalev'], [1, 'nur']],
+    b: 'Dünyanın öbür ucundaki Kaf Dağı\'nda yaşar. Ona ulaşan yolcu aradığını kendinde bulur.' },
+  huma:      { ad: 'HÜMA', t: ['gok', 'yel'], s: [100, 95, 95, 100], y: 3, xp: 300, c: C2.HUMA, r: C2.HUMA_R,
+    h: [[1, 'gokkanat'], [1, 'kasirga'], [1, 'nur']],
+    b: 'Hiç konmadan uçan altın kanatlı kuş. Gölgesi kimin üstüne düşerse onun bahtı açılır.' },
 };
-export const BITIG_SIRA = Object.keys(YARATIK).sort((a, b) => YARATIK[a].no - YARATIK[b].no);
+
+// Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
+const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
+  'dogancik', 'karakus', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
+  'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
+  'albasti', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
+SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
+export const BITIG_SIRA = SIRA;
 
 // ---- EŞYALAR ----
 export const ESYA = {

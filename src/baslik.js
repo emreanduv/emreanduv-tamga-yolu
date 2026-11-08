@@ -54,12 +54,13 @@ export class Baslik {
     yaz(ctx, 'YOLU', GW / 2, 58 + sal, '#f6d37a', 16, 'center');
     ctx.drawImage(kalip('tamga', C.TAMGA), GW / 2 - 7, 80, 14, 14);
     // kahraman ve yoldaşlar
-    const kurt = kalip('y_bozboru', YARATIK.bozboru.c, null, true), at = kalip('y_aktay', YARATIK.aktay.c);
+    const kurt = kalip('y_bozboru', YARATIK.bozboru.c, null, true), at = kalip('y_aktay', YARATIK.aktay.c), ars = kalip('y_arslancik', YARATIK.arslancik.c);
     const z = (this.t >> 4) % 2;
-    ctx.drawImage(kurt, 70, 136 - kurt.height * 2 - z, kurt.width * 2, kurt.height * 2);
+    ctx.drawImage(kurt, 46, 136 - kurt.height * 2 - z, kurt.width * 2, kurt.height * 2);
     const tm = kisiKalip('temur', 'asagi');
     ctx.drawImage(tm, GW / 2 - 12, 104, tm.width * 2, tm.height * 2);
-    ctx.drawImage(at, 142, 136 - at.height * 2 - (1 - z), at.width * 2, at.height * 2);
+    ctx.drawImage(at, 150, 136 - at.height * 2 - (1 - z), at.width * 2, at.height * 2);
+    ctx.drawImage(ars, 80, 136 - ars.height * 2 - (1 - z), ars.width * 2, ars.height * 2);
     // menü
     this.secenek.forEach((s, i) => yaz(ctx, s, GW / 2 - 36, 156 + i * 16, '#f3e6c8'));
     if ((this.t >> 4) % 2 || this.mesgul) ok(ctx, GW / 2 - 48, 156 + this.i * 16, '#e0a83a');
@@ -109,9 +110,10 @@ class Giris {
     let im;
     if (this.goster === 'korkut') im = kisiKalip('korkut', 'asagi');
     else if (this.goster === 'yoldas') {
-      const a = kalip('y_bozboru', YARATIK.bozboru.c), b = kalip('y_aktay', YARATIK.aktay.c, null, true);
-      ctx.drawImage(a, 50, 110 - a.height * 4, a.width * 4, a.height * 4);
-      ctx.drawImage(b, 130, 110 - b.height * 4, b.width * 4, b.height * 4);
+      const a = kalip('y_bozboru', YARATIK.bozboru.c), b = kalip('y_aktay', YARATIK.aktay.c, null, true), c = kalip('y_arslancik', YARATIK.arslancik.c);
+      ctx.drawImage(a, 14, 120 - a.height * 4, a.width * 4, a.height * 4);
+      ctx.drawImage(c, 92, 120 - c.height * 4, c.width * 4, c.height * 4);
+      ctx.drawImage(b, 170, 120 - b.height * 3, b.width * 3, b.height * 3);
       return;
     } else if (this.goster === 'secim') {
       const a = kisiKalip('temur', 'asagi'), b = kisiKalip('aybike', 'asagi');

@@ -1,5 +1,7 @@
 // Çizim yardımcıları: piksel kalıplar, karolar, binalar, yazı ve kutular
 import * as C from './cizimler.js';
+import * as C2 from './cizimler2.js';
+import { YARATIK } from './veri.js';
 
 export const GW = 240, GH = 224, KARO = 16;
 export const FONT = '"Press Start 2P", monospace';
@@ -50,12 +52,22 @@ export const KISI_RENK = {
   sifaci: { r: '#e9e6dc', R: '#ffffff', h: '#3f7fb5', H: '#7fb8e0', y: '#3f7fb5' },
   cocuk:  { r: '#c94a35', R: '#e0602a', h: '#6b4423', H: '#8a5a2e' },
   er:     { r: '#2b2b33', R: '#a8322a', h: '#1a120a', H: '#3a2a1c', y: '#8d8d86' },
+  hoca:   { r: '#3f6b2a', R: '#5a8f3a', h: '#e9e6dc', H: '#ffffff', y: '#e0a83a' },
+  dervis: { r: '#e9e6dc', R: '#ffffff', h: '#8a5a2e', H: '#a0703a', y: '#8a5a2e' },
+  asik:   { r: '#2f5f8f', R: '#3f7fb5', h: '#1a120a', H: '#3a2a1c', y: '#c9a24a' },
+  nine:   { r: '#5a3a80', R: '#7a5a98', h: '#a8322a', H: '#c94a35', y: '#e0a83a' },
+  ahi:    { r: '#6b4423', R: '#a0703a', h: '#5a5f66', H: '#8a909a', y: '#e9e6dc' },
+  kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
 const TEMUR_Y = yonler(C.TEMUR);
 const ONCU_Y = yonler(C.ONCU);
+const HOCA_Y = yonler(C2.HOCA), DERVIS_Y = yonler(C2.DERVIS), SAKALLI_Y = yonler(C.SAKALLI);
+const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, ahi: SAKALLI_Y };
 export function kisiKalip(tur, yon, kare) {
   if (tur === 'korkut') return kalip('korkut', C.KORKUT, null, yon === 'sol');
-  const y = tur === 'oncu' ? ONCU_Y : TEMUR_Y;
+  // "y:esek" gibi: kişi yerine bir yaratık (ör. Hoca'nın eşeği)
+  if (tur.startsWith('y:')) { const id = tur.slice(2); return kalip('y_' + id, YARATIK[id].c, YARATIK[id].r, yon === 'sol'); }
+  const y = TABAN[tur] || TEMUR_Y;
   const ana = yon === 'sol' || yon === 'sag' ? 'yan' : yon;
   const ad = ana + (kare ? kare : '');
   return kalip('k_' + tur + '_' + ad, y[ad], tur === 'oncu' ? null : KISI_RENK[tur], yon === 'sol');

@@ -1,0 +1,181 @@
+// Tamga Yolu'nun kendi piksel çizimleri (Kurt Yolu paletiyle: cizimler.js içindeki P)
+import { YAVRU, KURT, AT, AKTURNA, KARAKUS, TEMUR, SAKALLI } from './cizimler.js';
+
+export const ARSLANCIK = [
+  '............',
+  '..kk....kk..',
+  '.kDDkkkkDDk.',
+  '.kDddddddDk.',
+  'kFDdeddedDFk',
+  'kFDddnnddDFk',
+  '.kFDdkkdDFk.',
+  '..kFDDDDFk..',
+  '..kDDDDDDk..',
+  '..kDdkkdDk..',
+  '..kk....kk..',
+];
+
+export const ARSLAN = [
+  '..kkkk................',
+  '.kFOFFk...............',
+  'kFOFOFFk..............',
+  'kFOdeFFk..............',
+  'kFOddnFkkkkkkkkkkkkk..',
+  'kFOddddDDDDDDDDDDDDDk.',
+  '.kFOFdDDDDDDDDDDDDDDkk',
+  '..kFFDDDDDDDDDDDDDDk.kFk',
+  '...kDDDDDDDDDDDDDDk...k',
+  '...kDk.kDk....kDk.kDk..',
+  '...kDk.kDk....kDk.kDk..',
+  '...kkk.kkk....kkk.kkk..',
+];
+export const ULU_ARSLAN_R = { D: '#e0a83a', d: '#f6d37a', F: '#a8322a', O: '#e0602a' };
+
+export const KANGAL_R = { g: '#c8b088', G: '#e8d8b0', w: '#1a120a', n: '#1a120a' };
+export const KANGALCIK = YAVRU;
+export const KANGAL = KURT;
+
+export const VANKEDISI = [
+  '.k.......k.',
+  'kwk.....kwk',
+  'kwwkkkkkwwk',
+  'kwwwwwwwwwk',
+  'kwBwwwwwzwk',
+  'kwwwwUwwwwk',
+  '.kwwwwwwwk.',
+  '..kwwwwwwkkk',
+  '..kwwwwwwwwk',
+  '..kwk..kwkk.',
+  '..kk....kk..',
+];
+
+// Leylek: turnanın kalıbı, kara kanatlar ve kızıl gaga
+export const LEYLEK = AKTURNA.map((r, i) => (i >= 7 && i <= 9 ? r.replace(/w{3}/, 'xxx') : r));
+export const LEYLEK_R = { u: '#e9e6dc', z: '#e04a3a' };
+
+export const HUDHUD = [
+  '..k.k.k.....',
+  '..OkOkO.....',
+  '...OOOO.....',
+  '...kOOek....',
+  '...kOOOkzzz.',
+  '..kOOOOk....',
+  '.kwkwkOOk...',
+  'kwkwkwOOOk..',
+  '.kkkkkkkk...',
+  '....k.k.....',
+  '....z.z.....',
+];
+
+export const BOZAYI = [
+  '..kk....kk....',
+  '.khHk..kHhk...',
+  '.khhhkkhhhk...',
+  'khhehhhhehhk..',
+  'khhhhnnhhhhkkk',
+  '.khhhhhhhhhhhhk',
+  '.kHhhhhhhhhhhhk',
+  '..khhhhhhhhhhk.',
+  '..khhk.kk.khhk.',
+  '..khhk....khhk.',
+  '..kkkk....kkkk.',
+];
+
+export const PARS = [
+  '.kk.................',
+  'kDDk................',
+  'kDeDk...............',
+  'knDDDkkkkkkkkkkk....',
+  '.kDDDDkDDDkDDDDk....',
+  '..kDkDDDDkDDDkDDkkk.',
+  '..kDDDDkDDDDkDDDk.Dk',
+  '...kDDDDDDDDDDDk...k',
+  '...kDk.kDk.kDk.kDk..',
+  '...kkk.kkk.kkk.kkk..',
+];
+
+export const BALARISI = [
+  '..ww..ww..',
+  '.wwwkkwww.',
+  '..wwkkww..',
+  '..kzzkzk..',
+  '.kzkzzkzk.',
+  'kzzkzzkzzk',
+  '.kzkzzkzk.',
+  '..kkkkkk..',
+  '....kk....',
+  '.....k....',
+];
+
+export const KARAKONCOLOS = [
+  '....kkkk....',
+  '...kiAiAk...',
+  '..kAAiAAAk..',
+  '..kAwAAwAk..',
+  '..kAeAAeAk..',
+  '..kAAuuAAk..',
+  '.kAAAAAAAAk.',
+  'kAAkAAAAkAAk',
+  'kAk.kAAk.kAk',
+  'kAk.kAAk.kAk',
+  '.k.kAAAAk.k.',
+  '...kAk.kAk..',
+  '...kAk.kAk..',
+  '...kkk.kkk..',
+];
+
+export const TOSBAGA = [
+  '....kkkkk......',
+  '...kVvVvVk.....',
+  '..kVvoVovVk....',
+  '.kVoVvVvVoVk...',
+  'kvVvVvVvVvVkkk.',
+  'kvvvvvvvvvvkesk',
+  '.kkkkkkkkkkkssk',
+  '..kck....kck...',
+  '..kk......kk...',
+];
+
+export const AKGEYIK = [
+  '.T.T....T.T...',
+  '.TTk....kTT...',
+  '..TTk..kTT....',
+  '...kTkkTk.....',
+  '....kwwk......',
+  '...kwewwk.....',
+  '...knwwwk.....',
+  '....kwwwkkkkk.',
+  '....kwwwwwwwwk',
+  '....kwwwwwwwwk',
+  '.....kwwwwwwk.',
+  '.....kwk..kwk.',
+  '.....kwk..kwk.',
+  '.....kzk..kzk.',
+];
+
+export const ANKA = [
+  'kk............kk',
+  'kvk...k..k...kvk',
+  'kvVk.kzkkzk.kVvk',
+  '.kvVkkVVVVkkVvk.',
+  '..kvVVVeVVVVvk..',
+  '...kvVVzzVVvk...',
+  '....kvVVVVvk....',
+  '.....kfVVfk.....',
+  '....kfFkkFfk....',
+  '...kfFk..kFfk...',
+  '...kFk....kFk...',
+  '....k......k....',
+];
+
+export const HUMA = KARAKUS;
+export const HUMA_R = { x: '#e0a83a', X: '#f6d37a', z: '#ffffff', e: '#a8322a' };
+
+export const ESEK = AT.map((r, i) => (i === 0 ? '.........k.k..' : i === 1 ? '.........kEkE.' : r));
+export const ESEK_R = { E: '#8a909a', n: '#e9e6dc' };
+
+// ---- kişiler ----
+// Sarıklı, ak sakallı hoca
+export const HOCA = SAKALLI.map((r, i) => (i === 0 ? '...kkkkkk...' : i === 1 ? '..khHhHhHk..' : i === 2 ? '..khhhhhhk..' : r));
+// Uzun külahlı derviş
+export const DERVIS = TEMUR.map((r, i) => (i === 0 ? '....kkkk....' : i === 1 ? '....khhk....' : i === 2 ? '...khhhhk...' : r));

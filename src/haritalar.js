@@ -2,14 +2,16 @@
 // Karolar: . çimen  , çiçek  " uzun ot  : yol  # ağaç  ~ su  = çit  r kaya  v basamak (yalnız aşağı atlanır)
 //          ^ yar  M mağara  T tabela  b köprü | iç: w duvar z zemin k kilim e çıkış m masa o ocak s sandık y döşek c tezgâh/taş x taş zemin
 import { G, GIRIS } from './motor.js';
-import { D, kaydet, esyaEkle, hepsiniIyilestir, yakala } from './durum.js';
+import { D, kaydet, esyaEkle, hepsiniIyilestir, yakala, gor } from './durum.js';
 import { YARATIK, yeniYoldas } from './veri.js';
 import { SES, muzik } from './ses.js';
 import { kalip, yaz, kutu, GW, GH } from './grafik.js';
 import { bedesten } from './menuler.js';
 
 const b = () => D().bayrak;
-const rakipTur = () => (D().yoldasTur === 'bozboru' ? 'aktay' : 'bozboru');
+const KARSI = { bozboru: 'arslancik', aktay: 'bozboru', arslancik: 'aktay' };
+const rakipTur = () => KARSI[D().yoldasTur] || 'arslancik';
+const BESIK = { bozboru: 4, arslancik: 5, aktay: 6 };
 
 export const HARITA = {
   // ---------------- AK OBA ----------------
@@ -70,6 +72,14 @@ export const HARITA = {
     ],
     kisiler: [
       { id: 'oba1', kisi: 'yasli', x: 7, y: 10, gez: true, soz: 'Yoldaşı olmayan yiğit, kanadı olmayan kuş gibidir derler.' },
+      { id: 'asik', kisi: 'asik', x: 8, y: 3, yon: 'asagi', konus: async () => {
+        await G.soyle('AŞIK: Dur hele, bir türkü çalayım sana.');
+        SES.turku(); muzik(null);
+        await G.soyle('♪ Yol uzundur, gönül birdir, yoldaşınla aşılır...');
+        await G.soyle('♪ Kurt da gelir, at da gelir, seven ile paylaşılır!');
+        await G.bekle(60); muzik('oba');
+        await G.soyle('AŞIK: Türkümü beğendiysen yolda başkalarına da söyle!');
+      } },
       { id: 'oba2', kisi: 'cocuk', x: 16, y: 8, gez: true, soz: () => (b().yoldas ? 'Vay! Senin de yoldaşın var artık! Peşinden hiç ayrılmıyor!' : 'Uzun otlara yoldaşsız girme! Yabani yoldaşlar saldırır!') },
     ],
     tetik: [
@@ -115,7 +125,7 @@ export const HARITA = {
     ],
     kisiler: [
       { id: 'korkut', kisi: 'korkut', x: 5, y: 2, yon: 'asagi', sabitYon: false, konus: async () => {
-        if (!b().yoldas) await G.soyle('DEDE KORKUT: Masada iki yavru var. Hangisi seninle yürüyecek? Yanına git, bak.');
+        if (!b().yoldas) await G.soyle('DEDE KORKUT: Masada üç yavru var. Hangisi seninle yürüyecek? Yanına git, bak.');
         else if (!b().bitig) await G.soyle('DEDE KORKUT: Tarhan seni bekliyor gibi...');
         else {
           const n = Object.keys(D().bitig.yakalanan).length;
@@ -131,11 +141,13 @@ export const HARITA = {
       await G.soyle('DEDE KORKUT: Bu diyarda kimse tek başına yol yürümez. Her yiğidin bir yoldaşı olur.');
       await G.soyle('TARHAN: Dede! Ben ne zamandır bekliyorum!');
       await G.soyle(`DEDE KORKUT: Sabret, Tarhan. Önce ${D().ad} seçecek.`);
-      await G.soyle('DEDE KORKUT: Masada iki yavru var: biri kurt yavrusu, biri tay. Hangisini istersen yanına git ve seç.');
+      await G.soyle('DEDE KORKUT: Masada üç yavru var: bir kurt yavrusu, bir arslan yavrusu ve bir tay.');
+      await G.soyle('DEDE KORKUT: Gök yeli yönetir, yel odu söndürür, od da göğü tutuşturur. Her birinin ötekine üstünlüğü var.');
+      await G.soyle('DEDE KORKUT: Hangisi gönlüne yatarsa yanına git ve seç.');
     },
     ciz(ctx, kx, ky) {
-      if (b().yoldas) return;
-      for (const [id, x] of [['bozboru', 4], ['aktay', 6]]) {
+      for (const [id, x] of Object.entries(BESIK)) {
+        if (b().yoldas && id !== b().besikKalan) continue;
         const im = kalip('y_' + id, YARATIK[id].c);
         const s = 12 / Math.max(im.width, im.height);
         ctx.drawImage(im, x * 16 - kx + 2, 3 * 16 - ky + 1, im.width * s, im.height * s);
@@ -143,8 +155,8 @@ export const HARITA = {
     },
     etkilesim: {
       '4,3': (w) => yoldasSec(w, 'bozboru'),
+      '5,3': (w) => yoldasSec(w, 'arslancik'),
       '6,3': (w) => yoldasSec(w, 'aktay'),
-      '5,3': async () => { if (!b().yoldas) await G.soyle('Dede Korkut\'un kopuzu masada duruyor. Sağında ve solunda birer yavru var.'); else await G.soyle('Dede Korkut\'un kopuzu. Telleri pırıl pırıl.'); },
     },
     tetik: [
       { kosul: () => b().yoldas && !D().yenilen.tarhan, f: async (w) => {
@@ -199,7 +211,7 @@ export const HARITA = {
       { x: 10, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' }, { x: 11, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' }, { x: 11, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' },
     ],
-    yabani: [['dogancik', 2, 4, 40], ['iye', 2, 4, 25], ['suiyesi', 3, 5, 20], ['alkarisi', 3, 5, 10], ['bugra', 4, 4, 5]],
+    yabani: [['dogancik', 2, 4, 30], ['iye', 2, 4, 18], ['balarisi', 2, 4, 14], ['suiyesi', 3, 5, 14], ['vankedisi', 3, 5, 8], ['alkarisi', 3, 5, 7], ['leylek', 3, 5, 5], ['kangalcik', 4, 5, 5], ['esek', 3, 4, 3], ['hudhud', 5, 5, 1]],
     esyalar: [
       { id: 'r1a', x: 18, y: 4, esya: 'ot' },
       { id: 'r1b', x: 1, y: 23, esya: 'kement', n: 2 },
@@ -210,6 +222,14 @@ export const HARITA = {
         egitici: { gorus: 4, para: 80, takim: [['dogancik', 4], ['dogancik', 5]], once: 'AVCI ERDEM: Avcı gözünden kimse kaçamaz! Yoldaşını göster!', yenilgi: 'AVCI ERDEM: Doğancıklarım bile seni göremedi!' } },
       { id: 'kiz1', kisi: 'kiz', ad: 'KIMIZCI AYÇA', x: 7, y: 23, yon: 'sag', soz: 'KIMIZCI AYÇA: SU yoldaşları YER tipine karşı çok güçlüdür. Bunu unutma!',
         egitici: { gorus: 4, para: 100, takim: [['suiyesi', 5], ['iye', 5]], once: 'KIMIZCI AYÇA: Kımızımı içmeden geçmek yok! Önce bir savaşalım!', yenilgi: 'KIMIZCI AYÇA: Peki peki, kımız da senin olsun!' } },
+      { id: 'dervis', kisi: 'dervis', x: 16, y: 8, yon: 'asagi', konus: async () => {
+        if (!b().dervisTutsu) {
+          await G.soyle('DERVİŞ: Yolda olan yorulmaz evlat. Yoldaşını incitmeyen hiç yalnız kalmaz.');
+          await G.soyle('DERVİŞ: Al şu ardıç tütsülerini. Uyuyan uyanır, zehirlenen ferahlar.');
+          esyaEkle('tutsu', 2); b().dervisTutsu = true; SES.esya();
+          await G.soyle(`${D().ad}, 2 ARDIÇ TÜTSÜSÜ aldı!`); kaydet();
+        } else await G.soyle('DERVİŞ: Ağacın meyvesi dalındadır, yiğidin meyvesi yoldaşındadır.');
+      } },
       { id: 'yasli1', kisi: 'yasli', x: 6, y: 18, yon: 'asagi', konus: async () => {
         if (!b().yasliOt) {
           await G.soyle('YAŞLI ÇOBAN: Yolun uzun, yiğit. Al şu şifalı otları, yoldaşın yorulursa işine yarar.');
@@ -267,7 +287,23 @@ export const HARITA = {
     kisiler: [
       { id: 'muhafiz', kisi: 'er', x: 10, y: 2, yon: 'asagi', gorunur: () => !b().tamga1, soz: 'MUHAFIZ: Kızılkaya Yolu tehlikeli. Basat\'ın tamgası olmayanı geçiremem.' },
       { id: 'cocuk2', kisi: 'cocuk', x: 8, y: 13, gez: true, soz: 'Basat\'ın yoldaşları YER tipi! SU ya da AĞAÇ hamleleriyle git, diyorlar.' },
-      { id: 'nine', kisi: 'yasli', x: 20, y: 13, gez: true, soz: 'Mavi kubbeli yapı Darüşşifa. Şifacı yoldaşlarını karşılıksız iyileştirir.' },
+      { id: 'hoca', kisi: 'hoca', ad: 'HOCA', x: 13, y: 14, yon: 'asagi', konus: async () => {
+        if (!b().hocaKement) {
+          await G.soyle('HOCA: Gel evlat gel! Bir gün göle maya çalıyordum. Görenler "Ya tutmazsa?" dediler.');
+          await G.soyle('HOCA: Ben de "Ya tutarsa!" dedim. Kementini de öyle at. Ya tutarsa!');
+          esyaEkle('kement', 3); b().hocaKement = true; SES.esya();
+          await G.soyle(`${D().ad}, 3 KEMENT aldı!`); kaydet(); return;
+        }
+        const l = [
+          'HOCA: Eşeğe ters bindim diye gülerler. Ben hem gittiğim yolu görürüm, hem geldiğim yolu unutmam!',
+          'HOCA: Komşuya kazan verdim, yanında küçük bir kazanla geri getirdi. Yoldaşına iyi bakarsan sana fazlasıyla döner!',
+          'HOCA: Düğüne eski kaftanla gittim, kimse yüzüme bakmadı. Kürkle gittim, baş köşeye oturttular. Ye kürküm ye! Yoldaşlar ise kürke değil yüreğe bakar.',
+          'HOCA: Kazan ölürse ölür evlat! Ama yoldaşın bayılırsa Darüşşifa\'ya koş.',
+        ];
+        await G.soyle(l[Math.floor(Math.random() * l.length)]);
+      } },
+      { id: 'hocaesek', kisi: 'y:esek', x: 14, y: 14, yon: 'sol', sabitYon: true, konus: async () => { SES.anirma(); await G.soyle('Hoca\'nın eşeği sana ters ters baktı ve anırdı! Aİİİ-AAA!'); } },
+      { id: 'nine', kisi: 'nine', x: 20, y: 13, gez: true, soz: 'Mavi kubbeli yapı Darüşşifa. Şifacı yoldaşlarını karşılıksız iyileştirir.' },
       { id: 'tuccar', kisi: 'satici', x: 7, y: 4, gez: true, soz: 'Takımda en çok altı yoldaş olur. Fazlası Ak Oba\'daki ağıla gider.' },
     ],
   },
@@ -333,6 +369,14 @@ export const HARITA = {
     ad: 'EV', ic: true, muzik: 'ic', kenar: '_',
     karo: ['wwwwwwww', 'wwwwwwww', 'szzzzozz', 'zzkkkkzz', 'yzkkkkzz', 'zzkkkkzz', 'zzzezzzz'],
     kisiler: [
+      { id: 'ahi', kisi: 'ahi', x: 5, y: 4, yon: 'asagi', konus: async () => {
+        if (!b().ahiSu) {
+          await G.soyle('AHİ USTA: Elin açık, kapın açık, sofran açık olsun. Bu üçünü tutan yiğit hiçbir yolda aç kalmaz.');
+          await G.soyle('AHİ USTA: Kara Tümen\'e karşı yola çıkanı eli boş göndermeyiz. Al bunu.');
+          esyaEkle('dirilt', 1); b().ahiSu = true; SES.esya();
+          await G.soyle(`${D().ad}, DİRİLİK SUYU aldı!`); kaydet();
+        } else await G.soyle('AHİ USTA: Dilin, elin, belin doğru olsun. Gerisi kendiliğinden gelir.');
+      } },
       { id: 'adam', kisi: 'satici', x: 2, y: 3, gez: true, soz: ['ADAM: Kara Tümen diye bir çete türedi. Yoldaşları zorla topluyorlarmış.', 'ADAM: Başlarında Karaçor Han varmış. Kızılkaya\'daki mağarada görülmüşler...'] },
     ],
   },
@@ -404,7 +448,7 @@ export const HARITA = {
     ],
     tabela: { '15,14': 'KIZILKAYA YOLU\nKuzeyde: Ergenekon Mağarası' },
     gecis: [{ x: 10, y: 21, hedef: 'sogut', hy: 1, yon: 'asagi' }],
-    yabani: [['kayaiyesi', 6, 9, 30], ['demircin', 6, 8, 18], ['odiyesi', 6, 8, 18], ['yarasa', 7, 9, 18], ['dogancik', 6, 8, 12], ['albasti', 8, 9, 3], ['sahmeran', 9, 9, 1]],
+    yabani: [['kayaiyesi', 6, 9, 24], ['demircin', 6, 8, 14], ['odiyesi', 6, 8, 14], ['yarasa', 7, 9, 14], ['dogancik', 6, 8, 8], ['bozayi', 7, 9, 8], ['tosbaga', 6, 8, 6], ['pars', 8, 9, 5], ['karakoncolos', 8, 9, 4], ['albasti', 8, 9, 3], ['sahmeran', 9, 9, 1]],
     esyalar: [
       { id: 'r2a', x: 2, y: 7, esya: 'kimiz' },
       { id: 'r2b', x: 18, y: 13, esya: 'akement', n: 2 },
@@ -412,6 +456,8 @@ export const HARITA = {
     kisiler: [
       { id: 'avci2', kisi: 'avci', ad: 'TAŞÇI BORA', x: 7, y: 9, yon: 'sag', soz: 'TAŞÇI BORA: DEMİR tipi yoldaşlar KARA ruhlara karşı çok güçlüdür. Kötü ruhlar demirden korkar!',
         egitici: { gorus: 4, para: 180, takim: [['kayaiyesi', 9], ['demircin', 10]], once: 'TAŞÇI BORA: Kızılkaya\'da kayadan sert ne var? Benim yoldaşlarım!', yenilgi: 'TAŞÇI BORA: Kayalarım çatladı...' } },
+      { id: 'kervanci', kisi: 'kervanci', ad: 'KERVANCI DURSUN', x: 16, y: 9, yon: 'sol', soz: 'KERVANCI DURSUN: Kervan yolda düzülür derler. Yoldaşların da yolda güçlenir!',
+        egitici: { gorus: 6, para: 220, takim: [['kangalcik', 10], ['bugra', 11]], once: 'KERVANCI DURSUN: Kervanımın bekçileriyle bir tanış bakalım!', yenilgi: 'KERVANCI DURSUN: Kervanı durdurdun be yiğit!' } },
       { id: 'kiz2', kisi: 'kiz', ad: 'OCAKÇI SELİN', x: 12, y: 18, yon: 'sol', soz: 'OCAKÇI SELİN: OD İYESİ ocağı bekler. Onu yakalayan soğukta üşümez!',
         egitici: { gorus: 2, para: 200, takim: [['odiyesi', 10], ['odiyesi', 11]], once: 'OCAKÇI SELİN: Ocağımın ateşine dayanabilir misin?', yenilgi: 'OCAKÇI SELİN: Ateşim söndü!' } },
       { id: 'tarhan2', kisi: 'tarhan', ad: 'TARHAN', x: 10, y: 3, yon: 'asagi', gorunur: () => b().tamga1 && !b().rakip2Bitti,
@@ -433,7 +479,11 @@ export const HARITA = {
             await G.soyle('KARA TÜMEN ERİ: Bu iş burada bitmez! Karaçor Han seni bulacak!');
             await w.yuru('kara1', ['yukari']);
             w.gizle('kara1');
-            b().bolum1 = true; kaydet();
+            b().bolum1 = true;
+            muzik(null);
+            await G.soyle('Tam o sırada gökte altın kanatlı bir kuş süzüldü...');
+            await G.soyle('Gölgesi bir anlığına omzuna düştü. Bu HÜMA kuşuydu! Gölgesi kime düşerse onun bahtı açılırmış.');
+            gor('huma'); kaydet();
             await bolumSonu();
           } } },
     ],
@@ -450,11 +500,17 @@ export const HARITA = {
 
 // ---- Senaryo parçaları ----
 async function yoldasSec(w, id) {
-  if (b().yoldas) { await G.soyle('Masa boş. Yavrular yeni sahipleriyle gitti.'); return; }
+  if (b().yoldas) {
+    if (id === b().besikKalan) await G.soyle(`${YARATIK[id].ad} kopuzun yanında mışıl mışıl uyuyor. Dede Korkut ona göz kulak oluyor.`);
+    else await G.soyle('Burası boş. Bu yavru yeni sahibiyle gitti.');
+    return;
+  }
   const Y = YARATIK[id];
-  const tanit = id === 'bozboru'
-    ? 'Bir kurt yavrusu. Gözleri gök gibi parlıyor. GÖK tipi BOZBÖRÜ!'
-    : 'Bir tay. Yerinde duramıyor, rüzgâr gibi. YEL tipi AKTAY!';
+  const tanit = {
+    bozboru: 'Bir kurt yavrusu. Gözleri gök gibi parlıyor. GÖK tipi BOZBÖRÜ!',
+    arslancik: 'Bir arslan yavrusu. Kükremeye çalışınca kıvılcım saçıyor. OD tipi ARSLANCIK!',
+    aktay: 'Bir tay. Yerinde duramıyor, rüzgâr gibi. YEL tipi AKTAY!',
+  }[id];
   await G.soyle(tanit);
   const c = await G.sor(`${Y.ad} seninle yürüsün mü?`, ['EVET', 'HAYIR']);
   if (c !== 0) return;
@@ -465,9 +521,10 @@ async function yoldasSec(w, id) {
   await G.soyle(`${D().ad}, ${Y.ad} ile yoldaş oldu!`);
   await G.soyle(`${Y.ad} sevinçle sana koştu!`);
   const diger = rakipTur();
-  await G.soyle(`TARHAN: O zaman ben de ${YARATIK[diger].ad}'yı alırım!`);
+  b().besikKalan = Object.keys(BESIK).find((k) => k !== id && k !== diger);
+  await G.soyle(`TARHAN: O zaman ben de ${YARATIK[diger].ad} alırım! Seninkini yener o!`);
   const t = w.kisi('tarhan');
-  const hx = id === 'bozboru' ? 6 : 4;
+  const hx = BESIK[diger];
   const yol = [];
   for (let x = t.x; x < hx; x++) yol.push('sag');
   for (let x = t.x; x > hx; x--) yol.push('sol');
@@ -475,6 +532,7 @@ async function yoldasSec(w, id) {
   t.yon = 'yukari';
   await G.soyle(`TARHAN, ${YARATIK[diger].ad} ile yoldaş oldu!`);
   D().bitig.gorulen[diger] = true;
+  await G.soyle('DEDE KORKUT: Kalan yavruyu ben büyütürüm. Belki bir gün yolunuz kesişir.');
   await G.soyle('DEDE KORKUT: Yoldaşına iyi bak. O seni, sen onu korursun.');
   kaydet();
 }
@@ -526,7 +584,7 @@ function bolumSonu() {
         yaz(ctx, 'BİRİNCİ YOL SONU', GW / 2, 88, '#f6d37a', 8, 'center');
         yaz(ctx, `${D().ad} ilk tamgasını aldı`, GW / 2, 110, '#f3e6c8', 7, 'center');
         yaz(ctx, `ve Kara Tümen\'i durdurdu.`, GW / 2, 122, '#f3e6c8', 7, 'center');
-        yaz(ctx, `Bitig: ${Object.keys(D().bitig.yakalanan).length} / 25`, GW / 2, 144, '#e0a83a', 7, 'center');
+        yaz(ctx, `Bitig: ${Object.keys(D().bitig.yakalanan).length} / ${Object.keys(YARATIK).length}`, GW / 2, 144, '#e0a83a', 7, 'center');
         yaz(ctx, 'Ergenekon yolu yakında açılıyor.', GW / 2, 166, '#f3e6c8', 6, 'center');
         if (t > 90 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, 196, '#e0a83a', 7, 'center');
       },

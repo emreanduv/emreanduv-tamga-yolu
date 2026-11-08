@@ -286,8 +286,10 @@ export class Dunya {
     else if (m.durum === 'zehir') s = `${ad} titriyor. Zehir canını yakıyor...`;
     else if (o < 0.4) s = `${ad} yorgun ama senden ayrılmıyor.`;
     else {
-      const kurt = ['bozboru', 'gokboru', 'akboru'].includes(m.id), at = ['aktay', 'yelati', 'tulpar'].includes(m.id);
-      const l = kurt ? [`${ad} kuyruğunu salladı!`, `${ad} burnunu eline sürttü.`, `${ad} göğe bakıp kısa bir uluma koyuverdi!`, `${ad} etrafında fır döndü.`, `${ad} yolu kokluyor. Bir iz bulmuş gibi!`]
+      const kurt = ['bozboru', 'gokboru', 'akboru', 'kangalcik', 'kangal'].includes(m.id), at = ['aktay', 'yelati', 'tulpar', 'esek'].includes(m.id);
+      const arslan = ['arslancik', 'arslan', 'uluarslan', 'pars', 'vankedisi'].includes(m.id);
+      const l = arslan ? [`${ad} yelesini silkeledi!`, `${ad} küçük bir kükreme koyuverdi. Etraftaki kuşlar havalandı!`, `${ad} güneşe karşı gerinip esnedi.`, `${ad} başını eline sürttü. Sıcacık!`, `${ad} kuyruğunun ucuyla oynuyor.`]
+        : kurt ? [`${ad} kuyruğunu salladı!`, `${ad} burnunu eline sürttü.`, `${ad} göğe bakıp kısa bir uluma koyuverdi!`, `${ad} etrafında fır döndü.`, `${ad} yolu kokluyor. Bir iz bulmuş gibi!`]
         : at ? [`${ad} başını omzuna dayadı.`, `${ad} neşeyle kişnedi!`, `${ad} toynağıyla toprağı eşeledi. Koşmak istiyor!`, `${ad} yelesini savurdu.`]
           : [`${ad} sana bakıyor. Mutlu görünüyor!`, `${ad} yanından hiç ayrılmıyor.`, `${ad} etrafı merakla süzüyor.`];
       s = l[Math.floor(Math.random() * l.length)];

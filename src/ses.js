@@ -62,6 +62,8 @@ export const SES = {
   esya() { dizi('G5 C6 E6 G6', 0.07, { ses: 0.08 }); },
   bayildi() { dizi('E4 D4 C4 A3', 0.12, { ses: 0.1, tip: 'triangle' }); },
   unlem() { dizi('E6 B6', 0.05, { ses: 0.08 }); },
+  turku() { dizi('A4 C5 D5 E5 D5 C5 D5 - E5 G5 E5 D5 C5 A4 - - A4 C5 D5 E5 G5 A5 G5 E5 D5 C5 B4 A4 - -', 0.17, { ses: 0.09, tip: 'triangle' }); },
+  anirma() { dizi('E5 C4 E5 C4', 0.14, { ses: 0.08, tip: 'sawtooth' }); },
 };
 
 // ---- EZGİLER ----
