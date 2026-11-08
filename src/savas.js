@@ -88,7 +88,7 @@ class Savas {
     }
     await this.yazB(`Haydi ${this.bAd()}!`, 35);
     this.bg.gor = 1; this.ekCan.b = this.biz.can;
-    this.bizK = { atk: 0, def: 0 }; this.dK = { atk: 0, def: 0 };
+    this.bizK = { atk: 0, def: 0, hiz: 0 }; this.dK = { atk: 0, def: 0, hiz: 0 };
 
     for (;;) {
       // Oyuncunun seçimi
@@ -145,7 +145,7 @@ class Savas {
       // Düşmanın seçimi ve sıra
       const dh = this.dusmanSec();
       const bizOnce = eylem.tur !== 'hamle' || (eylem.h.id !== 'carp' && HAMLE[eylem.h.id].once) ||
-        (!HAMLE[dh.id].once && (this.biz.hiz * kademe(0) > this.dusman.hiz || (this.biz.hiz === this.dusman.hiz && Math.random() < 0.5)));
+        (!HAMLE[dh.id].once && (this.biz.hiz * kademe(this.bizK.hiz) > this.dusman.hiz * kademe(this.dK.hiz) || (this.biz.hiz * kademe(this.bizK.hiz) === this.dusman.hiz * kademe(this.dK.hiz) && Math.random() < 0.5)));
       const sira = bizOnce ? ['b', 'd'] : ['d', 'b'];
       for (const k of sira) {
         if (k === 'b' && eylem.tur === 'hamle') { if (await this.saldir(this.biz, this.dusman, eylem.h)) break; }
@@ -173,7 +173,7 @@ class Savas {
       const H = HAMLE[h.id];
       let p = H.guc ? H.guc * etki(H.tip, YARATIK[this.biz.id].t) * (YARATIK[this.dusman.id].t.includes(H.tip) ? 1.5 : 1) : 35;
       if (H.etki && H.etki.sifa && this.dusman.can > this.dusman.maxCan * 0.5) p = 0;
-      if (H.etki && ((H.etki.dAtk && this.bizK.atk <= -2) || (H.etki.dDef && this.bizK.def <= -2) || (H.etki.kDef && this.dK.def >= 2) || (H.etki.kAtk && this.dK.atk >= 2) || (H.etki.uyku && this.biz.durum))) p = 5;
+      if (H.etki && ((H.etki.dAtk && this.bizK.atk <= -2) || (H.etki.dDef && this.bizK.def <= -2) || (H.etki.kDef && this.dK.def >= 2) || (H.etki.kAtk && this.dK.atk >= 2) || (H.etki.uyku && this.biz.durum) || (H.etki.dHiz && this.bizK.hiz <= -2))) p = 5;
       p *= 0.6 + Math.random() * 0.8;
       if (p > enP) { enP = p; en = h; }
     }
@@ -215,6 +215,7 @@ class Savas {
     // durum hamleleri
     if (e.dAtk) { if (hK.atk <= -6) await this.yazB(`${this.adOf(h)} saldırısı daha fazla düşmez!`, 45); else { hK.atk = Math.max(-6, hK.atk + e.dAtk); await this.yazB(`${this.adOf(h)} saldırısı düştü!`, 45); } }
     if (e.dDef) { if (hK.def <= -6) await this.yazB(`${this.adOf(h)} savunması daha fazla düşmez!`, 45); else { hK.def = Math.max(-6, hK.def + e.dDef); await this.yazB(`${this.adOf(h)} savunması düştü!`, 45); } }
+    if (e.dHiz) { if (hK.hiz <= -6) await this.yazB(`${this.adOf(h)} daha fazla yavaşlamaz!`, 45); else { hK.hiz = Math.max(-6, hK.hiz + e.dHiz); await this.yazB(`${this.adOf(h)} yavaşladı!`, 45); } }
     if (e.kAtk) { if (sK.atk >= 6) await this.yazB(`${this.adOf(s)} saldırısı daha fazla yükselmez!`, 45); else { sK.atk = Math.min(6, sK.atk + e.kAtk); await this.yazB(`${this.adOf(s)} saldırısı yükseldi!`, 45); } }
     if (e.kDef && sK.def >= 6) await this.yazB(`${this.adOf(s)} savunması daha fazla yükselmez!`, 45);
     else if (e.kDef) { sK.def = Math.min(6, sK.def + e.kDef); await this.yazB(`${this.adOf(s)} savunması ${e.kDef > 1 ? 'çok ' : ''}yükseldi!`, 45); }
@@ -232,7 +233,7 @@ class Savas {
   async degis(m) {
     await this.yazB(`${this.bAd()}, dön!`, 30);
     this.bg.gor = 0; await this.bekle(10);
-    this.biz = m; this.katilan.add(m); this.bizK = { atk: 0, def: 0 }; this.ekCan.b = m.can;
+    this.biz = m; this.katilan.add(m); this.bizK = { atk: 0, def: 0, hiz: 0 }; this.ekCan.b = m.can;
     await this.yazB(`Haydi ${this.bAd()}!`, 30);
     this.bg.gor = 1;
   }
@@ -248,7 +249,7 @@ class Savas {
     for (const m of kat) await this.xpVer(m, Math.max(1, Math.floor(toplam / kat.length)));
     this.katilan = new Set([this.biz]);
     if (this.ayar.egitici && this.di < this.dusmanTakim.length - 1) {
-      this.di++; this.dK = { atk: 0, def: 0 }; this.ekCan.d = this.dusman.can; gor(this.dusman.id);
+      this.di++; this.dK = { atk: 0, def: 0, hiz: 0 }; this.ekCan.d = this.dusman.can; gor(this.dusman.id);
       await this.yazB(`${this.ayar.egitici.ad}, ${YARATIK[this.dusman.id].ad} çıkardı!`, 45);
       this.dg.gor = 1;
       return false;
@@ -275,7 +276,7 @@ class Savas {
       return this.bitir('kaybetti');
     }
     const i = await takimSec({ baslik: 'Kim çıksın?', iptal: false, ayaktaGerek: true });
-    this.biz = D().takim[i]; this.katilan.add(this.biz); this.bizK = { atk: 0, def: 0 }; this.ekCan.b = this.biz.can;
+    this.biz = D().takim[i]; this.katilan.add(this.biz); this.bizK = { atk: 0, def: 0, hiz: 0 }; this.ekCan.b = this.biz.can;
     await this.yazB(`Haydi ${this.bAd()}!`, 30);
     this.bg.gor = 1;
     return false;

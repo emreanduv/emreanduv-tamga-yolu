@@ -83,6 +83,8 @@ export const HAMLE = {
   nur:        { ad: 'NUR IŞIĞI',     tip: 'gok',   guc: 90, isabet: 100, pp: 10 },
   kafalev:    { ad: 'KAF ALEVİ',     tip: 'od',    guc: 100, isabet: 90, pp: 10 },
   tekme:      { ad: 'ÇİFTE TEKME',   tip: 'boz',   guc: 60, isabet: 95,  pp: 20 },
+  ipek:       { ad: 'İPEK AĞI',      tip: 'agac',  guc: 0,  isabet: 95,  pp: 40, etki: { dHiz: -1 } },
+  tozlar:     { ad: 'ÇİÇEK TOZU',    tip: 'agac',  guc: 0,  isabet: 75,  pp: 15, etki: { uyku: true } },
   korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
   ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
 };
@@ -211,6 +213,15 @@ export const YARATIK = {
   esek:      { ad: 'EŞEK', t: ['boz'], s: [60, 55, 55, 40], y: 190, xp: 60, c: C2.ESEK, r: C2.ESEK_R,
     h: [[1, 'carp'], [1, 'sertles'], [12, 'tekme']],
     b: 'İnatçı ama çok sadık. Sahibinin her yolculuğunu ondan iyi bilir.' },
+  ipekcik:   { ad: 'İPEKÇİK', t: ['agac'], s: [45, 30, 35, 45], y: 255, xp: 39, c: C2.IPEKCIK,
+    ev: [7, 'koza'], h: [[1, 'carp'], [1, 'ipek']],
+    b: 'Dut yapraklarıyla beslenir. Ördüğü ipek, kervanlarla dünyanın öbür ucuna kadar gider.' },
+  koza:      { ad: 'KOZA', t: ['agac'], s: [50, 20, 55, 30], y: 120, xp: 72, c: C2.KOZA,
+    ev: [10, 'ipekkelebegi'], h: [[1, 'sertles']],
+    b: 'İpek ipliğinden örülmüş sert bir kabuk. İçinde sabırla bekler, hiç kıpırdamaz.' },
+  ipekkelebegi: { ad: 'İPEK KELEBEĞİ', t: ['agac', 'yel'], s: [60, 45, 50, 70], y: 45, xp: 160, c: C2.IPEKKELEBEGI,
+    h: [[1, 'kanat'], [10, 'tozlar'], [10, 'yaprak'], [14, 'ipek'], [20, 'kasirga']],
+    b: 'Kanatları ipek gibi parlar. Uçtuğu yere bereket getirdiğine inanılır.' },
   kalkancik: { ad: 'KALKANCIK', t: ['demir'], s: [50, 40, 95, 30], y: 150, xp: 90, c: C2.KALKANCIK,
     h: [[1, 'carp'], [1, 'kalkan'], [12, 'demirkafa'], [20, 'kafa']],
     b: 'Ergenekon\'un ocaklarında bir kalkanın kendi kendine canlanmasıyla doğduğu anlatılır. Ok işlemez.' },
@@ -233,7 +244,7 @@ export const YARATIK = {
 
 // Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
-  'dogancik', 'karakus', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
+  'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
   'albasti', 'kalkancik', 'orscuk', 'korukiyesi', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
@@ -247,6 +258,7 @@ export const ESYA = {
   kimiz:   { ad: 'KIMIZ',           fiyat: 300, a: 'Canı 50 yeniler.', savasta: true, can: 50 },
   tutsu:   { ad: 'ARDIÇ TÜTSÜSÜ',   fiyat: 150, a: 'Uykuyu ve zehri giderir.', savasta: true, arin: true },
   dirilt:  { ad: 'DİRİLİK SUYU',    fiyat: 800, a: 'Bayılan yoldaşı yarı canla kaldırır.', savasta: true, dirilt: true },
+  kopuzteli: { ad: 'KOPUZ TELİ',    fiyat: 0, anahtar: true, a: 'Dede Korkut\'un yaptırdığı yeni kopuz telleri. Ona götürülmeli.' },
   kanattasi: { ad: 'KANAT TAŞI',    fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. İçinde kanat izleri var. Bilgeler canlandırabilir mi?' },
   pultasi:   { ad: 'PUL TAŞI',      fiyat: 0, anahtar: true, a: 'Ergenekon\'da bulunan taşlaşmış bir yumurta. Pul pul parlıyor. Bilgeler canlandırabilir mi?' },
 };

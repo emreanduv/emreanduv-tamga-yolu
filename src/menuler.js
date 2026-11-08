@@ -292,3 +292,29 @@ function adetSec(enCok, fiyat) {
     });
   });
 }
+
+// ---- AĞIL SANDIĞI (Pokémon'daki bilgisayar kutularının karşılığı) ----
+export async function agil() {
+  const d = D();
+  await G.soyle('Ağıl sandığını açtın. Buradan obadaki ağıla haber salınır.');
+  for (;;) {
+    const c = await G.sor('Ne yapılsın?', ['YOLDAŞ AL', 'YOLDAŞ BIRAK', 'KAPAT']);
+    if (c === 2) return;
+    if (c === 0) {
+      if (!d.agil.length) { await G.soyle('Ağılda yoldaş yok.'); continue; }
+      if (d.takim.length >= 6) { await G.soyle('Takımın dolu! Önce bir yoldaş bırak.'); continue; }
+      const l = d.agil.slice(0, 12);
+      const i = await G.secim([...l.map((m) => `${YARATIK[m.id].ad} :S${m.lv}`), 'VAZGEÇ'], 0, 0);
+      if (i >= l.length) continue;
+      const m = d.agil.splice(i, 1)[0]; d.takim.push(m); SES.esya();
+      await G.soyle(`${YARATIK[m.id].ad} takımına katıldı!`); kaydet();
+    } else {
+      if (d.takim.length <= 1) { await G.soyle('Son yoldaşını bırakamazsın!'); continue; }
+      const i = await takimSec({ baslik: 'Kim ağıla gitsin?', iptal: true });
+      if (i < 0) continue;
+      if (d.takim.filter((m, j) => j !== i && m.can > 0).length === 0) { await G.soyle('Ayakta bir yoldaşın kalmalı!'); continue; }
+      const m = d.takim.splice(i, 1)[0]; d.agil.unshift(m); SES.esya();
+      await G.soyle(`${YARATIK[m.id].ad} ağıla gönderildi.`); kaydet();
+    }
+  }
+}

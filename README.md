@@ -33,9 +33,10 @@ src/
 araclar/       otomatik doğrulama ve oynanış testleri (Playwright)
 ```
 
-## 1. bölüm
-Ak Oba → Dede Korkut'un otağı (yoldaş seçimi, Tarhan ile ilk savaş, Bitig ve kement) →
-Kayın Yolu (uzun ot, 2 eğitici, eşyalar) → Söğüt Obası (Darüşşifa, bedesten, evler) →
+## 1. bölüm (Yellow sırasıyla)
+Ak Oba (Pallet) → Dede Korkut'un otağı (yoldaş seçimi, Tarhan ile ilk savaş) → Bozkır Yolu (1. yol) →
+Yeşil Oba (Viridian: pazardan Dede Korkut'un emaneti, kilitli tamga otağı, yolu kesen yaşlı) → emanet teslim, Bitig ve kement →
+Kayın Ormanı (Viridian Ormanı: arıcılar, İpekçik → Koza → İpek Kelebeği) → Orhun Obası (Pewter) →
 Basat'ın Tamga Otağı (YER TAMGASI) → Kızılkaya Yolu (Tarhan ile ikinci savaş, Kara Tümen) → bölüm sonu.
 
 ## Yol haritası: sekiz tamga, üç çağ

@@ -147,6 +147,7 @@ export class Dunya {
     const ana = `${p.x},${p.y}`;
     // kapı
     const b = this.kapilar[ana];
+    if (b && b.kilit && b.kilit()) { await G.soyle(b.kilitSoz || 'Kapı kilitli.'); await this.oyuncuYuru(['asagi']); return; }
     if (b) {
       SES.kapi();
       d.donus = { harita: this.ad, x: p.x, y: p.y + 1, yon: 'asagi' };
@@ -257,7 +258,7 @@ export class Dunya {
     let x = p.x + dx, y = p.y + dy;
     if (this.h.etkilesim && this.h.etkilesim[`${x},${y}`]) { await this.h.etkilesim[`${x},${y}`](this); return; }
     const t = this.karo(x, y);
-    if (t === 'c') { x += dx; y += dy; }
+    if (t === 'c' || t === 'm') { x += dx; y += dy; }
     const k = this.kisiOrada(x, y);
     if (k) {
       SES.tik();

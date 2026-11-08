@@ -220,3 +220,40 @@ export const KORUKIYESI = [
   '...kTTTk....',
   '....kkk.....',
 ];
+
+// ---- İpek yolu: tırtıl, koza, kelebek ----
+export const IPEKCIK = [
+  '............',
+  '.........kk.',
+  '..kkkkkkkVVk',
+  '.kVvkVvkVevk',
+  'kVvVkvVkVVVk',
+  'kvvvkvvkvvkk',
+  '.kzk.kzk.kk.',
+  '..k...k.....',
+];
+export const KOZA = [
+  '...kk...',
+  '..kwwk..',
+  '.kwiwwk.',
+  '.kwwiwk.',
+  'kwiwwiwk',
+  'kweweiwk',
+  'kwwiwwwk',
+  '.kwwiwk.',
+  '.kiwwwk.',
+  '..kwwk..',
+  '...kk...',
+];
+export const IPEKKELEBEGI = [
+  'kk..........kk',
+  'kpPk......kPpk',
+  'kpwPk.kk.kPwpk',
+  'kpwwPkekkPwwpk',
+  '.kpwwPkkPwwpk.',
+  '..kppPkkPppk..',
+  '.kpwwPkkPwwpk.',
+  'kpwwPk..kPwwpk',
+  'kppk......kppk',
+  '.kk........kk.',
+];

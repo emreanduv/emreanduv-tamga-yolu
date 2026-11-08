@@ -57,6 +57,7 @@ export const KISI_RENK = {
   asik:   { r: '#2f5f8f', R: '#3f7fb5', h: '#1a120a', H: '#3a2a1c', y: '#c9a24a' },
   nine:   { r: '#5a3a80', R: '#7a5a98', h: '#a8322a', H: '#c94a35', y: '#e0a83a' },
   ahi:    { r: '#6b4423', R: '#a0703a', h: '#5a5f66', H: '#8a909a', y: '#e9e6dc' },
+  arici:  { r: '#e0a83a', R: '#f6d37a', h: '#1a120a', H: '#3a2a1c', y: '#1a120a' },
   kam:    { r: '#3a2f52', R: '#6a4a9a', h: '#1a120a', H: '#5a3a1c', y: '#e0a83a' },
   kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
