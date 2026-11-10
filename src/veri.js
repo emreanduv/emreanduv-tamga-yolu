@@ -315,6 +315,28 @@ export const YARATIK = {
   akgeyik:   { ad: 'AK GEYİK', t: ['agac', 'gok'], s: [80, 80, 75, 95], y: 3, xp: 250, c: C2.AKGEYIK,
     h: [[1, 'yaprak'], [1, 'boynuz'], [1, 'nur']],
     b: 'Kaybolan yolculara görünür, onları yurduna kadar götürür, sonra ormanda kaybolur.' },
+  // ---- bozkırın yeni yoldaşları ----
+  malaklicik: { ad: 'MALAKLICIK', t: ['boz'], s: [55, 55, 55, 35], y: 120, xp: 62, c: C2.KANGALCIK, r: C2.MALAKLI_R,
+    ev: [22, 'malakli'], h: [[1, 'carp'], [1, 'havla'], [9, 'isirik'], [16, 'sertles']],
+    b: 'Kulakları yere değecek kadar sarkık bir yavru. Ayakları gövdesinden önce büyür.' },
+  malakli:   { ad: 'MALAKLI', t: ['boz', 'demir'], s: [90, 85, 85, 45], y: 60, xp: 170, c: C2.KANGAL, r: C2.MALAKLI_R,
+    h: [[1, 'isirik'], [1, 'havla'], [16, 'sertles'], [22, 'demirkuyruk'], [30, 'govde']],
+    b: 'Aksaray bozkırının iri bekçisi. Çenesi demir gibidir; sürüye dadanan kurt o yoldan bir daha geçmez.' },
+  baykuscuk: { ad: 'BAYKUŞÇUK', t: ['kara', 'yel'], s: [40, 40, 40, 50], y: 150, xp: 55, c: C2.BAYKUSCUK,
+    ev: [20, 'bozbaykus'], h: [[1, 'gaga'], [1, 'ninni'], [10, 'golgepence']],
+    b: 'Gündüz dalda uyuklar, gece gözlerini açar. Başını neredeyse tam arkasına çevirebilir.' },
+  bozbaykus: { ad: 'BOZ BAYKUŞ', t: ['kara', 'yel'], s: [70, 70, 65, 75], y: 75, xp: 150, c: C2.BOZBAYKUS,
+    h: [[1, 'gaga'], [1, 'ninni'], [20, 'golgepence'], [28, 'golgetop']],
+    b: 'Kamların gece yoldaşı. Tüyü beşiğin başına asılırsa yavruya kötü göz değmezmiş.' },
+  kuzucuk:   { ad: 'KUZUCUK', t: ['boz'], s: [45, 40, 50, 40], y: 190, xp: 50, c: C2.KUZUCUK,
+    ev: [18, 'kocbasi'], h: [[1, 'carp'], [1, 'sertles'], [12, 'kafa']],
+    b: 'Yünü kar gibi ak. Sürüden ayrılırsa melemesi yamaçlarda yankılanır.' },
+  kocbasi:   { ad: 'KOÇBAŞI', t: ['boz', 'yer'], s: [75, 85, 80, 55], y: 75, xp: 155, c: C2.KOCBASI,
+    h: [[1, 'kafa'], [1, 'sertles'], [18, 'sarsinti'], [26, 'kayakirma']],
+    b: 'Kıvrık boynuzları kalkan gibidir. Eski mezar taşlarına koç başı oyulması ondanmış.' },
+  tazi:      { ad: 'TAZI', t: ['yel', 'boz'], s: [55, 70, 45, 105], y: 75, xp: 120, c: C2.TAZI,
+    h: [[1, 'atil'], [1, 'isirik'], [12, 'toz'], [20, 'pike']],
+    b: 'Bozkırın en hızlı avcısı. Sahibinin atıyla yarışır, tavşanı atın önünde yakalar.' },
   anka:      { ad: 'ZÜMRÜDÜANKA', t: ['od', 'gok'], s: [100, 105, 90, 95], y: 3, xp: 300, c: C2.ANKA,
     h: [[1, 'gokkanat'], [1, 'kafalev'], [1, 'nur']],
     b: 'Dünyanın öbür ucundaki Kaf Dağı\'nda yaşar. Ona ulaşan yolcu aradığını kendinde bulur.' },
@@ -367,7 +389,7 @@ export const YARATIK = {
 
 // Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yagiz', 'kirat', 'atmaca', 'sungur', 'tugrul', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
-  'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'esek',
+  'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'malaklicik', 'malakli', 'kuzucuk', 'kocbasi', 'tazi', 'baykuscuk', 'bozbaykus', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
   'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'taskanat', 'pulcuk', 'kayakabuk', 'alazkurt', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });

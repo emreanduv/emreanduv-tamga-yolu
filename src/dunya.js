@@ -347,8 +347,8 @@ export class Dunya {
     else if (m.durum === 'zehir') s = `${ad} titriyor. Zehir canını yakıyor...`;
     else if (o < 0.4) s = `${ad} yorgun ama senden ayrılmıyor.`;
     else {
-      const kurt = ['bozboru', 'gokboru', 'akboru', 'kangalcik', 'kangal'].includes(m.id), at = ['aktay', 'yagiz', 'kirat', 'yelati', 'tulpar', 'esek'].includes(m.id);
-      const kus = ['atmaca', 'sungur', 'tugrul', 'dogancik', 'karakus', 'hudhud', 'leylek', 'akturna'].includes(m.id);
+      const kurt = ['bozboru', 'gokboru', 'akboru', 'kangalcik', 'kangal', 'malaklicik', 'malakli', 'tazi'].includes(m.id), at = ['aktay', 'yagiz', 'kirat', 'yelati', 'tulpar', 'esek'].includes(m.id);
+      const kus = ['atmaca', 'sungur', 'tugrul', 'dogancik', 'karakus', 'hudhud', 'leylek', 'akturna', 'baykuscuk', 'bozbaykus'].includes(m.id);
       const arslan = ['arslancik', 'arslan', 'uluarslan', 'pars', 'vankedisi'].includes(m.id);
       const l = arslan ? [`${ad} yelesini silkeledi!`, `${ad} küçük bir kükreme koyuverdi. Etraftaki kuşlar havalandı!`, `${ad} güneşe karşı gerinip esnedi.`, `${ad} başını eline sürttü. Sıcacık!`, `${ad} kuyruğunun ucuyla oynuyor.`]
         : kurt ? [`${ad} kuyruğunu salladı!`, `${ad} burnunu eline sürttü.`, `${ad} göğe bakıp kısa bir uluma koyuverdi!`, `${ad} etrafında fır döndü.`, `${ad} yolu kokluyor. Bir iz bulmuş gibi!`]

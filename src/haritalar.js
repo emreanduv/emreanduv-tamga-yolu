@@ -214,7 +214,7 @@ export const HARITA = {
       { x: 10, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' }, { x: 11, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'yesilOba', hy: 18, yon: 'yukari' }, { x: 11, y: 0, hedef: 'yesilOba', hy: 18, yon: 'yukari' },
     ],
-    yabani: [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10]],
+    yabani: [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12]],
     esyalar: [
       { id: 'r1a', x: 18, y: 4, esya: 'ot' },
       { id: 'r1b', x: 1, y: 23, esya: 'kement', n: 2 },

@@ -454,3 +454,78 @@ export const ULU_AT = [
 ];
 export const YAGIZ_R = { E: '#6a3a20', e: '#3a1e10', n: '#2a1408', N: '#f6b04a', z: '#3a2a1c' };
 export const KIRAT_R = { E: '#c8c8c0', e: '#2b2b33', n: '#5a5a5a', N: '#e0602a', z: '#3a2a1c' };
+
+// ---- Bozkırın yeni yoldaşları (0.20) ----
+// Malaklı: kangalın kalıbı, koyu bal rengi kürk ve kara maske
+export const MALAKLI_R = { g: '#8a5a2e', G: '#b07a42', w: '#1a120a', n: '#1a120a' };
+
+export const BAYKUSCUK = [
+  '..k.....k..',
+  '.kgk...kgk.',
+  '.kgGkkkGgk.',
+  'kgzzGgGzzgk',
+  'kzeezgzeezk',
+  'kgzzGlGzzgk',
+  '.kgGGGGGgk.',
+  '.kgGwGwGgk.',
+  '..kgGGGgk..',
+  '...klklk...',
+];
+
+export const BOZBAYKUS = [
+  '..kk......kk..',
+  '..kgk....kgk..',
+  '..kgGkkkkGgk..',
+  '.kgzzzGGzzzgk.',
+  '.kzzeezGzeezzk',
+  '.kgzzzlLzzzgk.',
+  'kggGGGlLGGGggk',
+  'kgGGwGwGwGwGgk',
+  'kgGGGwGwGwGGgk',
+  '.kgGGGGGGGGgk.',
+  '..kgGGGGGGgk..',
+  '...kgkllkgk...',
+  '....kk..kk....',
+];
+
+export const KUZUCUK = [
+  '..kkk.kkk...',
+  '.kwwwkwwwk..',
+  'kwwwwwwwwwk.',
+  'kwkedddekwk.',
+  'kwwkdndkwwk.',
+  '.kwwkkkwwwwk',
+  '.kwwwwwwwwwk',
+  '.kwwwwwwwwwk',
+  '..kdk..kdk..',
+  '..kk....kk..',
+];
+
+export const KOCBASI = [
+  '.kkkk...............',
+  'kllLLk..............',
+  'klkkLLk.............',
+  'klkdkLk.............',
+  'kLlkdddkkkkkkkkkk...',
+  '.kkdeddwwwwwwwwwwk..',
+  '..kdddwwwwwwwwwwwwk.',
+  '..kndkwwwwwwwwwwwwk.',
+  '...kkwwwwwwwwwwwwk..',
+  '....kwwwwwwwwwwwwk..',
+  '....kdk.kdk.kdk.kdk.',
+  '....kkk.kkk.kkk.kkk.',
+];
+
+export const TAZI = [
+  '..kk................',
+  '.kdDk...............',
+  'kddeDk..............',
+  'nddDDDkkkkkkkkkkk.k.',
+  'kkkDDDDDDDDDDDDDDkdk',
+  '...kDDDDDDDDDDDDDkk.',
+  '....kkDDDDDDDDDDk...',
+  '.....kdk.kkkk.kdk...',
+  '....kdk.......kdk...',
+  '...kdk.........kdk..',
+  '...kk...........kk..',
+];
