@@ -97,7 +97,7 @@ Object.assign(HARITA, {
       { x: 10, y: 21, hedef: 'gemiIc', hx: 9, hy: 9, yon: 'yukari', kosul: () => !b().gemiGitti, donus: { harita: 'itilLimani', x: 10, y: 20, yon: 'asagi' } },
       { x: 11, y: 21, hedef: 'gemiIc', hx: 9, hy: 9, yon: 'yukari', kosul: () => !b().gemiGitti, donus: { harita: 'itilLimani', x: 11, y: 20, yon: 'asagi' } },
     ],
-    balik: [['balikcik', 5, 10, 60], ['hamsi', 8, 14, 40], ['suiyesi', 12, 16, 25], ['tosbaga', 12, 15, 15]],
+    balik: [['balikcik', 5, 10, 60], ['hamsi', 8, 14, 40], ['incikefali', 8, 14, 25], ['suiyesi', 12, 16, 25], ['tosbaga', 12, 15, 15]],
     kisiler: [
       { id: 'iskeleci', kisi: 'denizci', ad: 'DENİZCİ', x: 12, y: 17, yon: 'sol', soz: () => (b().gemiGitti ? 'DENİZCİ: Büyük gemi demir aldı, gitti. Yine gelir mi bilinmez.' : 'DENİZCİ: Kara Tümen\'in gemisinde şölen var. Davetiyesi olan biner!') },
       { id: 'lcocuk', kisi: 'cocuk', x: 6, y: 4, gez: true, soz: 'Toygar Bey\'in otağının önünde bir fidan bitmiş. Kesmeyi bilen yok ki girsin!' },

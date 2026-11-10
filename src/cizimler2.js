@@ -609,3 +609,21 @@ export const KELAYNAK_R = { w: '#2b2b33', u: '#c94a35', z: '#a8322a', e: '#f6d37
 export const HAMSI_R = { U: '#7a9ab8', z: '#dfe9f2' };
 export const KARABASAN_R = { A: '#2b2b33', a: '#1a120a', U: '#f6d37a', j: '#a8322a' };
 export const CEYLAN = AKGEYIK.map((r, i) => (['....T..T......', '...T..T.......', '...kT.kT......', '....kTTk......'][i] || r));
+
+// ---- Günümüzün efsaneleri ve simgeleri (0.22) ----
+export const VANCANAVARI = [
+  '.......kk.............',
+  '......kxXk............',
+  '.....kxeXk............',
+  '.....kxXXkz...........',
+  '......kxk.............',
+  '......kxk...kk........',
+  '......kxk..kxxk...kk..',
+  '.....kxXk.kxXXk..kxk..',
+  'BBBBBkxXkBkxXXkBBkxkBB',
+  'CBCBCBkkBCBkkkBCBkkCBC',
+  'BCBCBCBCBCBCBCBCBCBCBC',
+];
+export const VANCANAVARI_R = { x: '#1f3a3a', X: '#2f5a52', z: '#e04a3a' };
+export const INCIKEFALI_R = { U: '#b8c4cc', z: '#f6b04a' };
+export const AKBAS_R = { g: '#e9e6dc', G: '#ffffff', w: '#e9e6dc', n: '#1a120a' };

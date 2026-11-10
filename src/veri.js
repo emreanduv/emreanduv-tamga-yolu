@@ -368,6 +368,16 @@ export const YARATIK = {
   karabasan: { ad: 'KARABASAN', t: ['kara'], s: [60, 70, 55, 70], y: 45, xp: 140, c: C.GOLGE, r: C2.KARABASAN_R,
     h: [[1, 'ninni'], [1, 'golgepence'], [20, 'golgetop']],
     b: 'Uyuyanın göğsüne çöken kara gölge. Bir dua, bir ninni duyunca kaçıp gider.' },
+  // ---- günümüzün efsaneleri ve simgeleri ----
+  akbas:     { ad: 'AKBAŞ', t: ['boz', 'gok'], s: [80, 75, 75, 70], y: 60, xp: 160, c: C.KURT, r: C2.AKBAS_R,
+    h: [[1, 'isirik'], [1, 'havla'], [14, 'bekci'], [24, 'simsek']],
+    b: 'Ak başlı çoban köpeği. Gece karanlığında bile sürüsünün başında bir fener gibi parlar.' },
+  incikefali: { ad: 'İNCİ KEFALİ', t: ['su'], s: [45, 50, 40, 85], y: 190, xp: 60, c: C2.BALIKCIK, r: C2.INCIKEFALI_R,
+    h: [[1, 'cirpin'], [1, 'kopuk'], [12, 'suserp']],
+    b: 'Sodalı gölde yaşayabilen tek balık. Her bahar suyun tersine, doğduğu dereye geri yüzer.' },
+  vancanavari: { ad: 'VAN GÖLÜ CANAVARI', t: ['su', 'kara'], s: [95, 95, 80, 70], y: 10, xp: 260, c: C2.VANCANAVARI, r: C2.VANCANAVARI_R,
+    h: [[1, 'dalga'], [1, 'golgepence'], [30, 'ejderofke'], [45, 'sel']],
+    b: 'Gölün ortasında bir görünüp bir kaybolur. Gördüm diyen çok, kanıtlayan yok.' },
   anka:      { ad: 'ZÜMRÜDÜANKA', t: ['od', 'gok'], s: [100, 105, 90, 95], y: 3, xp: 300, c: C2.ANKA,
     h: [[1, 'gokkanat'], [1, 'kafalev'], [1, 'nur']],
     b: 'Dünyanın öbür ucundaki Kaf Dağı\'nda yaşar. Ona ulaşan yolcu aradığını kendinde bulur.' },
@@ -420,9 +430,9 @@ export const YARATIK = {
 
 // Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yagiz', 'kirat', 'atmaca', 'sungur', 'tugrul', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
-  'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'malaklicik', 'malakli', 'kuzucuk', 'kocbasi', 'tazi', 'baykuscuk', 'bozbaykus', 'tiftikcik', 'ankarakecisi', 'ankarakedisi', 'ceylan', 'sarlik', 'kazcik', 'karskazi', 'kelaynak', 'hamsi', 'karabasan', 'esek',
+  'dogancik', 'karakus', 'ipekcik', 'koza', 'ipekkelebegi', 'balarisi', 'fidancik', 'ulucinar', 'karsak', 'sukarsagi', 'gokkarsagi', 'odkarsagi', 'iye', 'suiyesi', 'vankedisi', 'leylek', 'hudhud', 'kangalcik', 'kangal', 'akbas', 'malaklicik', 'malakli', 'kuzucuk', 'kocbasi', 'tazi', 'baykuscuk', 'bozbaykus', 'tiftikcik', 'ankarakecisi', 'ankarakedisi', 'ceylan', 'sarlik', 'kazcik', 'karskazi', 'kelaynak', 'hamsi', 'incikefali', 'karabasan', 'esek',
   'alkarisi', 'kayaiyesi', 'tepegoz', 'demircin', 'odiyesi', 'yarasa', 'bozayi', 'pars', 'tosbaga', 'karakoncolos',
-  'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'taskanat', 'pulcuk', 'kayakabuk', 'alazkurt', 'evren', 'akgeyik', 'anka', 'huma'];
+  'albasti', 'erlikgolgesi', 'kalkancik', 'orscuk', 'korukiyesi', 'balikcik', 'idilejderi', 'simsekcik', 'yildirimiyesi', 'bulutcuk', 'akturna', 'batakcin', 'kariyesi', 'kumejderi', 'bugra', 'sahmeran', 'yelbegen', 'taskanat', 'pulcuk', 'kayakabuk', 'vancanavari', 'alazkurt', 'evren', 'akgeyik', 'anka', 'huma'];
 SIRA.forEach((id, i) => { YARATIK[id].no = i + 1; });
 export const BITIG_SIRA = SIRA;
 

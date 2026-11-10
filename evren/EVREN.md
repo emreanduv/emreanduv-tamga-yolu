@@ -2,6 +2,8 @@
 
 Bütün Mr. Anduv! oyun ve uygulamalarının ortak evreni. Tek kaynak budur. Yeni bir karakter, yaratık, yer ya da hikâye önce buraya yazılır, sonra oyuna girer. (Başlangıç: 11 Kasım 2026, Emre'nin kararıyla.)
 
+**Şiar (yalnız iç belgelerde; oyunda yazıyla geçmez):** Türk tarihi, Türk kültürü, Türk-İslam sentezi.
+
 ## 1. Ana fikir: Kaynak → Oyun/Çizim → Kaynak
 
 Japonların "media mix" düzenini kendi kaynağımızla kuruyoruz. Merkezde para değil karakter ve hikâye durur:
@@ -48,18 +50,41 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 
 Tek kaynak: emreanduv/emreanduv-tamga-yolu `src/veri.js` → `YARATIK`. Başka bir oyuna hayvan ya da yaratık girecekse ad, renk ve Bitig yazısı oradan alınır. Çizimler `src/cizimler.js` ve `src/cizimler2.js` (palet `P`).
 
-Şu an 86 tür:
+Şu an 89 tür:
 
 - **Yoldaşlar (üç yol):** Bozbörü, Gökbörü, Akbörü (kurt); Altay, Yağız, Kırat (at); Atmaca, Sungur, Tuğrul (kuş).
-- **Evcil ve gündelik:** Van Kedisi, Ankara Kedisi, Kangalcık, Kangal, Malaklıcık, Malaklı, Tazı, Kuzucuk, Koçbaşı, Tiftikçik, Ankara Keçisi, Kazcık, Kars Kazı, Eşek, Buğra (deve).
+- **Evcil ve gündelik:** Van Kedisi, Ankara Kedisi, Kangalcık, Kangal, Akbaş, Malaklıcık, Malaklı, Tazı, Kuzucuk, Koçbaşı, Tiftikçik, Ankara Keçisi, Kazcık, Kars Kazı, Eşek, Buğra (deve).
 - **Bozkır ve dağ:** Bozayı, Pars (Anadolu parsı), Karsak, Ceylan, Sarlık, Arslancık, Arslan, Ulu Arslan, Tosbağa.
 - **Kuşlar:** Doğancık, Karakuş, Leylek, Akturna, Hüdhüd, Kelaynak, Baykuşçuk, Boz Baykuş.
-- **Su:** Balıkçık, İdil Ejderi, Hamsi.
+- **Su:** Balıkçık, İdil Ejderi, Hamsi, İnci Kefali.
 - **Böcek ve ağaç:** İpekçik, Koza, İpek Kelebeği, Balarısı, Fidancık, Ulu Çınar.
 - **İyeler ve halk inançları:** Orman/Su/Kaya/Od/Kar/Körük İyesi, Alkarısı, Albastı, Karakoncolos, Karabasan, Erlik Gölgesi, Şahmeran, Tepegöz, Yelbegen.
+- **Günümüzün efsaneleri:** Van Gölü Canavarı.
 - **Efsaneler:** Alaz Kurt, Evren, Ak Geyik, Zümrüdüanka, Hüma, Tulpar, Yelatı.
 
-Sıradaki adaylar (yazılı kaynağı ya da gerçek karşılığı var): Akbaş, Tekir, Kumru, Sığın, Mersin balığı, Kızıl geyik, Kırgız atı, Ala Geyik, Simurg yavrusu.
+Sıradaki adaylar (yazılı kaynağı ya da gerçek karşılığı var): Tekir, Kumru, Sığın, Mersin balığı, Kızıl geyik, Kırgız atı, Ala Geyik, Simurg yavrusu.
+
+## 4b. Seçim mantığı (Claude bunu kendiliğinden uygular)
+
+Evrene bir şey girecekse şu altı kapıdan birinden girer. Emre'nin örnekleri: Malaklı (bugünün simgesi), Van Gölü Canavarı (yaşayan efsane), Burak (ışık olarak anılan kutsal).
+
+1. **Destan ve kutsal hayvanlar:** Bozkurt, at, atmaca, Anka, Hüma, Ak Geyik. Atalardan gelen, yazılı kaynağı olan.
+2. **Bugünün yerli simgeleri:** Türkiye'nin kendi ırkları ve gurur duyulan hayvanları. Kangal, Malaklı, Akbaş, Van ve Ankara kedisi, Ankara keçisi, Kars kazı, Rize'nin atmacası, Karadeniz'in hamsisi. Halk bunları "bizim" diye sahiplenir.
+3. **Yaşayan efsaneler:** Bugün hâlâ anlatılan, haberlere çıkan efsaneler. Van Gölü Canavarı. Adaylar: Ağrı Dağı'nın karlı zirvesi, Kapadokya'nın yeraltı şehirleri, Erciyes'in efsaneleri, Kız Kulesi, Sümela'nın sisli yolu.
+4. **Halk inançları:** İyeler, albastı, karabasan, karakoncolos, Şahmeran, nazar, nar, Hıdrellez. Korkutmak için değil, anlatı için.
+5. **Doğanın endemikleri ve korunanları:** Anadolu parsı, kelaynak, inci kefali, ceylan. Görmek "nasip" olan, korunmayı hatırlatan.
+6. **Kutsal olan:** Tasvir edilmez; ışıkla, sesle, iz ile anılır (bkz. 6. bölüm).
+
+Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğinden yeni öneriler getirir: hangi hayvan, hangi efsane, hangi yer, hangi oyuna. Emre'nin sorması beklenmez. Öneri, evrene uyuyorsa ve saygı kurallarını geçiyorsa eklenir; tartışmalı ya da dinî hassasiyeti olan öneri önce Emre'ye sorulur.
+
+## 4c. Fikir defteri (sıradaki işler)
+
+- **Legend Heads:** Keloğlan'ın dünya turundan sonra yurduna dönüş yolu. Tepegöz'den önce Türk efsanelerinden rakipler: Nasreddin Hoca (Akşehir, eşeğe ters binen süper şut), Şahmeran (Tarsus), Köroğlu (Çamlıbel, Kırat'ın nalı). Tepegöz final kalır.
+- **Kaptan Mecit / CBM:** Tribün pankartlarında ve takım maskotlarında evren hayvanları (Malaklı, Van kedisi, Kars kazı).
+- **Hisar: Kara Gece:** Karabasan ve Van Gölü Canavarı yeni düşman/patron adayları.
+- **Tulpar:** Dünyalar arasında Van Gölü ve Kapadokya.
+- **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
+- **Çizgi film / çıkartma:** Bozbörü, Tulpar, Keloğlan, Malaklı ve Van kedisiyle kısa bölümler; sesler Emre'den.
 
 ## 5. Kaynaklar
 
