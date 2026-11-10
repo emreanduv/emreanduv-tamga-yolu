@@ -18,6 +18,8 @@ Tema yazıyla söylenmez, hissettirilir. Ekranda "milli", "yerli", "kültürüm�
 
 ## 1b. Kimlik ekseni (Emre'nin yönü, 11 Kasım 2026)
 
+**Amaç: varoluş ve dünyaya eklemlenme.** Kendi dilimiz, kültürümüz ve tarihimizle dünya pazarında var olmak; kendimizi doğru anlatıp dünyayla bağ kurmak. Yüceltme ya da küçümseme değil, tanıtma ve paylaşma. Bu yüzden her içerik yabancı oyuncuya da anlatılabilir olmalı: İngilizce metinler özenle yazılır, yerel kavramlar (iye, tamga, kopuz) kısa bir açıklamayla tanıtılır.
+
 - **Atatürkçü çizgi:** Evrenin varış noktası 1923 ve Cumhuriyet. Atatürk'ün sözleri yalnız özgün metinden (Nutuk, söylevler) alınır.
 - **Asya'dan Anadolu'ya:** Türkiye evrende bir Asya yurdu olarak durur. Yol Altay'dan, Ötüken'den, Kaşgar'dan, İdil'den Anadolu'ya gelir. Akraba halklar (Kazak, Kırgız, Özbek, Türkmen, Uygur, Yakut, Tatar, Azerbaycan, Altay) evrenin kardeş yurtlarıdır.
 - **Eski bağlar efsane olarak:** Bering'i geçip Amerika'ya giden "uzak kardeşler", Güneş'i bütün sözlerin kaynağı sayan anlatı (Güneş Dil Teorisi'nin hikâyesi) evrende **efsane ve ozan anlatısı** olarak yer alabilir; "Biliyor muydun?" gibi bilgi kartlarında bilimsel gerçek diye sunulmaz.
