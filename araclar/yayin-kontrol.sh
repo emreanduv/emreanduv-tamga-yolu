@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Yayın öncesi kontrol (Mr. Anduv! yayın güvenliği): biri tutmazsa derleme durur.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+hata() { echo "::error::$1"; exit 1; }
+DAL="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
+[ "$DAL" = "main" ] || hata "Derleme yalnız main dalından alınır (şu an: $DAL)."
+for k in "nasilOynanir" "puanVer" "paylas" "bizeYaz" "verileriSil" "ipucu("; do
+  grep -q "$k" src/rehber.js || hata "Standart özellik eksik: $k (src/rehber.js)"
+done
+grep -q "Bir Mr. Anduv! yapımıdır." src/baslik.js || hata "Ana ekranda 'Bir Mr. Anduv! yapımıdır.' yok."
+grep -q "DilSecimi" src/main.js || hata "Açılışta dil seçimi yok."
+grep -q 'id="hac"' index.html || hata "Klasik kumanda yok."
+SURUM=$(node -p "require('./package.json').version"); SON=$(cat store/SON-SURUM)
+node -e "const a='$SURUM'.split('.').map(Number),b='$SON'.split('.').map(Number);for(let i=0;i<3;i++){if(a[i]>b[i])process.exit(0);if(a[i]<b[i])process.exit(1)}process.exit(1)" \
+  || hata "Sürüm ($SURUM) son yayınlanandan ($SON) büyük olmalı."
+echo "Yayın öncesi kontrol tamam: $SURUM (son yayınlanan $SON)"

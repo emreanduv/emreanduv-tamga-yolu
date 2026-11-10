@@ -15,24 +15,27 @@
     background: #1a120a; border: 2px solid #e0a83a; box-shadow: 0 0 0 4px #3b2614, 0 8px 30px #000a; }
   #ekran { width: 100%; aspect-ratio: 240 / 224; display: block; image-rendering: pixelated; border-radius: 4px; background: #000; }
   #imza { color: #e0a83a; font-size: 8px; margin: 8px 0 0; letter-spacing: 1px; opacity: .8; }
-  #kontrol { flex: 1; width: min(100%, 460px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; align-items: center; min-height: 200px; }
-  #hac { position: relative; width: 150px; height: 150px; justify-self: center; touch-action: none; }
+  #kontrol { flex: 1; width: min(100%, 460px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; align-items: center; min-height: 200px; }
+  #kbaslik { grid-column: 1 / span 2; text-align: center; color: #b8862e; font: 700 15px Georgia, "Times New Roman", serif; letter-spacing: .5em; white-space: nowrap; padding-top: 10px; }
+  #kbaslik b { color: #8a6424; font-size: 13px; letter-spacing: 0; margin: 0 .5em; }
+  #kimza { position: absolute; right: 12px; bottom: 8px; color: #9a7a48; font: italic 11px Georgia, "Times New Roman", serif; white-space: nowrap; }
+  #hac { position: relative; width: 130px; height: 130px; justify-self: center; touch-action: none; }
   #hac .k { position: absolute; background: #2a1e14; border: 2px solid #5a3a1c; }
-  #hac .y { left: 50px; top: 0; width: 50px; height: 150px; border-radius: 8px; }
-  #hac .x { top: 50px; left: 0; width: 150px; height: 50px; border-radius: 8px; }
-  #hac .m { left: 52px; top: 52px; width: 46px; height: 46px; border: none; background: #2a1e14; border-radius: 0; }
+  #hac .y { left: 43px; top: 0; width: 44px; height: 130px; border-radius: 9px; }
+  #hac .x { top: 43px; left: 0; width: 130px; height: 44px; border-radius: 9px; }
+  #hac .m { left: 45px; top: 45px; width: 40px; height: 40px; border: none; background: #2a1e14; border-radius: 0; }
   #hac i { position: absolute; width: 0; height: 0; border: 9px solid transparent; }
-  #hac .iy { left: 66px; top: 10px; border-bottom-color: #e0a83a; }
-  #hac .ia { left: 66px; bottom: 10px; border-top-color: #e0a83a; }
-  #hac .is { top: 66px; left: 10px; border-right-color: #e0a83a; }
-  #hac .ig { top: 66px; right: 10px; border-left-color: #e0a83a; }
+  #hac .iy { left: 56px; top: 8px; border-bottom-color: #e0a83a; }
+  #hac .ia { left: 56px; bottom: 8px; border-top-color: #e0a83a; }
+  #hac .is { top: 56px; left: 8px; border-right-color: #e0a83a; }
+  #hac .ig { top: 56px; right: 8px; border-left-color: #e0a83a; }
   #ab { position: relative; width: 160px; height: 130px; justify-self: center; }
   .dug { position: absolute; width: 66px; height: 66px; border-radius: 50%; background: #a8322a; border: 3px solid #e0a83a;
-    color: #f6d37a; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #6b1a14; touch-action: none; }
+    color: #f6d37a; font: 700 28px Georgia, "Times New Roman", serif; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #6b1a14; touch-action: none; }
   .dug.basili, .kucuk.basili { transform: translateY(3px); box-shadow: 0 1px 0 #6b1a14; filter: brightness(1.2); }
   #a { right: 4px; top: 8px; } #b { left: 4px; top: 54px; }
-  #alt { grid-column: 1 / span 2; display: flex; justify-content: center; gap: 28px; padding-bottom: 8px; }
-  .kucuk { padding: 8px 14px; border-radius: 14px; background: #3b2614; border: 2px solid #5a3a1c; color: #e0a83a; font-size: 8px; box-shadow: 0 3px 0 #120d08; touch-action: none; }
+  #alt { grid-column: 1 / span 2; display: flex; justify-content: center; gap: 28px; padding-bottom: 8px; position: relative; }
+  .kucuk { padding: 9px 20px; border-radius: 18px; background: #17110b; border: 2px solid #6a5a46; color: #e0a83a; font: 700 14px Georgia, "Times New Roman", serif; letter-spacing: .25em; box-shadow: 0 3px 0 #120d08; touch-action: none; }
   #ipucu { display: none; color: #c8a870; font-size: 8px; line-height: 2; text-align: center; margin-top: 14px; }
   @media (hover: hover) and (pointer: fine) {
     #kontrol { display: none; }
@@ -40,7 +43,9 @@
     #cerceve { width: min(100%, calc((100vh - 120px) * 240 / 224), 900px); }
   }
   body.dik-telefon #kabuk { padding: max(8px, calc(env(safe-area-inset-top) + 6px)) 6px max(8px, env(safe-area-inset-bottom)); }
-  body.dik-telefon #cerceve { width: 100%; padding: 7px; box-shadow: 0 0 0 3px #3b2614, 0 8px 30px #000a; }
+  body.dik-telefon #cerceve { width: 100%; padding: 7px; border-radius: 16px 16px 30px 16px; box-shadow: 0 0 0 3px #4a3218, 0 0 0 5px #b8862e, 0 8px 30px #000a; }
+  body:not(.dik-telefon) #kbaslik, body:not(.dik-telefon) #kimza { display: none; }
+  @media (max-width: 370px) { #kimza { display: none; } }
   @media (orientation: landscape) and (pointer: coarse) {
     #kabuk { flex-direction: row; justify-content: center; gap: 12px; }
     #cerceve { width: min(60vw, calc((100vh - 30px) * 240 / 224)); }
@@ -57,9 +62,10 @@
   <div id="cerceve"><canvas id="ekran" width="720" height="672"></canvas></div>
   <div id="ipucu">YÖN: OKLAR / WASD · A: Z / BOŞLUK · B: X (BASILI: KOŞ) · MENÜ: ENTER<br>OYUN KOLU DA ÇALIŞIR</div>
   <div id="kontrol">
+    <div id="kbaslik"><b>&#x25C6;&#xFE0E;</b>TAMGA YOLU<b>&#x25C6;&#xFE0E;</b></div>
     <div id="hac"><div class="k y"></div><div class="k x"></div><div class="k m"></div><i class="iy"></i><i class="ia"></i><i class="is"></i><i class="ig"></i></div>
     <div id="ab"><div class="dug" id="b" data-tus="b">B</div><div class="dug" id="a" data-tus="a">A</div></div>
-    <div id="alt"><div class="kucuk" data-tus="start">MENÜ</div></div>
+    <div id="alt"><div class="kucuk" data-tus="start">MENÜ</div><span id="kimza">Bir Mr. Anduv! yapımıdır.</span></div>
   </div>
 </div>
 <script type="module" src="/src/main.js"></script>
