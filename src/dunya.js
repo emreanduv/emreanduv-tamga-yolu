@@ -18,6 +18,7 @@ export const W = { aktif: null };
 export class Dunya {
   constructor() {
     this.opak = true;
+    this.tamEkran = true;   // dünya haritası uzayan görüşün tamamını kullanır
     W.aktif = this;
     const d = D();
     this.yukle(d.harita, d.x, d.y, d.yon);

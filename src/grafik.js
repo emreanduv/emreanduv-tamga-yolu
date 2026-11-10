@@ -4,7 +4,15 @@ import * as C from './cizimler.js';
 import * as C2 from './cizimler2.js';
 import { YARATIK } from './veri.js';
 
-export const GW = 240, GH = 224, KARO = 16;
+export const GW = 240, KARO = 16;
+// Onaylı klasik kumanda ölçüsü (Kurt Yolu 1.3.5): telefonda dik tutulunca ekran, kumandanın üstünde kalan kutuyu boşluksuz
+// doldursun diye görüş yüksekliği 224'ten uzar (dünya haritası daha fazla satır gösterir). Savaş ve menü ekranları
+// 224'e göre dizili: motor.js onları alta hizalı çizer, o sırada GH geçici olarak 224 olur.
+export const GH0 = 224;
+export let GH = GH0;          // ekranların gördüğü yükseklik (dünya çizilirken GHR, diğer her yerde 224)
+export let GHR = GH0;         // tuvalin gerçek yüksekliği
+export function ghAyarla(v) { GH = v; }
+export function ekranAyarla(v) { GHR = Math.max(GH0, Math.round(v)); }
 export const FONT = '"Press Start 2P", monospace';
 
 const onbellek = new Map();

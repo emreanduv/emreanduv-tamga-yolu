@@ -1,6 +1,6 @@
 import { t } from './dil.js';
 // Oyun motoru: döngü, giriş (dokunma / klavye / oyun kolu), sahne yığını, diyalog ve seçim kutuları
-import { GW, GH, kutu, yaz, ok, sar } from './grafik.js';
+import { GW, GH, kutu, yaz, ok, sar, GH0, GHR, ghAyarla } from './grafik.js';
 import { SES } from './ses.js';
 
 export const OLCEK = 3;
@@ -164,7 +164,7 @@ export class Secim {
 // ---- ANA DÖNGÜ ----
 export function baslat(tuvalEl) {
   const ctx = tuvalEl.getContext('2d');
-  tuvalEl.width = GW * OLCEK; tuvalEl.height = GH * OLCEK;
+  tuvalEl.width = GW * OLCEK; tuvalEl.height = GHR * OLCEK;
   let son = performance.now(), birikim = 0;
   const ADIM = 1000 / 60;
   function dongu(t) {
@@ -180,11 +180,22 @@ export function baslat(tuvalEl) {
     }
     ctx.setTransform(OLCEK, 0, 0, OLCEK, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, GW, GH);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, GW, GHR);
     let bas = 0;
     for (let i = G.sahneler.length - 1; i >= 0; i--) if (G.sahneler[i].opak) { bas = i; break; }
-    for (let i = bas; i < G.sahneler.length; i++) G.sahneler[i].ciz && G.sahneler[i].ciz(ctx);
-    if (G.karanlik > 0) { ctx.fillStyle = `rgba(0,0,0,${G.karanlik})`; ctx.fillRect(0, 0, GW, GH); }
+    const ofs = GHR - GH0;
+    for (let i = bas; i < G.sahneler.length; i++) {
+      const s = G.sahneler[i]; if (!s.ciz) continue;
+      if (ofs <= 0) { s.ciz(ctx); continue; }
+      if (s.tamEkran) { ghAyarla(GHR); s.ciz(ctx); ghAyarla(GH0); continue; }   // dünya: uzayan görüşün tamamı
+      // 224'e göre dizili ekran: alta hizalı çiz; opaksa üstteki şeridi ekranın kendi zemin rengiyle doldur
+      ctx.save(); ctx.translate(0, ofs); s.ciz(ctx); ctx.restore();
+      if (s.opak) {
+        const p = ctx.getImageData(2 * OLCEK, (ofs + 2) * OLCEK, 1, 1).data;
+        ctx.fillStyle = `rgb(${p[0]},${p[1]},${p[2]})`; ctx.fillRect(0, 0, GW, ofs);
+      }
+    }
+    if (G.karanlik > 0) { ctx.fillStyle = `rgba(0,0,0,${G.karanlik})`; ctx.fillRect(0, 0, GW, GHR); }
     requestAnimationFrame(dongu);
   }
   requestAnimationFrame(dongu);

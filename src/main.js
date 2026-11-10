@@ -1,6 +1,6 @@
 import '@fontsource/press-start-2p';
-import { hazirla } from './grafik.js';
-import { baslat, dokunmaBagla, G } from './motor.js';
+import { hazirla, ekranAyarla, GHR, GW } from './grafik.js';
+import { baslat, dokunmaBagla, G, OLCEK } from './motor.js';
 import { DilSecimi } from './dilsecim.js';
 import { bulutBaslat } from './bulut.js';
 import { ANAHTAR } from './durum.js';
@@ -22,10 +22,55 @@ import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
 import { muzik, muzikBilgi } from './ses.js';
 
+// Onaylı klasik kumanda ölçüsü (Kurt Yolu 1.3.5): telefonda dik tutulunca ekran, kumandanın (≈236 px) üstünde kalan
+// kutuyu boşluksuz doldurur; görüş yüksekliği 224'ten uzar. Ölçü yerleşim oturunca alınır, cihazda saklanır.
+const KG = 236;
+function guvenli() {
+  const p = document.createElement('div');
+  p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0';
+  document.body.appendChild(p); const c = getComputedStyle(p); const g = { u: parseFloat(c.paddingTop) || 0, a: parseFloat(c.paddingBottom) || 0 }; p.remove(); return g;
+}
+const telefonDik = () => matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth;
+function hesapla_gh() {
+  const g = guvenli(), bw = Math.min(innerWidth, 720) - 12 - 18, bh = innerHeight - Math.max(8, g.u + 6) - Math.max(8, g.a) - 18 - KG;
+  return Math.round(Math.min(380, Math.max(224, 240 * bh / Math.max(1, bw))));
+}
+// telefon döndürülünce: dikte uzun görüş, yatayda 224 (tuval yeniden boyutlanır, oyun kaldığı yerden sürer)
+let sonDik = null;
+function yonDegisti() {
+  const dik = telefonDik(); if (dik === sonDik) return; sonDik = dik;
+  let gh = 224;
+  if (dik) { gh = hesapla_gh(); try { const k = +localStorage.getItem('tamga.GH'); if (k >= 224 && k <= 380) gh = k; } catch (e) { /* */ } }
+  ekranAyarla(gh);
+  document.body.classList.toggle('dik-telefon', dik);
+  const e = document.getElementById('ekran'); e.style.aspectRatio = GW + ' / ' + GHR; e.height = GHR * OLCEK;
+}
+addEventListener('resize', () => setTimeout(yonDegisti, 120));
+function ekranOlc() {
+  sonDik = telefonDik();
+  if (!sonDik) return;
+  let gh = hesapla_gh();
+  try { const k = +localStorage.getItem('tamga.GH'); if (k >= 224 && k <= 380) gh = k; } catch (e) { /* */ }
+  ekranAyarla(gh);
+  document.body.classList.add('dik-telefon');
+  document.getElementById('ekran').style.aspectRatio = GW + ' / ' + GHR;
+  // yerleşim oturunca gerçek ölçüyle karşılaştır; farklıysa sakla ve (ilk seferde) bir kez yeniden aç
+  setTimeout(() => {
+    const k = document.getElementById('kontrol'), e = document.getElementById('ekran');
+    if (!k || !e) return;
+    const fark = k.getBoundingClientRect().height - (KG - 30);
+    const r = e.getBoundingClientRect(), yeni = Math.round(Math.min(380, Math.max(224, GW * (r.height + fark) / Math.max(1, r.width))));
+    if (Math.abs(yeni - GHR) > 3) {
+      try { localStorage.setItem('tamga.GH', String(yeni)); if (!sessionStorage.getItem('tamga.GHy')) { sessionStorage.setItem('tamga.GHy', '1'); location.reload(); } } catch (x) { /* */ }
+    }
+  }, 900);
+}
+
 async function ac() {
   try { await document.fonts.load('8px "Press Start 2P"', 'ĞŞİığşçöüÇÖÜ'); } catch (e) { /* yazı tipi yedeği */ }
   hazirla();
   dokunmaBagla();
+  ekranOlc();
   baslat(document.getElementById('ekran'));
   // Telefondaki dokunmatik tuşların ve masaüstü ipucunun dili
   const domDil = (d) => {

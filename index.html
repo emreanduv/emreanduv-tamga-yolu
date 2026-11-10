@@ -39,13 +39,15 @@
     #ipucu { display: block; }
     #cerceve { width: min(100%, calc((100vh - 120px) * 240 / 224), 900px); }
   }
+  body.dik-telefon #kabuk { padding: max(8px, calc(env(safe-area-inset-top) + 6px)) 6px max(8px, env(safe-area-inset-bottom)); }
+  body.dik-telefon #cerceve { width: 100%; padding: 7px; box-shadow: 0 0 0 3px #3b2614, 0 8px 30px #000a; }
   @media (orientation: landscape) and (pointer: coarse) {
     #kabuk { flex-direction: row; justify-content: center; gap: 12px; }
     #cerceve { width: min(60vw, calc((100vh - 30px) * 240 / 224)); }
     #kontrol { position: fixed; inset: 0; pointer-events: none; display: block; width: auto; }
     #hac { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 30px; pointer-events: auto; }
     #ab { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: 40px; pointer-events: auto; }
-    #alt { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; pointer-events: auto; }
+    #alt { position: absolute; left: max(14px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); width: 150px; pointer-events: auto; }
     #imza { display: none; }
   }
 </style>

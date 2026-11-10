@@ -11,7 +11,7 @@ const DILLER = [['tr', 'TÜRKÇE'], ['en', 'ENGLISH']];
 export class DilSecimi {
   constructor() {
     this.opak = true; this.t = 0;
-    this.i = Math.max(0, DILLER.findIndex(([d]) => d === dilAl()));
+    this.i = 0;   // Emre'nin kuralı: dil ekranında Türkçe öne seçili
     this.bitti = false;
   }
   guncelle() {
