@@ -1,3 +1,4 @@
+import { t } from './dil.js';
 // Oyun motoru: döngü, giriş (dokunma / klavye / oyun kolu), sahne yığını, diyalog ve seçim kutuları
 import { GW, GH, kutu, yaz, ok, sar } from './grafik.js';
 import { SES } from './ses.js';
@@ -104,7 +105,7 @@ const HARF = 26;
 export class Diyalog {
   constructor(metin, bitti, ayar = {}) {
     this.opak = false;
-    this.satirlar = sar(metin, HARF);
+    this.satirlar = sar(t(metin), HARF);
     this.bitti = bitti; this.ayar = ayar;
     this.sayfa = 0; this.harf = 0;
     this.yazildi = new Promise((r) => (this.yazildiR = r));
@@ -141,6 +142,7 @@ Diyalog.prototype.sayac = 0;
 // ---- SEÇİM KUTUSU ----
 export class Secim {
   constructor(secenekler, bitti, x, y, iptal = true) {
+    secenekler = secenekler.map(t);
     this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = 0; this.iptal = iptal;
     this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
     this.h = secenekler.length * 16 + 12;

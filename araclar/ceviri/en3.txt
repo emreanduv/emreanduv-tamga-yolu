@@ -1,0 +1,359 @@
+365|FRZ
+790|ROAR
+791|NEIGH
+792|It moves under the hot sand as if swimming. Only it knows where the wells are.
+793|You've walked a long way since Kızılkaya. Is the ground still steady under your feet?
+795|STORK
+797|MINER
+798|MINER: The Black Legion went down to the lower floor. They're looking for petrified eggs in the heart of the mountain!
+799|MINER: The ladder is in the northeast corner. Don't lose your way in the dark.
+800|Open your companions, bag and Bitig with MENU. The game saves itself at every door; you can also save with MENU → SAVE.
+801|PURR
+802|MR. ANDUV!⏎KURT YOLU · MALAZGİRT AKINCILARI · KAPTAN MECİT
+803|GUARD: Kızılkaya Road is dangerous. I can't let anyone through without Basat's tamga.
+804|It flies in swarms in the dark of caves. Its eyes can't see, yet it never hits a wall.
+805|Hello, here's my feedback on the game:⏎⏎⏎— Tamga Yolu {0} · {1} · {2}
+807|HOW TO PLAY
+808|HOLY LIGHT
+809|What to do?
+810|What? {0} is evolving!
+811|You almost had it!
+812|Move where?
+814|SENTRY
+815|SENTRY: If only I could find a sip of kumis... Bring me some if you find any.
+816|SENTRY: Stop! The road to Kashgar is closed... Ugh, I'm so thirsty!
+817|SENTRY: Thanks for the kumis! The road to Kashgar is open.
+818|SENTRY: Is that kumis in your bag? Would you give it to me?
+819|SENTRY: Ugh, I'm dying of thirst...
+820|SENTRY: Ahh! That hit the spot! Go on, Kashgar awaits. But be careful, the Black Legion has overrun the city!
+821|GRANNY: Our ancestors lost a war and took refuge in this valley ringed by mountains.
+822|GRANNY: For four hundred years they multiplied until there was no room. A smith suggested melting the iron in the mountain.
+823|GRANNY: You're a hero who opens roads too. Take these!
+824|GRANNY: They lit seventy bellows and the mountain melted. A gray wolf appeared before them and showed them the way.
+825|LULLABY
+826|HEARTH MASTER
+827|HEARTH MASTER: How's your horse? Look after it and it'll carry you far!
+828|HEARTH MASTER: Use it from the bag outdoors. Roads get shorter on horseback!
+829|HEARTH MASTER: I'm the head of the Horse Lovers' Hearth! Want to hear about my Aktay?
+830|HEARTH MASTER: My Aktay is the most beautiful horse in the world. Mane of silk, hooves of steel!
+831|HEARTH MASTER: One day it crossed seven plains in a single breath. Didn't even get tired!
+832|HEARTH MASTER: All right... Come again, though!
+833|HEARTH MASTER: It was a long tale, but you listened patiently. Take this RIDING HORSE, it suits you!
+834|STOKER
+835|STOKER SELİN
+836|STOKER SELİN: My fire went out!
+837|STOKER SELİN: The FIRE SPIRIT guards the hearth. Whoever catches it never feels the cold!
+838|STOKER SELİN: Can you stand the heat of my hearth?
+839|STOKER: Is all that burning smell coming from me?
+840|STOKER: The hearth of this tent never goes out.
+841|STOKER: Go on through...
+842|STOKER: The Han awaits you. May your road be open... or not!
+843|STOKER: The Han's real strength is his black wolf.
+844|STOKER: No one faces the Han without a fight!
+845|STOKER: My embers have cooled...
+846|STOKER: Whoever nears the hearth gets burned!
+847|STOKER: Fight me before you get lost among the arrows!
+848|FIRE
+849|FIRE KARSAK
+850|FIRE TAMGA TENT
+851|FIRE STONE
+852|FIRE SPIRIT
+853|ARCHER GIRL
+854|ARCHER GIRL: Don't lose your way in the cave. North, always north!
+855|ARCHER GIRL: My arrow missed its mark.
+856|ARCHER GIRL: My bow is drawn, my companion ready!
+858|ORHUN OBA⏎An oba camped on the riverbank in the shadow of stone inscriptions.
+859|FOREST SPIRIT
+860|HEALER
+861|HEALER ANA
+862|HEALER ANA: Welcome, dear! My herbs are ready. Shall we heal your companions?
+863|HEALER ANA: Welcome to the Kurultay, dear! Shall we heal your companions?
+864|HEALER ANA: Your companions are in perfect health! Stand tall before the sages.
+865|HEALER ANA: Your companions are in perfect health! Come again.
+866|HEALER ANA: May your road be open!
+867|HEALER ANA: Let me burn some juniper, rub on some salve...
+868|HEALER'S YURT
+869|HEALER'S YURT AND PEN
+870|HEALER: Your companions are fresh! If you faint, you'll wake on this landing.
+871|HEALER: You look tired, brave one. Shall I heal your companions?
+872|THANKS FOR PLAYING
+873|BARD
+874|BARD: ...
+875|BARD: But first, let's see how solid your legend is!
+876|BARD: If you liked it, tell others on the road! A bard's word travels from tongue to tongue.
+877|BARD: I'll turn this battle into a song!
+878|BARD: Wait a moment, let me sing you a tale on my kopuz.
+879|BARD: Would you like to hear the tale of Ergenekon?
+880|BARD: The kopuz used to be played here. Now the Black Legion runs riot.
+881|BARD: The door is open. Alp awaits you ahead.
+882|BARD: The door is open. The road of words goes forward like the road of heroes.
+883|BARD: Welcome to the Kurultay! I am the Bard. I sing the legends of the clans on my kopuz.
+884|BARD'S CHAMBER
+885|Born at the hearths. It hops with joy when it hears the anvil.
+886|The hearth fire crackles. This fire has never been put out.
+887|It guards the hearth fire. It sulks and leaves any house whose hearth is put out.
+888|Oh! Something bit!
+889|Orhun Oba
+890|Healer Ana healed your companions. You dropped half your akçe on the way...
+891|The bey of the tent was Karaçor? I can't believe it! But he's gone now, and good riddance!
+892|The tent door is open! There's a smell of embers from inside...
+893|Bard · Alp · Kam · Sage
+895|BAZAAR
+896|MERCHANT
+897|MERCHANT: Give my regards to Dede Korkut!
+898|MERCHANT: Did you take the parcel to Dede Korkut? I can't sell to you until it's delivered, it comes first!
+899|MERCHANT: Aren't you from Ak Oba? Dede Korkut's kopuz strings arrived, would you take them to him?
+900|RATE US
+901|SCALE STONE
+902|SCALELING
+903|It'll fetch a good price at the bazaar...
+904|It's not very effective...
+905|And who are you?
+906|DIVE
+907|The guardian of springs and streams. It doesn't soon forget those who muddy the water.
+908|A shiny gold nugget. It'll fetch a good price at the bazaar.
+909|GUIDE
+910|TURN GUIDE ON
+911|TURN GUIDE OFF
+912|SPIRIT ATA
+913|SPIRIT ATA'S HOUSE
+914|SPIRIT ATA: Take this OLD KOPUZ. When its strings sound, everything asleep wakes up.
+915|SPIRIT ATA: I'm going home too. Come and see me!
+916|SPIRIT ATA: You saved me from the kurgan, brave one. The Black Legion was disturbing the spirits.
+917|SPIRIT ATA: They say a giant Tepegöz is sleeping on the road to the south. Play the kopuz by its head!
+918|SPIRIT ATA: I'm free! Thank you, brave one. They had tied up Karabuğa Bey too.
+919|SPIRIT ATA: Help me, brave one!
+920|SPIRIT ATA: Take good care of your companions. Every living thing has a spirit.
+921|Paralyzes the foe. Single use.
+922|Surely poisons the foe. Single use.
+923|Foe
+924|Guide turned off. You can check it anytime from MENU → SETTINGS → HOW TO PLAY.
+925|Guide turned back on.
+926|Spirit Ata used to give the companions water every morning. Now we do.
+927|Spirit Ata looked after children whose companions had died. He went to the kurgan and never came back...
+928|Spirit Ata's kopuz. Everything asleep wakes when it is played.
+929|The spirit calmed down... It was a mother spirit searching for her young. She rose to the sky in peace.
+930|WIND ATA
+931|WIND ATA: I guard the Bey's door!
+932|WIND ATA: Go on through.
+933|WIND ATA: Şahin Bey is upstairs. Are you ready?
+934|WIND SEDA
+935|WIND SEDA: The purple stones blow you to another room. Finding the right one is up to you!
+936|WIND SEDA: My wind has died down.
+937|WIND SEDA: The wind asks no one for directions!
+938|RAFT MASTER
+939|RAFT MASTER: If you have the WOOD tamga, face the water and press A to build your raft. Deep waters are open to you now!
+940|RAFT MASTER: I teach my ancestors' lore to the hero who comes all this way to find me.
+941|RAFT MASTER: Tie the logs, board the raft, cross the water! That's SWIM lore!
+942|RAFT MASTER: Building a raft isn't easy. I'd say get the WATER tamga first and I'll teach you... But the wood isn't dry yet!
+943|RAFT MASTER: Is your raft sturdy? Row against the current, the rest is easy!
+944|RAFT MASTER'S HOUSE
+945|Choose a move with FIGHT. Every move has a type: SKY beats WIND, WIND beats FIRE, FIRE beats SKY.
+946|ATTACK
+947|SELL
+948|VENDOR
+949|VENDOR: You don't have enough akçe! Come back later.
+950|VENDOR: Psst! Let me sell you an amazing companion: FISHLING! Only 500 akçe. What do you say?
+951|VENDOR: How's the FISHLING I sold you? No refunds!
+952|VENDOR: Your call. A deal like this won't come again!
+953|BATTLE
+954|DEFENSE
+955|EIGHTH ROAD
+956|EIGHTH ROAD⏎West: Ötüken  East: Balbal Plain
+957|END OF THE EIGHTH ROAD
+958|HARDEN
+959|SOUND: ON
+960|SOUND: OFF
+961|SWAP
+962|LEAP
+963|THE END
+964|LATER
+965|NEXT LV.
+966|WATER
+967|WATER KARSAK
+968|WATER SPLASH
+969|WATER TAMGA TENT
+970|WATER STONE
+971|WATER SPIRIT
+973|LV {0}
+974|Teaches building a raft to cross water. Face the water and press A.
+975|You have nothing to sell.
+976|You have no companions left to fight...
+977|You can't run from this battle! Custom forbids it.
+978|Raises defense. Single use.
+979|Spirit of reeds and marshes. On misty nights it calls travelers the wrong way.
+980|A waterside spirit with hair like moss. It fears iron; it can't come near anyone carrying iron.
+981|There are eight tamga beys. Every tamga opens new roads.
+982|Whoever gathers eight tamgas goes to the Kurultay, where four sages and the head of the Kurultay await.
+983|Greetings, traveler! I am Dede Korkut. Bard of bards, elder of the obas.
+984|You can't let go of your last companion!
+985|The water is clear and cool. Pebbles glitter at the bottom.
+986|The water is deep. Build a raft and cross?
+987|Use while facing water. Let's see what bites!
+988|It becomes invisible when it enters water. Its fur smells of rain.
+989|LEXICOGRAPHER
+990|LEXICOGRAPHER: It waited in the stone for thousands of years. Show it the world again.
+991|LEXICOGRAPHER: I travel among all the clans writing down every word. Lose a word and you lose a world.
+992|LEXICOGRAPHER: I collect the words of all the clans. Some words live in books, some in stone...
+993|LEXICOGRAPHER: If language had a map, every road would pass through Kashgar.
+994|LEXICOGRAPHER: If you find companion traces in old stones, bring them to me. Maybe I can revive them.
+995|LEXICOGRAPHER: Come, come! The stone cracked and a companion came out!
+996|LEXICOGRAPHER: Wait a moment! Is that a {0} in your bag? From Ergenekon!
+997|LEXICOGRAPHER: Patience! The stone is still warming. Walk around the city a bit, then come back.
+998|LEXICOGRAPHER: Stone is patient. It will wait.
+999|LEXICOGRAPHER: I put the stone by the hearth. Walk around the city a bit, then come back!
+1000|LEXICOGRAPHER: Shall I try to wake the companion inside?
+1001|TIME: {0}:{1}
+1002|GREAT HUNT
+1003|HUNT WARDEN
+1004|HUNT WARDEN: You don't have enough akçe!
+1005|HUNT WARDEN: Good hunting! Throw bait and it won't flee but is harder to catch; throw a stone and it's easier to catch but may flee.
+1006|HUNT WARDEN: The hunting grounds are to the south. You hunt with lassos, bait and stones, not with your own companion!
+1007|HUNT WARDEN: Entering the great hunt costs 500 akçe. You get 30 hunt lassos and 500 steps. Will you go in?
+1008|HUNT ROAD
+1009|You're out of hunt lassos!
+1010|You have no hunt lassos left!
+1011|The smallest guardian of the flock. Even as a pup it stands up to wolves.
+1012|DELETE
+1013|Next: the Balbal kurgan and the DARK tamga.
+1014|Next: the Black Legion's great ship.
+1015|Next: Kashgar and the WIND tamga.
+1016|Next: the Kurultay!
+1017|Next: Yeşil Oba and the last tamga: FIRE!
+1018|Next: the Ötüken Forest and the WOOD tamga.
+1019|Next: the İdil Shore and the WATER tamga.
+1020|They say it carries the sun on its back. Its roar echoes through seven valleys.
+1021|Got away safely!
+1023|STUDENT: My teacher writes a quatrain next to every word. I'm tired of memorizing!
+1025|TAMGA GUARD
+1026|TAMGA GUARD: Only those who carry eight tamgas may enter the Kurultay. You have {0}. May your road be open, just not this one!
+1027|TAMGA GUARD: Eight tamgas! The clans await you, brave one. The Kurultay tent lies beyond the cave.
+1028|TAMGA BEYS
+1029|TAMGA TENT
+1030|TAMGA TENT⏎The door is locked. The bey of this tent hasn't been seen for a long time...
+1032|TAMGAS
+1034|TARHAN'S HOUSE
+1035|TARHAN got {0} as a companion!
+1037|TARHAN: ...But you didn't choose them. They chose you. That must be the difference.
+1038|TARHAN: Ever since Ak Oba you've been one step ahead of me. That ends today! Now they'll see who's the strongest hero on the steppe!
+1039|TARHAN: But you first! Let's see who's stronger!
+1040|TARHAN: I'm getting to the Kurultay before you. But first, let's settle this once more!
+1041|TARHAN: I already beat Toygar Bey, guess what! See ya!
+1042|TARHAN: I'm going to look beyond the cave. Don't get lost!
+1043|TARHAN: I'm heading off first. Bye, Grandpa!
+1044|TARHAN: At the Kurultay the sages test new heroes. Whoever beats all four becomes head of the Kurultay.
+1045|TARHAN: I'll win next time! But... you fought well.
+1046|TARHAN: You'll see next time!
+1047|TARHAN: If I win this time, nobody can stop me!
+1048|TARHAN: Grandpa! I've been waiting forever!
+1049|TARHAN: They say you melted the iron wall. I don't believe it!
+1050|TARHAN: I'm getting Master Kayan's tamga in Smiths' Oba too. Just wait!
+1051|TARHAN: Hold on! Let's test our companions!
+1052|TARHAN: I beat the four sages before you. I sit at the head of the Kurultay now!
+1053|TARHAN: Show me how much stronger you've gotten!
+1054|TARHAN: Ha! See that? My companion is stronger!
+1055|TARHAN: No! Did I... did I lose? You're head of the Kurultay again...
+1056|TARHAN: Hey {0}! You finally made it!
+1057|TARHAN: Hey! Did you collect eight tamgas too?
+1058|TARHAN: Hey! You made it out of Ergenekon too?
+1059|TARHAN: Hmph! My companion will be stronger than yours, you'll see!
+1060|TARHAN: Hmph! You'll see next time!
+1061|TARHAN: Hmph! I've got more companions in my Bitig than you, though!
+1062|TARHAN: Hmph! I slipped on the deck!
+1063|TARHAN: Hmph. Grandpa always says "Whoever trusts their companion wins." Maybe he's right...
+1064|TARHAN: What? Again?
+1065|TARHAN: What? You won by luck!
+1066|TARHAN: What?! Again!
+1067|TARHAN: Why? I raised my companions best. I picked the strongest ones...
+1068|TARHAN: Anyway, since you're here, let's battle!
+1069|TARHAN: Do you know who'll sit at the head? Me! Come on, see you there!
+1070|TARHAN: Then I'll take {0}! It beats yours!
+1071|TARHAN: Ugh! You won again!
+1072|TARHAN: Fine... You go beat Karaçor. I'll get ready for the Kurultay. See you there!
+1073|TARHAN: You're here too? I came to beat Karaçor!
+1074|TARHAN: You got a tamga too? I got mine before you!
+1075|TARHAN: You came to the feast too? I came to see the captain, but...
+1076|TARHAN: You again! I crossed the bridge long ago and came back to wait for you!
+1077|TARHAN: Again... Fine, we'll settle it at the Kurultay!
+1078|TARHAN: North of İdil Oba is the house of someone called Bilge Kayra. He knows a lot about the Bitig. I'm off!
+1079|TARHAN: Now let's see who's stronger!
+1080|DESIGN, PRODUCTION, ART, MUSIC
+1081|CREST DISPLAY
+1082|STONE
+1083|STONE CARVER
+1084|STONE CARVER: The ancestors wrote: feeding the hungry and making the few many is the bey's duty. Treat your companion the same.
+1085|STONE CARVER: I'm carving the words of our ancestors into this stone. Listen:
+1086|STONE CARVER: The Black Legion is trying to break our customs. But written words can't be erased!
+1087|STONE CARVER: Words stay in stone, the lasso in the hero's hand. Take these!
+1088|STONE CARVER: Stone is carved with patience. A companion grows with patience too.
+1089|STONEWING
+1090|MASON
+1091|MASON BORA
+1092|MASON BORA: IRON companions are very strong against DARK spirits. Evil spirits fear iron!
+1093|MASON BORA: My rocks cracked...
+1094|MASON BORA: What's harder than rock at Kızılkaya? My companions!
+1097|SCRATCH
+1098|TOSBAĞA
+1099|TOSBAĞA: I was doing an experiment with the parting stone and got fused with a Tosbağa!
+1100|TOSBAĞA: When I step into the other stone, you touch the parting stone on the right. Okay?
+1101|TOSBAĞA: Hey! Don't look at me like that, I'm really human! I'm Bilge Kayra!
+1103|TOYGAR BEY: Take this SKY TAMGA. May every road under the sky be open to you.
+1104|TOYGAR BEY: I am Toygar! I carry the roar of the sky with my companions.
+1105|TOYGAR BEY: And this is LORE: THUNDERBOLT. The greatest power that falls from the sky!
+1106|TOYGAR BEY: If you made it to this tent, your sword must be sharp. Let's see if your heart is too!
+1107|TOYGAR BEY: When the sky thunders, remember my companions, brave one!
+1108|TOYGAR BEY: Hah! Not even lightning could stop you!
+1111|There's a switch behind the painting.
+1112|Your team holds up to six companions. Extras go to the pen; you can get them back from the chest in a Healer's yurt.
+1113|Your team is full! Release a companion first.
+1114|Your team is full. Sent to the pen.
+1115|Your team is full. {0} was sent to the pen at the oba.
+1116|Just then a pure white stag appeared on the distant rocks...
+1118|Enjoying Tamga Yolu? A few stars in the store help other travelers find their way.
+1119|Tamga Yolu – Feedback and suggestions ({0}, {1})
+1120|Tamga Yolu: Set out with your companion from Dede Korkut's side, gather the eight tamgas, and become head of the Kurultay!
+1121|Tarhan ran to his grandpa's tent. He's getting a companion!
+1122|Tarhan talks about you nonstop. He won't rest until he beats you!
+1123|A stone tomb. An old inscription on its door: "Death is a journey; one who leaves a trace is never forgotten."
+1124|A companion evolved by a stone never changes back. Think carefully!
+1125|A petrified egg. It glitters with scales.
+1126|A petrified egg. There are wing marks on it.
+1127|The stone's pedestal is empty. The smiths took the other stone for safekeeping.
+1128|Tepegöz grumbled and wandered off toward the mountains.
+1129|A messenger bird whose crest opens like a crown. They say it led the birds to a great gathering on a faraway mountain.
+1130|It emerges from blizzards. It opens the way for travelers who don't break the mountain's silence.
+1131|Toygar Bey fights with SKY companions. They say FIRE and DARK moves work well on him.
+1132|Toygar Bey · SKY
+1133|A sapling has sprouted in front of Toygar Bey's tent. No one knows how to cut it to get in!
+1134|TRADER
+1135|TRADER: I hear Karaçor Han wants to round up every companion and turn them into an army!
+1136|TRADER: Ships sail from İtil to faraway seas. The Black Legion has chartered a lot of ships lately...
+1137|Its fur has a sky-colored sheen. When it howls, companions in even the farthest oba lift their heads.
+1138|Its fur bristles like needles. It leaves lightning trails behind as it runs.
+1139|TYPE/
+1140|Click! The crates slid aside, revealing a staircase going down!
+1142|GREAT LION
+1143|GREAT PLANE TREE
+1144|HOWL
+1145|FORGET
+1146|MASTER
+1147|MASTER HERO
+1148|MASTER HERO: This cave is the Kurultay's final trial. May your road be open.
+1149|MASTER HERO: The iron bent...
+1150|MASTER HERO: Are you as solid as an anvil?
+1151|SLP
+1152|My master says: an Ahi keeps hold of their hand, their tongue and their belt!
+1153|Cures sleep and poison.
+1154|Sleeping or poisoned companions are easier to catch. Your team holds up to six companions; extras go to the pen.
+1155|Don't go into tall grass without a companion! Wild companions will attack!
+1156|VAN CAT
+1157|CANCEL
+1158|DELETE MY DATA
+1159|Wow! You've got a companion now! It never leaves your side!
+1162|LEAF DART
+1164|ELDER
+1165|OLD SHEPHERD: You have a long road ahead, brave one. Take these healing herbs; they'll help if your companion gets tired.
+1166|OLD SHEPHERD: A companion that levels up learns new moves, and sometimes becomes something else entirely...
+1167|ELDER: Watch out for the arrows in this tent! They carry off whoever steps on them.
+1168|ELDER: Besides, there are wild companions in this forest. Nobody gets in without a Bitig!
+1169|ELDER: Hmph! I let no one pass without drinking my kumis!

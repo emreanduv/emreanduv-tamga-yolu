@@ -1,0 +1,355 @@
+1170|ELDER: Karaçor's companions burn like fire. WATER and EARTH moves work well!
+1171|ELDER: My kumis is gone and I'm in a fine mood! Shall I tell you how to catch companions?
+1172|ELDER: A sleeping or poisoned companion is easier to lasso too. Off to the forest!
+1173|ELDER: The arrow that sends you up stands on its own. They say you have to step onto it from the side...
+1174|ELDER: First wear the wild one down a bit. The lower its HP, the better the lasso holds.
+1175|END OF THE SEVENTH ROAD
+1176|WIND
+1177|WIND TAMGA TENT
+1178|WIND TAMGA TENT⏎The Black Legion has chained the door. It won't open until Kashgar is freed.
+1179|WIND HOOF
+1181|YELATI tossed its mane.
+1183|BAIT
+1184|NEW GAME
+1185|EARTH
+1186|EARTHQUAKE
+1187|UNDERGROUND PATH
+1189|YEŞİL OBA⏎The only corner of the steppe still green.
+1190|THUNDERBOLT
+1191|THUNDER SPIRIT
+1192|BRN
+1193|ROAD LORE
+1194|THE ROAD IS COMPLETE.
+1195|COMPANION
+1196|TAKE COMPANION
+1197|LEAVE COMPANION
+1198|CATCHING COMPANIONS
+1199|COMPANION
+1200|COMPANIONS
+1201|ROAD
+1202|THE ROAD TRAVELED
+1203|HOMELAND
+1204|YURT
+1205|Wild
+1206|First wear a wild companion down a bit, then use BAG → LASSO. The lower its HP, the better the lasso holds.
+1207|Catches a wild companion.
+1208|Wild {0} fled!
+1209|A wild {0} appeared!
+1210|Gotcha! {0} is now your companion!
+1211|It walks slowly but never stops. They say the patterns on its back show an ancient map.
+1212|My dear, you always came to me. This time let me test you!
+1213|A little cloud that wanders the summer sky alone. When angry, crackles come from inside.
+1214|The spirit of old trees. It opens the way for those who respect the forest and closes it on those who take an axe to it.
+1215|The spirit of an old anvil. The more iron forged on it, the stronger it becomes.
+1216|A seven-headed giant. When one head sleeps, the others keep watch.
+1217|The wind never stops, not even on this slope!
+1218|Its mane is just starting to grow. When it tries to roar, sparks fly from its mouth.
+1219|Its mane burns like hearth embers. They say it warms the obas on winter nights.
+1220|When its mane ripples in the wind it whistles. It crosses seven plains in a day. It runs in herds on the hunting grounds.
+1221|Starting a new game will erase your old save. Are you sure?
+1222|A shadow seeping from the underworld. It roams the kurgans and vanishes when it feels a warm breath.
+1223|The earth shook and the sky turned red. A giant dragon lies across the road!
+1224|The great dragon that coils around earth and sky. Few who have seen it could tell anyone else.
+1226|The yurt with the green stripe is Healer Ana's. She heals your companions for free.
+1227|In the yurt with the green stripe, Healer Ana heals your companions for free. If you faint, you wake at the last Healer's yurt you visited.
+1228|Come again! May your road be open.
+1229|Ahead of me again? Not this time!
+1230|Heroes roam from land to land with their companions, trying to gather eight TAMGAS.
+1231|A slope strengthens the wrist. How's yours?
+1232|An emerald-winged bird at the top of the slope! Did it come down from Mount Kaf?
+1233|The greatest of the guides. Its white fur shines like the moon in the dark.
+1234|Whoever doesn't test their companion on the road never sees the road's end!
+1235|A companion can learn moves of its own type and PLAIN moves.
+1236|Your companions
+1237|Your companions are exhausted. Heal first.
+1238|They say a hero without a companion is like a bird without wings.
+1239|I've gotten to know my companion again. Now I walk alongside it. Come, let's try once more!
+1240|Teaches cutting saplings that block the road. Face the sapling and press A.
+1241|A young sapling blocking the road. Looks like it could be cut.
+1242|They say it finds those lost on the steppe and brings them back to the oba. It never falls a step behind its owner.
+1243|A soft felt bedroll. You're sleepy, but the road awaits!
+1244|The chests on both sides of the yurt open onto the pen: leave companions, take companions.
+1245|WALKING AND TALKING
+1246|SWIM LORE
+1247|SWIM: face the water and press A to build a raft. EAGLE FEATHER: fly to obas you've visited with a WIND or SKY companion.
+1248|SWIMMER BATU
+1249|SWIMMER BATU: Aysu Hatun's İdil maiden is really strong!
+1250|SWIMMER BATU: I'm drowning!
+1251|SWIMMER BATU: Let's warm up before we get in the water!
+1252|SWIMMER DENİZ
+1253|SWIMMER DENİZ: The road to Aysu Hatun goes through me!
+1254|SWIMMER DENİZ: SKY moves echo through the water!
+1255|SWIMMER DENİZ: I'm soaked!
+1256|Walk with the arrow keys. Talk, read signs and check items with A. Hold B to run.
+1257|The spirit of a centuries-old plane tree. Travelers who rest in its shade lose their weariness.
+1258|HERO
+1259|HERO ALPER
+1260|HERO ALPER: I was the first of the five heroes. The rest are stronger!
+1261|HERO ALPER: One hero down!
+1262|HERO ALPER: Whoever wants to cross the bridge must beat five heroes! I'm the first!
+1263|HERO AYBARS
+1264|HERO AYBARS: Two heroes down!
+1265|HERO AYBARS: I'm the second hero!
+1266|HERO AYBARS: The second hero is down too. Keep going!
+1267|HERO CARD
+1268|HERO KORAY
+1269|HERO KORAY: You beat all five heroes. The man at the end of the bridge will give you your prize!
+1270|HERO KORAY: You beat all five heroes!
+1271|HERO KORAY: I'm the last and strongest hero!
+1272|HERO SAVAŞ
+1273|HERO SAVAŞ: Almost there, the last one is the toughest!
+1274|HERO SAVAŞ: I'm the fourth hero!
+1275|HERO SAVAŞ: Four heroes down!
+1276|HERO TUĞRUL
+1277|HERO TUĞRUL: Three heroes down!
+1278|HERO TUĞRUL: The third hero's shield is sturdy!
+1279|HERO TUĞRUL: You got past the third one too!
+1280|The wise king of snakes. It knows the cure in every herb and shares its knowledge with those who keep its secret.
+1281|WEAK
+1282|POISON SPRAY
+1283|POISON FANG
+1284|PSN
+1285|It knocks on doors on the coldest winter nights. It leaves alone whoever answers its riddle correctly.
+1300|tamga {0}/8, bitig {1}, {2}{3}{4}
+1301|and crossed the Five Heroes Bridge.
+1302|and opened a way out of Ergenekon.
+1303|and the Black Legion disbanded.
+1304|and stopped the Black Legion.
+1305|and boarded the Black Legion's ship.
+1306|and came face to face with Karaçor Han.
+1307|and freed Kashgar from the Black Legion.
+1308|and brought peace to the spirits in the kurgan.
+1309|{0} / {1} companions
+1310|{0} :L{1}
+1311|{0} got the WOOD TAMGA
+1312|{0} was recorded in the Bitig.
+1313|{0} got the IRON TAMGA
+1314|{0} got the SKY TAMGA
+1315|{0} got the DARK TAMGA
+1316|{0} got the FIRE TAMGA
+1317|{0} got the WATER TAMGA
+1318|{0} got the WIND TAMGA
+1319|You earned {0} akçe!
+1320|I'll give you {0} akçe. Deal?
+1321|Take {0}?
+1322|{0} was thawed by fire!
+1323|{0} mounted the horse!
+1324|{0} dismounted.
+1325|{0} was sent to the pen.
+1326|{0} fainted!
+1327|{0} rubbed its head against your hand. So warm!
+1328|{0} rested its head on your shoulder.
+1329|{0} is exhausted. You should take it to Healer Ana.
+1330|{0} already knows that.
+1331|{0} can't learn that.
+1332|{0} nuzzled your hand.
+1333|{0} can't get any slower!
+1334|{0} is fast asleep...
+1335|{0} was frozen solid!
+1336|{0} is frozen and can't move!
+1337|{0} looks around curiously.
+1338|{0} spun around you.
+1339|{0} is paralyzed! It may be unable to move!
+1340|{0} is paralyzed! It can't move!
+1341|{0} cut down the sapling!
+1342|{0} gently tugged your hair with its beak.
+1343|{0} circled the sky once and came back to you.
+1344|{0} looked at the sky and let out a short howl!
+1345|{0} stretched toward the sun and yawned.
+1346|{0} was unaffected!
+1347|{0} got the first tamga
+1348|{0} was healed!
+1349|{0} took wing! Flying toward {1}...
+1350|{0} flapped its wings. The wind tossed your hair!
+1351|{0} won...
+1352|{0} came to its senses!
+1353|{0} scans the horizon with sharp eyes.
+1354|Teach {0} to whom?
+1355|{0} on whom?
+1356|{0} played the kopuz... Tepegöz opened its single eye and rose in fury!
+1357|{0} is sleeping soundly beside the kopuz. Dede Korkut is keeping an eye on it.
+1358|{0} wagged its tail!
+1359|{0} is playing with the tip of its tail.
+1360|{0} let out a little roar. The birds nearby took flight!
+1361|What will {0} do?
+1362|{0} neighed happily!
+1363|{0} cast the line into the water...
+1364|{0} landed on your shoulder!
+1365|{0} saved the game.
+1366|{0} feels relieved!
+1367|{0}'s attack won't go any lower!
+1368|{0}'s attack won't go any higher!
+1369|{0}'s attack fell!
+1370|{0}'s attack rose!
+1371|{0} is looking at you. It seems happy!
+1372|{0} is looking at you. Approach it?
+1373|{0}'s defense won't go any lower!
+1374|{0}'s defense won't go any higher!
+1375|{0}'s defense fell!
+1376|{0}'s defense {1}rose!
+1377|{0} wants to battle!
+1378|Will {0} walk with you?
+1379|{0} became confused!
+1380|{0} is confused!
+1381|{0} ran to you happily!
+1382|{0} joined your team!
+1383|{0} threw a stone!
+1384|{0} is trembling. The poison hurts...
+1385|{0} pawed the ground with its hoof. It wants to run!
+1386|{0} woke up!
+1387|{0} fell asleep!
+1388|{0} went far away... But it looks like it'll return to this road.
+1389|{0} and companions
+1390|{0} was burned!
+1391|Take {0} along?
+1392|{0} never leaves your side.
+1393|{0} slowed down!
+1394|{0} tossed its mane.
+1395|{0} shook its mane!
+1396|{0} threw bait!
+1397|{0} is eating the bait!
+1398|{0} got back on its feet!
+1399|{0} was defeated!
+1400|{0} is staying put. It seems to be waiting for you...
+1401|{0} is sniffing the road. It seems to have found a trail!
+1402|{0} is tired but won't leave your side.
+1403|{0} is already in battle!
+1404|{0} was poisoned!
+1405|{0} is hurt by {1}!
+1406|{0} recovered {1} HP!
+1407|{0} gained {1} EXP!
+1408|{0} {1} will cost {2} akçe. Okay?
+1409|{0} grew to level {1}!
+1410|{0} thawed out!
+1411|{0} became enraged!
+1412|{0}! Your legend begins now. May your road be open and your tamgas many!
+1413|{0} got 2 JUNIPER INCENSE!
+1414|{0} got 2 HEALING HERBS!
+1415|{0} got 3 WHITE LASSOS!
+1416|{0} got 3 LASSOS!
+1417|{0} got 5 LASSOS!
+1418|{0} got the WOOD TAMGA!
+1419|{0} got a FISHLING!
+1420|{0} got a RIDING HORSE!
+1421|{0} got the BITIG!
+1422|{0} got the IRON TAMGA!
+1423|{0} got the WATER OF LIFE!
+1424|{0} got the OLD KOPUZ!
+1425|{0} got an OLD ROD!
+1426|{0} got the SHIP PASS!
+1427|{0} got the SKY TAMGA!
+1428|{0} got the KAM MIRROR!
+1429|{0} got a SNOW SPIRIT!
+1430|{0} got the DARK TAMGA!
+1431|{0} got a KARSAK!
+1432|{0} got the EAGLE FEATHER!
+1433|{0} got CUT LORE!
+1434|{0} got some KUMIS!
+1435|{0} got the KOPUZ STRINGS!
+1436|{0} got the FIRE TAMGA!
+1437|{0} got the WATER TAMGA!
+1438|{0} got the WIND TAMGA!
+1439|{0} got the EARTH TAMGA!
+1440|{0} got SWIM LORE!
+1441|{0}, come back!
+1442|{0} rubbed the captain's back... and rubbed... and rubbed...
+1443|{0} got {1}!
+1444|{0} threw a {1}!
+1445|{0} forgot {1} and learned {2}!
+1446|{0} became companions with {1}!
+1447|{0} used {1}!
+1448|{0} became {1}!
+1449|{0} sent out {1}!
+1450|{0} learned {1}!
+1451|{0} did not learn {1}.
+1452|{0} wants to learn {1}. But it already knows four moves.
+1453|{0} found {1}{2}!
+1454|{0} got LORE: EARTHQUAKE!
+1455|HEAD OF KURULTAY No.{0}: {1}
+1456|{0}: May your road be open!
+1457|{0}: Go on up! Someone else is waiting at step {1}.
+1458|{0}: Up above awaits you.
+1459|{0}: Step {1}... Plenty more to go!
+1460|{0}: Welcome to step {1}!
+1462|TACKLE
+1463|EXIT
+1464|APPRENTICE BAYBORA
+1465|APPRENTICE BAYBORA: I need to forge more anvils...
+1466|APPRENTICE BAYBORA: My master's Anvilling is hard as stone. Soften it with fire!
+1467|APPRENTICE BAYBORA: You'll fight the apprentice first!
+1468|FLAIL
+1469|SHEPHERD KORAY
+1470|SHEPHERD KORAY: Even my kangals liked you.
+1471|SHEPHERD KORAY: My kangal protects the flock even from wolves. But yours is friends with a wolf!
+1472|SHEPHERD KORAY: Whoever comes near my flock meets my kangals first!
+1473|SUPER EFFECTIVE
+1474|It runs from flower to flower. It stings no one unless its hive is harmed.
+1475|It's super effective!
+1476|Nothing in the pot. Just an old bone...
+1477|Nothing in the pot... Oh no! The locks reset!
+1478|There's a switch at the bottom of the pot! The first lock is open!
+1479|DOUBLE KICK
+1480|POLLEN
+1481|I HAVE A SUGGESTION
+1482|ANVIL STRIKE
+1483|ANVILLING
+1485|ÖTÜKEN⏎At the foot of the sacred forest, the greatest bazaar of the steppe.
+1486|SPECIAL
+1487|SUMMARY
+1488|A shadow loomed before you... The Kam Mirror trembled! It's an ALBASTI SPIRIT!
+1490|It springs from the soil of the Ötüken forest. At night it pulls up its roots and wanders.
+1491|The trees of Ötüken whisper your name.
+1492|LORE STONES
+1493|LORE: WAVE
+1494|LORE: IRON HEAD
+1495|LORE: SKY STRIKE
+1496|LORE: HEADBUTT
+1497|LORE: ROCK THROW
+1498|LORE: ROOT COIL
+1499|LORE: HARDEN
+1500|LORE: EARTHQUAKE
+1501|LORE: THUNDERBOLT
+1502|LORE: POISON SPRAY
+1503|A lore stone teaches a companion a new move. Use it from the BAG. Each stone works once.
+1504|There are stones upstairs. I couldn't decide which one to evolve my Karsak with!
+1505|END OF THE THIRD ROAD
+1507|İDİL DRAGON
+1508|İDİL OBA
+1509|İDİL OBA⏏The underground path down to İtil Harbor is in the southeast corner.
+1510|İDİL OBA⏎Home of fishermen and raft masters on the riverbank.
+1511|END OF THE SECOND ROAD
+1512|SILK WEB
+1513|SILK MOTH
+1514|SILKLING
+1515|İTİL HARBOR
+1516|İTİL HARBOR⏎At the mouth of the İdil, the harbor where ships and traders meet.
+1517|İdil Bridge
+1518|The second switch! The sky gate opened!
+1519|Stubborn but very loyal. It knows its owner's every journey better than they do.
+1520|A hard shell woven of silk thread. It waits patiently inside, never moving.
+1521|İtil Harbor
+1522|NEEDLE
+1524|ŞAHİN BEY
+1525|ŞAHİN BEY: Take this WIND TAMGA. You have seven tamgas now.
+1526|ŞAHİN BEY: Let's see if you can stand the storm too!
+1527|ŞAHİN BEY: Were you the one who saved Kashgar from Karaçor? So you can outrun the wind.
+1528|ŞAHİN BEY: Not even the wind could carry you off. I'm impressed!
+1529|ŞAHİN BEY: The last tamga is in the locked tent in Yeşil Oba. Do you know who its bey is? Karaçor Han!
+1530|ŞAHİN BEY: Wherever the wind blows from, the falcon finds its way.
+1531|BOOK OF HONOR
+1532|HALL OF HONOR
+1533|Şahin Bey · WIND
+1534|Champion: {0}
+1535|It hurt itself in its confusion!
+1536|Do you know whose tent that locked one is? Nobody does! Its door is always shut.
+1537|FEAST GUEST
+1538|FEAST GUEST: The Black Legion is trying to win hearts with a feast. I came for the food, ha ha!
+1539|FEAST GUEST: My stomach hurts!
+1540|FEAST GUEST: A battle after dinner does you good!
+1541|HEALING SEED
+1542|HEALING HERB
+1543|SPARKLET
+1544|♪ Four hundred years they stayed in the mountain's embrace, they multiplied, they outgrew the place...
+1545|♪ The wolf comes too, the horse comes too, all is shared with those we love!
+1546|♪ Seventy bellows blew, the iron mountain melted, the gray wolf showed the way!
+1547|♪ The road is long, the heart is one, crossed together with your companion...

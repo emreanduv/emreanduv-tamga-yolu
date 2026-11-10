@@ -86,7 +86,7 @@ export function ozet(m) {
         kutu(ctx, 116, 88, 120, 70);
         m.hamle.forEach((h, i) => { yaz(ctx, HAMLE[h.id].ad, 122, 94 + i * 16, '#1a120a', 7); yaz(ctx, `${h.pp}/${HAMLE[h.id].pp}`, 230, 102 + i * 16, '#a0703a', 6, 'right'); });
         kutu(ctx, 0, 162, GW, 62);
-        sar(Y.b, 29).slice(0, 4).forEach((sl, i) => yaz(ctx, sl, 8, 170 + i * 12, '#1a120a', 7));
+        { const l = sar(Y.b, 29); if (l.length <= 4) l.forEach((sl, i) => yaz(ctx, sl, 8, 170 + i * 12, '#1a120a', 7)); else sar(Y.b, 34).slice(0, 5).forEach((sl, i) => yaz(ctx, sl, 8, 168 + i * 10, '#1a120a', 6)); }
       },
     });
   });

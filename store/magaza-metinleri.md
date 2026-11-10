@@ -42,6 +42,21 @@ Bir Mr. Anduv! yapımıdır.
 **Anahtar kelimeler (App Store, 100 karakter)**
 rpg,yoldaş,yakalama,piksel,retro,macera,dede korkut,kurt,destan,bozkır,tamga,canavar
 
-## English (short)
+## English
 **Subtitle:** Pick a companion, earn the tamgas
-**Description:** A pixel-art monster-collecting RPG across the steppe. Choose a wolf cub, a lion cub or a foal from wise Dede Korkut, catch over 48 legendary creatures with your lasso, fill your Bitig and earn eight tamgas. No ads, no in-app purchases. Made by Mr. Anduv!
+**Promotional text:** The game is fully playable in English; the language is chosen on the very first screen.
+**Description:**
+A pixel-art companion-collecting RPG across the steppe of Turkic legend.
+
+Wise Dede Korkut offers you three young companions: Bozbörü the wolf cub, Altay the fire-coated foal, or Atmaca the hawk chick. Your companion follows you everywhere on the map.
+
+• Catch 70+ companions with your lasso and fill your Bitig
+• Earn eight tamgas from the tamga beys, from Basat to Karaçor Han
+• Stop the Black Legion from Ergenekon to Kashgar
+• Face the four sages of the Kurultay and your rival Tarhan
+• After the credits: climb Dede Korkut's 1923-step road, where legends block your way
+
+Classic turn-based battles, a type triangle (Sky beats Wind, Wind beats Fire, Fire beats Sky), evolution, lore stones, fishing, riding, rafting and flying.
+
+No ads. No in-app purchases. Play offline. Turkish and English.
+A Mr. Anduv! production.

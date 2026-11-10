@@ -1,0 +1,376 @@
+1|Watch for "SUPER EFFECTIVE". Pull back a hurt companion with SWITCH, and give kumis or herbs from the BAG.
+2|"Unless the blue sky above collapses and the dark earth below gives way, who could break your land and your law?"
+4|1923 steps completed.
+6|:L
+7|:L{0}
+8|???: Hey! Hold it right there, brave one!
+9|???: Never step into tall grass without a companion! Come with me.
+14|A: CONTINUE
+15|NAME: {0}
+16|MAN: They say Karaçor Han leads them. They were seen in the cave at Kızılkaya...
+17|MAN: A gang called the Black Legion has sprung up. They round up companions by force.
+18|MAN: I like your look. How about joining the Black Legion? No?!
+19|MAN: Well done! You beat all five! Your prize is this GOLD NUGGET...
+20|AHI MASTER
+21|AHI MASTER: Keep your tongue, your hand and your belt honest. The rest comes by itself.
+22|AHI MASTER: Keep your hand open, your door open, your table open. Whoever keeps these three never goes hungry on any road.
+23|AHI MASTER: We never send off empty-handed one who rides against the Black Legion. Take this.
+24|AHI MASTER'S HOUSE
+25|WHITE STAG
+26|WHITE LASSO
+28|AK OBA⏏Where the first road under the sky begins.
+31|AKÇE
+32|AKÇE: {0}
+33|BUY
+34|FLAME WOLF
+36|ALBASTI SPIRIT: Le...ave... This... kurgan... le...ave...
+37|FLAME TONGUE
+39|ALP
+40|ALP WARRIOR
+41|ALP WARRIOR: You earned it.
+42|ALP WARRIOR: On the road to the Kurultay, everyone brings their strongest companion.
+43|ALP WARRIOR: Eight tamgas, is it? Let's see!
+44|ALP: ...
+45|ALP: I am Alp! From dawn to dusk I wrestle with my companions and shoulder mountains.
+46|ALP: Is the wrist stronger, or the heart? Come and see!
+47|ALP: My wrist is bent, but my heart applauds you!
+48|ALP: Next is Kam. He speaks with spirits. Be careful!
+49|ALP: Only the brave beat the brave. Your road is open.
+50|ALP'S CHAMBER
+52|ALTAY neighed happily! A spark flew from its nose.
+53|GOLD NUGGET
+54|END OF THE SIXTH ROAD
+55|MOM: So you are head of the Kurultay now! Come, sit and rest. Your companions must be hungry too.
+56|MOM: {0}! My child, you're back? The whole oba is talking about you!
+57|MOM: Dede Korkut was asking for you. Stop by his tent, dear.
+58|MOM: You're all fresh as can be! Go on, may your road be open.
+59|MOM: You look tired. Rest a little.
+60|GOT IT
+61|JUNIPER INCENSE
+62|BEEKEEPER
+63|BEEKEEPER ALTAN
+64|BEEKEEPER ALTAN: My bees flew away!
+65|BEEKEEPER ALTAN: Stay away from my hives! Fight me first!
+66|BEEKEEPER ALTAN: Silklings grow fast. Be patient once they cocoon, and a moth comes out!
+67|BEEKEEPER DOĞU
+68|BEEKEEPER DOĞU: A cocoon knows nothing but hardening, but it is very tough.
+69|BEEKEEPER DOĞU: Even my cocoon couldn't hold.
+70|BEEKEEPER DOĞU: I guard this forest! Try and pass!
+71|BEEKEEPER TOLGA
+72|BEEKEEPER TOLGA: They all went into their cocoons...
+73|BEEKEEPER TOLGA: North of the forest is Orhun Oba. Basat is there.
+74|BEEKEEPER TOLGA: I have three silklings, and all three will beat you!
+75|TELL A FRIEND
+76|LION
+77|LION CUB
+78|HORSE LOVERS' HEARTH
+80|HUNTER
+81|HUNTER BÖRTE
+82|HUNTER BÖRTE: The prey beat the hunter!
+83|HUNTER BÖRTE: PARS hunt at night. If you see its eyes in the tall grass, ready your lasso!
+84|HUNTER BÖRTE: Quiet! You're scaring off my prey... Oh well, you'll do!
+85|HUNTER ERDEM
+86|HUNTER ERDEM: Nothing escapes a hunter's eye! Show me your companion!
+87|HUNTER ERDEM: Not even my hawklets could see you coming!
+88|HUNTER ERDEM: Tire a wild companion first, then throw the lasso when its HP is low. It's easier that way.
+89|HUNTER TİMUR
+90|HUNTER TİMUR: You spooked my prey! You'll answer for that!
+91|HUNTER TİMUR: This time I was the prey.
+92|HUNTER TİMUR: Karsak are very rare. Don't let one slip if you see it!
+93|MOON HOWL
+94|SETTINGS
+95|FROST
+97|AYGÜL HATUN
+98|AYGÜL HATUN: Take this WOOD TAMGA. Be as steady as the roots of the forest.
+99|AYGÜL HATUN: And this is LORE: ROOT COIL. Teach it to your wood companions.
+100|AYGÜL HATUN: Welcome. I am Aygül, keeper of the Ötüken forest.
+101|AYGÜL HATUN: The sacred forest doesn't open itself to anyone easily. Let's see if it opens to you.
+102|AYGÜL HATUN: The forest gave way to you. So will I.
+103|AYGÜL HATUN: The forest of Ötüken is sacred. Take good care of the trees, brave one.
+104|BEAR HUG
+106|AYSU HATUN: Take this WATER TAMGA. The İdil will always remember you.
+107|AYSU HATUN: The ancestors say everything was born from water. Let's see if you can stand the waves.
+108|AYSU HATUN: I am Aysu. I grew up with the waters of the İdil.
+109|AYSU HATUN: And this is LORE: WAVE. Teach it to a water companion!
+110|AYSU HATUN: Water is soft, yet it wears through stone. Be patient, brave one.
+111|AYSU HATUN: Wow! You know how to swim against the current!
+112|My brother says the more your companion trusts you, the harder it holds on in battle!
+114|A white stag stands in the middle of the road. Daylight shines on its antlers...
+115|A white-feathered hunting bird. It perches on clan banners and on the arms of beys.
+116|You don't have enough akçe!
+117|Here you go, enjoy it!
+118|A red-coated foal. Sparks fly from its nose when it neighs. It stands the day it is born and never leaves its owner.
+119|A red-coated foal. Sparks fly from its nose when it neighs. FIRE-type ALTAY!
+120|A giant with a single eye in its forehead. They say it softens if the wound in its eye heals.
+121|But nothing happened!
+122|But nothing at all happened!
+123|But it missed!
+124|Mom bandaged your companions' wounds. "Take care of yourself, dear."
+125|Tell a friend
+126|A horn sounded behind you... The Black Legion's great ship weighed anchor and left the mouth of the İdil!
+127|The spirits of your ancestors walk this road with you.
+128|It rides on hunters' shoulders. It can see a hare from very far away.
+129|It flies from the hunter's glove and returns to it. Its eye is so sharp it knows its owner's face from behind a mountain.
+130|You need a companion still standing!
+131|Aygül Hatun fights with WOOD companions. FIRE and WIND moves trouble them.
+132|Aygül Hatun · WOOD
+133|Aysu Hatun fights with water companions. SKY and WOOD moves work well on them!
+134|Aysu Hatun · WATER
+135|The parting stone glows quietly.
+136|A parting stone. Bilge Kayra's invention.
+137|You touched the parting stone...
+138|Close one! But it slipped out!
+139|Use it from the bag outdoors to ride a horse. Use it again to dismount.
+140|Use it outdoors and your WIND or SKY companion flies you to obas you have visited.
+141|WOOD
+142|WOOD TAMGA TENT
+143|You opened the pen chest. From here word goes out to the pen at the oba.
+144|There are no companions in the pen.
+145|A heavy chest. Inside are rugs and an old bow.
+146|GARDENER NERGİS
+147|GARDENER NERGİS: My bees didn't like you!
+148|GARDENER NERGİS: My hive is scattered!
+149|GARDENER NERGİS: Pollen puts you to sleep, careful!
+150|GARDENER ÇİÇEK
+151|GARDENER ÇİÇEK: Aygül Hatun's plane trees are very old, and very strong!
+152|GARDENER ÇİÇEK: No one enters the garden without leave!
+153|GARDENER ÇİÇEK: My flowers wilted...
+154|HONEY OFFERING
+155|HONEYBEE
+156|BALBAL PLAIN
+157|BALBAL PLAIN⏏The ancestors' balbal stones keep watch here.
+158|ANGLER
+159|ANGLER: Do you like fishing? I love it! Take this old rod.
+160|ANGLER: Face the water, open the bag from the menu and use the rod. Let's see what bites!
+161|ANGLER: The İdil's fish are something else! Sometimes very strange things bite...
+162|FISHLING
+163|HONEY CREAM
+164|STEP {0} / {1}
+166|BASAT'S TAMGA TENT⏏Steady as earth, hard as rock!
+167|BASAT: Take this EARTH TAMGA. Now {0} carries Basat's blessing!
+168|BASAT: I am Basat! The very hero who beat Tepegöz!
+169|BASAT: And this is LORE: ROCK THROW. It teaches a companion to hurl rocks. Use it from the bag!
+170|BASAT: Hah! Even rock bowed before you!
+171|BASAT: Show your tamga to the guard in the north. Kızılkaya Road is open to you.
+172|BASAT: Then we became friends. Now he is my companion.
+173|BASAT: The road is open to whoever carries my tamga. Watch out for the Black Legion on Kızılkaya Road!
+174|BASAT: There are eight tamgas in all. They say whoever gathers them all is called to the Kurultay...
+175|BASAT: I don't find anyone worthy of a tamga who isn't as steady as the earth. Show me!
+176|MIRE DEMON
+177|DIZZY SPIN
+178|GUARD FANG
+179|GUARD: The hunt is over!
+180|FIVE HEROES BRIDGE
+181|FIVE HEROES BRIDGE⏏Beat all five and claim your prize!
+182|END OF THE FIFTH ROAD
+183|HORN
+184|PLAIN
+185|BROWN BEAR
+187|STEPPE ROAD
+188|STEPPE ROAD⏏North: Yeşil Oba⏏South: Ak Oba
+189|CLOUDLET
+191|Balbal Plain
+192|Step by step, companion by companion!
+193|Basat · EARTH
+194|Basat's companions are EARTH type! They say go with WATER or WOOD moves.
+195|A fainted companion is no help filling the Bitig. Don't forget to visit the Healer, dear.
+196|A fainted companion can't fight!
+197|Revives a fainted companion with half HP.
+198|If you faint, you wake at the last Healer's yurt you visited. But half your akçe is lost on the way!
+199|Evolves certain companions. Warm to the touch.
+200|Evolves certain companions. It glows deep blue.
+201|Evolves certain companions. Lightning flashes inside it.
+202|Link copied. Paste it wherever you like.
+203|You can't throw a lasso at someone else's companion!
+204|I'm climbing too. You go first!
+205|A spotted mountain cat. It glides like a shadow over rocks and waits for prey without a sound.
+206|Could the sages bring this petrified egg back to life?
+207|Who climbs a thousand steps learns a thousand things.
+208|A Mr. Anduv! production.
+209|It looked at you a moment, then vanished into the mist. That was the WHITE STAG! It appears to those who have lost their way.
+210|A hawk chick. Its sharp eyes size you up, its wings catch the wind. WIND-type ATMACA!
+211|A smith's voice echoed: "Like our ancestors, we melted the mountain! Take one of the stones, brave one!"
+212|It has no effect.
+213|One eye sky blue, the other amber. Cats flee water, but this one loves swimming in the lake.
+214|A wolf cub looked at the door and whimpered sadly.
+215|A wolf cub. Its eyes shine like the sky. SKY-type BOZBÖRÜ!
+216|A spirit can't be caught with a lasso!
+217|Choose a companion.
+218|Teaches WAVE to a companion. Single use.
+219|Teaches IRON HEAD to a companion. Single use.
+220|Teaches HEADBUTT to a companion. Single use.
+221|Teaches ROCK THROW to a companion. Single use.
+222|Teaches ROOT COIL to a companion. Single use.
+223|Teaches EARTHQUAKE to a companion. Single use.
+224|Teaches THUNDERBOLT to a companion. Single use.
+225|Nothing happened.
+226|Suddenly hammering rose from inside the mountain... The bellows blew and blew!
+227|The first lock is already open.
+228|Bitig: {0} / {1}
+229|The clans' totem bird. When it spreads its wings, its shadow covers seven obas at once.
+230|The yellow fox of the steppe. It takes the power of whatever stone it touches and becomes something else entirely.
+231|An empty pot. The locks are already open.
+232|I wrote a quatrain for every one of these steps!
+233|And this is my grandson TARHAN. He's been racing you since you were little.
+234|In this land, many creatures live on the ground, in water, in forests and in the sky.
+235|This move has no power left!
+236|Climbing this slope wears you out. Let's see if you're tired!
+237|Caravaners dug this road. Going underground to İtil beats going around the mountain!
+238|You can't ride here!
+239|You can't fish here. You need to face the water.
+240|You can't fly here. Get under the open sky!
+241|This one is empty. That cub left with its new owner.
+242|GRAND BAZAAR
+243|GRAND BAZAAR - UPPER FLOOR
+244|All data deleted. The game is restarting.
+245|The upper floor of the Grand Bazaar sells evolution stones. One would suit the Karsak at the mansion!
+246|SAGE
+247|BİLGE KAYRA
+248|BİLGE KAYRA'S HOUSE
+249|BİLGE KAYRA'S HOUSE⏏Studies the Bitig and companions.
+250|BİLGE KAYRA: I invented the pen chests! You can store your companions at any Healer's yurt.
+251|BİLGE KAYRA: Find out what's going on aboard that ship. This Black Legion business bodes no good...
+252|BİLGE KAYRA: Take this in return. There's a feast aboard the Black Legion's great ship on the İdil; this pass gets you aboard.
+253|BİLGE KAYRA: Thank you, brave one! Thanks to you I'm human again.
+254|SAGE: ...
+255|SAGE: I am the last of the sages. I know the ways of sky and wind.
+256|SAGE: A sage knows when he is beaten, too. I am beaten.
+257|SAGE: Knowledge is no burden, brave one. But knowledge without companions is loneliness. Let's see which you carry!
+258|SAGE: You've passed all four sages. But someone sits at the head of the Kurultay.
+259|SAGE: Go and face them.
+260|SAGE: The head of the Kurultay awaits you. You know who it is.
+261|SAGE'S CHAMBER
+262|HOUSE OF LEARNING
+263|SCHOLAR
+264|SCHOLAR: The dictionaries written in this city bring together the tongues of all the clans. Knowledge is like a companion: it grows when shared.
+265|RIDING HORSE
+266|END OF THE FIRST ROAD
+268|BITIG: {0}
+269|WRITE TO US
+270|HP
+271|Restores 20 HP.
+272|Restores 200 HP.
+273|Restores 50 HP.
+274|Fully restores HP.
+275|HP is already full!
+277|WAVE
+278|CLIMBER EBRU
+279|CLIMBER EBRU: I find the companions of those lost in the tunnel!
+280|CLIMBER EBRU: The far end of the tunnel is Balbal Plain. There are kurgans there...
+281|CLIMBER EBRU: You found your own way!
+282|CLIMBER ORHAN
+283|CLIMBER ORHAN: There's no light in this tunnel. Feel your way along the wall!
+284|CLIMBER ORHAN: The dark didn't help me.
+285|CLIMBER ORHAN: I saw you even in the dark!
+287|DEDE KORKUT'S TENT
+289|DEDE KORKUT: But I'll show you one more road. Behind my kopuz, on the mountainside, there is a path.
+290|DEDE KORKUT: The road your ancestors began on the steppe goes on in every age with a new traveler.
+291|DEDE KORKUT: I am Dede Korkut, the bard of this oba.
+292|DEDE KORKUT: One thousand nine hundred twenty-three steps. A trial on every step, an old acquaintance on every hundredth.
+293|DEDE KORKUT: One thousand nine hundred twenty-three steps...
+294|DEDE KORKUT: {0} companions are written in your Bitig. {1}
+295|DEDE KORKUT: In this land no one walks a road alone. Every hero has a companion.
+296|DEDE KORKUT: Writing every companion of this land into the Bitig was my lifelong dream. Now the task is yours!
+297|DEDE KORKUT: I could not walk this road, child. You did. Those after you will walk it too.
+298|DEDE KORKUT: And these are LASSOS. Throw one at a wild companion and it comes with you. Don't forget to tire it first!
+299|DEDE KORKUT: This is the Hall of Honor. Those who head the Kurultay and their companions are remembered here.
+300|DEDE KORKUT: Sky rules wind, wind snuffs out fire, and fire sets the sky ablaze. Each has the upper hand over another.
+301|DEDE KORKUT: Go to whichever one your heart chooses.
+302|DEDE KORKUT: Come back when you're ready.
+303|DEDE KORKUT: On every step a hero, in every hero a companion, in every companion a legend. You've seen them all.
+304|DEDE KORKUT: I'll raise the cub that's left. Perhaps your paths will cross one day.
+305|DEDE KORKUT: In return, let me give you this. Take this BITIG. Every companion you see is written in it.
+306|DEDE KORKUT: On some steps legends will block your way. And on the last step... you will find me.
+307|DEDE KORKUT: My kopuz string has snapped... But the legend is complete.
+308|DEDE KORKUT: Head of the Kurultay! The bards are already singing your legend.
+309|DEDE KORKUT: North, at the end of the Steppe Road, lies Yeşil Oba. I was expecting a parcel from its bazaar. Would you go and check?
+310|DEDE KORKUT: There are three cubs on the table. Which one will walk with you? Go over and look.
+311|DEDE KORKUT: There are three cubs on the table: a wolf cub, a foal and a hawk chick.
+312|DEDE KORKUT: Oho, my kopuz strings have come! Bless your hands, brave one.
+313|DEDE KORKUT: Patience, Tarhan. {0} chooses first.
+314|DEDE KORKUT: The hero who gathers the eight tamgas, I shall name and sing of!
+315|DEDE KORKUT: Tarhan seems to be waiting for you...
+316|DEDE KORKUT: You fought well too, Tarhan. But the head of the Kurultay can't be won without winning your companion's heart.
+317|DEDE KORKUT: Past the Birch Forest north of Yeşil Oba lies Orhun Oba. Basat's tamga is there.
+318|DEDE KORKUT: Did you stop by the bazaar in Yeşil Oba? My parcel is there.
+319|DEDE KORKUT: The road is complete, child. But the traveler never stops.
+320|DEDE KORKUT: Shall we set out? You start {0}.
+321|DEDE KORKUT: If your companion gets tired, see your mother. She'll heal it.
+322|DEDE KORKUT: Take good care of your companion. It protects you, you protect it.
+323|DEDE KORKUT: Stand by your companion, stand by your homeland. The rest of the legend is yours to write.
+324|DEDE KORKUT: Your road doesn't end here, child. As long as the bards sing this legend, you will keep walking.
+325|DEDE KORKUT: You have reached the end of the road, child. But walk again if you wish; the road is open to those who walk it.
+326|DEDE KORKUT: {0}! I remember the day I first saw you. You met {1} beside my kopuz.
+327|DEDE KORKUT: {0}, you are the head of the Kurultay now! Come, let's write your name in the Book of Honor with your companions.
+328|DEDE KORKUT: Now you stand on the last step. I set down my kopuz and face you with my own companions!
+329|IRON
+330|IRON KEY
+331|IRON HEAD
+332|IRON TAMGA TENT
+333|SMITH KAYAN
+334|SMITH KAYAN: Take this IRON TAMGA. I forged it for you in my hearth.
+335|SMITH KAYAN: I am Smith Kayan. My ancestors were among those who melted the iron mountain of Ergenekon.
+336|SMITH KAYAN: Take LORE: IRON HEAD as well. A move forged in the hearth!
+337|SMITH KAYAN: Iron is forged with patience. Let's see if you can stand the fire.
+338|SMITH KAYAN: The İdil flows to the south. Water's companions will test you there. You'll need to learn to build a raft!
+339|SMITH KAYAN: Hah! The fire that melts iron was in your heart!
+340|SMITH KAYAN: The İdil's water is deep and its current strong. Find someone who knows how to build a raft.
+341|SMITHS' OBA
+342|SMITHS' OBA⏏First home of those who left Ergenekon. The anvils never fall silent.
+343|MASTER SMITH: Our ancestors melted the iron mountain in Ergenekon and opened a road. Iron is forged with patience, and so is a hero.
+344|MASTER SMITH: I never send off empty-handed one who rides against the Black Legion. Take this.
+345|MASTER SMITH: My anvil rings every morning. The ironlings come running at the sound!
+346|IRONLING
+347|SAILOR
+348|SAILOR YAMAN
+349|SAILOR YAMAN: I'm sinking!
+350|SAILOR YAMAN: I'll show you who we are aboard this ship!
+351|SAILOR YAMAN: The captain is lying below deck. Seasick!
+352|SAILOR ÖZGÜR
+353|SAILOR ÖZGÜR: I don't know what this ship carries... The Black Legion won't let anyone open the crates.
+354|SAILOR ÖZGÜR: The waves love you!
+355|SAILOR ÖZGÜR: No one crosses the deck without a fight!
+356|SAILOR: The great ship weighed anchor and left. Who knows if it'll be back.
+357|SAILOR: Hold on! Do you have an invitation? You can't board without one!
+358|SAILOR: There's a feast aboard the Black Legion's ship. Only guests with invitations may board!
+359|CURE-ALL
+360|DERVISH
+361|DERVISH: Take these juniper incenses. The sleeping wake, the poisoned feel relief.
+362|DERVISH: A tree's fruit is on its branch; a hero's fruit is in their companion.
+363|DERVISH: One on the road never tires, child. One who never hurts their companion is never alone.
+364|CONTINUE
+365|SWT
+366|HAWKLET
+367|You need to make it your companion to know it better.
+368|My drum has seen the end of this road. But I won't tell you!
+369|It sleeps like a stone on mountain slopes. It throws travelers who step on it to the ground with one shake.
+370|A gray horse from beyond the mountains. They say it carried its hero forty days and forty nights and leapt deep valleys in a single bound.
+371|Left over from the age when mountains were sea. Whoever counts the rings on its shell knows the age of the world.
+372|The lone wanderer of the mountains. It sleeps through winter and wakes in spring to the smell of honey.
+373|Dede Korkut took up his kopuz and returned to his tent. A new melody rises from the strings...
+374|You set out from Dede Korkut's tent onto the 1923-step road. Every 25 steps a challenger, every 100 an old acquaintance awaits.
+375|New kopuz strings Dede Korkut ordered. They should be taken to him.
+376|This is Dede Korkut's road. It isn't easy to pass!
+377|So you are {0}. Right?
+378|The iron wall glowed red hot and melted! A way out of Ergenekon opened up!
+379|Iron grows harder the more it is forged. Let's see how forged you are!
+380|Smiths' Oba
+381|The spirit that blows the smiths' hearths. They say the mountain melted on the day seventy bellows blew together.
+382|A giant Tepegöz is sleeping. Play the OLD KOPUZ?
+383|A giant Tepegöz is snoring in the middle of the road. It doesn't even twitch!
+384|An ancient stele carved with old letters. When you touch it, power flows into you.
+385|It feeds on mulberry leaves. The silk it weaves travels with caravans to the other end of the world.
+386|A painting of a bard playing the kopuz on the wall... There's a switch behind it!
+387|END OF THE FOURTH ROAD
+388|GALLOP
+389|FIGHT
+390|Known as the most useless companion in the world. It flops about all day. But it keeps a great secret for the patient.
+391|It lives on Mount Kaf at the far end of the world. The traveler who reaches it finds within what they sought.
+392|WATER OF LIFE
+393|DRAGON RAGE
+394|WARRIOR ALPER
+395|WARRIOR ALPER: Welcome to Toygar Bey's tent! Ready to get zapped?
+396|WARRIOR ALPER: I got zapped!
+397|WARRIOR ALPER: One of the pots hides a lock switch. The second is always in a pot next to it!
+398|WARRIOR BORA
+399|WARRIOR BORA: Even the clouds obey Toygar Bey!

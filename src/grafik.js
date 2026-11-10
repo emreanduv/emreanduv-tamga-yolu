@@ -1,3 +1,4 @@
+import { t } from './dil.js';
 // Çizim yardımcıları: piksel kalıplar, karolar, binalar, yazı ve kutular
 import * as C from './cizimler.js';
 import * as C2 from './cizimler2.js';
@@ -255,7 +256,7 @@ function binaUret(tur) {
 // ---- YAZI VE KUTU ----
 export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') {
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
-  ctx.fillText(metin, x, y);
+  ctx.fillText(t(metin), x, y);
 }
 export function kutu(ctx, x, y, w, h, koyu = false) {
   ctx.fillStyle = '#1a120a'; ctx.fillRect(x, y, w, h);
@@ -266,6 +267,7 @@ export function ok(ctx, x, y, renk = '#1a120a') { ctx.fillStyle = renk; for (let
 
 // Kelime kaydırma (Press Start 2P her harf 8px → genişlik/8 harf)
 export function sar(metin, harf) {
+  metin = t(metin);
   const satirlar = [];
   for (const parca of metin.split('\n')) {
     let s = '';

@@ -81,6 +81,11 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
 
+## Dil
+- Her açılışın ilk ekranı dil seçimi (TÜRKÇE / ENGLISH); son seçim imleçte hazır bekler.
+- Oyun Türkçe yazılır; `src/dil.js` ekrana çıkan her metni `src/dil-en.json` sözlüğünden çevirir (şablonlar {0} yer tutucularıyla desen olarak eşlenir). "Bir Mr. Anduv! yapımıdır." imzası her dilde aynı kalır.
+- Yeni metin eklenince sözlüğü güncellemek için: `araclar/ceviri/` altındaki çıkarıcı (kaynak metinleri listeler) ve çeviri dosyaları.
+
 ## Oyuncu rehberi (Kurt Yolu 1.1 ile aynı paket)
 - İlk karşılaşmada ipucu kartları (ANLADIM / REHBERİ KAPAT), başlıkta ve MENÜ → AYARLAR'da NASIL OYNANIR.
 - AYARLAR: ses, puan ver (yalnız telefonda; 1. ve 4. tamgada ve şampiyonlukta, en çok iki kez sorulur), arkadaşına öner, bize yaz (sürüm ve ilerleme hazır yazılı e-posta), verilerimi sil.

@@ -1,0 +1,375 @@
+400|WARRIOR BORA: My cloud scattered.
+401|WARRIOR BORA: Open the wrong pot and the locks reset!
+402|WARRIOR TOYGAR
+403|WARRIOR TOYGAR: Basat Bey is solid as rock. But every rock wears away with water...
+404|WARRIOR TOYGAR: To reach Basat Bey you must get past me first!
+405|WARRIOR TOYGAR: Hmm... You've got talent.
+407|ERGENEKON DEPTHS
+408|ERGENEKON VALLEY
+409|ERGENEKON VALLEY⏎South: Smiths' Oba⏎North: Ergenekon
+410|ERLIK SHADOW
+411|OLD KOPUZ
+412|OLD ROD
+413|HOUSE
+414|YES
+415|YES, DELETE
+417|Keep your hand open and your road open. But first, a trial!
+418|Are you sure? All your companions and tamgas will be gone.
+420|It flew in the skies before the mountain of Ergenekon melted. Reborn from its petrified egg through the scholars' patience.
+421|A petrified egg found in Ergenekon. It glitters with scales. Could the sages revive it?
+422|A petrified egg found in Ergenekon. There are wing marks inside. Could the sages revive it?
+423|The gate of Ergenekon is open now!
+424|They say it was born in the hearths of Ergenekon when a shield came to life on its own. Arrows can't pierce it.
+425|Oh no! It broke free of the lasso!
+426|DONKEY
+427|PAR
+428|A sapling blocks the way. Should {0} cut it?
+429|SAPLING
+430|Born from a spark that falls from the sky on stormy nights. Its fur always stands on end.
+431|BEAK STRIKE
+432|SHIP PASS
+433|YOUNG KAM
+434|YOUNG KAM: My drum called for you!
+435|YOUNG KAM: The drum has fallen silent.
+436|YOUNG KAM: The spirits whisper good things about you.
+437|BACK
+438|BACK  ({0})
+439|TRAVELER NİL
+440|TRAVELER NİL: They say Bilge Kayra is doing strange experiments...
+441|TRAVELER NİL: Hey! Want to meet my companions?
+442|TRAVELER NİL: Your companions are really strong!
+443|WANDERING BARD
+444|WANDERING BARD: This song will be written for you.
+445|WANDERING BARD: New legends are written at the Kurultay. Maybe one of them is yours.
+446|WANDERING BARD: My saz strings are taut, my words are ready!
+447|TRAVELER SELEN
+448|TRAVELER SELEN: Hey traveler! A battle?
+449|TRAVELER SELEN: I underestimated you!
+450|TRAVELER SELEN: You can find anything at Ötüken's Grand Bazaar!
+451|TRAVELER UMUT
+452|TRAVELER UMUT: Go to Bilge Kayra's house, he wants to see your Bitig!
+453|TRAVELER UMUT: Traveler on the shore, care for a battle?
+454|TRAVELER UMUT: Good fight!
+455|A strange stone with glowing lines on it. You didn't dare touch it.
+456|It roams in the darkest hour of the night. Hearth fire and iron keep it away.
+457|SKY
+458|THUNDER
+459|SKY WING
+460|SKY KARSAK
+461|SKY CLAW
+462|SKY TAMGA TENT
+463|SKY STONE
+464|SKY STRIKE
+466|SHADE AKIN
+467|SHADE AKIN: Born of shadow, to shadow I return!
+468|SHADE AKIN: My shadow is erased.
+469|SHADE AKIN: You got through without bumping into the invisible walls, well done!
+470|SHADOW CLAW
+471|SHADE SEDEF
+472|SHADE SEDEF: The Bey doesn't fear poison.
+473|SHADE SEDEF: No one gets into this tent easily!
+474|SHADE SEDEF: You got in easily...
+475|SEEN
+476|SEEN {0}  CAUGHT {1}
+477|GLARE
+478|SOUTH: İDİL⏎The ferryman takes you across the river.
+479|SOUTH: İDİL SHORE⏎You need a raft to cross the river.
+480|SUN MANE
+481|PWR {0}
+482|A hero who stands firm while the sky thunders, let me see you!
+483|A golden shadow fell from the sky! The bird that never lands has landed on a step this time...
+484|You got past the invisible walls. Can you get past the invisible roads too?
+485|Everything went dark!
+486|A black wolf with embers burning in its eyes. This isn't Karaçor's wolf... It's another flame!
+487|A black wolf with embers burning in its eyes. They say it was born from the rage of a wolf that lost its way.
+488|It carries news along the migration roads. In folk songs it listens to the sorrows of the homesick.
+489|HIDEOUT
+490|HIDEOUT - DEPTHS
+491|MESSENGER
+492|MESSENGER: I'll pass your greetings to Dede Korkut, brave one!
+493|MESSENGER: I'm here if you change your mind.
+494|MESSENGER: The {0} left at the tent misses you. Dede says "You'd look after it best."
+495|MESSENGER: Are you the hero from Ak Oba? Dede Korkut sent me to you.
+496|BARK
+497|NO
+498|BAG
+499|GROWL
+500|SPEED
+501|HODJA
+502|HODJA: And I said, "What if it does take!" Throw your lasso the same way. What if it takes!
+503|HODJA: I went to a wedding in an old kaftan and nobody looked at me. I went in a fur and they sat me at the head of the table. Eat, my fur, eat! But companions look at the heart, not the fur.
+504|HODJA: They laugh because I ride my donkey backwards. I see the road ahead and never forget the road behind!
+505|HODJA: Come, child, come! One day I was stirring yogurt starter into the lake. People said, "What if it doesn't take?"
+506|HODJA: If the cauldron dies, it dies, child! But if your companion faints, run to the Darüşşifa.
+507|HODJA: I lent my neighbor a cauldron and he brought it back with a little one. Take good care of your companion and it will repay you many times over!
+508|Oh no! So close!
+509|Go, {0}!
+510|There's no other oba to fly to yet.
+511|Every step has a name. I wrote them all down; now it's time to fight!
+512|Every floor's landing has a healer. On some steps, legends block your way.
+513|Every year it goes to faraway lands and returns. It's believed to bring luck to the house whose roof it nests on.
+514|Close the bag.
+515|A golden-winged bird that flies without ever landing. Fortune smiles on whoever its shadow falls upon.
+516|Nothing's biting...
+517|Hodja's donkey glared at you and brayed! HEE-HAW!
+518|Welcome, brave one! What'll it be?
+519|HOOPOE
+521|I
+522|BITE
+523|A river never loses its way. Neither have you.
+524|It sleeps in the deepest part of the river. When angry it causes floods; fishermen can't believe it was once a tiny fish.
+525|The far bank of the river leads to the İdil. But no one knows how to build a raft anymore...
+526|The lights went out... A man stepped out from behind the stone!
+527|WOMAN: Did the kumis help? Orhun's kumis is famous!
+528|WOMAN: Are you a traveler? Take this kumis, I just made it. Your companion will perk up if it drinks it!
+529|KAF FLAME
+530|HEADBUTT
+531|JOURNEYMAN ALPAGU
+532|JOURNEYMAN ALPAGU: You can't reach the master without passing the journeyman!
+533|JOURNEYMAN ALPAGU: Arrows can't pierce a Shieldling, but it can't stand an earthquake!
+534|JOURNEYMAN ALPAGU: The master awaits you.
+535|SHIELD
+536|SHIELDLING
+538|KAM MIRROR
+539|KAM AYŞEN
+540|KAM AYŞEN: There's a mother spirit at the very top. She lets no one pass...
+541|KAM AYŞEN: My shadows scattered.
+542|KAM AYŞEN: Let my shadows wrap around you!
+543|KAM ERDOĞAN
+544|KAM ERDOĞAN: Without your mirror you couldn't have seen these shadows!
+545|KAM ERDOĞAN: The spirits gave way to you.
+546|KAM ERDOĞAN: The spirits don't want you! Leave this place!
+547|KAM: ...
+548|KAM: Take these juniper branches. Burn them and evil spirits flee, the sleeping wake, the poisoned feel relief.
+549|KAM: Karaçor's men are roaming Ötüken to the west. Maybe they have the kam mirror.
+550|KAM: Did you hear the sound of my drum? The underworld and the sky above both know this sound.
+551|KAM: Under Gök Tengri every living thing has a spirit guardian. Those who show respect find their way.
+552|KAM: The Black Legion has seized the kurgan too. They give the spirits no rest.
+553|KAM: Greet the spirit of the forest, greet the spirit of the water. None of them will harm you.
+554|KAM: The spirits gave way to you. Go.
+555|KAM: The spirits are on your side... My drum is silent.
+556|KAM: The last sage awaits you. He knows the language of the sky.
+557|KAM: Now we'll see how closely your companion's spirit is bound to yours!
+558|KAM'S CHAMBER
+559|WING STONE
+560|SPLASH
+562|KANGAL PUP
+563|CLOSE
+564|CAPTAIN
+565|CAPTAIN: Oh! I feel better! Thank you, brave one. In return, let me teach you some lore of my ancestors: CUT!
+566|CAPTAIN: Ooof... Seasick... My stomach...
+567|CAPTAIN: I'm fine thanks to you! Use CUT well.
+568|CAPTAIN: Now you can cut saplings that block the road. The ship sails soon, get off!
+569|SNOW SPIRIT
+570|DARK
+571|DARK TAMGA TENT
+572|DARK TAMGA TENT⏎The door is shut. A note says "The Bey went to the kurgan and hasn't returned."
+573|BLACK LEGION CHIEF
+574|BLACK LEGION CHIEF: ...
+575|BLACK LEGION CHIEF: These petrified eggs go to Karaçor Han's treasury. No one touches them!
+576|BLACK LEGION CHIEF: So you're the one who beat our men at Kızılkaya.
+577|BLACK LEGION CHIEF: I saw you in Ergenekon! You won't escape this time!
+578|BLACK LEGION CHIEF: In Ergenekon, in Ötüken... Always you! This is the end!
+579|BLACK LEGION CHIEF: Beat the Han and the Black Legion is finished. Know that!
+580|BLACK LEGION CHIEF: My Han, I did all I could!
+581|BLACK LEGION CHIEF: My Han... forgive me!
+582|BLACK LEGION CHIEF: You chased us all the way here from Kashgar!
+583|BLACK LEGION CHIEF: Impossible... I lost!
+584|BLACK LEGION CHIEF: The last chief has fallen...
+585|BLACK LEGION CHIEF: We didn't get the stones, and we couldn't get out of the mountain! Fall back!
+586|BLACK LEGION GRUNT
+587|BLACK LEGION GRUNT: ...
+588|BLACK LEGION GRUNT: Take your nugget and go! {0} got a GOLD NUGGET!
+589|BLACK LEGION GRUNT: If they find the key too, we're done for!
+590|BLACK LEGION GRUNT: Where did I put that key?
+591|BLACK LEGION GRUNT: Don't you dare touch the painting on the back wall! There's... nothing there!
+592|BLACK LEGION GRUNT: The chief won't forgive me...
+593|BLACK LEGION GRUNT: The chief is at the iron wall. He's waiting for you!
+594|BLACK LEGION GRUNT: Our chief is down below. You'll never catch him!
+595|BLACK LEGION GRUNT: This isn't over! Karaçor Han will find you!
+596|BLACK LEGION GRUNT: This cave belongs to the Black Legion now! Get lost!
+597|BLACK LEGION GRUNT: Don't you know the bey of this tent? Our Han set up his tent here before anywhere else!
+598|BLACK LEGION GRUNT: This stubborn old man! He won't tell us where the kurgan is!
+599|BLACK LEGION GRUNT: This hero is stronger than us...
+600|BLACK LEGION GRUNT: What are you doing here? Get lost!
+601|BLACK LEGION GRUNT: This is a restricted area!
+602|BLACK LEGION GRUNT: Get out of here!
+603|BLACK LEGION GRUNT: We told you to get lost, but...
+604|BLACK LEGION GRUNT: Whoever goes into the depths never comes out!
+605|BLACK LEGION GRUNT: Stop! No one goes past here!
+606|BLACK LEGION GRUNT: Stop! This belongs to the Black Legion!
+607|BLACK LEGION GRUNT: Well, you got through...
+608|BLACK LEGION GRUNT: How did you find our hideout?!
+609|BLACK LEGION GRUNT: The Han is down below. You can't reach him!
+610|BLACK LEGION GRUNT: The Han will send me into exile!
+611|BLACK LEGION GRUNT: The Han is upstairs, holding the Khan of Kashgar hostage.
+612|BLACK LEGION GRUNT: I have to tell the Han!
+613|BLACK LEGION GRUNT: Is the fortress falling?
+614|BLACK LEGION GRUNT: No one gets to the top floor of the fortress. We have the key!
+615|BLACK LEGION GRUNT: No entry to the fortress without leave!
+616|BLACK LEGION GRUNT: The Han keeps the kam mirror himself.
+617|BLACK LEGION GRUNT: Once Karaçor Han gathers every companion, he'll be sole master of the steppe!
+618|BLACK LEGION GRUNT: By Karaçor Han's order we're rounding up every companion in this cave!
+619|BLACK LEGION GRUNT: Let's run!
+620|BLACK LEGION GRUNT: Kashgar belongs to Karaçor Han now! The fortress, the caravans, everything!
+621|BLACK LEGION GRUNT: Then you'll join by force!
+622|BLACK LEGION GRUNT: No way! We let someone this strong slip away!
+623|BLACK LEGION GRUNT: No! If the Han hears about this...
+624|BLACK LEGION GRUNT: You here too?! What do I tell Karaçor Han if he asks about you?
+625|BLACK LEGION GRUNT: I'll take yours too!
+626|BLACK LEGION GRUNT: Don't look at the painting!
+627|BLACK LEGION GRUNT: Hand over your companions and save yourself!
+628|BLACK LEGION GRUNT: Even if you go up, the doors are locked!
+629|BLACK LEGION GRUNT: Guess you could get out...
+630|BLACK LEGION FORTRESS
+631|BLACK LEGION FORTRESS - 2F
+632|BLACK LEGION FORTRESS - TOP FLOOR
+633|BLACK LEGION SHIP
+634|KARABUĞA BEY
+635|KARABUĞA BEY: Take this DARK TAMGA. You'll never lose your way in the dark.
+636|KARABUĞA BEY: Untie me!
+637|KARABUĞA BEY: You saved me from the kurgan. But no one gets it easy in my tent!
+638|KARABUĞA BEY: And this is LORE: POISON SPRAY.
+639|KARABUĞA BEY: Whoever walks in shadow knows the worth of light.
+640|KARABUĞA BEY: Hah! Even the shadows are on your side!
+641|KARABUĞA BEY: Taste the power of the dark spirits!
+642|KARABUĞA BEY: I owe you one. Come to my tent, I'll be waiting!
+645|KARAÇOR HAN
+646|KARAÇOR HAN: ...
+647|KARAÇOR HAN: Take this FIRE TAMGA. The eighth tamga is yours.
+648|KARAÇOR HAN: Take this mirror shard and deal with the spirits in the kurgan. I have bigger business!
+649|KARAÇOR HAN: Let's see which is stronger, a companion or a legion!
+650|KARAÇOR HAN: I am Karaçor! Every companion of the steppe will be in my army. No one can stop me!
+651|KARAÇOR HAN: This hideout is no use to me anymore. But remember, kid: the Black Legion never ends!
+652|KARAÇOR HAN: This time I'll crush you!
+653|KARAÇOR HAN: Let all the clans be one fist, let power rest in one hand! But you walked everywhere with your companion.
+654|KARAÇOR HAN: So you're the kid who beat my men.
+655|KARAÇOR HAN: So you've come this far. I am the tamga bey of this oba. I always was.
+656|KARAÇOR HAN: Ergenekon, the İdil, Ötüken, Kashgar... I was going to gather them all under one legion.
+657|KARAÇOR HAN: Hmph... A third time.
+658|KARAÇOR HAN: The Black Legion is disbanded as of today. I'm setting out too. I need to get to know my own companion again...
+659|KARAÇOR HAN: Not even my black wolf was a match for yours. I always drove my companions with orders...
+660|KARAÇOR HAN: I'm leaving Kashgar. But the game isn't over. You'll see my true power in my tent...
+661|KARAÇOR HAN: Kashgar's caravans, its scholars, its books... All of it was going to belong to the Black Legion!
+662|KARAÇOR HAN: Go to the Kurultay. They await whoever carries the eight tamgas. And remember... we'll meet again one day.
+663|KARAÇOR HAN: What!? Beaten by a kid?
+664|KARAÇOR HAN: Impossible... A second time!
+665|KARAÇOR HAN: Let me show you the power of the Black Legion!
+666|KARAÇOR HAN: You, though, walk alongside them. So that was the difference.
+667|KARAÇOR HAN: You again!
+669|EAGLE FEATHER
+670|The EAGLE FEATHER trembled faintly... You need a WIND or SKY companion still standing in your team.
+671|WHIRLWIND
+672|ROCK THROW
+673|ROCK SHELL
+674|ROCK TUNNEL
+675|ROCK SPIRIT
+677|SAVE
+678|FERRYMAN
+679|FERRYMAN: Shall we head back to Smiths' Oba?
+680|FERRYMAN: The river is wild this season. I'll only take a hero who carries Master Kayan's tamga!
+681|FERRYMAN: Shall we cross to the İdil side?
+682|BIRCH FOREST
+683|RUN
+684|KASHGAR
+685|KASHGAR⏎At the crossroads of the Silk Road, city of scholars and caravans.
+686|KHAN OF KASHGAR
+687|KHAN OF KASHGAR: Karaçor held me hostage in my own city... Save us, brave one!
+688|KHAN OF KASHGAR: Kashgar is grateful to you. The Silk Road will always be open to you!
+689|KHAN OF KASHGAR: It should travel with a hero like you. Take it!
+690|KHAN OF KASHGAR: You saved my city! One of our caravans brought a companion from the far north.
+691|LASSO
+692|LASSO ×{0}
+693|CARAVANER
+694|CARAVANER DURSUN
+695|CARAVANER DURSUN: They say a caravan sorts itself out on the road. Your companions grow stronger on the road too!
+696|CARAVANER DURSUN: You stopped my caravan, brave one!
+697|CARAVANER DURSUN: Meet the guards of my caravan!
+698|CARAVANER: They say petrified eggs are found in Ergenekon. The scholar wakes them in the warmth of the hearth.
+699|CUT LORE
+700|CUT: face a sapling blocking the road and press A. RIDING HORSE: use it from the BAG outdoors to go faster.
+701|KUMIS
+702|KUMIS MAKER AYÇA
+703|KUMIS MAKER AYÇA: No one passes without drinking my kumis! But first, a battle!
+704|KUMIS MAKER AYÇA: All right, all right, the kumis is yours!
+705|KUMIS MAKER AYÇA: WATER companions are very strong against EARTH types. Don't forget it!
+707|SPARK
+708|SHORE ROAD
+709|KIZILKAYA ROAD
+710|KIZILKAYA ROAD⏎North: Ergenekon Cave
+711|MANSION
+712|MANSION LORD
+713|MANSION LORD: Take good care of Karsak. Whichever stone you choose, it will always be your companion.
+714|MANSION LORD: Take the Karsak on the table. It's a rare companion that can evolve with stones.
+715|MANSION LORD: I collected companions for many years. But I no longer have the strength to care for them.
+716|KOPUZ HOUSE
+717|KOPUZ STRING
+718|EMBER CLAW
+719|EMBER SPRAY
+720|KORKUT'S ROAD
+721|COCOON
+722|SAND DRAGON
+724|KURGAN - MIDDLE FLOOR
+725|KURGAN - SUMMIT
+727|KURULTAY GUARD
+728|KURULTAY GUARD: The four sages' chambers open onto each other. Once you go in, there's no turning back!
+729|KURULTAY GUARD: If you lose, you start over from the beginning. Prepare well.
+730|KURULTAY CAVE
+731|KURULTAY TENT
+732|KURULTAY TENT⏎The sages of the clans gather here. Whoever beats all four becomes head of the Kurultay.
+733|KURULTAY ROAD
+734|KURULTAY ROAD⏎Heroes who carry eight tamgas walk this way to the clans' Kurultay.
+735|HEAD OF THE KURULTAY
+736|OLD FALCONER
+737|OLD FALCONER: Take this eagle feather. Whoever has a WIND or SKY companion can take wing to obas they've visited.
+738|OLD FALCONER: Use it from the bag outdoors. Yeşil Oba, you say? Just a wingbeat away!
+739|OLD FALCONER: The Black Legion scared my birds too. None of them will fly...
+740|OLD FALCONER: Keep the eagle feather in your bag. The sky is your road, the wind your mount!
+741|OLD FALCONER: The city is free and my birds are flying again! Thank you, brave one.
+742|Its shell is hard as rock, its claws sharp as swords. They say it guarded the ancient seas.
+743|With the Kam Mirror you can see the spirits in the Balbal kurgan.
+744|It arrives with a rumble like kam drums. Iron it touches trembles for days.
+745|The copper mirror of the kams. It shows spirits the eye cannot see.
+746|Its wings shine like silk. It's believed to bring plenty wherever it flies.
+747|When it spreads its wings, its shadow covers a whole oba. They say it carried heroes from the underworld to the surface.
+748|A winged horse. It lets only the brave-hearted on its back and flies them through the layers of the sky.
+749|The door is closed. You must beat this chamber's sage first.
+750|The door is locked.
+751|The mark of valor carved on gate stones and fortress towers. Its mane shines like the sun.
+752|The Black Legion chief is guarding the stones. You'll have to get past him first!
+753|Nobody has dared go out on the street since the Black Legion came...
+754|Opens the iron doors of the Black Legion fortress.
+755|The Black Legion abandoned the fortress! Kashgar is free!
+756|An invitation to the feast aboard the Black Legion's great ship. From Bilge Kayra.
+757|A black-coated horse with a fiery mane. Sparks fly from its hooves when it breaks into a gallop.
+758|A great black-masked guardian. It senses anyone nearing the flock from afar; it barks once and never needs a second.
+759|Karabuğa Bey · DARK
+760|Karaçor Han · FIRE
+761|Master Kayan's companions are IRON type! They say iron melts in fire, and earth buries iron.
+762|Kayan · IRON
+763|It appears to lost travelers and leads them home, then vanishes into the forest.
+764|Birch Forest
+765|Couldn't save.
+766|Delete your save, settings and guide? This can't be undone!
+767|You couldn't get away!
+768|Kashgar
+769|Kashgar is free! Şahin Bey's tent is open too!
+770|Not even Kashgar's caravans walk such a long road!
+771|The more lassos the better! Not every companion is caught on the first throw.
+772|Lassos can only be thrown in battle against wild companions.
+773|Stronger than a lasso.
+774|The strongest bull camel of the caravans. It walks a week without water and never drops its load.
+775|Who goes to the pen?
+776|Who comes out?
+777|Use on whom?
+778|Some befriend people and share their road. We call them COMPANIONS.
+779|There are strange men in the Kopuz House. They keep staring at the painting on the back wall!
+780|Critical hit!
+781|Crying comes from the kurgan at night... They say whoever has a kam mirror can see beyond the mist!
+782|A black mist shrouds the kurgan's entrance. Something stirs inside, but you can't see it...
+784|The beekeepers live in the Birch Forest to the north. Their companions are small but stubborn!
+785|My birds watched you all the way up this hill.
+786|ROOT COIL
+787|BLIND BAT
+788|BELLOWS BLAST
+789|BELLOWS SPIRIT
