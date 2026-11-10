@@ -87,7 +87,16 @@ export class Dunya {
       p.hareket = { dx: 0, dy: 2, t: 0, sure: 24, zipla: true };
       return;
     }
-    if (!this.gecilir(nx, ny)) { if (this.carpmaSay-- <= 0) { SES.carpisma(); this.carpmaSay = 16; } return; }
+    if (!this.gecilir(nx, ny)) {
+      // yenilmiş bir eğitici dar yolu tıkıyorsa yol verir: yana çekilir, yer yoksa oyuncuyla yer değiştirir
+      const k = this.kisiOrada(nx, ny), f = this.f;
+      if (k && !k.hareket && k.tanim.egitici && D().yenilen[k.tanim.id] && this.gecilir(nx, ny, true)) {
+        const yan = (dx ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]]).find(([ax, ay]) => this.gecilir(nx + ax, ny + ay) && !(nx + ax === f.x && ny + ay === f.y));
+        const [mx, my] = yan || [-dx, -dy];
+        k.hareket = { dx: mx, dy: my, t: 0, sure: 10 };
+        k.yon = TERS[yon];
+      } else { if (this.carpmaSay-- <= 0) { SES.carpisma(); this.carpmaSay = 16; } return; }
+    }
     if (d.salda && this.karo(nx, ny) !== '~') d.salda = false;
     this.yoldasTakip();
     if (this.h.ic && d.binekte) d.binekte = false;
