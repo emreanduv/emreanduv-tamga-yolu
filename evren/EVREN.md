@@ -96,6 +96,26 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
 - **Çizgi film / çıkartma:** Bozbörü, Tulpar, Keloğlan, Malaklı ve Van kedisiyle kısa bölümler; sesler Emre'den.
 
+## 4d. Oyun oyun durum (denetim: 11 Kasım 2026)
+
+Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşağılayan dil yok. Malazgirt'teki Bizans ve Haçlı anlatımı tarihî ve saygılı (Alparslan'ın Romen Diyojen'i bağışlaması bile anlatılıyor). Yaşam Rehberi ve Nutuk Salonu özgün metinleri aktarıyor.
+
+| Oyun | Dil seçimi / İngilizce | 1923 | Evrenle bağ | Sıradaki iş |
+|---|---|---|---|---|
+| Tamga Yolu | var | 1923 basamak | evrenin merkezi | mağaza hazırlığı |
+| Legend Heads | **1.3.0'da eklendi** | yok | Keloğlan, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
+| Topçular | **1.4.0'da eklendi** | yok | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
+| Tulpar | var | 1923 bölüm | Tulpar, Yelbegen | Van Gölü ve Kapadokya dünyaları |
+| Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
+| Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
+| Hisar: Kara Gece | **yok** | var | halk inançları | İngilizce; Karabasan ve Van Gölü Canavarı |
+| Kırmızı Yalı | **yok** | yok | Karakoncolos | İngilizce (hikâye ağırlıklı, ~500 metin); 1923 imzası |
+| Kurt Yolu | **yok** | var | Bozbörü, Dede Korkut | İngilizce (~1000 metin, en büyük iş) |
+| Nutuk Salonu | kısmi | var | Cumhuriyet ekseni | İngilizce (Nutuk'un 1929 İngilizce çevirisi kaynak olabilir) |
+| Yaşam Rehberi | var | var | — | — |
+
+Ortak dil paketi: emreanduv/legend-heads `www/dil.js` (ilk açılışta Türkçe/English sorusu, sayfa ve tuval metinlerini sözlükle çevirir, `{0}` kalıpları). Yeni oyunlara ve İngilizcesi olmayanlara bu dosya kopyalanır, sözlük `www/dil-en.js`'e yazılır, Ayarlar'a "🌐 Dil" düğmesi konur, yayın kontrolüne dil denetimi eklenir.
+
 ## 5. Kaynaklar
 
 Yazılı kaynağı olmayan şey "eski Türk inancı" diye sunulmaz.
