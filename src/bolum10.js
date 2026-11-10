@@ -208,19 +208,35 @@ function sonEkran() {
       opak: true,
       ciz(ctx) {
         ctx.fillStyle = '#0d0a06'; ctx.fillRect(0, 0, GW, GH);
-        const a = Math.min(1, t / 120);
+        // gece göğü: yıldızlar ve göğe doğru sessizce yükselen bir ışık (adı anılmaz, his olarak kalır)
+        for (let i = 0; i < 40; i++) {
+          const x = (i * 97 + 13) % GW, y = (i * 53 + 7) % Math.floor(GH * 0.8);
+          ctx.globalAlpha = 0.25 + 0.35 * Math.abs(Math.sin(t / 40 + i)); ctx.fillStyle = '#f3e6c8'; ctx.fillRect(x, y, 1, 1);
+        }
+        ctx.globalAlpha = 1;
+        if (t < 200) {
+          for (let k = 0; k < 18; k++) {
+            const u = (t - k * 3) / 150; if (u < 0 || u > 1) continue;
+            const x = GW * (0.15 + 0.7 * u), y = GH * (0.95 - 0.9 * u) - Math.sin(u * Math.PI) * 30;
+            ctx.globalAlpha = (1 - k / 18) * (t < 160 ? 1 : (200 - t) / 40);
+            ctx.fillStyle = k < 2 ? '#ffffff' : '#f6d37a'; const r = Math.max(1, 3 - k / 6);
+            ctx.fillRect(Math.round(x - r / 2), Math.round(y - r / 2), Math.ceil(r), Math.ceil(r));
+          }
+          ctx.globalAlpha = 1;
+        }
+        const a = Math.max(0, Math.min(1, (t - 150) / 120));
         ctx.globalAlpha = a;
         yaz(ctx, '1923', GW / 2, 40, '#f6d37a', 20, 'center');
         for (let i = 0; i < 8; i++) ctx.drawImage(im, GW / 2 - 4 * 26 + i * 26 + 2, 86, 22, 22);
         ctx.globalAlpha = 1;
-        if (t > 140) yaz(ctx, 'YOL TAMAM.', GW / 2, 124, '#f3e6c8', 8, 'center');
-        if (t > 220) yaz(ctx, `${D().ad} ve yoldaşları`, GW / 2, 144, '#f3e6c8', 6, 'center');
-        if (t > 260) yaz(ctx, '1923 basamağı tamamladı.', GW / 2, 156, '#f3e6c8', 6, 'center');
-        if (t > 340) yaz(ctx, 'Bir Mr. Anduv! yapımıdır.', GW / 2, 184, '#e0a83a', 6, 'center');
-        if (t > 400 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, 206, '#e0a83a', 6, 'center');
+        if (t > 290) yaz(ctx, 'YOL TAMAM.', GW / 2, 124, '#f3e6c8', 8, 'center');
+        if (t > 370) yaz(ctx, `${D().ad} ve yoldaşları`, GW / 2, 144, '#f3e6c8', 6, 'center');
+        if (t > 410) yaz(ctx, '1923 basamağı tamamladı.', GW / 2, 156, '#f3e6c8', 6, 'center');
+        if (t > 490) yaz(ctx, 'Bir Mr. Anduv! yapımıdır.', GW / 2, 184, '#e0a83a', 6, 'center');
+        if (t > 550 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, 206, '#e0a83a', 6, 'center');
       },
     };
-    s.guncelle = () => { t += GIRIS.tutuluyor.a && t < 400 ? 3 : 1; if (t > 400 && GIRIS.basildi.a) { G.cikar(s); G.karanlik = 1; r(); } };
+    s.guncelle = () => { t += GIRIS.tutuluyor.a && t < 550 ? 3 : 1; if (t > 550 && GIRIS.basildi.a) { G.cikar(s); G.karanlik = 1; r(); } };
     G.ekle(s);
   });
 }

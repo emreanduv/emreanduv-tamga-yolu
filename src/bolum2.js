@@ -35,7 +35,7 @@ Object.assign(HARITA, {
       { x: 10, y: 17, hedef: 'kizilkaya', hy: 2, yon: 'asagi' },
       { x: 18, y: 1, hedef: 'ergenekon2', hx: 2, hy: 1, yon: 'sag' },
     ],
-    yabani: [['yarasa', 8, 11, 40], ['kayaiyesi', 8, 11, 25], ['demircin', 9, 11, 15], ['karakoncolos', 10, 11, 8], ['orscuk', 10, 12, 7], ['pars', 10, 11, 5]],
+    yabani: [['yarasa', 8, 11, 40], ['kayaiyesi', 8, 11, 25], ['demircin', 9, 11, 15], ['karakoncolos', 10, 11, 8], ['orscuk', 10, 12, 7], ['pars', 10, 11, 5], ['karabasan', 10, 11, 3]],
     esyalar: [
       { id: 'e1a', x: 1, y: 14, esya: 'kimiz' },
       { id: 'e1b', x: 18, y: 6, esya: 'akement', n: 2 },
@@ -141,7 +141,7 @@ Object.assign(HARITA, {
       { x: 10, y: 0, hedef: 'ergenekon2', hy: 14, yon: 'yukari' }, { x: 11, y: 0, hedef: 'ergenekon2', hy: 14, yon: 'yukari' },
       { x: 10, y: 19, hedef: 'demirciObasi', hy: 1, yon: 'asagi' }, { x: 11, y: 19, hedef: 'demirciObasi', hy: 1, yon: 'asagi' },
     ],
-    yabani: [['dogancik', 11, 13, 20], ['kalkancik', 11, 13, 15], ['korukiyesi', 11, 13, 15], ['bozayi', 12, 14, 12], ['leylek', 11, 13, 10], ['pars', 12, 14, 8], ['tosbaga', 11, 13, 8], ['kangalcik', 11, 13, 10], ['malaklicik', 11, 13, 7], ['kumejderi', 13, 14, 2]],
+    yabani: [['dogancik', 11, 13, 20], ['kalkancik', 11, 13, 15], ['korukiyesi', 11, 13, 15], ['bozayi', 12, 14, 12], ['leylek', 11, 13, 10], ['pars', 12, 14, 8], ['tosbaga', 11, 13, 8], ['kangalcik', 11, 13, 10], ['malaklicik', 11, 13, 7], ['tiftikcik', 11, 13, 8], ['kumejderi', 13, 14, 2]],
     esyalar: [{ id: 'v1', x: 18, y: 3, esya: 'kimiz' }, { id: 'v2', x: 1, y: 16, esya: 'akement', n: 2 }],
     kisiler: [
       { id: 'cobanv', kisi: 'avci', ad: 'ÇOBAN KORAY', x: 13, y: 8, yon: 'sol', soz: 'ÇOBAN KORAY: Kangalım sürüyü kurttan bile korur. Ama seninki kurtla dost!',

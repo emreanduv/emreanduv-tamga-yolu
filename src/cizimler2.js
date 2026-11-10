@@ -529,3 +529,83 @@ export const TAZI = [
   '...kdk.........kdk..',
   '...kk...........kk..',
 ];
+
+// ---- Anadolu ve bozkırın yeni yoldaşları (0.21) ----
+export const TIFTIKCIK = KUZUCUK.map((r, i) => (i === 0 ? '..lk...kl...' : r));
+export const TIFTIK_R = { w: '#f6f0dc', d: '#e8d8b0', l: '#a0703a' };
+export const ANKARAKECISI = [
+  '....kkkk............',
+  '...klLlLk...........',
+  '..kLlkkLk...........',
+  '..kddk.kk...........',
+  '.kdddkkkkkkkkkkkk...',
+  '.kdedwwwwwwwwwwwwk..',
+  '..kdddwwwwwwwwwwwwk.',
+  '..kndkwwwwwwwwwwwwk.',
+  '...kwwwwwwwwwwwwwk..',
+  '....kwwwwwwwwwwwwk..',
+  '....kwkwkwkwkwkwkw..',
+  '....kdk.kdk.kdk.kdk.',
+  '....kkk.kkk.kkk.kkk.',
+];
+export const KAZCIK = [
+  '...kkk....',
+  '..kwwek...',
+  '..kwwwkFF.',
+  '...kwwk...',
+  '.kkkwwk...',
+  'kwwwwwwk..',
+  'kwwwwwwwk.',
+  '.kwwwwwk..',
+  '..kkkkk...',
+  '...F.F....',
+];
+export const KARSKAZI = [
+  '.....kkk......',
+  '....kwwek.....',
+  '....kwwwkFFf..',
+  '.....kwwk.....',
+  '.....kwwk.....',
+  '..kkkkwwk.....',
+  '.kGgGgwwwk....',
+  'kwGgGgwwwwk...',
+  'kwwGgGwwwwwk..',
+  '.kwwwwwwwwk...',
+  '..kkkkkkkk....',
+  '....kf.kf.....',
+  '....ff.ff.....',
+];
+export const ANKARAKEDISI = [
+  '.k.......k...',
+  'kwk.....kwk..',
+  'kwwkkkkkwwk..',
+  'kwwwwwwwwwk..',
+  'kwVwwwwwVwk..',
+  'kwwwwUwwwwk.k',
+  '.kwwwwwwwk.kwk',
+  '..kwwwwwwkkwwk',
+  '..kwwwwwwwwwk.',
+  '..kwk..kwkk...',
+  '..kk....kk....',
+];
+export const ANKARAKEDISI_R = { w: '#ffffff' };
+export const CEYLAN_R = { w: '#c8955a', T: '#3a2a1c', z: '#1a120a' };
+export const SARLIK = [
+  '.k...k..............',
+  'kq...qk.............',
+  'kqk.kqk.............',
+  '.kqkqk..............',
+  '.khhhkkkkkkkkkkk....',
+  'khehhhhhhhhhhhhhk...',
+  'khhhhHhHhHhHhHhhk...',
+  'knhhkHhHhHhHhHhhhk..',
+  '.kkkhhhhhhhhhhhhhk..',
+  '...khhhhhhhhhhhhhk..',
+  '...khkhkhkhkhkhkhk..',
+  '....kck.kck.kck.kck.',
+  '....kkk.kkk.kkk.kkk.',
+];
+export const KELAYNAK_R = { w: '#2b2b33', u: '#c94a35', z: '#a8322a', e: '#f6d37a' };
+export const HAMSI_R = { U: '#7a9ab8', z: '#dfe9f2' };
+export const KARABASAN_R = { A: '#2b2b33', a: '#1a120a', U: '#f6d37a', j: '#a8322a' };
+export const CEYLAN = AKGEYIK.map((r, i) => (['....T..T......', '...T..T.......', '...kT.kT......', '....kTTk......'][i] || r));

@@ -36,7 +36,7 @@ Object.assign(HARITA, {
       { x: 0, y: 9, hedef: 'itilLimani', hx: 22, hy: 12, yon: 'sol' },
       { x: 21, y: 3, hedef: 'balballar', hx: 10, hy: 1, yon: 'asagi' },
     ],
-    yabani: [['yarasa', 22, 25, 30], ['kayaiyesi', 22, 25, 25], ['orscuk', 23, 26, 15], ['demircin', 22, 25, 12], ['kumejderi', 24, 26, 8], ['karakoncolos', 23, 26, 10]],
+    yabani: [['yarasa', 22, 25, 30], ['kayaiyesi', 22, 25, 25], ['orscuk', 23, 26, 15], ['demircin', 22, 25, 12], ['kumejderi', 24, 26, 8], ['karakoncolos', 23, 26, 10], ['karabasan', 23, 26, 6]],
     esyalar: [{ id: 'kt1', x: 6, y: 12, esya: 'kimiz' }, { id: 'kt2', x: 19, y: 7, esya: 'dirilt' }],
     kisiler: [
       { id: 'dagci1', kisi: 'avci', ad: 'DAĞCI ORHAN', x: 7, y: 7, yon: 'sag', soz: 'DAĞCI ORHAN: Bu tünelde ışık yok. Duvarı elinle yoklayarak yürü!',
@@ -118,7 +118,7 @@ Object.assign(HARITA, {
       { x: 23, y: 6, hedef: 'balballar', hx: 1, hy: 11, yon: 'sag' },
       { x: 0, y: 6, hedef: 'otuken', hx: 24, hy: 11, yon: 'sol' },
     ],
-    yabani: [['fidancik', 22, 24, 20], ['karsak', 22, 23, 5], ['dogancik', 22, 25, 15], ['karakus', 24, 25, 6], ['kangalcik', 22, 24, 12], ['balarisi', 22, 24, 12], ['pars', 23, 25, 10], ['bulutcuk', 23, 25, 10], ['ipekkelebegi', 23, 25, 10], ['arslancik', 21, 23, 4], ['tazi', 22, 24, 6], ['baykuscuk', 21, 23, 8]],
+    yabani: [['fidancik', 22, 24, 20], ['karsak', 22, 23, 5], ['dogancik', 22, 25, 15], ['karakus', 24, 25, 6], ['kangalcik', 22, 24, 12], ['balarisi', 22, 24, 12], ['pars', 23, 25, 10], ['bulutcuk', 23, 25, 10], ['ipekkelebegi', 23, 25, 10], ['arslancik', 21, 23, 4], ['tazi', 22, 24, 6], ['tiftikcik', 21, 23, 8], ['ceylan', 22, 24, 5], ['baykuscuk', 21, 23, 8]],
     kisiler: [
       { id: 's8a', kisi: 'kiz', ad: 'GEZGİN SELEN', x: 9, y: 5, yon: 'asagi', soz: 'GEZGİN SELEN: Ötüken\'in Büyük Pazar\'ında her şey bulunur!',
         egitici: { gorus: 2, para: 540, takim: [['ipekkelebegi', 23], ['vankedisi', 23]], once: 'GEZGİN SELEN: Hey yolcu! Bir dövüş?', yenilgi: 'GEZGİN SELEN: Seni küçümsedim!' } },
