@@ -15,7 +15,7 @@ const kn = (k) => (k < KAT - 1 ? 100 : SON - (KAT - 1) * 100); // kattaki basama
 const seviye = (k) => Math.min(100, 40 + k * 3);
 const EFSANE = ['evren', 'akgeyik', 'anka', 'huma', 'alazkurt'];
 const HAVUZ = Object.keys(YARATIK).filter((id) => !EFSANE.includes(id));
-const sonEvrim = { bozboru: 'akboru', aktay: 'tulpar', arslancik: 'uluarslan' };
+const sonEvrim = { bozboru: 'akboru', aktay: 'kirat', atmaca: 'tugrul', arslancik: 'uluarslan' };
 
 function tohum(n) {
   let a = n * 2654435761 >>> 0;
@@ -99,7 +99,7 @@ function katUret(k) {
   } else {
     kisiler.push({ id: 'korkut1923', kisi: 'korkut', ad: 'DEDE KORKUT', x: 4, y: 1, yon: 'asagi', soz: () => (b().yol1923 ? 'DEDE KORKUT: Yol tamam evlat. Ama yolcu hiç durmaz.' : '...'),
       egitici: { gorus: 2, para: 19230,
-        get takim() { return [['ulucinar', 97], ['idilejderi', 97], ['kayakabuk', 98], ['tulpar', 98], ['uluarslan', 99], ['akboru', 100]]; },
+        get takim() { return [['ulucinar', 97], ['idilejderi', 97], ['tulpar', 98], ['tugrul', 99], ['kirat', 99], ['akboru', 100]]; },
         once: ['DEDE KORKUT: Bin dokuz yüz yirmi üç basamak...', 'DEDE KORKUT: Her basamakta bir yiğit, her yiğitte bir yoldaş, her yoldaşta bir destan gördün.', 'DEDE KORKUT: Şimdi son basamaktasın. Ben de kopuzumu bırakıp yoldaşlarımla karşına çıkıyorum!'],
         yenilgi: 'DEDE KORKUT: Kopuzumun teli koptu... Ama destan tamamlandı.',
         kazaninca: async (w) => yolSonu(w) } });

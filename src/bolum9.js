@@ -9,7 +9,7 @@ import { HARITA, rakipTur } from './haritalar.js';
 import { agil, bedesten } from './menuler.js';
 
 const b = () => D().bayrak;
-const sonEvrim = { bozboru: 'akboru', aktay: 'tulpar', arslancik: 'uluarslan' };
+const sonEvrim = { bozboru: 'akboru', aktay: 'kirat', atmaca: 'tugrul', arslancik: 'uluarslan' };
 const KURULTAY = ['ozan', 'alp', 'kam', 'bilge', 'tarhanSon'];
 
 Object.assign(HARITA, {
@@ -46,7 +46,7 @@ Object.assign(HARITA, {
       { x: 17, y: 22, hedef: 'yesilOba', hx: 1, hy: 12, yon: 'sag' },
       { x: 8, y: 0, hedef: 'kurultayMagara', hx: 9, hy: 15, yon: 'yukari' },
     ],
-    yabani: [['karakus', 38, 42, 25], ['bozayi', 38, 41, 20], ['pars', 38, 41, 20], ['leylek', 38, 41, 15], ['kangal', 39, 42, 10], ['vankedisi', 38, 40, 10]],
+    yabani: [['karakus', 38, 42, 25], ['bozayi', 38, 41, 20], ['pars', 38, 41, 20], ['leylek', 38, 41, 15], ['kangal', 39, 42, 10], ['vankedisi', 38, 40, 6], ['arslan', 38, 41, 4]],
     esyalar: [{ id: 'ky1', x: 16, y: 3, esya: 'balkaymak' }, { id: 'ky2', x: 1, y: 21, esya: 'akement', n: 3 }],
     tetik: [{ y: 17, kosul: () => b().tamga8 && !b().rakip7Bitti, f: async (w) => rakip7(w) }],
     kisiler: [

@@ -56,7 +56,7 @@ export class Baslik {
     yaz(ctx, 'YOLU', GW / 2, 58 + sal, '#f6d37a', 16, 'center');
     ctx.drawImage(kalip('tamga', C.TAMGA), GW / 2 - 7, 80, 14, 14);
     // kahraman ve yoldaşlar
-    const kurt = kalip('y_bozboru', YARATIK.bozboru.c, null, true), at = kalip('y_aktay', YARATIK.aktay.c), ars = kalip('y_arslancik', YARATIK.arslancik.c);
+    const kurt = kalip('y_bozboru', YARATIK.bozboru.c, null, true), at = kalip('y_aktay', YARATIK.aktay.c, YARATIK.aktay.r), ars = kalip('y_atmaca', YARATIK.atmaca.c);
     const z = (this.t >> 4) % 2;
     ctx.drawImage(kurt, 46, 136 - kurt.height * 2 - z, kurt.width * 2, kurt.height * 2);
     const tm = kisiKalip('temur', 'asagi');
@@ -112,7 +112,7 @@ class Giris {
     let im;
     if (this.goster === 'korkut') im = kisiKalip('korkut', 'asagi');
     else if (this.goster === 'yoldas') {
-      const a = kalip('y_bozboru', YARATIK.bozboru.c), b = kalip('y_aktay', YARATIK.aktay.c, null, true), c = kalip('y_arslancik', YARATIK.arslancik.c);
+      const a = kalip('y_bozboru', YARATIK.bozboru.c), b = kalip('y_aktay', YARATIK.aktay.c, YARATIK.aktay.r, true), c = kalip('y_atmaca', YARATIK.atmaca.c);
       ctx.drawImage(a, 14, 120 - a.height * 4, a.width * 4, a.height * 4);
       ctx.drawImage(c, 92, 120 - c.height * 4, c.width * 4, c.height * 4);
       ctx.drawImage(b, 170, 120 - b.height * 3, b.width * 3, b.height * 3);

@@ -3,7 +3,7 @@
 Bir Mr. Anduv! yapımıdır.
 
 Kurt Yolu'nun dünyasında geçen, karo karo yürünen, yoldaş toplanan ve tamga kazanılan bir yol oyunu.
-Kahraman (Temür ya da Aybike) Dede Korkut'tan bir yoldaş seçer: kurt yavrusu **Bozbörü** (Gök), arslan yavrusu **Arslancık** (Od) ya da tay **Aktay** (Yel). Gök yeli yönetir, yel odu söndürür, od göğü tutuşturur; Tarhan hep seninkine üstün olanı alır.
+Kahraman (Temür ya da Aybike) Dede Korkut'tan bir yoldaş seçer: kurt yavrusu **Bozbörü** (Gök → Gökbörü → Akbörü), al tay **Altay** (Od → Yağız → Kırat) ya da **Atmaca** (Yel → Sungur → Tuğrul). Gök yeli yönetir, yel odu söndürür, od göğü tutuşturur; Tarhan hep seninkine üstün olanı alır. Arslancık soyu ile Yelatı/Tulpar artık yabanide yakalanır (Arslancık: Ötüken çevresi; Arslan ve Yelatı: Sürek Yolu; Arslan: Kurultay Yolu).
 Seçtiği yoldaş haritada peşinden gelir; konuşunca hâlini anlatır.
 
 ## Çalıştırma

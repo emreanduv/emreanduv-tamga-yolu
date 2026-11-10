@@ -240,7 +240,7 @@ Object.assign(HARITA, {
     ],
     binalar: [{ tur: 'ev', x: 2, y: 8, hedef: 'salEvi', hx: 3, hy: 5 }],
     gecis: [{ x: 11, y: 19, hedef: 'surekYolu', hx: 10, hy: 22, yon: 'yukari' }, { x: 12, y: 19, hedef: 'surekYolu', hx: 11, hy: 22, yon: 'yukari' }],
-    yabani: [['bugra', 25, 30, 18], ['kangal', 26, 30, 12], ['pars', 26, 30, 14], ['bozayi', 26, 30, 14], ['akturna', 25, 29, 12], ['kumejderi', 27, 30, 10], ['karsak', 25, 28, 8], ['leylek', 25, 29, 10], ['tulpar', 30, 32, 2]],
+    yabani: [['bugra', 25, 30, 18], ['kangal', 26, 30, 12], ['pars', 26, 30, 14], ['bozayi', 26, 30, 14], ['akturna', 25, 29, 12], ['kumejderi', 27, 30, 10], ['karsak', 25, 28, 8], ['leylek', 25, 29, 10], ['tulpar', 30, 32, 2], ['yelati', 26, 29, 6], ['arslan', 27, 30, 3]],
     balik: [['idilejderi', 20, 25, 20], ['tosbaga', 22, 28, 40], ['batakcin', 24, 28, 40]],
   },
 

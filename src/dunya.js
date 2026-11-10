@@ -335,11 +335,13 @@ export class Dunya {
     else if (m.durum === 'zehir') s = `${ad} titriyor. Zehir canını yakıyor...`;
     else if (o < 0.4) s = `${ad} yorgun ama senden ayrılmıyor.`;
     else {
-      const kurt = ['bozboru', 'gokboru', 'akboru', 'kangalcik', 'kangal'].includes(m.id), at = ['aktay', 'yelati', 'tulpar', 'esek'].includes(m.id);
+      const kurt = ['bozboru', 'gokboru', 'akboru', 'kangalcik', 'kangal'].includes(m.id), at = ['aktay', 'yagiz', 'kirat', 'yelati', 'tulpar', 'esek'].includes(m.id);
+      const kus = ['atmaca', 'sungur', 'tugrul', 'dogancik', 'karakus', 'hudhud', 'leylek', 'akturna'].includes(m.id);
       const arslan = ['arslancik', 'arslan', 'uluarslan', 'pars', 'vankedisi'].includes(m.id);
       const l = arslan ? [`${ad} yelesini silkeledi!`, `${ad} küçük bir kükreme koyuverdi. Etraftaki kuşlar havalandı!`, `${ad} güneşe karşı gerinip esnedi.`, `${ad} başını eline sürttü. Sıcacık!`, `${ad} kuyruğunun ucuyla oynuyor.`]
         : kurt ? [`${ad} kuyruğunu salladı!`, `${ad} burnunu eline sürttü.`, `${ad} göğe bakıp kısa bir uluma koyuverdi!`, `${ad} etrafında fır döndü.`, `${ad} yolu kokluyor. Bir iz bulmuş gibi!`]
         : at ? [`${ad} başını omzuna dayadı.`, `${ad} neşeyle kişnedi!`, `${ad} toynağıyla toprağı eşeledi. Koşmak istiyor!`, `${ad} yelesini savurdu.`]
+        : kus ? [`${ad} omzuna kondu!`, `${ad} gökyüzünde bir tur atıp yanına döndü.`, `${ad} keskin gözleriyle ufku tarıyor.`, `${ad} kanatlarını çırptı. Yel saçlarını savurdu!`, `${ad} gagasıyla saçını hafifçe çekiştirdi.`]
           : [`${ad} sana bakıyor. Mutlu görünüyor!`, `${ad} yanından hiç ayrılmıyor.`, `${ad} etrafı merakla süzüyor.`];
       s = l[Math.floor(Math.random() * l.length)];
     }
@@ -513,7 +515,7 @@ export class Dunya {
         const tur = v.tur === 'oyuncu' ? D().kisi : e.tanim.kisi;
         if (v.tur === 'oyuncu' && D().salda) { ctx.fillStyle = '#5a3a1c'; ctx.fillRect(sx, sy + 8, 16, 7); ctx.fillStyle = '#a0703a'; for (let i = 0; i < 4; i++) ctx.fillRect(sx + 1 + i * 4, sy + 9, 3, 5); }
         if (v.tur === 'oyuncu' && D().binekte) {
-          const at = kalip('y_aktay', YARATIK.aktay.c, null, e.yon === 'sag');
+          const at = kalip('binekAt', YARATIK.aktay.c, null, e.yon === 'sag');
           ctx.drawImage(at, sx + 8 - at.width / 2, sy + 15 - at.height - z);
           const ust = kisiKalip(tur, e.yon, '');
           ctx.drawImage(ust, 0, 0, ust.width, 11, sx + 8 - Math.floor(ust.width / 2), sy - 6 - z, ust.width, 11);

@@ -8,8 +8,8 @@ import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { SONRAKI_KISILER } from './ileri.js';
 
 const b = () => D().bayrak;
-const evrimli = { bozboru: 'gokboru', aktay: 'yelati', arslancik: 'arslan' };
-const sonEvrim = { bozboru: 'akboru', aktay: 'tulpar', arslancik: 'uluarslan' };
+const evrimli = { bozboru: 'gokboru', aktay: 'yagiz', atmaca: 'sungur', arslancik: 'arslan' };
+const sonEvrim = { bozboru: 'akboru', aktay: 'kirat', atmaca: 'tugrul', arslancik: 'uluarslan' };
 
 // Sürek Yolu'nun doğusunda Kaşgar kapısı; susamış nöbetçi
 const sy = HARITA.surekYolu;

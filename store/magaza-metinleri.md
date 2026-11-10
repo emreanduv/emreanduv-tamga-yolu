@@ -15,7 +15,7 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Kurt, arslan ya da tay: yoldaşını seç, Bitig'i doldur, sekiz tamgayı topla!
+Kurt, tay ya da atmaca: yoldaşını seç, Bitig'i doldur, sekiz tamgayı topla!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Yoldaşını seç, tamgaları topla
@@ -23,7 +23,7 @@ Yoldaşını seç, tamgaları topla
 **Uzun açıklama**
 Tamga Yolu, bozkırdan başlayıp çağlar boyunca uzanan, piksel sanatlı bir yoldaş toplama ve rol yapma macerası.
 
-Ak Oba'da bilge Dede Korkut sana üç yavru gösterir: gök gözlü kurt yavrusu Bozbörü, kıvılcım saçan Arslancık ya da rüzgâr gibi Aktay. Seçtiğin yoldaş haritada hep peşinden gelir; yanına gidip konuşunca hâlini anlatır.
+Ak Oba'da bilge Dede Korkut sana üç yavru gösterir: gök gözlü kurt yavrusu Bozbörü, kişneyince kıvılcım saçan al tay Altay ya da yeli tutan Atmaca. Seçtiğin yoldaş haritada hep peşinden gelir; yanına gidip konuşunca hâlini anlatır.
 
 • 48'den fazla yoldaş: Tepegöz, Tulpar, Şahmeran, Karakoncolos, Van Kedisi, Kangal, Ak Geyik ve daha fazlası
 • Kementle yakala, Bitig'e yaz, seviye atladıkça dönüşmelerini izle

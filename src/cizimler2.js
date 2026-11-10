@@ -404,3 +404,53 @@ export const PULCUK = [
 ];
 export const KAYAKABUK_R = { d: '#8d8d86', D: '#45454f', B: '#2a5a8a', z: '#e04a3a' };
 export const ALAZKURT_R = { g: '#2b2b33', G: '#45454f', w: '#e0602a', e: '#f6b04a', n: '#f6b04a' };
+
+// ---- Başlangıç yoldaşları: al tay (OD) ve atmaca (YEL) soyları ----
+export const ATMACA = [
+  '....kkkk....',
+  '...kTTTTk...',
+  '..kTTTTwek..',
+  '..kTTTwwwzk.',
+  '..kTTTTwkk..',
+  '.kTTTTwwwk..',
+  '.kTkTwwgwk..',
+  'kTTkTwgwwk..',
+  'kTTkTwwgwk..',
+  'kTkkTTwwk...',
+  '.k.kkkzzk...',
+  '......kzk...',
+];
+export const SUNGUR_R = { x: '#e9e6dc', X: '#9aa0a8' };
+export const TUGRUL = [
+  'kk......kk......kk',
+  'kTk....kzzk....kTk',
+  'kTTk..kTTTTk..kTTk',
+  '.kTTkkTTeTTTkkTTk.',
+  '.kTTTTTTTzzTTTTTk.',
+  '..kTTTTTwwwTTTTk..',
+  '...kTTTwwwwwTTk...',
+  '....kkTwwwwwTk....',
+  '......kTwwwTk.....',
+  '.....kTkTTTkTk....',
+  '....kTk.kzk.kTk...',
+  '........kzk.......',
+];
+export const TUGRUL_R = { T: '#c8902a', w: '#f3e6c8' };
+export const ALTAY_R = { E: '#c0682e', e: '#7a3418' };
+export const ULU_AT = [
+  '...........kkk..',
+  '..........kNEEk.',
+  '.........kNEEeEk',
+  '........kNNEEEEn',
+  '.......kNNEEEk..',
+  '.kk...kNNEEEk...',
+  'kNNkkkEEEEEEk...',
+  'kNEEEEEEEEEEk...',
+  'kNkEEEEEEEEEk...',
+  '.k.kEEEEEEEEk...',
+  '...kEk.kEk.kEk..',
+  '...kEk.kEk.kEk..',
+  '...kzk.kzk.kzk..',
+];
+export const YAGIZ_R = { E: '#6a3a20', e: '#3a1e10', n: '#2a1408', N: '#f6b04a', z: '#3a2a1c' };
+export const KIRAT_R = { E: '#c8c8c0', e: '#2b2b33', n: '#5a5a5a', N: '#e0602a', z: '#3a2a1c' };

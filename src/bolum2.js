@@ -6,7 +6,7 @@ import { kalip } from './grafik.js';
 import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 
 const b = () => D().bayrak;
-const evrimli = { bozboru: 'gokboru', aktay: 'yelati', arslancik: 'arslan' };
+const evrimli = { bozboru: 'gokboru', aktay: 'yagiz', atmaca: 'sungur', arslancik: 'arslan' };
 
 Object.assign(HARITA, {
   ergenekon1: {

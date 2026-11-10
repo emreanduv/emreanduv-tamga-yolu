@@ -8,7 +8,7 @@ import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { kalip } from './grafik.js';
 
 const b = () => D().bayrak;
-const evrimli = { bozboru: 'gokboru', aktay: 'yelati', arslancik: 'arslan' };
+const evrimli = { bozboru: 'gokboru', aktay: 'yagiz', atmaca: 'sungur', arslancik: 'arslan' };
 const BALIK = [['balikcik', 5, 10, 70], ['suiyesi', 10, 15, 20], ['tosbaga', 10, 14, 10]];
 
 // Demirci Obası'na kayıkçı

@@ -9,9 +9,10 @@ import { kalip, yaz, kutu, GW, GH } from './grafik.js';
 import { bedesten, agil } from './menuler.js';
 
 const b = () => D().bayrak;
-const KARSI = { bozboru: 'arslancik', aktay: 'bozboru', arslancik: 'aktay' };
-export const rakipTur = () => KARSI[D().yoldasTur] || 'arslancik';
-const BESIK = { bozboru: 4, arslancik: 5, aktay: 6 };
+// Üçgen: GÖK yeli, YEL odu, OD göğü yener. Tarhan hep seninkini yenen yavruyu seçer.
+const KARSI = { bozboru: 'aktay', aktay: 'atmaca', atmaca: 'bozboru', arslancik: 'aktay' };
+export const rakipTur = () => KARSI[D().yoldasTur] || 'aktay';
+const BESIK = { bozboru: 4, aktay: 5, atmaca: 6 };
 
 export const HARITA = {
   // ---------------- AK OBA ----------------
@@ -143,7 +144,7 @@ export const HARITA = {
       await G.soyle('DEDE KORKUT: Bu diyarda kimse tek başına yol yürümez. Her yiğidin bir yoldaşı olur.');
       await G.soyle('TARHAN: Dede! Ben ne zamandır bekliyorum!');
       await G.soyle(`DEDE KORKUT: Sabret, Tarhan. Önce ${D().ad} seçecek.`);
-      await G.soyle('DEDE KORKUT: Masada üç yavru var: bir kurt yavrusu, bir arslan yavrusu ve bir tay.');
+      await G.soyle('DEDE KORKUT: Masada üç yavru var: bir kurt yavrusu, bir tay ve bir atmaca.');
       await G.soyle('DEDE KORKUT: Gök yeli yönetir, yel odu söndürür, od da göğü tutuşturur. Her birinin ötekine üstünlüğü var.');
       await G.soyle('DEDE KORKUT: Hangisi gönlüne yatarsa yanına git ve seç.');
     },
@@ -157,8 +158,8 @@ export const HARITA = {
     },
     etkilesim: {
       '4,3': (w) => yoldasSec(w, 'bozboru'),
-      '5,3': (w) => yoldasSec(w, 'arslancik'),
-      '6,3': (w) => yoldasSec(w, 'aktay'),
+      '5,3': (w) => yoldasSec(w, 'aktay'),
+      '6,3': (w) => yoldasSec(w, 'atmaca'),
     },
     tetik: [
       { kosul: () => b().yoldas && !D().yenilen.tarhan, f: async (w) => {
@@ -521,8 +522,8 @@ async function yoldasSec(w, id) {
   const Y = YARATIK[id];
   const tanit = {
     bozboru: 'Bir kurt yavrusu. Gözleri gök gibi parlıyor. GÖK tipi BOZBÖRÜ!',
-    arslancik: 'Bir arslan yavrusu. Kükremeye çalışınca kıvılcım saçıyor. OD tipi ARSLANCIK!',
-    aktay: 'Bir tay. Yerinde duramıyor, rüzgâr gibi. YEL tipi AKTAY!',
+    aktay: 'Al donlu bir tay. Kişneyince burnundan kıvılcım saçıyor. OD tipi ALTAY!',
+    atmaca: 'Bir atmaca yavrusu. Keskin gözleri seni süzüyor, kanatları yeli tutuyor. YEL tipi ATMACA!',
   }[id];
   await G.soyle(tanit);
   const c = await G.sor(`${Y.ad} seninle yürüsün mü?`, ['EVET', 'HAYIR']);

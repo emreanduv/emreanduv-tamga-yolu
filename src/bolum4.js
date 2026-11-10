@@ -8,7 +8,7 @@ import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { kalip } from './grafik.js';
 
 const b = () => D().bayrak;
-const evrimli = { bozboru: 'gokboru', aktay: 'yelati', arslancik: 'arslan' };
+const evrimli = { bozboru: 'gokboru', aktay: 'yagiz', atmaca: 'sungur', arslancik: 'arslan' };
 
 // İdil Obası'na yeraltı geçidi; kıyı ve köprüye gök yaratıkları
 HARITA.idilObasi.karo[19] = HARITA.idilObasi.karo[19].slice(0, 22) + 'M' + HARITA.idilObasi.karo[19].slice(23);
@@ -188,7 +188,7 @@ Object.assign(HARITA, {
         await G.soyle(`${D().ad}, BİNEK AT aldı!`);
         await G.soyle('OCAK BAŞI: Açık havada heybeden kullan. Ata binince yollar kısalır!'); kaydet();
       } },
-      { id: 'tay1', kisi: 'y:aktay', x: 5, y: 4, gez: true, konus: async () => { SES.tik(); await G.soyle('AKTAY neşeyle kişnedi!'); } },
+      { id: 'tay1', kisi: 'y:aktay', x: 5, y: 4, gez: true, konus: async () => { SES.tik(); await G.soyle('ALTAY neşeyle kişnedi! Burnundan bir kıvılcım uçuştu.'); } },
       { id: 'tay2', kisi: 'y:yelati', x: 3, y: 5, gez: true, konus: async () => { SES.tik(); await G.soyle('YELATI yelesini savurdu.'); } },
     ],
   },
