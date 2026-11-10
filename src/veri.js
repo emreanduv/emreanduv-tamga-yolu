@@ -96,6 +96,27 @@ export const HAMLE = {
   zehirsac:   { ad: 'ZEHİR SAÇMA',   tip: 'kara',  guc: 0,  isabet: 85,  pp: 10, etki: { zehir: 1 } },
   korukufle:  { ad: 'KÖRÜK ÜFLE',    tip: 'od',    guc: 60, isabet: 100, pp: 20 },
   ors:        { ad: 'ÖRS DARBESİ',   tip: 'demir', guc: 80, isabet: 90,  pp: 15 },
+  // ---- öğrenme listelerini dolduran yeni hamleler ----
+  atil:       { ad: 'ATILIŞ',        tip: 'boz',   guc: 40, isabet: 100, pp: 30, once: true },
+  govde:      { ad: 'GÖVDE ÇARPMASI', tip: 'boz',  guc: 85, isabet: 100, pp: 15, etki: { felc: 0.3 } },
+  kudret:     { ad: 'KUDRET',        tip: 'boz',   guc: 110, isabet: 90, pp: 5 },
+  simsek:     { ad: 'ŞİMŞEK',        tip: 'gok',   guc: 40, isabet: 100, pp: 30, etki: { felc: 0.1 } },
+  gokdeler:   { ad: 'GÖK DELEN',     tip: 'gok',   guc: 65, isabet: 100, pp: 20 },
+  toz:        { ad: 'TOZ BULUTU',    tip: 'yel',   guc: 0,  isabet: 100, pp: 20, etki: { dHiz: -1 } },
+  firtina:    { ad: 'FIRTINA',       tip: 'yel',   guc: 95, isabet: 90,  pp: 10 },
+  kor:        { ad: 'KOR ATEŞİ',     tip: 'od',    guc: 60, isabet: 100, pp: 20, etki: { yanik: 0.2 } },
+  yangin:     { ad: 'YANGIN',        tip: 'od',    guc: 110, isabet: 85, pp: 5, etki: { yanik: 0.1 } },
+  sarmasik:   { ad: 'SARMAŞIK',      tip: 'agac',  guc: 55, isabet: 100, pp: 25 },
+  yaprakfirtina: { ad: 'YAPRAK FIRTINASI', tip: 'agac', guc: 90, isabet: 100, pp: 10 },
+  uykuotu:    { ad: 'UYKU OTU',      tip: 'agac',  guc: 0,  isabet: 75,  pp: 15, etki: { uyku: 1 } },
+  kopuk:      { ad: 'KÖPÜK',         tip: 'su',    guc: 30, isabet: 100, pp: 30, etki: { dHiz: -1 } },
+  sel:        { ad: 'SEL',           tip: 'su',    guc: 110, isabet: 85, pp: 5 },
+  camur:      { ad: 'ÇAMUR ATMA',    tip: 'yer',   guc: 55, isabet: 100, pp: 15 },
+  kayakirma:  { ad: 'KAYA KIRMA',    tip: 'yer',   guc: 75, isabet: 90,  pp: 15 },
+  celikkanat: { ad: 'ÇELİK KANAT',   tip: 'demir', guc: 70, isabet: 90,  pp: 25 },
+  demirkuyruk:{ ad: 'DEMİR KUYRUK',  tip: 'demir', guc: 100, isabet: 75, pp: 15 },
+  gece:       { ad: 'GECE KARASI',   tip: 'kara',  guc: 65, isabet: 100, pp: 15 },
+  golgetop:   { ad: 'GÖLGE TOPU',    tip: 'kara',  guc: 80, isabet: 100, pp: 15 },
 };
 
 // ---- YARATIKLAR ----
@@ -313,6 +334,36 @@ export const YARATIK = {
     h: [[1, 'isirik'], [1, 'korpence'], [30, 'alev'], [40, 'golgepence'], [48, 'gunes']],
     b: 'Gözlerinde kor yanan kara kurt. Yolunu kaybetmiş bir börünün öfkesinden doğduğu söylenir.' },
 };
+
+// ---- Öğrenme listelerini doldur (Yellow'daki gibi: her tür seviye atladıkça 7 kadar yeni hamle öğrenir) ----
+// Elle yazılmış hamleler aynen kalır; eksikler türün kendi tiplerinden (az da BOZ'dan), güçsüzden güçlüye, boş seviyelere eklenir.
+(function ogrenmeDoldur() {
+  const EFS = ['evren', 'akgeyik', 'anka', 'huma', 'alazkurt'];
+  const HEDEF = 7;
+  for (const [id, Y] of Object.entries(YARATIK)) {
+    const bilinen = new Set(Y.h.map(([, h]) => h));
+    const sonra = Y.h.filter(([l]) => l > 1);
+    let eksik = HEDEF - sonra.length;
+    if (eksik <= 0) continue;
+    const havuz = Object.entries(HAMLE)
+      .filter(([h, H]) => !bilinen.has(h) && !H.bos && (Y.t.includes(H.tip) || H.tip === 'boz'))
+      .sort((a, b) => (Y.t.includes(b[1].tip) - Y.t.includes(a[1].tip)) || ((a[1].guc || 30) - (b[1].guc || 30)));
+    // önce kendi tipinden, BOZ en çok iki tane
+    let boz = Y.t.includes('boz') ? 99 : 2;
+    const sec = [];
+    for (const [h, H] of havuz) { if (sec.length >= eksik) break; if (H.tip === 'boz' && !Y.t.includes('boz')) { if (boz-- <= 0) continue; } sec.push([h, H]); }
+    sec.sort((a, b) => (a[1].guc || 30) - (b[1].guc || 30));
+    const [ilk, son] = EFS.includes(id) ? [55, 95] : [7, 50];
+    const dolu = new Set(Y.h.map(([l]) => l));
+    const adim = (son - ilk) / Math.max(1, sec.length);
+    sec.forEach(([h], i) => {
+      let l = Math.round(ilk + adim * (i + 0.5));
+      while (dolu.has(l)) l++;
+      dolu.add(l); Y.h.push([l, h]);
+    });
+    Y.h.sort((a, b) => a[0] - b[0]);
+  }
+})();
 
 // Bitig sırası: önce üç yol arkadaşı, sonra yollarda rastlananlar, en sonda efsaneler
 const SIRA = ['bozboru', 'gokboru', 'akboru', 'aktay', 'yagiz', 'kirat', 'atmaca', 'sungur', 'tugrul', 'yelati', 'tulpar', 'arslancik', 'arslan', 'uluarslan',
