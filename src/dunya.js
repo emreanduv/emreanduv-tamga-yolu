@@ -276,6 +276,8 @@ export class Dunya {
     const e = k.tanim.egitici;
     await ipucu('savas');
     if (e.once) for (const t of [].concat(e.once)) await G.soyle(t);
+    // takımı boş kalmış bir eğitici oyunu kilitlemesin: dövüş kazanılmış sayılır
+    if (!e.takim || !e.takim.length) { console.error('Tamga Yolu: takımı boş eğitici', k.tanim.id); D().yenilen[k.tanim.id] = true; if (e.kazaninca) await e.kazaninca(this, 'kazandi'); kaydet(); return 'kazandi'; }
     const sonuc = await savas({ egitici: { ...e, kisi: k.tanim.kisi, ad: e.ad || k.tanim.ad }, kaybedilebilir: e.kaybedilebilir });
     await this.savasSonu(sonuc, e);
     if (sonuc === 'kazandi' || (e.kaybedilebilir && sonuc === 'kaybetti')) {

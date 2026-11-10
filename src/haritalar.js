@@ -168,7 +168,7 @@ export const HARITA = {
         const t = w.kisi('tarhan');
         t.yon = t.x < p.x ? 'sag' : t.x > p.x ? 'sol' : t.y < p.y ? 'asagi' : 'yukari';
         w.p.yon = { sag: 'sol', sol: 'sag', asagi: 'yukari', yukari: 'asagi' }[t.yon];
-        HARITA.otagIc.kisiler[1].egitici.takim = [[rakipTur(), 5]];
+        HARITA.otagIc.kisiler.find((k) => k.id === 'tarhan').egitici.takim = [[rakipTur(), 5]];
         await w.egiticiDovus(t);
       } },
     ],
@@ -567,7 +567,7 @@ async function emanetTeslim() {
 }
 
 // Rakip savaşından sonra (otağın tetiğinden çağrılır)
-HARITA.otagIc.kisiler[1].egitici.kazaninca = async (w, sonuc) => {
+HARITA.otagIc.kisiler.find((k) => k.id === 'tarhan').egitici.kazaninca = async (w, sonuc) => {
   await G.soyle(sonuc === 'kazandi' ? 'TARHAN: Hıh! Bir dahakine göreceksin!' : 'TARHAN: Ha! Gördün mü? Benim yoldaşım daha güçlü!');
   await G.soyle('TARHAN: Ben önden gidiyorum. Hoşça kal, dede!');
   await G.karart(0.2);
@@ -588,7 +588,7 @@ async function rakip2(w) {
   while (t.x !== w.p.x) await w.yuru('tarhan2', [t.x < w.p.x ? 'sag' : 'sol']);
   t.yon = 'asagi'; w.p.yon = 'yukari';
   const R = rakipTur();
-  HARITA.kizilkaya.kisiler[2].egitici.takim = [['dogancik', 11], [R, 13]];
+  HARITA.kizilkaya.kisiler.find((k) => k.id === 'tarhan2').egitici.takim = [['dogancik', 11], [R, 13]];
   await w.egiticiDovus(t);
 }
 
