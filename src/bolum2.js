@@ -44,7 +44,7 @@ Object.assign(HARITA, {
     kisiler: [
       { id: 'kt1', kisi: 'oncu', ad: 'KARA TÜMEN ERİ', x: 6, y: 12, yon: 'sag', soz: 'KARA TÜMEN ERİ: Başbuğumuz aşağıda. Ona yetişemezsin!',
         egitici: { gorus: 4, para: 300, takim: [['yarasa', 10], ['kayaiyesi', 11]], once: 'KARA TÜMEN ERİ: Bu mağara artık Kara Tümen\'in! Defol!', yenilgi: 'KARA TÜMEN ERİ: Başbuğ beni affetmez...' } },
-      { id: 'madenci', kisi: 'ahi', ad: 'MADENCİ', x: 12, y: 3, yon: 'asagi', soz: ['MADENCİ: Kara Tümen\'ciler aşağı kata indi. Dağın kalbindeki taşlaşmış yumurtaları arıyorlar!', 'MADENCİ: Merdiven kuzeydoğu köşede. Karanlıkta yolunu şaşırma.'] },
+      { id: 'madenci', kisi: 'ahi', ad: 'MADENCİ', x: 11, y: 3, yon: 'sag', soz: ['MADENCİ: Kara Tümen\'ciler aşağı kata indi. Dağın kalbindeki taşlaşmış yumurtaları arıyorlar!', 'MADENCİ: Merdiven kuzeydoğu köşede. Karanlıkta yolunu şaşırma.'] },
       { id: 'kt2', kisi: 'oncu', ad: 'KARA TÜMEN ERİ', x: 17, y: 10, yon: 'yukari', soz: 'KARA TÜMEN ERİ: Karaçor Han bütün yoldaşları toplayınca bozkırın tek hâkimi o olacak!',
         egitici: { gorus: 3, para: 300, takim: [['albasti', 11], ['yarasa', 11]], once: 'KARA TÜMEN ERİ: Yoldaşlarını bize ver, canını kurtar!', yenilgi: 'KARA TÜMEN ERİ: Bu yiğit bizden güçlü...' } },
     ],
