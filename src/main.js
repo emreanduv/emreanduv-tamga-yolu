@@ -2,6 +2,8 @@ import '@fontsource/press-start-2p';
 import { hazirla } from './grafik.js';
 import { baslat, dokunmaBagla, G } from './motor.js';
 import { DilSecimi } from './dilsecim.js';
+import { bulutBaslat } from './bulut.js';
+import { ANAHTAR } from './durum.js';
 import { dilDegisince, dilAl } from './dil.js';
 import { D, kaydet } from './durum.js';
 import { HARITA } from './haritalar.js';
@@ -34,8 +36,9 @@ async function ac() {
   };
   dilDegisince(domDil); domDil(dilAl());
   G.degistir(new DilSecimi());
+  bulutBaslat(ANAHTAR);
   // Uygulama arka plana atılınca kaydet (telefonda oyun kapanabilir)
   document.addEventListener('visibilitychange', () => { if (document.hidden && D().takim.length) kaydet(); });
-  window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla };
+  window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla, kaydet };
 }
 ac();

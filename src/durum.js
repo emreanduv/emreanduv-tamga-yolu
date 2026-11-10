@@ -1,7 +1,8 @@
-// Oyun durumu ve cihazda kayıt
+// Oyun durumu ve cihazda kayıt (Claude sürümünde bulut yedeğiyle)
 import { hesapla } from './veri.js';
+import { bulutYaz } from './bulut.js';
 
-const ANAHTAR = 'tamga-yolu-kayit-v1';
+export const ANAHTAR = 'tamga-yolu-kayit-v1';
 
 export const yeniDurum = () => ({
   ad: 'TEMÜR', kisi: 'temur', rakip: 'TARHAN', yoldasTur: null,
@@ -20,7 +21,10 @@ let durum = yeniDurum();
 export const D = () => durum;
 
 export function kaydet() {
-  try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); return true; } catch (e) { return false; }
+  durum.kayitZamani = Date.now();
+  const json = JSON.stringify(durum);
+  bulutYaz(json, durum.kayitZamani);
+  try { localStorage.setItem(ANAHTAR, json); return true; } catch (e) { return false; }
 }
 export function yukle() {
   try {

@@ -9,6 +9,7 @@ import { InAppReview } from '@capacitor-community/in-app-review';
 import { G, GIRIS } from './motor.js';
 import { D } from './durum.js';
 import { SES } from './ses.js';
+import { bulutSil } from './bulut.js';
 import pkg from '../package.json';
 
 export const SURUM = pkg.version;
@@ -136,6 +137,7 @@ export async function verileriSil() {
   if (c !== 1) return;
   const c2 = await G.sor('Emin misin? Bütün yoldaşların ve tamgaların gider.', ['HAYIR', 'SİL']);
   if (c2 !== 1) return;
+  await bulutSil();
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('tamga')) localStorage.removeItem(k); } catch { /* */ }
   try { sessionStorage.clear(); } catch { /* */ }
   await G.soyle('Bütün veriler silindi. Oyun baştan açılıyor.');

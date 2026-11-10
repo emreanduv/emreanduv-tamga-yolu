@@ -11,12 +11,14 @@ import * as C from './cizimler.js';
 export class Baslik {
   constructor() {
     this.opak = true; this.t = 0; this.i = 0;
-    this.secenek = kayitVar() ? ['DEVAM', 'YENİ OYUN', 'NASIL OYNANIR'] : ['YENİ OYUN', 'NASIL OYNANIR'];
+    this.secenekKur();
     this.yildiz = Array.from({ length: 40 }, () => [Math.random() * GW, Math.random() * 120, Math.random()]);
     this.mesgul = false;
     muzik('baslik');
   }
+  secenekKur() { this.kayitli = kayitVar(); this.secenek = this.kayitli ? ['DEVAM', 'YENİ OYUN', 'NASIL OYNANIR'] : ['YENİ OYUN', 'NASIL OYNANIR']; this.i = 0; }
   guncelle() {
+    if (!this.kayitli && !this.mesgul && (this.t & 31) === 0 && kayitVar()) this.secenekKur();
     this.t++;
     if (this.mesgul || this.t < 20) return;
     if (GIRIS.basildi.yukari || GIRIS.basildi.asagi) { this.i = (this.i + (GIRIS.basildi.yukari ? this.secenek.length - 1 : 1)) % this.secenek.length; SES.tik(); }
