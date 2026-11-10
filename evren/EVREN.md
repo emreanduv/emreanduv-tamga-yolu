@@ -16,6 +16,14 @@ Her ürün ötekinin kapısıdır: bir oyunda tanınan karakter başka oyunda da
 
 Tema yazıyla söylenmez, hissettirilir. Ekranda "milli", "yerli", "kültürümüz" gibi sözler yazmaz; oyuncu bunu kendisi duyar.
 
+## 1b. Kimlik ekseni (Emre'nin yönü, 11 Kasım 2026)
+
+- **Atatürkçü çizgi:** Evrenin varış noktası 1923 ve Cumhuriyet. Atatürk'ün sözleri yalnız özgün metinden (Nutuk, söylevler) alınır.
+- **Asya'dan Anadolu'ya:** Türkiye evrende bir Asya yurdu olarak durur. Yol Altay'dan, Ötüken'den, Kaşgar'dan, İdil'den Anadolu'ya gelir. Akraba halklar (Kazak, Kırgız, Özbek, Türkmen, Uygur, Yakut, Tatar, Azerbaycan, Altay) evrenin kardeş yurtlarıdır.
+- **Eski bağlar efsane olarak:** Bering'i geçip Amerika'ya giden "uzak kardeşler", Güneş'i bütün sözlerin kaynağı sayan anlatı (Güneş Dil Teorisi'nin hikâyesi) evrende **efsane ve ozan anlatısı** olarak yer alabilir; "Biliyor muydun?" gibi bilgi kartlarında bilimsel gerçek diye sunulmaz.
+- **İslam bağı:** Arap ve Afrika coğrafyasıyla din, ticaret ve kervan yolu üzerinden kurulan yakınlık; Kaşgar'dan Mekke yoluna uzanan yolcular.
+- **Gurur, küçümseme olmadan:** Türklük dil, kültür, tarih ve bu yurdu kuran iradeyle anlatılır (Atatürk'ün tanımı: "Türkiye Cumhuriyetini kuran Türkiye halkına Türk milleti denir."). Kan, DNA ya da görünüş üzerinden üstünlük anlatılmaz; başka milletler aşağılanmaz.
+
 ## 2. Zaman çizgisi ve oyunlar
 
 Evren bozkırdan Anadolu'ya, oradan 1923'e uzanan tek bir yoldur. Her oyun bu yolun bir durağıdır.
