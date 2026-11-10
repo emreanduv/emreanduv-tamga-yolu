@@ -61,6 +61,7 @@ class Savas {
       if (GIRIS.basildi.a) { SES.tik(); this.mod = null; this.menuR(this.secili); }
     } else if (this.mod === 'hamle') {
       const n = this.biz.hamle.length;
+      if (this.hamleSecili >= n) this.hamleSecili = 0; // yoldaş değişince imleç eski yoldaşın hamlesinde kalmasın
       if (GIRIS.basildi.yukari) { this.hamleSecili = (this.hamleSecili + n - 1) % n; SES.tik(); }
       if (GIRIS.basildi.asagi) { this.hamleSecili = (this.hamleSecili + 1) % n; SES.tik(); }
       if (GIRIS.basildi.a) { SES.tik(); this.mod = null; this.menuR(this.hamleSecili); }
@@ -478,6 +479,7 @@ class Savas {
       ok(ctx, 120 + (this.secili % 2) * 58, 186 + (this.secili >> 1) * 16);
     } else if (this.mod === 'hamle') {
       kutu(ctx, 0, 112, 110, 62, true);
+      if (this.hamleSecili >= this.biz.hamle.length) this.hamleSecili = 0;
       const h = this.biz.hamle[this.hamleSecili], H = HAMLE[h.id];
       yaz(ctx, 'TİP/', 8, 122, '#f6d37a');
       yaz(ctx, TIP[H.tip].ad, 16, 136, TIP[H.tip].renk === '#a89a80' ? '#f3e6c8' : TIP[H.tip].renk);

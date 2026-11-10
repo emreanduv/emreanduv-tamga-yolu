@@ -161,6 +161,10 @@ export class Secim {
   }
 }
 
+// Tek bir çizim/güncelleme hatası oyunu dondurmasın: hata yazılır, döngü sürer
+let sonHata = '';
+function hataBildir(e) { const m = String(e && e.stack || e); if (m !== sonHata) { sonHata = m; console.error('Tamga Yolu hata:', e); } }
+
 // ---- ANA DÖNGÜ ----
 export function baslat(tuvalEl) {
   const ctx = tuvalEl.getContext('2d');
@@ -174,7 +178,7 @@ export function baslat(tuvalEl) {
       girisGuncelle();
       G.kare++;
       const ust = G.ust();
-      if (ust && ust.guncelle) ust.guncelle();
+      if (ust && ust.guncelle) { try { ust.guncelle(); } catch (e) { hataBildir(e); } }
       // Arka planda çalışan sahneler (ör. dünya animasyonu)
       for (const s of G.sahneler) if (s !== ust && s.arkaGuncelle) s.arkaGuncelle();
     }
@@ -186,6 +190,7 @@ export function baslat(tuvalEl) {
     const ofs = GHR - GH0;
     for (let i = bas; i < G.sahneler.length; i++) {
       const s = G.sahneler[i]; if (!s.ciz) continue;
+      try {
       if (ofs <= 0) { s.ciz(ctx); continue; }
       if (s.tamEkran) { ghAyarla(GHR); s.ciz(ctx); ghAyarla(GH0); continue; }   // dünya: uzayan görüşün tamamı
       // 224'e göre dizili ekran: alta hizalı çiz; opaksa üstteki şeridi ekranın kendi zemin rengiyle doldur
@@ -194,6 +199,7 @@ export function baslat(tuvalEl) {
         const p = ctx.getImageData(2 * OLCEK, (ofs + 2) * OLCEK, 1, 1).data;
         ctx.fillStyle = `rgb(${p[0]},${p[1]},${p[2]})`; ctx.fillRect(0, 0, GW, ofs);
       }
+      } catch (e) { ctx.restore(); ghAyarla(GH0); hataBildir(e); }
     }
     if (G.karanlik > 0) { ctx.fillStyle = `rgba(0,0,0,${G.karanlik})`; ctx.fillRect(0, 0, GW, GHR); }
     requestAnimationFrame(dongu);
