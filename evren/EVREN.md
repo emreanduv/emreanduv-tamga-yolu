@@ -132,17 +132,17 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 |---|---|---|---|---|
 | Tamga Yolu | var | 1923 basamak | evrenin merkezi | mağaza hazırlığı |
 | Legend Heads | **1.3.0'da eklendi** | **1.4.0: kupa** | Keloğlan, Şahmeran, Köroğlu, Deli Dumrul, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
-| Topçular | **1.4.0'da eklendi** | yok | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
+| Topçular | **1.4.0'da eklendi** | **1.4.0: 29 Ekim 1923, 101 pare** | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
 | Tulpar | var | 1923 bölüm | Tulpar, Yelbegen | Van Gölü ve Kapadokya dünyaları |
 | Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
 | Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
-| Hisar: Kara Gece | **yok** | var | halk inançları | İngilizce; Karabasan ve Van Gölü Canavarı |
-| Kırmızı Yalı | **yok** | yok | Karakoncolos | İngilizce (hikâye ağırlıklı, ~500 metin); 1923 imzası |
+| Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları | Karabasan ve Van Gölü Canavarı |
+| Kırmızı Yalı | **yok** | **N. 1923 tencere** | Karakoncolos | İngilizce (hikâye ağırlıklı, ~500 metin); 1923 imzası |
 | Kurt Yolu | **yok** | var | Bozbörü, Dede Korkut | İngilizce (~1000 metin, en büyük iş) |
 | Nutuk Salonu | kısmi | var | Cumhuriyet ekseni | İngilizce (Nutuk'un 1929 İngilizce çevirisi kaynak olabilir) |
 | Yaşam Rehberi | var | var | — | — |
 
-Ortak dil paketi: emreanduv/legend-heads `www/dil.js` (ilk açılışta Türkçe/English sorusu, sayfa ve tuval metinlerini sözlükle çevirir, `{0}` kalıpları). Yeni oyunlara ve İngilizcesi olmayanlara bu dosya kopyalanır, sözlük `www/dil-en.js`'e yazılır, Ayarlar'a "🌐 Dil" düğmesi konur, yayın kontrolüne dil denetimi eklenir.
+Ortak dil paketi: emreanduv/legend-heads `www/dil.js` (cümle cümle çeviri ve kalıp sıralaması Hisar 1.3.0 ile eklendi; büyük oyunlarda sözlük `araclar/ceviri` altında Python sözlüklerinden üretilir, örnek hisar-kara-gece) (ilk açılışta Türkçe/English sorusu, sayfa ve tuval metinlerini sözlükle çevirir, `{0}` kalıpları). Yeni oyunlara ve İngilizcesi olmayanlara bu dosya kopyalanır, sözlük `www/dil-en.js`'e yazılır, Ayarlar'a "🌐 Dil" düğmesi konur, yayın kontrolüne dil denetimi eklenir.
 
 ## 5. Kaynaklar
 
