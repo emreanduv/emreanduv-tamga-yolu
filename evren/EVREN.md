@@ -36,12 +36,37 @@ Evren bozkırdan Anadolu'ya, oradan 1923'e uzanan tek bir yoldur. Her oyun bu yo
 | Anadolu'nun kapısı (1071) | Malazgirt Akıncıları | Akıncılar |
 | Osmanlı | Topçular | Rumeli'den Viyana'ya seferler |
 | İstanbul, Boğaz | Kırmızı Yalı | Yalıda üç gece |
-| Cumhuriyet (1919–1923 ve sonrası) | Nutuk Akışı | Özgün metinler |
+| Cumhuriyet (1919–1923 ve sonrası) | Nutuk Salonu | Özgün metinler (mağaza adı Nutuk Salonu; canlı yayın terminali Nutuk Akışı aynı ürünün yayın yüzü) |
 | Bugün | Kaptan Mecit, Champion Battle Manager, Legend Heads | Futbol; Keloğlan |
 | Zamansız (halk inançları) | Hisar: Kara Gece | Anadolu gecesinin yaratıkları |
 | Yol arkadaşı uygulama | Yaşam Rehberi | Meal ve gündelik hayat |
 
 **İmza:** Her oyunda 1923 (bölüm, basamak ya da sayı) ve "Bir Mr. Anduv! yapımıdır.".
+
+## 2b. İsimler (denetim: 11 Kasım 2026)
+
+Kural: bir ürünün adı her mağazada, panoda ve belgede aynıdır. Ad, evrene oturmalı, yabancıya okunmalı, mağaza aramasında bulunmalı. Yayındaki bir ürünün adı yalnız Emre'nin kararıyla değişir (yorumlar ve arama sırası kaybolur).
+
+| Ürün | Puan (10) | Not |
+|---|---|---|
+| Tamga Yolu | 9 | Evrenin merkezi; Bitig ile tek başına marka |
+| Tulpar | 9 | İki hece, her dilde okunur, kendisi efsane |
+| Kurt Yolu | 8 | Tamga Yolu ile "Yol" ailesi |
+| Malazgirt Akıncıları | 8 | Tarih ekseninin kapısı; yurt dışında uzun |
+| Kırmızı Yalı | 8 | Atmosferi adında |
+| Gezi Pasaportu | 8 | |
+| Hisar: Kara Gece | 7 | İki nokta aramada zorlar |
+| Kaptan Mecit | 7 | Karakter markası |
+| Legend Heads | 7 | Keloğlan'ın efsanelerle maçı; dünyada okunur |
+| Nutuk Salonu | 7 | Panolarda "Nutuk Akışı" yazıyordu, düzeltildi |
+| Akış ailesi (Futbol, Borsa, Bilgi) | 7 | Tutarlı aile |
+| Topçular | 6 | Sıradan; ASO alt başlıkla güçlenir |
+| Saat Vitrini | 6 | |
+| Yaşam Rehberi | 6 | Genel; alt başlık "Kur'an meali" demeli |
+| Fırsat Akışı / Fırsat Vitrini | 6 | Panoda "Akışı", Emre "Vitrini" diyor: tek ada karar bekliyor |
+| Champion Battle Manager | 5 | Evrenin sesine en uzak ad (İngilizce, futbolda "Battle"); yerleşik olduğu için şimdilik kalır, Emre'yle konuşulacak |
+
+Karar (11 Kasım 2026): yayındaki hiçbir ad değişmedi; yalnız tutarsızlıklar düzeltildi.
 
 ## 3. Ortak karakterler
 
