@@ -79,6 +79,9 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Tepegöz:** Dede Korkut'tan. Legend Heads'in final rakibi, Hisar'da düşman, Tamga Yolu'nda tür.
 - **Yelbegen:** Yedi başlı dev. Tulpar'da her 25 bölümde bir, Tamga Yolu'nda tür.
 - **Karakoncolos, Albastı, Erlik Gölgesi, Şahmeran:** Halk inançlarının varlıkları. Hisar ve Tamga Yolu'nda ortak.
+- **Şahmeran:** Yılanların bilge kraliçesi (Tarsus, halk anlatısı). Taçlı, yeşil gözlü, belinden aşağısı yılan; bilgedir, kötü değildir. Legend Heads'te rakip, Hisar ve Tamga Yolu'nda tür.
+- **Köroğlu:** Çamlıbel'in ozan-yiğidi (Köroğlu destanı). Kara bıyık, kalpak; atı Kırat (Tamga Yolu'nda yoldaş türü). Legend Heads'te rakip.
+- **Deli Dumrul:** Dede Korkut Kitabı'ndan; kuru çayın üstüne köprü kurup geçenden otuz üç, geçmeyenden kırk akçe alan yiğit. Dağınık kara saç, kırmızı alın bağı. Legend Heads'te rakip. (Hikâyenin Azrail bölümü oyunda canlandırılmaz.)
 - **Tarhan:** Tamga Yolu'nun rakibi. Kibirli ama sonunda dost olur.
 
 ## 4. Yaratık ve hayvan listesi
@@ -114,7 +117,7 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 
 ## 4c. Fikir defteri (sıradaki işler)
 
-- **Legend Heads:** Keloğlan'ın dünya turundan sonra yurduna dönüş yolu. Tepegöz'den önce Türk efsanelerinden rakipler: Nasreddin Hoca (Akşehir, eşeğe ters binen süper şut), Şahmeran (Tarsus), Köroğlu (Çamlıbel, Kırat'ın nalı). Tepegöz final kalır.
+- **Legend Heads:** ✔ 1.4.0'da yurda dönüş yolu: Şahmeran (Tarsus), Köroğlu (Çamlıbel), Deli Dumrul (köprü), final Tepegöz; kupada 1923. Nasreddin Hoca yerine Deli Dumrul seçildi: Hoca tarihî bir din adamı, yüzünü kafa topu karikatürüne çevirmek saygı kuralına takılır; Dumrul da Tepegöz gibi Dede Korkut Kitabı'ndan. Sıradaki aday: Karakoncolos (kış gecesi maçı).
 - **Kaptan Mecit / CBM:** Tribün pankartlarında ve takım maskotlarında evren hayvanları (Malaklı, Van kedisi, Kars kazı).
 - **Hisar: Kara Gece:** Karabasan ve Van Gölü Canavarı yeni düşman/patron adayları.
 - **Tulpar:** Dünyalar arasında Van Gölü ve Kapadokya.
@@ -128,7 +131,7 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Oyun | Dil seçimi / İngilizce | 1923 | Evrenle bağ | Sıradaki iş |
 |---|---|---|---|---|
 | Tamga Yolu | var | 1923 basamak | evrenin merkezi | mağaza hazırlığı |
-| Legend Heads | **1.3.0'da eklendi** | yok | Keloğlan, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
+| Legend Heads | **1.3.0'da eklendi** | **1.4.0: kupa** | Keloğlan, Şahmeran, Köroğlu, Deli Dumrul, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
 | Topçular | **1.4.0'da eklendi** | yok | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
 | Tulpar | var | 1923 bölüm | Tulpar, Yelbegen | Van Gölü ve Kapadokya dünyaları |
 | Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
