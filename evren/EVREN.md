@@ -137,8 +137,8 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
 | Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
 | Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları | Karabasan ve Van Gölü Canavarı |
-| Kırmızı Yalı | **yok** | **N. 1923 tencere** | Karakoncolos | İngilizce (hikâye ağırlıklı, ~500 metin); 1923 imzası |
-| Kurt Yolu | **yok** | var | Bozbörü, Dede Korkut | İngilizce (~1000 metin, en büyük iş) |
+| Kırmızı Yalı | **1.3.0'da eklendi** | **N. 1923 tencere** | Karakoncolos | Kız Kulesi ve Gulyabani evrenle |
+| Kurt Yolu | **1.4.0'da eklendi** | var | Bozbörü, Dede Korkut | — |
 | Nutuk Salonu | kısmi | var | Cumhuriyet ekseni | İngilizce (Nutuk'un 1929 İngilizce çevirisi kaynak olabilir) |
 | Yaşam Rehberi | var | var | — | — |
 
