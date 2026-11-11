@@ -88,13 +88,16 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 
 Tek kaynak: emreanduv/emreanduv-tamga-yolu `src/veri.js` → `YARATIK`. Başka bir oyuna hayvan ya da yaratık girecekse ad, renk ve Bitig yazısı oradan alınır. Çizimler `src/cizimler.js` ve `src/cizimler2.js` (palet `P`).
 
-Şu an 89 tür:
+Şu an **114 tür** (Emre'nin kararı: Kur'an'daki sure sayısı kadar; bu bağ oyunda yazıyla söylenmez, iç belgede kalır):
 
 - **Yoldaşlar (üç yol):** Bozbörü, Gökbörü, Akbörü (kurt); Altay, Yağız, Kırat (at); Atmaca, Sungur, Tuğrul (kuş).
 - **Evcil ve gündelik:** Van Kedisi, Ankara Kedisi, Kangalcık, Kangal, Akbaş, Malaklıcık, Malaklı, Tazı, Kuzucuk, Koçbaşı, Tiftikçik, Ankara Keçisi, Kazcık, Kars Kazı, Eşek, Buğra (deve).
 - **Bozkır ve dağ:** Bozayı, Pars (Anadolu parsı), Karsak, Ceylan, Sarlık, Arslancık, Arslan, Ulu Arslan, Tosbağa.
 - **Kuşlar:** Doğancık, Karakuş, Leylek, Akturna, Hüdhüd, Kelaynak, Baykuşçuk, Boz Baykuş.
-- **Su:** Balıkçık, İdil Ejderi, Hamsi, İnci Kefali.
+- **Su:** Balıkçık, İdil Ejderi, Hamsi, İnci Kefali, Alabalık, Mersin, Kunduz, Yunus, Caretta.
+- **Türk coğrafyası (Altay'dan Anadolu'ya):** Kızıl Geyik (maral), Kaplancık → Turan Kaplanı, Bürküt, Kulan, Argali, İrbis, Ahalteke.
+- **Bugünün Türkiye'si:** Tekir, Martı, Güvercin, Kirpi, Ankara Tavşanı, Flamingo, Sülün, Gelin Böceği, Ateş Böceği, Turnacık → Akturna, Kuzgun.
+- **Halk inancı:** Gulyabani.
 - **Böcek ve ağaç:** İpekçik, Koza, İpek Kelebeği, Balarısı, Fidancık, Ulu Çınar.
 - **İyeler ve halk inançları:** Orman/Su/Kaya/Od/Kar/Körük İyesi, Alkarısı, Albastı, Karakoncolos, Karabasan, Erlik Gölgesi, Şahmeran, Tepegöz, Yelbegen.
 - **Günümüzün efsaneleri:** Van Gölü Canavarı.

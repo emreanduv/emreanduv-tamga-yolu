@@ -190,7 +190,7 @@ Object.assign(HARITA, {
       { x: 10, y: 0, hedef: 'balballar', hy: 16, yon: 'yukari' }, { x: 11, y: 0, hedef: 'balballar', hy: 16, yon: 'yukari' },
       { x: 10, y: 23, hedef: 'surekAlani', hx: 11, hy: 18, yon: 'yukari' }, { x: 11, y: 23, hedef: 'surekAlani', hx: 12, hy: 18, yon: 'yukari' },
     ],
-    yabani: [['dogancik', 26, 29, 20], ['pars', 27, 29, 15], ['bozayi', 27, 29, 15], ['fidancik', 26, 28, 15], ['kangalcik', 26, 28, 15], ['bulutcuk', 27, 29, 10], ['karakus', 28, 30, 10], ['malaklicik', 26, 28, 10], ['kocbasi', 27, 29, 8], ['ankarakecisi', 27, 29, 6], ['akbas', 27, 29, 6], ['sarlik', 27, 29, 6]],
+    yabani: [['dogancik', 26, 29, 20], ['pars', 27, 29, 15], ['bozayi', 27, 29, 15], ['fidancik', 26, 28, 15], ['kangalcik', 26, 28, 15], ['bulutcuk', 27, 29, 10], ['karakus', 28, 30, 10], ['malaklicik', 26, 28, 10], ['kocbasi', 27, 29, 8], ['ankarakecisi', 27, 29, 6], ['akbas', 27, 29, 6], ['sarlik', 27, 29, 6], ['maral', 26, 29, 8], ['burkut', 27, 29, 5], ['sulun', 26, 28, 6]],
     kisiler: [
       { id: 'tepegozuyku', kisi: 'y:tepegoz', ad: 'TEPEGÖZ', x: 10, y: 5, yon: 'asagi', sabitYon: true, gorunur: () => !b().tepegozUyandi, konus: async (w) => {
         if (!D().heybe.kopuz) { await G.soyle('Dev bir Tepegöz yolun ortasında horul horul uyuyor. Kımıldamıyor bile!'); return; }
@@ -240,8 +240,8 @@ Object.assign(HARITA, {
     ],
     binalar: [{ tur: 'ev', x: 2, y: 8, hedef: 'salEvi', hx: 3, hy: 5 }],
     gecis: [{ x: 11, y: 19, hedef: 'surekYolu', hx: 10, hy: 22, yon: 'yukari' }, { x: 12, y: 19, hedef: 'surekYolu', hx: 11, hy: 22, yon: 'yukari' }],
-    yabani: [['bugra', 25, 30, 18], ['kangal', 26, 30, 12], ['pars', 26, 30, 14], ['bozayi', 26, 30, 14], ['akturna', 25, 29, 12], ['kumejderi', 27, 30, 10], ['karsak', 25, 28, 8], ['leylek', 25, 29, 10], ['tulpar', 30, 32, 2], ['yelati', 26, 29, 6], ['arslan', 27, 30, 3], ['tazi', 26, 29, 10], ['malakli', 27, 30, 5], ['ceylan', 26, 29, 10], ['kelaynak', 26, 29, 5], ['karskazi', 26, 29, 6]],
-    balik: [['idilejderi', 20, 25, 20], ['hamsi', 20, 26, 30], ['incikefali', 20, 26, 25], ['vancanavari', 34, 38, 2], ['tosbaga', 22, 28, 40], ['batakcin', 24, 28, 40]],
+    yabani: [['bugra', 25, 30, 18], ['kangal', 26, 30, 12], ['pars', 26, 30, 14], ['bozayi', 26, 30, 14], ['akturna', 25, 29, 12], ['kumejderi', 27, 30, 10], ['karsak', 25, 28, 8], ['leylek', 25, 29, 10], ['tulpar', 30, 32, 2], ['yelati', 26, 29, 6], ['arslan', 27, 30, 3], ['tazi', 26, 29, 10], ['malakli', 27, 30, 5], ['ceylan', 26, 29, 10], ['kelaynak', 26, 29, 5], ['karskazi', 26, 29, 6], ['ahalteke', 27, 30, 5], ['kulan', 26, 30, 8], ['flamingo', 26, 29, 6], ['kaplancik', 25, 28, 6]],
+    balik: [['idilejderi', 20, 25, 20], ['hamsi', 20, 26, 30], ['incikefali', 20, 26, 25], ['vancanavari', 34, 38, 2], ['tosbaga', 22, 28, 40], ['batakcin', 24, 28, 40], ['mersin', 24, 30, 10], ['caretta', 24, 30, 6], ['yunus', 22, 28, 10]],
   },
 
   salEvi: {

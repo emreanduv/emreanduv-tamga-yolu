@@ -97,7 +97,7 @@ Object.assign(HARITA, {
       { x: 10, y: 29, hedef: 'yesilOba', hx: 10, hy: 1, yon: 'asagi' }, { x: 11, y: 29, hedef: 'yesilOba', hx: 10, hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' }, { x: 11, y: 0, hedef: 'sogut', hy: 20, yon: 'yukari' },
     ],
-    yabani: [['ipekcik', 3, 5, 35], ['koza', 4, 6, 15], ['balarisi', 3, 5, 20], ['iye', 3, 5, 15], ['dogancik', 4, 5, 10], ['vankedisi', 4, 6, 5], ['baykuscuk', 3, 5, 6]],
+    yabani: [['ipekcik', 3, 5, 35], ['koza', 4, 6, 15], ['balarisi', 3, 5, 20], ['iye', 3, 5, 15], ['dogancik', 4, 5, 10], ['vankedisi', 4, 6, 5], ['baykuscuk', 3, 5, 6], ['atesbocegi', 3, 5, 8], ['sulun', 4, 6, 5]],
     esyalar: [
       { id: 'o1', x: 1, y: 2, esya: 'ot' },
       { id: 'o2', x: 18, y: 19, esya: 'kement', n: 2 },

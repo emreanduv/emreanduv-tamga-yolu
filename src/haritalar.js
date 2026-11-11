@@ -214,7 +214,7 @@ export const HARITA = {
       { x: 10, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' }, { x: 11, y: 29, hedef: 'akOba', hy: 1, yon: 'asagi' },
       { x: 10, y: 0, hedef: 'yesilOba', hy: 18, yon: 'yukari' }, { x: 11, y: 0, hedef: 'yesilOba', hy: 18, yon: 'yukari' },
     ],
-    yabani: [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12]],
+    yabani: [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12], ['tekir', 2, 4, 8], ['gelinbocegi', 2, 4, 10], ['kirpi', 2, 4, 8], ['guvercin', 2, 4, 10]],
     esyalar: [
       { id: 'r1a', x: 18, y: 4, esya: 'ot' },
       { id: 'r1b', x: 1, y: 23, esya: 'kement', n: 2 },
@@ -462,7 +462,7 @@ export const HARITA = {
     ],
     tabela: { '15,14': 'KIZILKAYA YOLU\nKuzeyde: Ergenekon Mağarası' },
     gecis: [{ x: 10, y: 21, hedef: 'sogut', hy: 1, yon: 'asagi' }],
-    yabani: [['kayaiyesi', 6, 9, 24], ['demircin', 6, 8, 14], ['odiyesi', 6, 8, 14], ['yarasa', 7, 9, 14], ['dogancik', 6, 8, 8], ['bozayi', 7, 9, 8], ['tosbaga', 6, 8, 6], ['pars', 8, 9, 5], ['karakoncolos', 8, 9, 4], ['albasti', 8, 9, 3], ['sahmeran', 9, 9, 1]],
+    yabani: [['kayaiyesi', 6, 9, 24], ['demircin', 6, 8, 14], ['odiyesi', 6, 8, 14], ['yarasa', 7, 9, 14], ['dogancik', 6, 8, 8], ['bozayi', 7, 9, 8], ['tosbaga', 6, 8, 6], ['pars', 8, 9, 5], ['karakoncolos', 8, 9, 4], ['albasti', 8, 9, 3], ['sahmeran', 9, 9, 1], ['ankaratavsani', 6, 8, 8], ['kuzgun', 7, 9, 4]],
     esyalar: [
       { id: 'r2a', x: 2, y: 7, esya: 'kimiz' },
       { id: 'r2b', x: 18, y: 13, esya: 'akement', n: 2 },

@@ -627,3 +627,40 @@ export const VANCANAVARI = [
 export const VANCANAVARI_R = { x: '#1f3a3a', X: '#2f5a52', z: '#e04a3a' };
 export const INCIKEFALI_R = { U: '#b8c4cc', z: '#f6b04a' };
 export const AKBAS_R = { g: '#e9e6dc', G: '#ffffff', w: '#e9e6dc', n: '#1a120a' };
+
+// ---- 114'e tamamlayan yoldaşlar (0.24) ----
+export const KIRPI = [
+  '...k.k.k....',
+  '..kGkGkGk...',
+  '.kGgGgGgGk..',
+  'kGgGgGgGgGk.',
+  'kgGgGgGgGgGk',
+  'kdedgGgGgGgk',
+  'kndddkkkkkk.',
+  '.kkdk..kdk..',
+  '...k....k...',
+];
+export const TAVSAN = [
+  '..kk.kk.....',
+  '.kwk.kwk....',
+  '.kwk.kwk....',
+  '.kwwkwwk....',
+  'kwwwwwwwk...',
+  'kwewwwwwwk..',
+  'kwwnwwwwwwk.',
+  '.kwwwwwwwwwk',
+  '.kwwwwwwwwk.',
+  '..kwk.kwkk..',
+  '..kk...kk...',
+];
+export const YUNUS = [
+  '.........kk.......',
+  '........kIk.......',
+  '....kkkkIIkkk.....',
+  '..kkIIIIIIIIIkk...',
+  '.kIIIIIIIIIIIIIk.k',
+  'kIeIIIIIIIIIIIIkkIk',
+  'kkiiiiIIIIIIIIIIIk.',
+  '.k.kiiiiiiIIIkkk.kIk',
+  '....kkkkkkkk......k',
+];

@@ -46,7 +46,7 @@ Object.assign(HARITA, {
       { x: 17, y: 22, hedef: 'yesilOba', hx: 1, hy: 12, yon: 'sag' },
       { x: 8, y: 0, hedef: 'kurultayMagara', hx: 9, hy: 15, yon: 'yukari' },
     ],
-    yabani: [['karakus', 38, 42, 25], ['bozayi', 38, 41, 20], ['pars', 38, 41, 20], ['leylek', 38, 41, 15], ['kangal', 39, 42, 10], ['vankedisi', 38, 40, 6], ['arslan', 38, 41, 4], ['malakli', 39, 42, 8], ['bozbaykus', 38, 41, 8], ['kocbasi', 38, 41, 6], ['sarlik', 39, 42, 8], ['akbas', 39, 42, 6], ['karskazi', 38, 41, 6]],
+    yabani: [['karakus', 38, 42, 25], ['bozayi', 38, 41, 20], ['pars', 38, 41, 20], ['leylek', 38, 41, 15], ['kangal', 39, 42, 10], ['vankedisi', 38, 40, 6], ['arslan', 38, 41, 4], ['malakli', 39, 42, 8], ['bozbaykus', 38, 41, 8], ['kocbasi', 38, 41, 6], ['sarlik', 39, 42, 8], ['akbas', 39, 42, 6], ['karskazi', 38, 41, 6], ['turankaplani', 39, 42, 5], ['irbis', 39, 42, 5], ['argali', 39, 42, 8], ['burkut', 39, 42, 6], ['kuzgun', 38, 41, 8]],
     esyalar: [{ id: 'ky1', x: 16, y: 3, esya: 'balkaymak' }, { id: 'ky2', x: 1, y: 21, esya: 'akement', n: 3 }],
     tetik: [{ y: 17, kosul: () => b().tamga8 && !b().rakip7Bitti, f: async (w) => rakip7(w) }],
     kisiler: [
@@ -96,7 +96,7 @@ Object.assign(HARITA, {
       { x: 9, y: 16, hedef: 'kurultayYolu', hx: 8, hy: 1, yon: 'asagi' },
       { x: 9, y: 0, hedef: 'kurultayOnu', hx: 7, hy: 10, yon: 'yukari' },
     ],
-    yabani: [['tepegoz', 42, 45, 10], ['orscuk', 41, 44, 20], ['yarasa', 40, 43, 25], ['kayaiyesi', 41, 44, 20], ['karakoncolos', 41, 44, 15], ['kumejderi', 42, 44, 10], ['karabasan', 41, 44, 10]],
+    yabani: [['tepegoz', 42, 45, 10], ['orscuk', 41, 44, 20], ['yarasa', 40, 43, 25], ['kayaiyesi', 41, 44, 20], ['karakoncolos', 41, 44, 15], ['kumejderi', 42, 44, 10], ['karabasan', 41, 44, 10], ['gulyabani', 41, 44, 10], ['irbis', 41, 44, 5]],
     esyalar: [{ id: 'km1', x: 1, y: 1, esya: 'derman' }, { id: 'km2', x: 18, y: 9, esya: 'dirilt', n: 2 }, { id: 'km3', x: 1, y: 13, esya: 'balkaymak', n: 2 }],
     kisiler: [
       { id: 'kmg1', kisi: 'ahi', ad: 'USTA YİĞİT', x: 7, y: 13, yon: 'sag', soz: 'USTA YİĞİT: Bu mağara Kurultay\'ın son sınavıdır. Yolun açık olsun.',

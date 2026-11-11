@@ -52,7 +52,7 @@ Object.assign(HARITA, {
     tabela: { '3,2': 'BEŞ YİĞİT KÖPRÜSÜ\nBeş yiğidi geçen ödülünü alır!' },
     balik: BALIK,
     gecis: [{ x: 10, y: 23, hedef: 'idilObasi', hy: 1, yon: 'asagi' }, { x: 11, y: 23, hedef: 'idilObasi', hy: 1, yon: 'asagi' }],
-    yabani: [['akturna', 13, 15, 15], ['leylek', 13, 15, 15], ['suiyesi', 13, 15, 15], ['dogancik', 13, 15, 15], ['balarisi', 13, 15, 12], ['vankedisi', 14, 15, 10], ['ipekcik', 12, 14, 10], ['koza', 12, 14, 8], ['kuzucuk', 12, 14, 10], ['kazcik', 12, 14, 12]],
+    yabani: [['akturna', 13, 15, 15], ['leylek', 13, 15, 15], ['suiyesi', 13, 15, 15], ['dogancik', 13, 15, 15], ['balarisi', 13, 15, 12], ['vankedisi', 14, 15, 10], ['ipekcik', 12, 14, 10], ['koza', 12, 14, 8], ['kuzucuk', 12, 14, 10], ['kazcik', 12, 14, 12], ['turnacik', 13, 15, 12], ['marti', 13, 15, 10]],
     kisiler: [
       { id: 'kayikci2', kisi: 'kayikci', ad: 'KAYIKÇI', x: 13, y: 1, yon: 'asagi', konus: async (w) => {
         const c = await G.sor('KAYIKÇI: Demirci Obası\'na dönelim mi?', ['EVET', 'HAYIR']);
@@ -236,7 +236,7 @@ Object.assign(HARITA, {
     tabela: { '12,5': 'BİLGE KAYRA\'NIN EVİ\nBitig ve yoldaşlar üzerine çalışır.' },
     balik: BALIK,
     gecis: [{ x: 10, y: 15, hedef: 'idilObasi', hy: 1, yon: 'asagi' }, { x: 11, y: 15, hedef: 'idilObasi', hy: 1, yon: 'asagi' }],
-    yabani: [['akturna', 14, 16, 15], ['batakcin', 14, 16, 12], ['leylek', 14, 16, 15], ['suiyesi', 14, 16, 15], ['dogancik', 14, 16, 15], ['ipekkelebegi', 15, 16, 6], ['kangalcik', 14, 16, 12], ['vankedisi', 15, 16, 10], ['baykuscuk', 14, 16, 8], ['ankarakedisi', 14, 16, 6], ['kelaynak', 15, 16, 4]],
+    yabani: [['akturna', 14, 16, 15], ['batakcin', 14, 16, 12], ['leylek', 14, 16, 15], ['suiyesi', 14, 16, 15], ['dogancik', 14, 16, 15], ['ipekkelebegi', 15, 16, 6], ['kangalcik', 14, 16, 12], ['vankedisi', 15, 16, 10], ['baykuscuk', 14, 16, 8], ['ankarakedisi', 14, 16, 6], ['kelaynak', 15, 16, 4], ['kunduz', 14, 16, 8], ['flamingo', 15, 16, 4]],
     kisiler: [
       { id: 'kiyi1', kisi: 'avci', ad: 'GEZGİN UMUT', x: 13, y: 11, yon: 'sol', soz: 'GEZGİN UMUT: Bilge Kayra\'nın evine git, Bitig\'ini görmek ister!',
         egitici: { gorus: 3, para: 260, takim: [['leylek', 16], ['dogancik', 17]], once: 'GEZGİN UMUT: Kıyıda gezen yolcu, bir dövüş eder misin?', yenilgi: 'GEZGİN UMUT: İyi dövüştün!' } },
