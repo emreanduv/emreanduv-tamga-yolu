@@ -27,6 +27,7 @@ const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
 // [başlık, sayfalar]
 export const IPUCU = {
   yuru: ['YÜRÜMEK VE KONUŞMAK', ['Yön tuşlarıyla yürü. A ile konuş, tabelaya ve eşyaya bak. B basılıyken koşarsın.', 'MENÜ ile yoldaşlarını, heybeni ve Bitig\'i açarsın. Oyun her kapıda kendiliğinden kaydedilir; MENÜ → KAYDET ile de kaydedebilirsin.']],
+  yol: ['YOLUNU BUL', ['Nereye gideceğini bilemezsen MENÜ → YOL sıradaki hedefini söyler.', 'Kasabalarda insanlarla konuş: çoğu sana bir sonraki adımı fısıldar.']],
   savas: ['DÖVÜŞ', ['SALDIR ile hamle seç. Her hamlenin bir tipi var: GÖK yeli, YEL odu, OD göğü yener.', '"ÇOK ETKİLİ" yazısına dikkat et. Canı azalan yoldaşını DEĞİŞ ile geri çek, HEYBE\'den kımız ya da şifalı ot ver.']],
   kement: ['YOLDAŞ YAKALAMAK', ['Yabani bir yoldaşı önce biraz hırpala, sonra HEYBE → KEMENT at. Canı azaldıkça kement daha kolay tutar.', 'Uyuyan ya da zehirlenen yoldaş daha kolay gelir. Takımda en çok altı yoldaş olur; fazlası ağıla gider.']],
   otaci: ['OTACI YURDU VE AĞIL', ['Yeşil şeritli yurtta Otacı Ana yoldaşlarını karşılıksız iyileştirir. Bayılırsan son uğradığın Otacı yurdunda gözünü açarsın.', 'Yurdun iki yanındaki sandıklar ağıla açılır: yoldaş bırakır, yoldaş alırsın.']],

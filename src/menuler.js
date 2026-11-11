@@ -247,12 +247,34 @@ function kartAc() {
 }
 
 // ---- START MENÜSÜ ----
+// ---- YOL: sıradaki hedef (oyuncu yolunu kaybetmesin) ----
+export function siradakiHedef() {
+  const d = D(), f = d.bayrak, n = d.tamgalar.filter(Boolean).length;
+  if (n === 0) return !f.yoldas ? 'Ak Oba\'daki Dede Korkut\'un otağına git ve yoldaşını seç.'
+    : 'Bozkır Yolu ve Kayın Ormanı\'ndan Orhun Obası\'na var. Tamga otağında BASAT\'ı yen, ilk tamgayı al.';
+  if (n === 1) return 'Kızılkaya Yolu\'ndan Ergenekon mağarasına gir. Vadiden Demirci Obası\'na ulaş, DEMİR tamgasını al.';
+  if (n === 2) return 'İdil\'e in: Beş Yiğit Köprüsü\'nü geç, İdil Obası\'ndaki otakta SU tamgasını al.';
+  if (n === 3) {
+    if (!f.belgeVerildi) return 'İdil Obası\'nın kuzeyindeki Kıyı Yolu\'ndan Bilge Kayra\'nın evine git. Evdeki tosbağayla konuş, ona yardım et.';
+    if (!d.heybe.kes) return 'İdil Obası\'ndan Yeraltı Yolu\'na gir, İtil Limanı\'na geç. Gemi belgesiyle Kara Tümen\'in gemisine bin.';
+    return 'KES ile yolu kapatan fidanı kes, İtil Limanı\'ndaki GÖK tamga otağına gir.';
+  }
+  if (n === 4) return 'Kaya Tüneli\'nden geç; Balballar Ovası ve Sekizinci Yol\'dan Ötüken\'e var, AĞAÇ tamgasını al.';
+  if (n === 5) return 'Balballar kurganındaki ruhları huzura kavuştur, KARA tamgasını al.';
+  if (n === 6) return 'Kaşgar\'a git: Kara Tümen kalesini temizle, YEL tamgasını al.';
+  if (n === 7) return 'Kaşgar\'daki Bilgi Evi\'ne uğra, Kuşçu Baba\'dan Kartal Tüyü\'nü al. Yeşil Oba\'daki OD otağında Karaçor Han\'la yüzleş.';
+  if (!f.sampiyon) return 'Sekiz tamga tamam! Kurultay Yolu\'ndan Kurultay Otağı\'na çık: Ozan, Alp, Kam, Bilge ve şampiyon.';
+  if (!f.yol1923) return 'Dede Korkut\'un 1923 basamaklı yolu seni bekliyor. Bitig\'ini de tamamlamayı unutma.';
+  return 'Yolun sonuna vardın. Bitig\'i tamamlamak için yabanilerin peşine düş!';
+}
+
 export async function startMenu() {
   const d = D();
   for (;;) {
     const sec = [];
     if (d.takim.length) sec.push(['YOLDAŞ', () => takimSec({ yonet: true, baslik: 'Yoldaşların' })]);
     if (d.bayrak.bitig) sec.push(['BİTİG', bitigAc]);
+    sec.push(['YOL', async () => { await G.soyle(siradakiHedef()); }]);
     sec.push(['HEYBE', () => heybeAc()]);
     sec.push([d.ad, kartAc]);
     sec.push(['KAYDET', async () => { const ok = kaydet(); SES.esya(); await G.soyle(ok ? `${d.ad} oyunu kaydetti.` : 'Kayıt yapılamadı.'); }]);

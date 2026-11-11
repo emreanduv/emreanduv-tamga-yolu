@@ -610,6 +610,7 @@ export function bolumSonu(k = {}) {
         yaz(ctx, s2, GW / 2, 122, '#f3e6c8', 7, 'center');
         yaz(ctx, `Bitig: ${Object.keys(D().bitig.yakalanan).length} / ${Object.keys(YARATIK).length}`, GW / 2, 144, '#e0a83a', 7, 'center');
         yaz(ctx, sonraki, GW / 2, 166, '#f3e6c8', 6, 'center');
+        yaz(ctx, 'MENÜ → YOL: sıradaki hedef', GW / 2, 180, '#a89878', 6, 'center');
         if (t > 90 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, 196, '#e0a83a', 7, 'center');
       },
     };

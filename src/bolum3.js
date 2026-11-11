@@ -207,7 +207,7 @@ Object.assign(HARITA, {
             esyaEkle('og_dalga', 1); SES.esya();
             await G.soyle('AYSU HATUN: Bu da ÖĞRETİ: DALGA. Su tipi bir yoldaşına öğret!');
             kaydet();
-            await bolumSonu({ baslik: 'ÜÇÜNCÜ YOL SONU', s1: `${D().ad} SU TAMGASI'nı aldı`, s2: 've Beş Yiğit Köprüsü\'nü aştı.', sonraki: 'Sırada Kara Tümen\'in büyük gemisi var.', tamga: 3 });
+            await bolumSonu({ baslik: 'ÜÇÜNCÜ YOL SONU', s1: `${D().ad} SU TAMGASI'nı aldı`, s2: 've Beş Yiğit Köprüsü\'nü aştı.', sonraki: 'Kıyıdaki Bilge Kayra\'yı bul, sonra Kara Tümen\'in gemisi.', tamga: 3 });
           } } },
     ],
   },
