@@ -1,0 +1,25 @@
+// Kamera: dünyada omuz üstü takip, savaşta yandan görünüm, VR'da birinci şahıs.
+import * as THREE from 'three';
+import { camera, dolly, gunes } from './sahne.js';
+import { oyun } from './durum.js';
+import { temur } from './oyuncu.js';
+import { vrde } from './xr.js';
+
+const kamHedef = new THREE.Vector3(), kamPoz = new THREE.Vector3(0, 6, 16);
+export function kamera(dt) {
+  if (vrde()) {
+    dolly.position.set(temur.position.x, temur.position.y, temur.position.z);
+    temur.visible = false; return;
+  }
+  temur.visible = true; dolly.position.set(0, 0, 0);
+  let hedefPoz, bak;
+  if (oyun.savas) {
+    const m = oyun.savas.merkez;
+    const uzak = camera.aspect < 1 ? 12.5 : 7.2; hedefPoz = new THREE.Vector3(m.x + 2.5, m.y + 3, m.z + uzak); bak = new THREE.Vector3(m.x + 2.5, m.y + 0.9, m.z);
+  } else {
+    hedefPoz = temur.position.clone().add(new THREE.Vector3(0, 5.2, 9.5)); bak = temur.position.clone().add(new THREE.Vector3(0, 1.4, 0));
+  }
+  kamPoz.lerp(hedefPoz, 1 - Math.pow(0.02, dt)); kamHedef.lerp(bak, 1 - Math.pow(0.02, dt));
+  camera.position.copy(kamPoz); camera.lookAt(kamHedef);
+  gunes.position.set(temur.position.x - 40, 30, temur.position.z - 50); gunes.target.position.copy(temur.position);
+}

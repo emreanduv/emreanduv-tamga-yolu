@@ -11,7 +11,7 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
 ## Adımlar
 
 - [x] 0. İlk önizleme: oba, Dede Korkut, Bozbörü, uzun otta Kazcık karşılaşması, WebXR (12 Kasım)
-- [ ] 1. Proje düzeni: `main.js`'i modüllere böl (sahne, karakterler, giriş, diyalog, savaş, kamera, xr); klasik veriyi içe aktar (`../src/veri.js`: YARATIK, HAMLE, tip tablosu). Önizleme aynen çalışmaya devam etsin.
+- [x] 1. Proje düzeni (12 Kasım): `main.js`'i modüllere böl (sahne, karakterler, giriş, diyalog, savaş, kamera, xr); klasik veriyi içe aktar (`../src/veri.js`: YARATIK, HAMLE, tip tablosu). Önizleme aynen çalışmaya devam etsin.
 - [ ] 2. Gerçek dövüş: klasik oyunun dövüş kurallarıyla (hasar formülü, tip etkinliği, PP, seviye/deneyim) 3D dövüş. Hamle menüsü 4 hamle, DEĞİŞ, HEYBE (kement ile yakalama), KAÇ.
 - [ ] 3. Yaratık yapım kiti: parçalardan (gövde, baş, burun/gaga, kulak/boynuz, kanat, kuyruk, bacak) türe göre kurulan düşük poligonlu modeller; renkler piksel çizimin paletinden. Önce 20 tür (yoldaşlar ve ilk bölümlerin yabanileri), sonra hepsi. Bitig'de 3D döndürülebilir görünüm.
 - [ ] 4. Haritadan 3D dönüştürücü: klasik haritaların karo dizilerini (`karo`, `binalar`, `kisiler`, `gecis`) otomatik 3D'ye çevir (duvar/kaya, su, ağaç, uzun ot, yol, otağ/ev/tamga otağı). Ak Oba ve Bozkır Yolu ile başla.
