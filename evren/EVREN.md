@@ -134,6 +134,7 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Topçular:** Akşemseddin, 1428 Güvercinlik kuşatmasının döneminde yaşamış bilgin; topçulara "hastalığı gözle görülmeyen canlılar yapar" öğüdüyle sağlık sandığının hikâyesi.
 - **Kırmızı Yalı / Hisar:** Gece korkularına karşı ninni ve dua sesiyle kaçan karabasan; Hıdrellez gecesi.
 - **Posta güvercini:** Bütün oyunlarda "bildirim/haber" dili: Ayarlar'daki "Bize yaz" ve oyun içi duyurular güvercinle gelen mektup olarak sunulabilir.
+- **Tamga Yolu'nun modern sürümü (VR öncelikli):** Bugünkü sürüm mağazaya çıktıktan sonra büyük proje. Veri, hikâye, dövüş kuralları ve çeviriler aynen taşınır; görünüm Godot + Blender ile (ücretsiz, açık kaynak) HD-2D ya da tam 3D yeniden kurulur. Meta Quest'te birinci şahıs oba/otağ gezintisi, Steam'de geniş ekran, telefonda aynı oyun. "Tek isim, tek gelişim" kuralı gereği adı her mağazada yine **Tamga Yolu** olur; sürüm notunda "yeni görünüm" diye duyurulur.
 - **Çizgi film / çıkartma:** Bozbörü, Tulpar, Keloğlan, Malaklı ve Van kedisiyle kısa bölümler; sesler Emre'den.
 
 ## 4d. Oyun oyun durum (denetim: 11 Kasım 2026)
