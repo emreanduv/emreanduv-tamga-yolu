@@ -151,3 +151,49 @@ Object.assign(HARITA, {
     ],
   },
 });
+
+
+// ---- Gönül erleri (0.25): iziyle anılan büyükler, adıyla yaşayan halk bilgesi ----
+// Evren kitabı §6: tasavvuf büyükleri dövüşmez, yakalanmaz, karikatür olmaz; sözleri özgün kaynaktan, çoğu zaman iziyle anılır.
+
+// Orhun Obası: yalnız doğru odun taşıyan derviş (Yunus ile Taptuk'un hikâyesi, ad anılmadan)
+HARITA.sogut.kisiler.push({ id: 'oduncu', kisi: 'dervis', ad: 'ODUNCU DERVİŞ', x: 19, y: 17, gez: true, konus: async () => {
+  if (b().oduncu) {
+    await G.soyle('ODUNCU DERVİŞ: Gelin tanış olalım, işi kolay kılalım. Sevelim, sevilelim; dünya kimseye kalmaz.');
+    return;
+  }
+  await G.soyle('ODUNCU DERVİŞ: Hocamın dergâhına odun taşırım. Kırk yıldır sırtımda hep doğru dal var.');
+  await G.soyle('ODUNCU DERVİŞ: Bir gün sordular: "Ormanda hiç eğri odun yok mu?" Dedim: "Bu kapıya eğri odun yakışmaz."');
+  await G.soyle('ODUNCU DERVİŞ: Yoldaşlarına da doğru davran yiğit. Onlar seni yolda bırakmaz.');
+  esyaEkle('ot', 3); b().oduncu = true; SES.esya(); kaydet();
+  await G.soyle(`${D().ad}, 3 ŞİFALI OT aldı!`);
+} });
+
+// İdil Obası: ney üfleyen derviş (ayrılığın ve kavuşmanın sesi)
+HARITA.idilObasi.kisiler.push({ id: 'neyzen', kisi: 'dervis', ad: 'NEYZEN', x: 19, y: 4, yon: 'asagi', konus: async () => {
+  SES.ney();
+  await G.soyle('NEYZEN: Dinle bu neyi. Kamışlıktan koparıldığından beri ayrılığı anlatır, kavuşmayı özler.');
+  if (!b().neyzen) {
+    await G.soyle('NEYZEN: Takımındaki her yoldaş da bir yerden koparılıp sana geldi. Onları sev, yolunuz bir olsun.');
+    b().neyzen = true; kaydet();
+  } else await G.soyle('NEYZEN: Ne kadar yol yürürsen yürü, gönül yolu hepsinden uzundur.');
+} });
+
+// Kaşgar: Nasreddin Hoca (Türk dünyasının her yerinde anlatılan halk bilgesi)
+const FIKRA = [
+  ['NASREDDİN HOCA: Bir gün kürsüye çıktım, sordum: "Ne anlatacağımı biliyor musunuz?" "Hayır" dediler.', 'NASREDDİN HOCA: "Bilmeyenlere ne anlatayım!" deyip indim. Bir dahaki sefere "Biliyoruz" dediler.', 'NASREDDİN HOCA: "Bilenlere ne anlatayım!" Yarısı bilsin, yarısı bilmesin dediler; bilenler bilmeyenlere anlatsın dedim.'],
+  ['NASREDDİN HOCA: Göle maya çalıyordum. "Hocam, göl hiç yoğurt olur mu?" dediler.', 'NASREDDİN HOCA: "Ya tutarsa!" dedim. Sen de yabaniye kementi atmadan vazgeçme.'],
+  ['NASREDDİN HOCA: Komşu kazanımı istedi, geri verirken içine küçük bir tencere koydu: "Kazanın doğurdu" dedi.', 'NASREDDİN HOCA: Sonra ben onun kazanını aldım, vermedim. "Kazanın öldü" dedim. "Kazan ölür mü?" dedi.', 'NASREDDİN HOCA: "Doğurduğuna inandın da öldüğüne neden inanmazsın?"'],
+  ['NASREDDİN HOCA: Eşeğime ters bindiğimi görüp güldüler.', 'NASREDDİN HOCA: Ben ters binmedim, eşek ters duruyor! Hem böylece arkamdan gelenlerle de konuşabiliyorum.'],
+];
+HARITA.kasgar.kisiler.push({ id: 'hoca', kisi: 'hoca', ad: 'NASREDDİN HOCA', x: 9, y: 14, gez: true, konus: async () => {
+  const i = (b().fikra || 0) % FIKRA.length;
+  for (const s of FIKRA[i]) await G.soyle(s);
+  b().fikra = i + 1;
+  if (!b().hocaHediye) {
+    await G.soyle('NASREDDİN HOCA: Gülmek de şifadır. Al şu kımızı, yolda içersin.');
+    esyaEkle('kimiz', 1); b().hocaHediye = true; SES.esya();
+    await G.soyle(`${D().ad}, KIMIZ aldı!`);
+  }
+  kaydet();
+} });

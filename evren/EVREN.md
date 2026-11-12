@@ -125,6 +125,10 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Hisar: Kara Gece:** ✔ 1.3.1: Karabasan (Ay Ormanı, 1301. bölümden). Sıradaki: Van Gölü Canavarı patron adayı (hangi bölgede: Van Gölü gerçek bir yer, bölge adı ona göre seçilmeli).
 - **Tulpar:** Dünyalar arasında Van Gölü ve Kapadokya.
 - **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
+- **Tamga Yolu 0.25:** Orhun Obası'nda Oduncu Derviş (Yunus–Taptuk hikâyesi, ad anılmadan), İdil Obası'nda Neyzen (ayrılık ve kavuşma), Kaşgar'da Nasreddin Hoca (dönen fıkralar), MENÜ → YOL artık Dede Korkut'un posta güverciniyle gelen mektup.
+- **Topçular:** Akşemseddin, 1428 Güvercinlik kuşatmasının döneminde yaşamış bilgin; topçulara "hastalığı gözle görülmeyen canlılar yapar" öğüdüyle sağlık sandığının hikâyesi.
+- **Kırmızı Yalı / Hisar:** Gece korkularına karşı ninni ve dua sesiyle kaçan karabasan; Hıdrellez gecesi.
+- **Posta güvercini:** Bütün oyunlarda "bildirim/haber" dili: Ayarlar'daki "Bize yaz" ve oyun içi duyurular güvercinle gelen mektup olarak sunulabilir.
 - **Çizgi film / çıkartma:** Bozbörü, Tulpar, Keloğlan, Malaklı ve Van kedisiyle kısa bölümler; sesler Emre'den.
 
 ## 4d. Oyun oyun durum (denetim: 11 Kasım 2026)
@@ -161,6 +165,8 @@ Yazılı kaynağı olmayan şey "eski Türk inancı" diye sunulmaz.
 
 - **Peygamberimiz, ehl-i beyt ve sahabe tasvir edilmez:** yüz, beden, ses taklidi, konuşma balonu yok.
 - **Kutsal varlık, mekân ve eşya** (Burak, Kâbe, Kur'an, mescit) dövüşmez, yakalanmaz, satılmaz, hasar görmez, oyuncak olmaz. Gerekirse adı anılmadan bir ışık ya da his olarak yer alır. Örnek: Tamga Yolu'nun 1923. basamak gecesinde göğe doğru sessizce yükselen ışık.
+- **Gönül erleri ve evliya** (Yunus Emre, Taptuk Emre, Mevlâna, Şems, Hacı Bektaş, Akşemseddin…) dövüşmez, yakalanmaz, karikatür olmaz. Çoğu zaman adı anılmadan **iziyle** yer alır: yalnız doğru odun taşıyan derviş, ney üfleyen derviş, bir ilmî keşif. Sözleri özgün eserlerinden alınır; onlara ait olmayan söz onlara mal edilmez (ör. "Gel, ne olursan ol yine gel" Mevlâna'nın değildir). Tarihî bir sahnede adıyla anılacaksa saygın bir rehber/öğretmen olarak, yüzü ayrıntılandırılmadan.
+- **Nasreddin Hoca** halk mizahının kahramanıdır; adıyla, fıkralarıyla, güldürerek yer alır (Türk dünyasının her yerinde anlatılır: Kaşgar'da "Afandi").
 - **Ayet ve hadis uydurulmaz,** değiştirilmez. Alıntı varsa kaynağı ve meali bellidir.
 - **Tanrı tasvir edilmez.** Gök Tanrı, Umay, Ülgen gibi kutsal sayılan varlıklar da beden olarak çizilmez, izleriyle (ışık, rüzgâr, kuş gölgesi) hissettirilir.
 - **Efsane efsane olarak, tarih tarih olarak sunulur.** Tarihî kişiler (Alparslan, Fatih, Atatürk) karikatürleştirilmez; sözleri özgün metinden alınır.

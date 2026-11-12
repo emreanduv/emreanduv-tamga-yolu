@@ -274,7 +274,7 @@ export async function startMenu() {
     const sec = [];
     if (d.takim.length) sec.push(['YOLDAŞ', () => takimSec({ yonet: true, baslik: 'Yoldaşların' })]);
     if (d.bayrak.bitig) sec.push(['BİTİG', bitigAc]);
-    sec.push(['YOL', async () => { await G.soyle(siradakiHedef()); }]);
+    sec.push(['YOL', async () => { await G.soyle('Bir posta güvercini geldi. Ayağındaki mektupta Dede Korkut yazıyor:'); await G.soyle(siradakiHedef()); }]);
     sec.push(['HEYBE', () => heybeAc()]);
     sec.push([d.ad, kartAc]);
     sec.push(['KAYDET', async () => { const ok = kaydet(); SES.esya(); await G.soyle(ok ? `${d.ad} oyunu kaydetti.` : 'Kayıt yapılamadı.'); }]);
