@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tamga Yolu · HD önizleme</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#120d08;font-family:Georgia,'Times New Roman',serif;color:#f3e6c8;-webkit-user-select:none;user-select:none;touch-action:none}
+  canvas{display:block}
+  .ust{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);text-align:center;pointer-events:none;letter-spacing:.35em;font-size:14px;color:#e0c070;text-shadow:0 2px 6px #000}
+  #perde{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2a1c,#120d08 70%);z-index:20;text-align:center;padding:24px}
+  #perde h1{font-size:44px;letter-spacing:.25em;margin:0 0 6px;color:#f6d37a;text-shadow:0 4px 18px #000}
+  #perde .alt{opacity:.75;margin-bottom:26px;letter-spacing:.15em}
+  .dugme{display:block;width:240px;margin:8px auto;padding:14px;border-radius:14px;border:2px solid #e0a83a;background:transparent;color:#f6d37a;font:inherit;font-size:20px;font-weight:bold;letter-spacing:.1em}
+  .dugme.ana{background:#e0a83a;color:#1a120a}
+  .imza{margin-top:26px;font-style:italic;opacity:.7;font-size:14px}
+  #diyalog{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 150px);background:rgba(18,13,8,.92);border:2px solid #c9a24a;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.4;display:none;z-index:10}
+  #diyalog b{color:#f6d37a}
+  #savas{position:fixed;inset:0;pointer-events:none;z-index:9;display:none}
+  .can{position:absolute;background:rgba(18,13,8,.85);border:2px solid #c9a24a;border-radius:10px;padding:8px 12px;min-width:170px;font-size:14px}
+  .can .bar{height:8px;background:#3a2a1c;border-radius:4px;margin-top:6px;overflow:hidden}
+  .can .bar i{display:block;height:100%;background:#7cc05a;transition:width .5s}
+  #hamleler{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 150px);display:none;gap:10px;z-index:11}
+  #hamleler button{flex:1;padding:14px 8px;border-radius:12px;border:2px solid #c9a24a;background:rgba(18,13,8,.92);color:#f3e6c8;font:inherit;font-size:16px;font-weight:bold}
+  #kumanda{position:fixed;left:0;right:0;bottom:0;height:calc(140px + env(safe-area-inset-bottom));z-index:8;pointer-events:none}
+  #cubuk{position:absolute;left:28px;bottom:calc(20px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;background:rgba(243,230,200,.12);border:2px solid rgba(224,168,58,.6);pointer-events:auto}
+  #topuz{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(246,211,122,.8)}
+  #a{position:absolute;right:30px;bottom:calc(36px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:#a8322a;border:3px solid #e0a83a;color:#f6d37a;font:bold 30px Georgia;pointer-events:auto}
+  #ipucu{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 146px);text-align:center;font-size:14px;opacity:.85;pointer-events:none;text-shadow:0 2px 4px #000;z-index:7}
+  #VRButton{bottom:auto!important;top:calc(env(safe-area-inset-top) + 40px)!important}
+</style>
+</head>
+<body>
+<div class="ust">TAMGA YOLU</div>
+<div id="perde">
+  <div id="dilSec">
+    <div class="alt">DİL · LANGUAGE</div>
+    <button class="dugme ana" data-dil="tr">Türkçe</button>
+    <button class="dugme" data-dil="en">English</button>
+  </div>
+  <div id="baslik" style="display:none">
+    <h1>TAMGA YOLU</h1>
+    <div class="alt" id="altYazi">HD ÖNİZLEME</div>
+    <button class="dugme ana" id="basla">BAŞLA</button>
+    <div class="imza">Bir Mr. Anduv! yapımıdır.</div>
+  </div>
+</div>
+<div id="diyalog"></div>
+<div id="savas">
+  <div class="can" id="canD" style="top:calc(env(safe-area-inset-top) + 50px);left:14px"><span id="adD"></span><div class="bar"><i id="barD" style="width:100%"></i></div></div>
+  <div class="can" id="canB" style="top:calc(env(safe-area-inset-top) + 50px);right:14px;text-align:right"><span id="adB"></span><div class="bar"><i id="barB" style="width:100%"></i></div></div>
+</div>
+<div id="hamleler"><button data-h="0"></button><button data-h="1"></button></div>
+<div id="ipucu"></div>
+<div id="kumanda"><div id="cubuk"><div id="topuz"></div></div><button id="a">A</button></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
