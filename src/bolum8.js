@@ -221,3 +221,32 @@ KEL.forEach((k, i) => HARITA[k.harita].kisiler.push({ id: 'kel' + i, kisi: 'kelo
     await G.soyle(`${D().ad}, 3 KEMENT aldı!`);
   }
 } }));
+
+
+// ---- Destan ve halk sahnesinin kahramanları (0.27) ----
+// Beş Yiğit Köprüsü: Deli Dumrul (Dede Korkut), artık köprüsünden geçenden akçe almıyor
+HARITA.idilKoprusu.kisiler.push({ id: 'dumrul', kisi: 'er', ad: 'DELİ DUMRUL', x: 13, y: 17, yon: 'yukari', konus: async () => {
+  if (b().dumrul) { await G.soyle('DELİ DUMRUL: Köprü herkesin, yol herkesin. Selametle geç, yiğit!'); return; }
+  await G.soyle('DELİ DUMRUL: Bir zamanlar kuru çayın üstüne köprü kurdum. Geçenden otuz üç akçe, geçmeyenden döve döve kırk akçe alırdım.');
+  await G.soyle('DELİ DUMRUL: Kendimi dünyanın en yiğidi sanırdım. Sonra öğrendim ki canı veren de alan da Yaradan\'dır.');
+  await G.soyle('DELİ DUMRUL: Şimdi köprümden geçene akçe değil, azık veririm. Al, yolun uzun.');
+  esyaEkle('kimiz', 1); b().dumrul = true; SES.esya(); kaydet();
+  await G.soyle(`${D().ad}, KIMIZ aldı!`);
+} });
+
+// Yeşil Oba: hayal perdesinde Hacivat ile Karagöz
+HARITA.yesilOba.kisiler.push(
+  { id: 'hacivat', kisi: 'hacivat', ad: 'HACİVAT', x: 4, y: 17, yon: 'sag', konus: async () => perde() },
+  { id: 'karagoz', kisi: 'karagoz', ad: 'KARAGÖZ', x: 6, y: 17, yon: 'sol', konus: async () => perde() },
+);
+const PERDE = [
+  ['HACİVAT: Karagöz\'üm, şu yolcuya bir hoş geldin diyelim. Uzak yollardan gelmiş, tamga peşindeymiş.', 'KARAGÖZ: Damga mı? Benim alnımda zaten mahallenin damgası var!', 'HACİVAT: Damga değil efendim, TAMGA! Boyların, obaların nişanı.', 'KARAGÖZ: Nişan mı? Kimin nişanı? Davetiye gelmedi bana!'],
+  ['HACİVAT: Yoldaşlarını iyi besle, yolcu. Hazmı kolay şeyler ver.', 'KARAGÖZ: Hazır mı? Ben de hazırım, aç kalmaktan hazırım!', 'HACİVAT: Hazır değil, HAZIM! Sindirmek, mideyi yormamak.', 'KARAGÖZ: Benim midem yorulmaz Hacivat, yorulan cebim!'],
+  ['HACİVAT: Bu yolcu sekiz tamgayı toplayıp Kurultay\'a çıkacakmış, ne dersin?', 'KARAGÖZ: Kuru tay mı? Islak tayı yok mu, ben atı sulu severim!', 'HACİVAT: Kurultay efendim, kurultay! Boyların büyük toplantısı.', 'KARAGÖZ: Yıktın perdeyi, eyledin viran; varayım sahibine haber vereyim heman!'],
+];
+async function perde() {
+  const i = (b().perde || 0) % PERDE.length;
+  for (const s of PERDE[i]) await G.soyle(s);
+  b().perde = i + 1; kaydet();
+}
+

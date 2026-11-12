@@ -338,3 +338,14 @@ function jenerik(ilk) {
     G.ekle(s);
   });
 }
+
+// Kurultay Yolu: Köroğlu ve Kırat (Çamlıbel'in yiğidi)
+HARITA.kurultayYolu.kisiler.push(
+  { id: 'koroglu', kisi: 'koroglu', ad: 'KÖROĞLU', x: 5, y: 12, yon: 'sag', konus: async () => {
+    await G.soyle('KÖROĞLU: Çamlıbel\'den indim, Kurultay\'ı görmeye geldim. Atım Kırat\'ı tanır mısın?');
+    await G.soyle('KÖROĞLU: Babam onu karanlık ahırda büyüttü, denizden çıkan taydan doğdu. Şimdi yeli bile geçer.');
+    if (D().takim.some((m) => m.id === 'kirat')) await G.soyle('KÖROĞLU: Senin yanındaki de bir KIRAT! Bak, benimki ona kişniyor. Onlar kardeş gibi.');
+    await G.soyle('KÖROĞLU: Unutma yiğit: mertlik silahta değil, yürektedir.');
+  } },
+  { id: 'kiratKoroglu', kisi: 'y:kirat', ad: 'KIRAT', x: 6, y: 12, yon: 'sol', konus: async () => { SES.unlem(); await G.soyle('KIRAT: Hıııı!'); } },
+);

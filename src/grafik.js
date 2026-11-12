@@ -73,12 +73,15 @@ export const KISI_RENK = {
   kaptan: { r: '#1a2a4a', R: '#2f3f6a', h: '#e9e6dc', H: '#ffffff', y: '#e0a83a' },
   kam:    { r: '#3a2f52', R: '#6a4a9a', h: '#1a120a', H: '#5a3a1c', y: '#e0a83a' },
   keloglan: { r: '#a0703a', R: '#c94a35', h: '#e8b98a', H: '#f6d0a8', y: '#4e7d3a' },
+  hacivat: { r: '#3f6b2a', R: '#5a8f3a', h: '#1a120a', H: '#2a1a12', y: '#e0a83a' },
+  karagoz: { r: '#a8322a', R: '#c94a35', h: '#1a120a', H: '#2a1a12', y: '#e0a83a' },
+  koroglu: { r: '#2b2b33', R: '#a8322a', h: '#1a120a', H: '#3a2a1c', y: '#c9a24a' },
   kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
 const TEMUR_Y = yonler(C.TEMUR);
 const ONCU_Y = yonler(C.ONCU);
 const HOCA_Y = yonler(C2.HOCA), DERVIS_Y = yonler(C2.DERVIS), SAKALLI_Y = yonler(C.SAKALLI);
-const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, kam: DERVIS_Y, ahi: SAKALLI_Y };
+const TABAN = { oncu: ONCU_Y, hoca: HOCA_Y, dervis: DERVIS_Y, kam: DERVIS_Y, ahi: SAKALLI_Y, hacivat: SAKALLI_Y };
 export function kisiKalip(tur, yon, kare) {
   if (tur === 'korkut') return kalip('korkut', C.KORKUT, null, yon === 'sol');
   if (tur === 'karacor') return kalip('karacor', C.KARACOR, null, yon === 'sol');

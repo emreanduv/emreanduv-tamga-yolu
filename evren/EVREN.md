@@ -82,6 +82,11 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Şahmeran:** Yılanların bilge kraliçesi (Tarsus, halk anlatısı). Taçlı, yeşil gözlü, belinden aşağısı yılan; bilgedir, kötü değildir. Legend Heads'te rakip, Hisar ve Tamga Yolu'nda tür.
 - **Köroğlu:** Çamlıbel'in ozan-yiğidi (Köroğlu destanı). Kara bıyık, kalpak; atı Kırat (Tamga Yolu'nda yoldaş türü). Legend Heads'te rakip.
 - **Deli Dumrul:** Dede Korkut Kitabı'ndan; kuru çayın üstüne köprü kurup geçenden otuz üç, geçmeyenden kırk akçe alan yiğit. Dağınık kara saç, kırmızı alın bağı. Legend Heads'te rakip. (Hikâyenin Azrail bölümü oyunda canlandırılmaz.)
+- **Deli Dumrul:** Dede Korkut'tan. Köprüsünden geçenden akçe alan kibirli yiğitken canın sahibinin Yaradan olduğunu öğrenir; artık köprüsünden geçene azık verir. (Tamga Yolu: Beş Yiğit Köprüsü.) Can alan melek tasvir edilmez, hikâyesi yalnız Dumrul'un ağzından anlatılır.
+- **Bamsı Beyrek:** Dede Korkut'tan. On altı yıl tutsak kalıp ozan kılığında düğününe dönen yiğit. (Sıradaki: kopuzlu garip ozan olarak.)
+- **Köroğlu ve Kırat:** Çamlıbel'in yiğidi ve denizden çıkan taydan doğan atı. Kırat Tamga Yolu'nda da bir tür. (Tamga Yolu: Kurultay Yolu.)
+- **Hacivat ile Karagöz:** Hayal perdesinin iki ustası; kelime oyunlarıyla güldürür, perde "Yıktın perdeyi, eyledin viran…" ile kapanır. (Tamga Yolu: Yeşil Oba.)
+- **Battal Gazi:** Anadolu'nun sınır yiğidi. (Sıradaki: Malazgirt Akıncıları'nda akıncıların anlattığı destan.)
 - **Tarhan:** Tamga Yolu'nun rakibi. Kibirli ama sonunda dost olur.
 
 ## 4. Yaratık ve hayvan listesi
