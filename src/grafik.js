@@ -72,6 +72,7 @@ export const KISI_RENK = {
   denizci: { r: '#e9e6dc', R: '#3f7fb5', h: '#2f5f8f', H: '#3f7fb5', y: '#e9e6dc' },
   kaptan: { r: '#1a2a4a', R: '#2f3f6a', h: '#e9e6dc', H: '#ffffff', y: '#e0a83a' },
   kam:    { r: '#3a2f52', R: '#6a4a9a', h: '#1a120a', H: '#5a3a1c', y: '#e0a83a' },
+  keloglan: { r: '#a0703a', R: '#c94a35', h: '#e8b98a', H: '#f6d0a8', y: '#4e7d3a' },
   kervanci: { r: '#b8893e', R: '#d9b36a', h: '#3f7fb5', H: '#7fb8e0', y: '#a8322a' },
 };
 const TEMUR_Y = yonler(C.TEMUR);

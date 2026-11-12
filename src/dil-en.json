@@ -1334,7 +1334,7 @@
 "{0}, 2 ARDIÇ TÜTSÜSÜ aldı!": "{0} got 2 JUNIPER INCENSE!",
 "{0}, 2 ŞİFALI OT aldı!": "{0} got 2 HEALING HERBS!",
 "{0}, 3 AK KEMENT aldı!": "{0} got 3 WHITE LASSOS!",
-"{0}, 3 KEMENT aldı!": "{0} got 3 LASSOS!",
+"{0}, 3 KEMENT aldı!": "{0} received 3 LASSOS!",
 "{0}, 5 KEMENT aldı!": "{0} got 5 LASSOS!",
 "{0}, AĞAÇ TAMGASI'nı aldı!": "{0} got the WOOD TAMGA!",
 "{0}, BALIKÇIK aldı!": "{0} got a FISHLING!",
@@ -1626,5 +1626,13 @@
 "NASREDDİN HOCA: Eşeğime ters bindiğimi görüp güldüler.": "NASREDDIN HODJA: They laughed when they saw me riding my donkey backwards.",
 "NASREDDİN HOCA: Ben ters binmedim, eşek ters duruyor! Hem böylece arkamdan gelenlerle de konuşabiliyorum.": "NASREDDIN HODJA: I'm not riding backwards, the donkey is facing the wrong way! Besides, this way I can talk to the people behind me.",
 "NASREDDİN HOCA: Gülmek de şifadır. Al şu kımızı, yolda içersin.": "NASREDDIN HODJA: Laughter is a cure too. Take this kumis to drink on the road.",
-"Bir posta güvercini geldi. Ayağındaki mektupta Dede Korkut yazıyor:": "A carrier pigeon has arrived. The letter on its leg is from Dede Korkut:"
+"Bir posta güvercini geldi. Ayağındaki mektupta Dede Korkut yazıyor:": "A carrier pigeon has arrived. The letter on its leg is from Dede Korkut:",
+"KELOĞLAN": "KELOĞLAN",
+"KELOĞLAN: Anam bir tas çorba, bir dilim ekmekle yola saldı beni. Dünyayı gezmeden kel kafama akıl girmez!": "KELOĞLAN: My mother sent me on my way with a bowl of soup and a slice of bread. My bald head won't get wise until I've seen the world!",
+"KELOĞLAN: Bak yiğit, yolda kimsesiz kalmış bir yavru görürsen sahip çık. Bir gün o da sana sahip çıkar.": "KELOĞLAN: Listen, friend: if you find a little one left all alone on the road, look after it. One day it will look after you.",
+"KELOĞLAN: Yine karşılaştık! Devin ağzından, cadının kazanından kurtuldum da geldim.": "KELOĞLAN: We meet again! I escaped a giant's jaws and a witch's cauldron to get here.",
+"KELOĞLAN: Obanın yetimlerine balık tuttum. Kimsesizin kimsesi olmak kelin işidir.": "KELOĞLAN: I caught fish for the village orphans. Standing by those who have no one is a bald lad's job.",
+"KELOĞLAN: Kaşgar'a kadar geldim, daha da giderim! Duydum ki uzak diyarlarda efsaneler kafa topu oynuyormuş.": "KELOĞLAN: I've come as far as Kashgar, and I'll go further! I hear that in faraway lands the legends play head soccer.",
+"KELOĞLAN: Bir gün hepsine meydan okuyacağım. Kel kafa parlar, top ağlara gider!": "KELOĞLAN: One day I'll challenge them all. The bald head shines, the ball hits the net!",
+"KELOĞLAN: Al şu kementleri, ben iyi niyetimle idare ederim.": "KELOĞLAN: Take these lassos; I get by on good intentions."
 }

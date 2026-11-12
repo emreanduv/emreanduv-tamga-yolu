@@ -75,7 +75,7 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Dede Korkut:** Evrenin anlatıcısı ve bilgesi. Kopuzlu, ak sakallı. Öğüt verir, hükmetmez. (Tamga Yolu'nda 1923 basamağın sonunda; başka oyunlarda anlatıcı ya da yardım ekranının sesi olabilir.)
 - **Temür ve Bozbörü:** Kurt Yolu'nun kahramanı ve kurt yoldaşı. Bozbörü, Tamga Yolu'nda yoldaş türü olarak da yaşar (Bozbörü → Gökbörü → Akbörü).
 - **Tulpar:** Kanatlı tay. Tulpar oyununun yoldaşı, Tamga Yolu'nda yakalanabilen tür.
-- **Keloğlan:** Legend Heads'in kahramanı. Kurnaz, iyi kalpli, kel.
+- **Keloğlan:** Gezginlerin gezgini, kimsesizlerin sesi. Kurnaz, iyi kalpli, kel; anası onu bir tas çorbayla yola salar. Legend Heads'in kahramanı; Tamga Yolu'nda oyuncuyla aynı yolu yürür (Orhun Obası → İdil Obası → Kaşgar) ve uzak diyarlardaki kafa topundan söz eder.
 - **Tepegöz:** Dede Korkut'tan. Legend Heads'in final rakibi, Hisar'da düşman, Tamga Yolu'nda tür.
 - **Yelbegen:** Yedi başlı dev. Tulpar'da her 25 bölümde bir, Tamga Yolu'nda tür.
 - **Karakoncolos, Albastı, Erlik Gölgesi, Şahmeran:** Halk inançlarının varlıkları. Hisar ve Tamga Yolu'nda ortak.

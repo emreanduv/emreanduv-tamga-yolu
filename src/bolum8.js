@@ -197,3 +197,27 @@ HARITA.kasgar.kisiler.push({ id: 'hoca', kisi: 'hoca', ad: 'NASREDDİN HOCA', x:
   }
   kaydet();
 } });
+
+
+// ---- Keloğlan: gezginlerin gezgini, kimsesizlerin sesi (0.26) ----
+// Oyuncuyla aynı yolu yürür; her durakta başka bir obada karşına çıkar. Legend Heads'in kahramanı.
+const tsay = () => D().tamgalar.filter(Boolean).length;
+const KEL = [
+  { harita: 'sogut', x: 19, y: 7, gor: () => tsay() <= 2, sozler: [
+    'KELOĞLAN: Anam bir tas çorba, bir dilim ekmekle yola saldı beni. Dünyayı gezmeden kel kafama akıl girmez!',
+    'KELOĞLAN: Bak yiğit, yolda kimsesiz kalmış bir yavru görürsen sahip çık. Bir gün o da sana sahip çıkar.'] },
+  { harita: 'idilObasi', x: 6, y: 10, gor: () => tsay() >= 3 && tsay() <= 5, hediye: true, sozler: [
+    'KELOĞLAN: Yine karşılaştık! Devin ağzından, cadının kazanından kurtuldum da geldim.',
+    'KELOĞLAN: Obanın yetimlerine balık tuttum. Kimsesizin kimsesi olmak kelin işidir.'] },
+  { harita: 'kasgar', x: 18, y: 15, gor: () => tsay() >= 6, sozler: [
+    'KELOĞLAN: Kaşgar\'a kadar geldim, daha da giderim! Duydum ki uzak diyarlarda efsaneler kafa topu oynuyormuş.',
+    'KELOĞLAN: Bir gün hepsine meydan okuyacağım. Kel kafa parlar, top ağlara gider!'] },
+];
+KEL.forEach((k, i) => HARITA[k.harita].kisiler.push({ id: 'kel' + i, kisi: 'keloglan', ad: 'KELOĞLAN', x: k.x, y: k.y, gez: true, gorunur: k.gor, konus: async () => {
+  for (const s of k.sozler) await G.soyle(s);
+  if (k.hediye && !b().kelHediye) {
+    await G.soyle('KELOĞLAN: Al şu kementleri, ben iyi niyetimle idare ederim.');
+    esyaEkle('kement', 3); b().kelHediye = true; SES.esya(); kaydet();
+    await G.soyle(`${D().ad}, 3 KEMENT aldı!`);
+  }
+} }));
