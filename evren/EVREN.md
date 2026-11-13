@@ -132,7 +132,7 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Kaptan Mecit / CBM:** Tribün pankartlarında ve takım maskotlarında evren hayvanları (Malaklı, Van kedisi, Kars kazı).
 - **Hisar: Kara Gece:** ✔ 1.3.1: Karabasan (Ay Ormanı, 1301. bölümden). Sıradaki: Van Gölü Canavarı patron adayı (hangi bölgede: Van Gölü gerçek bir yer, bölge adı ona göre seçilmeli).
 - **Tulpar:** Dünyalar arasında Van Gölü ve Kapadokya.
-- **Gökalp:** ✔ 0.4: Temir Kazık (Kutup Yıldızı), Ay Dede (Nasreddin Hoca fıkrasındaki kuyu; Hoca tasvir edilmez, yalnız kuyu ve ayın yansıması), Ülker (yedi ada, Yelbegen), Yedigen (yedi han ateşi, Tepegöz). Sıradaki: Çolpan (Venüs, ışık bulmacaları), Gök Göl (Van Gölü Canavarı), Lagari Hasan Çelebi'nin roketi gemi olarak, Uluğ Bey'in yıldız haritası (Zîc) dünya haritası olarak. Uluğ Bey, Ali Kuşçu ve Takiyüddin gibi tarihî bilginler karakter olarak çizilecekse önce Emre'ye sorulur.
+- **Gökalp:** ✔ 0.5: Temir Kazık (Kutup Yıldızı), Ay Dede (Nasreddin Hoca fıkrasındaki kuyu; Hoca tasvir edilmez, yalnız kuyu ve ayın yansıması), Ülker (yedi ada, Yelbegen), Yedigen (yedi han ateşi, Tepegöz), Çolpan (Venüs, ışık köprüleri), Gök Göl (Van Gölü Canavarı boss; inci kefali sürüleri; sonunda Van kedisi). Sıradaki: Kapadokya (peribacaları, yeraltı şehri), Lagari Hasan Çelebi'nin roketi gemi olarak, Uluğ Bey'in yıldız haritası (Zîc) dünya haritası olarak. Uluğ Bey, Ali Kuşçu ve Takiyüddin gibi tarihî bilginler karakter olarak çizilecekse önce Emre'ye sorulur.
 - **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
 - **Tamga Yolu 0.25:** Orhun Obası'nda Oduncu Derviş (Yunus–Taptuk hikâyesi, ad anılmadan), İdil Obası'nda Neyzen (ayrılık ve kavuşma), Kaşgar'da Nasreddin Hoca (dönen fıkralar), MENÜ → YOL artık Dede Korkut'un posta güverciniyle gelen mektup.
 - **Topçular:** Akşemseddin, 1428 Güvercinlik kuşatmasının döneminde yaşamış bilgin; topçulara "hastalığı gözle görülmeyen canlılar yapar" öğüdüyle sağlık sandığının hikâyesi.
@@ -151,7 +151,7 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Legend Heads | **1.3.0'da eklendi** | **1.4.0: kupa** | Keloğlan, Şahmeran, Köroğlu, Deli Dumrul, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
 | Topçular | **1.4.0'da eklendi** | **1.4.0: 29 Ekim 1923, 101 pare** | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
 | Tulpar | var | 1923 bölüm | Tulpar, Yelbegen | Van Gölü ve Kapadokya dünyaları |
-| Gökalp | var | 1923 yıldız tozu | Yelbegen, Tepegöz, Erlik Gölgesi, posta güvercini | Çolpan ve Gök Göl dünyaları |
+| Gökalp | var | 1923 yıldız tozu | Yelbegen, Tepegöz, Van Gölü Canavarı, Van kedisi, inci kefali, Erlik Gölgesi, posta güvercini | Kapadokya dünyası |
 | Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
 | Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
 | Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları | Karabasan ve Van Gölü Canavarı |
