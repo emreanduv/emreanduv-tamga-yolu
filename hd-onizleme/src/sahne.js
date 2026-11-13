@@ -69,13 +69,17 @@ for (let i = 0; i < 26; i++) {
 
 // ---------- dalgalanan otlar ----------
 const zaman = { value: 0 };
+// Savaş alanında otlar yatar (x, z merkez; w = 1 açık): yaratıklar ve kamera görüşü açılır.
+const ezik = { value: new THREE.Vector4(0, 0, 0, 0) };
 function otMalzeme(renk) {
   const m = new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, side: THREE.DoubleSide });
   m.onBeforeCompile = (s) => {
-    s.uniforms.zaman = zaman;
-    s.vertexShader = 'uniform float zaman;\n' + s.vertexShader.replace('#include <begin_vertex>',
+    s.uniforms.zaman = zaman; s.uniforms.ezik = ezik;
+    s.vertexShader = 'uniform float zaman;\nuniform vec4 ezik;\n' + s.vertexShader.replace('#include <begin_vertex>',
       `#include <begin_vertex>
        vec4 dun = instanceMatrix * vec4(0.0,0.0,0.0,1.0);
+       vec2 ed = (dun.xz - ezik.xy) / vec2(5.5, 6.0);
+       transformed.y *= mix(1.0, mix(0.22, 1.0, smoothstep(0.75, 1.0, length(ed))), ezik.w);
        float k = max(position.y, 0.0);
        transformed.x += sin(zaman*1.8 + dun.x*0.3 + dun.z*0.2) * 0.18 * k;
        transformed.z += cos(zaman*1.4 + dun.z*0.3) * 0.08 * k;`);
@@ -101,4 +105,4 @@ otlar(5000, () => { const a = Math.random() * 6.283, r = 16 + Math.random() * 80
 const UZUN = { x: 32, z: 4, r: 9 };
 otlar(2600, () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * UZUN.r; return [UZUN.x + Math.cos(a) * r, UZUN.z + Math.sin(a) * r]; }, 1.5, 0x4e8a3a);
 
-export { renderer, scene, camera, dolly, gunes, yukseklik, zaman, UZUN };
+export { renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN };

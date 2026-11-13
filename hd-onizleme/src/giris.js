@@ -5,8 +5,12 @@ export const tus = {};
 export const cubuk = { x: 0, y: 0, id: null };
 let aDinleyici = () => {};
 export const aBasinca = (f) => { aDinleyici = f; };
+let bDinleyici = () => {};
+export const bBasinca = (f) => { bDinleyici = f; };
+export const aBas = () => aDinleyici();
+export const bBas = () => bDinleyici();
 
-addEventListener('keydown', (e) => { tus[e.key.toLowerCase()] = true; if (e.key === ' ' || e.key === 'Enter') { aDinleyici(); e.preventDefault(); } });
+addEventListener('keydown', (e) => { tus[e.key.toLowerCase()] = true; if (e.repeat) return; if (e.key === ' ' || e.key === 'Enter') { aDinleyici(); e.preventDefault(); } if (e.key === 'Escape' || e.key === 'Backspace' || e.key.toLowerCase() === 'x') bDinleyici(); });
 addEventListener('keyup', (e) => { tus[e.key.toLowerCase()] = false; });
 
 const cub = $('cubuk'), topuz = $('topuz');
@@ -22,7 +26,7 @@ function cubukGuncel(e) {
 $('a').addEventListener('pointerdown', (e) => { e.preventDefault(); aDinleyici(); });
 
 // Oyun kolu: sol çubuk / yön tuşları yürür, A (0) basar.
-let kolA = false;
+let kolA = false, kolB = false;
 export function kolOku() {
   let x = 0, z = 0;
   const kollar = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -35,6 +39,9 @@ export function kolOku() {
     const a = b(0);
     if (a && !kolA) aDinleyici();
     kolA = a;
+    const bb = b(1);
+    if (bb && !kolB) bDinleyici();
+    kolB = bb;
   }
   return { x, z };
 }
@@ -47,3 +54,6 @@ export function yonOku() {
   const k = kolOku();
   return { x: x + cubuk.x + k.x, z: z + cubuk.y + k.z };
 }
+
+// Menü gezinmesi için klavye dışı yön (dokunmatik çubuk + oyun kolu); klavye oklarını menü kendisi dinler.
+export function kolVeCubuk() { const k = kolOku(); return { x: k.x + cubuk.x, z: k.z + cubuk.y }; }

@@ -15,7 +15,7 @@ export function kamera(dt) {
   let hedefPoz, bak;
   if (oyun.savas) {
     const m = oyun.savas.merkez;
-    const uzak = camera.aspect < 1 ? 12.5 : 7.2; hedefPoz = new THREE.Vector3(m.x + 2.5, m.y + 3, m.z + uzak); bak = new THREE.Vector3(m.x + 2.5, m.y + 0.9, m.z);
+    const dik = camera.aspect < 1, uzak = dik ? 12.5 : 7.2; hedefPoz = new THREE.Vector3(m.x + 2.3, m.y + (dik ? 6.2 : 3.4), m.z + uzak); bak = new THREE.Vector3(m.x + 2.3, m.y + (dik ? -0.6 : 0.6), m.z);
   } else {
     hedefPoz = temur.position.clone().add(new THREE.Vector3(0, 5.2, 9.5)); bak = temur.position.clone().add(new THREE.Vector3(0, 1.4, 0));
   }
