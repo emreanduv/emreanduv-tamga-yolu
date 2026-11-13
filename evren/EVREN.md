@@ -39,6 +39,7 @@ Evren bozkırdan Anadolu'ya, oradan 1923'e uzanan tek bir yoldur. Her oyun bu yo
 | Cumhuriyet (1919–1923 ve sonrası) | Nutuk Salonu | Özgün metinler (mağaza adı Nutuk Salonu; canlı yayın terminali de aynı ürünün yayın yüzü) |
 | Bugün | Kaptan Mecit, Champion Battle Manager, Legend Heads | Futbol; Keloğlan |
 | Zamansız (halk inançları) | Hisar: Kara Gece | Anadolu gecesinin yaratıkları |
+| Gök katları (Altay gök inancı, Türkçe yıldız adları) | Gökalp | Kılıcı göktaşı demirinden alp ile mekanik posta güvercini; Temir Kazık, Ay Dede, Ülker, Yedigen |
 | Yol arkadaşı uygulama | Yaşam Rehberi | Meal ve gündelik hayat |
 
 **İmza:** Her oyunda 1923 (bölüm, basamak ya da sayı) ve "Bir Mr. Anduv! yapımıdır.".
@@ -76,9 +77,11 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Temür ve Bozbörü:** Kurt Yolu'nun kahramanı ve kurt yoldaşı. Bozbörü, Tamga Yolu'nda yoldaş türü olarak da yaşar (Bozbörü → Gökbörü → Akbörü).
 - **Tulpar:** Kanatlı tay. Tulpar oyununun yoldaşı, Tamga Yolu'nda yakalanabilen tür.
 - **Keloğlan:** Gezginlerin gezgini, kimsesizlerin sesi. Kurnaz, iyi kalpli, kel; anası onu bir tas çorbayla yola salar. Legend Heads'in kahramanı; Tamga Yolu'nda oyuncuyla aynı yolu yürür (Orhun Obası → İdil Obası → Kaşgar) ve uzak diyarlardaki kafa topundan söz eder.
-- **Tepegöz:** Dede Korkut'tan. Legend Heads'in final rakibi, Hisar'da düşman, Tamga Yolu'nda tür.
-- **Yelbegen:** Yedi başlı dev. Tulpar'da her 25 bölümde bir, Tamga Yolu'nda tür.
-- **Karakoncolos, Albastı, Erlik Gölgesi, Şahmeran:** Halk inançlarının varlıkları. Hisar ve Tamga Yolu'nda ortak.
+- **Tepegöz:** Dede Korkut'tan. Açık yeşil ten, kara diken saç, tek iri göz (kızıl göz bebeği), dişler, sopa. Legend Heads'in final rakibi, Hisar'da düşman, Tamga Yolu'nda tür, Gökalp'te Yedigen'in boss'u (Basat'ın hikâyesi gibi zayıf yeri tek gözü; hücumda duvara çarpıp sersemleyince vurulur).
+- **Yelbegen:** Yedi başlı dev. Tulpar'da her 25 bölümde bir, Gökalp'te Ülker'in boss'u (çizimi Tulpar'dakiyle aynı), Tamga Yolu'nda tür.
+- **Gökalp:** Gökalp oyununun kahramanı. Sivri miğferli, kırmızı kaftanlı, altın kuşaklı genç alp; kılıcı göktaşı demiri ile Ergenekon demirinden dövülmüş. Gök haritasında dünyadan dünyaya atlar. Konuşmaz; güvercini konuşur.
+- **Mekanik posta güvercini:** Gökalp'in yol arkadaşı ve rehberi; ipuçlarını o verir. Evrendeki "posta güvercini" haber dilinin gökteki hâli.
+- **Karakoncolos, Albastı, Erlik Gölgesi, Şahmeran:** Halk inançlarının varlıkları. Hisar ve Tamga Yolu'nda ortak; Erlik Gölgesi Gökalp'te de gök yolunun sıradan düşmanı.
 - **Şahmeran:** Yılanların bilge kraliçesi (Tarsus, halk anlatısı). Taçlı, yeşil gözlü, belinden aşağısı yılan; bilgedir, kötü değildir. Legend Heads'te rakip, Hisar ve Tamga Yolu'nda tür.
 - **Köroğlu:** Çamlıbel'in ozan-yiğidi (Köroğlu destanı). Kara bıyık, kalpak; atı Kırat (Tamga Yolu'nda yoldaş türü). Legend Heads'te rakip.
 - **Deli Dumrul:** Dede Korkut Kitabı'ndan; kuru çayın üstüne köprü kurup geçenden otuz üç, geçmeyenden kırk akçe alan yiğit. Dağınık kara saç, kırmızı alın bağı. Legend Heads'te rakip. (Hikâyenin Azrail bölümü oyunda canlandırılmaz.)
@@ -129,6 +132,7 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Kaptan Mecit / CBM:** Tribün pankartlarında ve takım maskotlarında evren hayvanları (Malaklı, Van kedisi, Kars kazı).
 - **Hisar: Kara Gece:** ✔ 1.3.1: Karabasan (Ay Ormanı, 1301. bölümden). Sıradaki: Van Gölü Canavarı patron adayı (hangi bölgede: Van Gölü gerçek bir yer, bölge adı ona göre seçilmeli).
 - **Tulpar:** Dünyalar arasında Van Gölü ve Kapadokya.
+- **Gökalp:** ✔ 0.4: Temir Kazık (Kutup Yıldızı), Ay Dede (Nasreddin Hoca fıkrasındaki kuyu; Hoca tasvir edilmez, yalnız kuyu ve ayın yansıması), Ülker (yedi ada, Yelbegen), Yedigen (yedi han ateşi, Tepegöz). Sıradaki: Çolpan (Venüs, ışık bulmacaları), Gök Göl (Van Gölü Canavarı), Lagari Hasan Çelebi'nin roketi gemi olarak, Uluğ Bey'in yıldız haritası (Zîc) dünya haritası olarak. Uluğ Bey, Ali Kuşçu ve Takiyüddin gibi tarihî bilginler karakter olarak çizilecekse önce Emre'ye sorulur.
 - **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
 - **Tamga Yolu 0.25:** Orhun Obası'nda Oduncu Derviş (Yunus–Taptuk hikâyesi, ad anılmadan), İdil Obası'nda Neyzen (ayrılık ve kavuşma), Kaşgar'da Nasreddin Hoca (dönen fıkralar), MENÜ → YOL artık Dede Korkut'un posta güverciniyle gelen mektup.
 - **Topçular:** Akşemseddin, 1428 Güvercinlik kuşatmasının döneminde yaşamış bilgin; topçulara "hastalığı gözle görülmeyen canlılar yapar" öğüdüyle sağlık sandığının hikâyesi.
@@ -147,6 +151,7 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Legend Heads | **1.3.0'da eklendi** | **1.4.0: kupa** | Keloğlan, Şahmeran, Köroğlu, Deli Dumrul, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
 | Topçular | **1.4.0'da eklendi** | **1.4.0: 29 Ekim 1923, 101 pare** | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
 | Tulpar | var | 1923 bölüm | Tulpar, Yelbegen | Van Gölü ve Kapadokya dünyaları |
+| Gökalp | var | 1923 yıldız tozu | Yelbegen, Tepegöz, Erlik Gölgesi, posta güvercini | Çolpan ve Gök Göl dünyaları |
 | Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
 | Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
 | Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları | Karabasan ve Van Gölü Canavarı |
