@@ -11,7 +11,7 @@ def tablo(baslik):
         out.append(c)
     return out
 urun = tablo('## Ürünler')[1:]
-iyi = {r[0]: r for r in tablo('## İyileştirmeler')[1:]}
+iyi = {r[0]: r for r in tablo('## İyileştirmeler' if '## İyileştirmeler' in md else '## İşler')[1:]}
 mat = tablo('## Durum matrisi')
 bas = mat[0][1:]; mat = mat[1:]
 notlar = md[md.index('## Notlar'):].split('\n')[1:]
@@ -21,5 +21,10 @@ veri = {"urun": [[u[0], u[1]] for u in urun], "kol": bas,
         "not": notlar}
 for r in veri['satir']: r[1] = r[1].replace('`', '')
 sablon = open(sys.argv[3], encoding='utf-8').read()
-open(sys.argv[2], 'w', encoding='utf-8').write(sablon.replace('/*VERI*/null', json.dumps(veri, ensure_ascii=False)))
+cikti = sablon.replace('/*VERI*/null', json.dumps(veri, ensure_ascii=False))
+if 'Pazarlama Defteri' in md[:60]:   # aynı şablon, pazarlama başlığıyla
+    cikti = cikti.replace('Mr. Anduv! Gelişim Defteri', 'Mr. Anduv! Pazarlama Defteri').replace('>Gelişim Defteri<', '>Pazarlama Defteri<')
+    cikti = cikti.replace('Bütün Mr. Anduv! oyun ve uygulamalarında hangi iyileştirme uygulandı, hangisi bekliyor.', 'Panolar, mağaza sayfaları, çapraz tanıtım ve sosyal medya: her üründe ne yapıldı, ne bekliyor.')
+    cikti = cikti.replace('>İyileştirme<', '>İş<').replace('bekleyen iyileştirme yok', 'bekleyen pazarlama işi yok')
+open(sys.argv[2], 'w', encoding='utf-8').write(cikti)
 print(len(veri['satir']), 'satır,', len(bas), 'ürün')

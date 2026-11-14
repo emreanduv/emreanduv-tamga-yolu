@@ -12,6 +12,8 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 
 **Telefondan bakış:** Emre'nin takip sayfası https://claude.ai/artifact/BjFjVbyrGYPpULswECaQmx bu dosyadan üretilir (`evren/defter-sayfa/uret.py GELISIM.md cikti.html sablon.html`). Defteri değiştiren oturum sayfayı da aynı URL'ye yeniden yayımlar (Artifact `url` ile).
 
+Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `evren/PAZARLAMA.md` (Pazarlama Defteri).
+
 İşaretler: `✓` uygulandı · `⏳` bekliyor (bu ürüne uyar) · `—` bu ürüne uymaz · `?` henüz taranmadı
 
 ## Ürünler

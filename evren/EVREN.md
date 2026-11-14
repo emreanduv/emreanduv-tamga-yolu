@@ -4,6 +4,8 @@ Bütün Mr. Anduv! oyun ve uygulamalarının ortak evreni. Tek kaynak budur. Yen
 
 **Şiar (yalnız iç belgelerde; oyunda yazıyla geçmez):** Türk tarihi, Türk kültürü, Türk-İslam sentezi.
 
+
+> Kardeş defterler: `GELISIM.md` (nasıl yaptığımız: iyileştirmelerin ürün ürün takibi) ve `PAZARLAMA.md` (nasıl gösterip sattığımız: panolar, mağaza, çapraz tanıtım, sosyal medya, ölçüm).
 ## 1. Ana fikir: Kaynak → Oyun/Çizim → Kaynak
 
 Japonların "media mix" düzenini kendi kaynağımızla kuruyoruz. Merkezde para değil karakter ve hikâye durur:

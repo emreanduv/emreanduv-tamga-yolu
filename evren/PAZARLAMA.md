@@ -1,0 +1,85 @@
+# Mr. Anduv! Pazarlama Defteri
+
+Evren kitabının (EVREN.md) ve Gelişim Defteri'nin (GELISIM.md) kardeşi. Evren kitabı **ne anlattığımızı**, Gelişim Defteri **nasıl yaptığımızı**, bu defter **nasıl gösterdiğimizi ve sattığımızı** tutar: panolar, mağaza sayfaları, çapraz tanıtım, sosyal medya ve ölçüm. Emre'nin sözü (14 Kasım 2026): "Reklam, satış, pazarlama da üretmek kadar önemli, belki de en önemlisi."
+
+Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer. Her ürünün kendine ait bir yüzü vardır (renk, karakter, tek satırlık söz); hepsinin köşesinde aynı imza durur: **Bir Mr. Anduv! yapımıdır · 1923**. İmza bağırmaz, doğru anda görünür.
+
+## Nasıl kullanılır (her oturum)
+
+1. **İşe başlarken:** Çalıştığın ürünün sütununa bak. `⏳` olanlar o üründe bekleyen pazarlama işleridir; yaptığın işle çakışmıyorsa sıraya al.
+2. **Yeni bir pazarlama işi ya da dersi olduğunda:** Aşağıdaki listeye satır ekle (kimlik, ne, nerede doğdu, neden) ve matriste her ürün için durumunu yaz (`⏳` uyar, `—` uymaz).
+3. **Bir ürüne uyguladığında:** Hücreyi `✓` yap, kısa notu (sürüm, dosya, mağaza) "Notlar"a ekle.
+4. **Bilmiyorsan** `?` bırak; tahminle `✓` yazma.
+5. Mağazaya, sosyal medyaya ya da bir hesaba giden son adım (yayımla, gönder, onayla) Emre'nindir; oturum her şeyi o adıma kadar hazırlar.
+6. Gelişim Defteri ile ortak olan satırlar (ör. ASO = G07, puan = G03, paylaş = G04) iki defterde aynı tutulur.
+
+**Telefondan bakış:** Emre'nin takip sayfası https://claude.ai/artifact/UGAwxWNPNhAJTTM5iNZmSj bu dosyadan üretilir (`evren/defter-sayfa/uret.py PAZARLAMA.md cikti.html sablon.html`, başlık "Pazarlama Defteri"). Defteri değiştiren oturum sayfayı da aynı URL'ye yeniden yayımlar.
+
+İşaretler: `✓` uygulandı · `⏳` bekliyor (bu ürüne uyar) · `—` bu ürüne uymaz · `?` henüz taranmadı
+
+## Ürünler
+
+| Kısa | Ürün | Depo | Pano var mı |
+|---|---|---|---|
+| KM | Kaptan Mecit (Klasik + Modern + VR) | kaptan-mecit (main) | var (stadyum) |
+| CBM | Champion Battle Manager | kaptan-mecit (champion-4 dalı) | var (stadyum) |
+| MA | Malazgirt Akıncıları | malazgirt-akincilari | yok |
+| KY | Kurt Yolu | kurt-yolu | yok |
+| TY | Tamga Yolu | emreanduv-tamga-yolu | yok |
+| TU | Tulpar | tulpar | var (tabela) |
+| GÖ | Gökalp | emreanduv-gokalp | ? |
+| LH | Legend Heads | legend-heads | var (saha arkası) |
+| TO | Topçular | topcular | yok |
+| HK | Hisar: Kara Gece | hisar-kara-gece | yok |
+| KR | Kırmızı Yalı | kirmizi-yali | yok |
+| NS | Nutuk Salonu | nutuk-akisi | yok |
+| YR | Yaşam Rehberi | yasam-rehberi | var (saat modülü) |
+| FV | Fırsat Vitrini | yasam-rehberi (firsat-akisi) | yok |
+
+## İşler
+
+| Kimlik | Ne | Nerede doğdu | Neden |
+|---|---|---|---|
+| P01 | Pano metinleri tek kaynaktan (KM `km3/veri/takimlar.json` → `"panolar"`), 7 saniyede bir döner | KM · Kas 2026 | Marka tutarlılığı |
+| P02 | Afiş pano: her oyunun renk dünyası + karakter simgesi + tek satırlık söz; köşede küçük "Mr. Anduv!" | Emre ile konuşma · 14 Kas 2026 | Liste gibi değil vitrin gibi dursun |
+| P03 | LED davranışı: geçişte ışık süpürmesi, simgede hafif kıpırtı (azaltılmış hareket ayarına saygı) | 14 Kas 2026 | Göz çeksin |
+| P04 | Dakikada bir "ortak an": bütün panolar 3 sn tek görüntü, "Bir Mr. Anduv! yapımıdır · 1923" | 14 Kas 2026 | İmza tekrarla değil, doğru anda |
+| P05 | Sosyal medya panoları davetli afiş ("YouTube'da yapım günlükleri" gibi), kendi renginde | 14 Kas 2026 | Hesaplar da vitrinde |
+| P06 | "Diğer oyunlarımız" vitrini (mola ve Ayarlar'da; afişe dokununca mağaza sayfası; maç/oyun sırasında hiçbir şey açılmaz) | 14 Kas 2026 | Her ürün ötekinin kapısı |
+| P07 | Mağaza sayfası ASO: kısa/uzun açıklamanın ilk satırları aranan kelimeler; her sürümde yenilikler (= G07) | MA · Kas 2026 | Bulunmak |
+| P08 | Mağaza görselleri tek dil: aynı çerçeve, afiş renkleri, ilk görselde oyunun sözü, son görselde imza | 14 Kas 2026 | Bir oyunu gören öbürünü tanısın |
+| P09 | Tanıtım videosu 15–30 sn (App Store önizleme, Play tanıtım, sosyal medya kesiti) | 14 Kas 2026 | Mağazada en çok dönüştüren öğe |
+| P10 | İngilizce mağaza sayfası (en-US, en-GB) | NS 1.2 · 12 Kas 2026 | Dünyaya açılmak |
+| P11 | Fiyat $1.99 (YR ve NS ücretsiz); mağazada doğru | Emre | Kural |
+| P12 | Uygulama içi puan, başarıdan sonra (= G03) | MA · Kas 2026 | Puan, mağazada sıralama |
+| P13 | Paylaş mesajı mağaza bağlantılı (= G04) | MA · Kas 2026 | Ağızdan ağıza |
+| P14 | Her sürümde sosyal medya paketi: yenilikler görseli + 15 sn video + iki dilde metin (hazırlanır, Emre paylaşır) | 14 Kas 2026 | Güncellemeyi duyurmak |
+| P15 | Haftalık mağaza ölçümü: indirme, sayfa görüntüleme, dönüşüm, puan (App Store Connect ve Play raporlarından özet) | 14 Kas 2026 | Neyin işe yaradığını bilmek |
+
+## Durum matrisi
+
+| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P01 tek kaynak pano | ✓ | ✓ | — | — | — | ✓ | ? | ✓ | — | — | — | — | ✓ | — |
+| P02 afiş pano | ⏳ | ⏳ | — | — | — | ⏳ | ? | ⏳ | — | — | — | — | ⏳ | — |
+| P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ⏳ | — | — | — | — | ⏳ | — |
+| P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ⏳ | — | — | — | — | ⏳ | — |
+| P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ⏳ | — | — | — | — | ⏳ | — |
+| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P10 İngilizce mağaza sayfası | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? | ? |
+| P11 fiyat doğru | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| P12 uygulama içi puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
+| P13 paylaş + mağaza bağlantısı | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
+| P14 sürüm paylaşım paketi | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P15 haftalık ölçüm | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+
+## Notlar
+
+- **14 Kas 2026, defter açıldı.** Pano dili (P02–P05) Emre ile konuşuldu: bir pano oyun, bir pano imza dönüşümlüsü fazla tekrar ve "kanal logosu" hissi verir; bunun yerine her oyunun kendi afişi, köşede küçük imza ve dakikada bir ortak an. İlk deneme Legend Heads'te (panolar saha arkasında, en görünür olduğu oyun), telefon ölçüsünde ekran görüntüsüyle Emre'ye gösterilip sonra KM, CBM, TU ve Saat Vitrini'ne yayılacak.
+- **P01** pano metinleri bugün: MR. ANDUV!, sosyal medya hesapları, oyun ve uygulama adları (FUTBOL/BORSA/FIRSAT/BİLGİ VİTRİNİ, NUTUK SALONU dahil). Afiş bilgileri (renk, simge, söz, mağaza bağlantısı) aynı kaynağa alan olarak eklenecek; eski alanlar korunur, panosu olan her oyun yeni alanları okur.
+- **P12, P13** 14 Kas Gelişim Defteri taramasından (G03, G04) geldi.
+- **P10** Nutuk Salonu İngilizce mağaza metinleri `store/magaza-metinleri.md`'de; öteki ürünlerde yenilikler iki dilde yazılıyor ama tam İngilizce sayfa taranmadı.
+- **Bekleyen Emre adımları:** Nutuk Salonu Meta Horizon'da "Set up release" (onaylı, 5 Kas 2026). Tulpar ve Tamga Yolu App Store kayıtları, fiyat ve sözleşmeler (Japonya dönüşü).
