@@ -18,7 +18,7 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - [x] A1. Netlik + kalem + kadro: Temür, Bozbörü yavru/kurt, Dede Korkut, Altay Ata, oba halkı (15 Kas)
 - [x] A2. Altınorda Otağı: otağlar, çit, tuğ, kazan, tulum, saman, seren, bozkır zemini (15 Kas)
 - [x] A3. Orman (ormanSanat.js) ve Idil (idilSanat.js) bölgeleri (15 Kas)
-- [ ] A4. Ural, Kızılkum, Ergenekon, Altay bölgeleri
+- [x] A4. Ural, Kızılkum, Ergenekon, Altay bölgeleri (15 Kas)
 - [ ] A5. Düşmanlar ve yaratıklar (sprites.js: ONCU, ALKARISI, KARAKUS, IYE, TEPEGOZ, OKCU, KARIYESI, TULPAR, SAHMERAN, BAHADIR, YELBEGEN, GOLGE, MUHAFIZ, KARACOR, KAYIKCI, SUIYESI, AKTURNA, BATAKCIN, EVREN, ALBASTI, KUMEJDERI, AKINCI, BOZDOGAN, SARUCA, YARASA, DEMIRCIN, ODIYESI, KAYAIYESI, BEKCI) — küçük + `b_` savaş boyu
 - [ ] A6. Yiğitler (YIGIT_KALIP), at/deve/Buğra, eşyalar (kemer, ağ, yumurta, koruk, tamga, kopuz, yay), Boot.js efekt dokuları (ok, yaprak, alev…)
 - [ ] A7. Savaş ekranı, menü arka planı (dağlar, ay), BolumSonu/Final sahneleri; ışık/hale/parçacık cilası
@@ -67,3 +67,4 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 ## Günlük
 - 2026-11-15: A1, A2 bitti (kurt-yolu `cizim-hd`, commit'ler 15 Kas). Analiz: Hisar/Topçular büyük kazanç, Kafa Topu cila, Kırmızı Yalı piksel kalır, Malazgirt 3D model işi ister, KM/CBM yüz+arma+pano.
 - 2026-11-15 (2): A3 bitti: `cizim/orman.js`, `cizim/idil.js` (kurt-yolu `cizim-hd`). Plan ve zamanlanmış görev "Çizim planı" kuruldu (Tokyo 00:14, 04:14, 08:14, 12:14, 16:14, 20:14).
+- 2026-11-15 (3): A4 bitti: `cizim/ural.js`, `kum.js`, `ergenekon.js`, `altay.js` (kurt-yolu `cizim-hd` 5f94ad1). Kızılkum zemini sahne içinde tepe/vaha eklendiği için HD tuval açık tutulup `vaha()` sonunda yenileniyor. Ders: degrade `rgba(0,0,0,0)`'a sönerse gri hale yapıyor; bütün `leke`ler düzeltildi (GELISIM G42). Ergenekon karanlık örtüsü eskisi gibi. Sırada A5 (düşmanlar).
