@@ -1,4 +1,4 @@
-// Karakterler: insan (Temür, Dede Korkut), kurt (Bozbörü), kazcık.
+// Karakterler: insan (Temür, Dede Korkut). Yaratıklar kit.js'te.
 import * as THREE from 'three';
 
 function mat(c, opt = {}) { return new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...opt }); }
@@ -36,46 +36,4 @@ function insan({ kaftan, kusak, sapka, sakal }) {
   return golgeli(g);
 }
 
-function kurt() {
-  const g = new THREE.Group();
-  const kurk = mat(0x8d97a6, { roughness: 1 }), acik = mat(0xd8dde4, { roughness: 1 }), koyu = mat(0x3b4250);
-  const govde = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.9, 6, 12), kurk); govde.rotation.z = Math.PI / 2; govde.position.y = 0.75;
-  const gogus = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), acik); gogus.position.set(0.55, 0.72, 0); gogus.scale.set(0.8, 1, 0.9);
-  const bas = new THREE.Group(); bas.position.set(0.85, 1.05, 0);
-  const kafa = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.38), kurk);
-  const burun = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.18, 0.22), acik); burun.position.set(0.3, -0.07, 0);
-  const uc = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 4), koyu); uc.position.set(0.46, -0.03, 0);
-  const kulakS = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 4), kurk); kulakS.position.set(-0.05, 0.27, -0.12);
-  const kulakD = kulakS.clone(); kulakD.position.z = 0.12;
-  const gozS = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 4), mat(0xf6d37a, { emissive: 0x6a4a10 })); gozS.position.set(0.18, 0.06, -0.12);
-  const gozD = gozS.clone(); gozD.position.z = 0.12;
-  bas.add(kafa, burun, uc, kulakS, kulakD, gozS, gozD);
-  const kuyruk = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 8), kurk); kuyruk.position.set(-0.82, 0.8, 0); kuyruk.rotation.z = -2.0;
-  const ayak = [];
-  [[0.42, -0.16], [0.42, 0.16], [-0.42, -0.16], [-0.42, 0.16]].forEach(([x, z]) => {
-    const a = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.6, 6), kurk); a.position.set(x, 0.3, z); g.add(a); ayak.push(a);
-  });
-  g.add(govde, gogus, bas, kuyruk);
-  g.userData = { ayak, kuyruk, bas };
-  return golgeli(g);
-}
-
-function kazcik() {
-  const g = new THREE.Group();
-  const ak = mat(0xf6f2ea), turuncu = mat(0xf09a3a);
-  const govde = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), ak); govde.scale.set(1.3, 0.9, 1); govde.position.y = 0.6;
-  const boyun = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.5, 8), ak); boyun.position.set(0.38, 0.95, 0); boyun.rotation.z = -0.3;
-  const bas = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), ak); bas.position.set(0.5, 1.22, 0);
-  const gaga = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 6), turuncu); gaga.rotation.z = -Math.PI / 2; gaga.position.set(0.7, 1.2, 0);
-  const goz = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 4), mat(0x1a120a)); goz.position.set(0.58, 1.27, 0.1);
-  const goz2 = goz.clone(); goz2.position.z = -0.1;
-  const kanat = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), mat(0xe2ddd2)); kanat.scale.set(1.1, 0.6, 0.4); kanat.position.set(-0.05, 0.7, 0.32);
-  const kanat2 = kanat.clone(); kanat2.position.z = -0.32;
-  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), turuncu); b1.position.set(0, 0.15, 0.12);
-  const b2 = b1.clone(); b2.position.z = -0.12;
-  g.add(govde, boyun, bas, gaga, goz, goz2, kanat, kanat2, b1, b2);
-  g.userData = { kanat, kanat2 };
-  return golgeli(g);
-}
-
-export { mat, golgeli, insan, kurt, kazcik };
+export { mat, golgeli, insan };

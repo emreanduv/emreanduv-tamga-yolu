@@ -1,11 +1,10 @@
 // Yaratık yapım kiti (HD adım 3): her tür parçalardan (gövde, baş, burun/gaga, kulak/boynuz,
 // kanat, kuyruk, bacak) kurulan düşük poligonlu bir model. Renkler klasik piksel çizimin
 // paletinden gelir: harf → ../../src/cizimler.js içindeki P, türün kendi boyası (YARATIK[id].r) önce.
-// Bütün modeller +X yönüne bakar, ayakları y=0'dadır (kazcik/kurt gibi).
+// Bütün modeller +X yönüne bakar, ayakları y=0'dadır .
 import * as THREE from 'three';
 import { P } from '../../src/cizimler.js';
 import { YARATIK } from '../../src/veri.js';
-import { kazcik } from './karakterler.js';
 
 // ---------- renk ve malzeme ----------
 const renk = (id, h) => (YARATIK[id] && YARATIK[id].r && YARATIK[id].r[h]) || P[h] || h;
@@ -456,6 +455,8 @@ export const TARIF = {
   // Bozbörü (14 Kasım, Emre'nin isteğiyle): ilk denemedeki kutu kurdun yerine kitten kurt yavrusu;
   // klasik YAVRU çiziminin boz paleti (g/G/k), iri baş ve kulaklar, gür kuyruk. Evrimleri Gökbörü/Akbörü ile aynı soy.
   bozboru: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'k', uzun: 0.85, kalin: 0.3, bacak: 0.42, bas: 0.3, burun: 0.7, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'G', bacakKalin: 0.085 },
+  // Kazcık (14 Kasım): elle yapılan ilk kazın yerine kitten kaz yavrusu; klasik çizimin paleti (ak tüy, F gaga ve ayak).
+  kazcik: { plan: kus, ana: 'w', acik: 'w', gaga: 'F', bacakRenk: 'F', bacak: 0.26, boyun: 0.3, basOlcek: 1.1, olcek: 0.95 },
   aktay: { plan: dortAyakli, ana: 'E', acik: 'E', koyu: 'e', at: true, uzun: 1.0, kalin: 0.3, bacak: 0.62, bas: 0.22, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'e', kuyruk: 'at', toynak: true, bacakKalin: 0.07, kivilcim: true },
   atmaca: { plan: kus, ana: 'T', acik: 'w', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.05 },
   arslancik: { plan: dortAyakli, ana: 'd', acik: 'd', koyu: 'D', uzun: 0.75, kalin: 0.3, bacak: 0.38, bas: 0.3, burun: 0.35, kulak: 'yuvarlak', yele: 'arslan', yeleRenk: 'F', kuyruk: 'firca' },
@@ -541,17 +542,17 @@ export const TARIF = {
   caretta: { plan: kabuklu, kabuk: 'v', desen: 'o', deri: 'V', yuzgec: true, olcek: 1.25 },
   kayakabuk: { plan: kabuklu, kabuk: 'D', desen: 'd', deri: 'B', olcek: 1.3 },
 };
-const EL = { kazcik };
+const EL = {}; // elle yapılan model kalmadı; hepsi kitten
 // Bitig sırası klasik oyundaki sırayla aynı (YARATIK sırası); yalnız modeli olanlar.
 export const KIT_TURLERI = Object.keys(YARATIK).filter((k) => EL[k] || TARIF[k]);
 export const modelVar = (id) => !!(EL[id] || TARIF[id]);
 
-// Türün 3D modelini kurar (yoksa Kazcık). userData.anim(t) varsa her karede çağrılır.
+// Türün 3D modelini kurar (modeli yoksa Kazcık). userData.anim(t) varsa her karede çağrılır.
 export function yaratikModel(id) {
   let g;
   if (EL[id]) g = EL[id]();
   else if (TARIF[id]) g = golgeli(TARIF[id].plan(id, TARIF[id]));
-  else g = kazcik();
+  else g = golgeli(TARIF.kazcik.plan('kazcik', TARIF.kazcik));
   g.userData.id = id;
   return g;
 }
