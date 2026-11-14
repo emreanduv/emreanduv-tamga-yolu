@@ -79,6 +79,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G39 | Ders: derleme komut zincirinde `set -o pipefail` (derleme hatası eski dosyanın gönderilmesine yol açmasın) | CBM 4.9.6 · 14 Kas 2026 | Kesme işareti derlemeyi bozdu, eski sayfa itildi; yayın öncesi kontrol durdurdu |
 | G40 | Oynanabilir 2. ligler: küçük kulüple başla, çık; küme düşünce yönetim güveniyorsa devam | CBM 4.10.0 · 14 Kas 2026 | FM derinliği ("aşağıdan yukarı" kariyer) |
 | G41 | Modern görünüm (3D): 2D oyunun birebir 3D hâli (senaryo, harita, diyalog, kurallar klasikten); yaratık kiti (parçalardan, klasik paletten) ve eklemli, yüzlü insan kiti (dirsek/diz, göz kırpma, kaftan, börk) | TY HD · 14 Kas 2026 | Emre: "tahta kol tahta bacaktan daha iyi bir yere"; Kurt Yolu gibi ilerlemeli oyunlara da |
+| G42 | Görsel kalite tabanı: vektör çizim kalemi + ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) + netlik (tuval gerçek pikselde, oyun mantığı aynı) | KY · 15 Kas 2026 | Emre: "dandika çizimler" yok; Tamga Yolu kalitesi her oyunda. Plan: `evren/CIZIM-PLANI.md` |
 
 ## Durum matrisi
 
@@ -125,6 +126,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G39 pipefail dersi | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
+| G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
 
 ## Notlar
 
@@ -142,3 +144,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G39**: yerel derleme + kopyala + itme zincirlerinde `set -o pipefail`; ürünlerin derleme iş akışlarında da `| tail`/`| tee` ardından hata yutulmuyor mu bakılmalı.
 - **G40** CBM 4.10.0: `core/altlig.js` altKadroHazirla, `core/sezon.js` serbestKur (2. lig fikstürü), `core/kariyer.js` (çıkma/düşme kararı). KM3 lig modunda 2. lig yok; eklenebilir (⏳). Gerçek 2. lig kadroları (openfootball en.2 + Wikidata) deneme koşusu yapıldı (14 Kas, `LIGLER=en2,tr2` ile, yalnız `deneme.json`): en2 24 kulüp / 672 oyuncu, mevki %97; tr2 20 kulüp / 583 oyuncu, mevki %49 (kalanı tahmin). Oyuna girmesi için: `uyumlu()` bilinmeyen ligi reddettiği için haftalık koşuya katılmıyor; oyunda altlig kurgusal kulüpler yerine bu kadroları eşleyecek bir yol ve tr2 mevki iyileştirmesi gerekiyor.
 - **G41** TY: `hd-onizleme/` (Vite + three.js). Yaratık kiti `src/kit.js` (79/114 tür), insan kiti `src/karakterler.js` `insan()`; ilerleme `hd-onizleme/PLAN.md`. KY'ye (Phaser, yandan platform) uyarlarken: aynı kitler, yandan kamera, klasik bölüm verisinden 3D bölüm; Emre önerdi (14 Kas). TU, GÖ, LH, TO, HK, MA'ya uyup uymadığı ürün taranınca yazılacak. KM zaten 3D (Godot).
+- **G42** KY dal `cizim-hd`: `src/netlik.js` (WebGL viewport/scissor S ile, `hdDoku` mantıksal ölçüde yüksek çözünürlüklü doku), `src/cizim/kalem.js`, `src/cizim/kadro.js`, `src/cizim/oba.js`. TU/GÖ ✓ (`www/gorsel.js`, 14 Kas). KR'de piksel kimliği korunur (yalnız ışık/netlik cilası). KM'de Klasik piksel oyuncular kalır; KM+CBM'e yüz/arma/kupa/pano. Sıra ve durum: `evren/CIZIM-PLANI.md`.

@@ -1,0 +1,65 @@
+# Çizim Planı — Mr. Anduv! görsel kalite tabanını bütün oyunlara taşıma
+
+Emre (15 Kasım 2026, Japonya'dan): "Bana hiç sormana gerek yok artık, önerdiğin şekilde ve belirlediğin kendi metodunla başla ve bitir; Japonya dönüşü bana neler yapmam gerektiğini listelersin."
+Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanmış görev "Çizim planı") her çalışmada işaretsiz İLK adımı alır, bitirir ya da anlamlı bir parçasını bitirip ne kaldığını yazar, işaretler, sonra günlüğe (en altta) bir satır ekler.
+
+## Kalite tabanı (her adımda geçerli)
+- Kayıt defteri (Design System artifact "Mr. Anduv! Görsel Kayıt Defteri") ve `/preferences.md` kuralı: kaba/yer tutucu çizim yok; ayrıntılı çizim karakter, ışık, gölge, hale, parçacık, katmanlı arka plan.
+- Ortak kalem: kurt-yolu `src/cizim/kalem.js` (kontur `#1e130b`, `ton`, `hacim`, `kurk`, `goz`, `yerGolgesi`…). Ortak kadro: `src/cizim/kadro.js` (Temür, Bozbörü, Dede Korkut, oba halkı). Başka oyuna taşırken bu dosyaları kopyala, karakteri yeniden icat etme (evren kuralı: ortak karakter her oyunda aynı).
+- Netlik: Phaser oyunlarında kurt-yolu `src/netlik.js` (tuval gerçek pikselde, oyun mantığı aynı); tuval oyunlarında Tulpar/Gökalp `www/gorsel.js` yöntemi (3x iç tampon, yazı kuyruğu).
+- Ölçüler aynı kalır: yeni doku eski anahtar ve eski mantıksal ölçüyle üretilir (`hdDoku`), yerleşim/çarpışma değişmez.
+- Her adımda: derle, Playwright ile 390×844 ve 844×390'da aç (google-chrome, `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`), sayfa hatası yok, ekran görüntüsünü gözle kontrol et. Kötü görünen çizimi düzelt, yayımlamadan önce.
+- Saygı kuralları (EVREN.md): kutsal varlık/kişi tasvir edilmez; tema yazıyla söylenmez.
+- Mağazada olan oyun (Malazgirt, CBM, KM, Kurt Yolu inceleme sırasında olabilir): iş AYRI DALDA yapılır; main'e birleştirme ve mağaza gönderimi Emre'nin cihazda gözle onayından sonra (yayın güvenliği). Mağazada olmayan oyunda iş bitince main'e birleştirilebilir; sürüm numarası artırılır, `araclar/yayin-kontrol.sh` geçmeli. Hiçbir mağazaya gönderim yok, sırlara dokunma.
+
+## Adımlar
+
+### A. Kurt Yolu (dal `cizim-hd`)
+- [x] A1. Netlik + kalem + kadro: Temür, Bozbörü yavru/kurt, Dede Korkut, Altay Ata, oba halkı (15 Kas)
+- [x] A2. Altınorda Otağı: otağlar, çit, tuğ, kazan, tulum, saman, seren, bozkır zemini (15 Kas)
+- [ ] A3. Orman (ormanSanat.js) ve Idil (idilSanat.js) bölgeleri
+- [ ] A4. Ural, Kızılkum, Ergenekon, Altay bölgeleri
+- [ ] A5. Düşmanlar ve yaratıklar (sprites.js: ONCU, ALKARISI, KARAKUS, IYE, TEPEGOZ, OKCU, KARIYESI, TULPAR, SAHMERAN, BAHADIR, YELBEGEN, GOLGE, MUHAFIZ, KARACOR, KAYIKCI, SUIYESI, AKTURNA, BATAKCIN, EVREN, ALBASTI, KUMEJDERI, AKINCI, BOZDOGAN, SARUCA, YARASA, DEMIRCIN, ODIYESI, KAYAIYESI, BEKCI) — küçük + `b_` savaş boyu
+- [ ] A6. Yiğitler (YIGIT_KALIP), at/deve/Buğra, eşyalar (kemer, ağ, yumurta, koruk, tamga, kopuz, yay), Boot.js efekt dokuları (ok, yaprak, alev…)
+- [ ] A7. Savaş ekranı, menü arka planı (dağlar, ay), BolumSonu/Final sahneleri; ışık/hale/parçacık cilası
+- [ ] A8. Bütün bölgeleri baştan sona oyna-dene (Playwright), `yayin-kontrol.sh`, sürüm artır, `cizim-hd` → main birleştir (Kurt Yolu henüz mağazada değil; inceleme bekleyen 1.1.0 varsa ona dokunma, yeni sürüm sıradaki gönderim olur). Mağaza ekran görüntülerini yeniden üret (`npm run gorseller`).
+
+### B. Tamga Yolu 2D (klasik; Emre 15 Kas: "2D'si de uyarlanabilir")
+- [ ] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
+- [ ] B2. Ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) dünya ve savaş ekranlarına
+- [ ] B3. Yaratıklar (114 tür, `src/cizimler*.js` → vektör): önce yoldaşlar ve ilk bölgelerin yabanileri, sonra hepsi. HD'deki 3D kit renklerini (klasik palet) koru.
+- [ ] B4. Karolar, binalar, otağ/tamga otağı, menü/diyalog kutuları
+- [ ] B5. Deneme, sürüm, main (Tamga Yolu mağazaya çıkmadıysa); HD planıyla çakışma yok (HD `hd-onizleme/` ayrı).
+
+### C. Topçular
+- [ ] C1. Netlik (tuval gorsel.js yöntemi), topçular ve toplar vektör (yeniçeri/topçu kıyafeti, yüzlü), arazi dokusu
+- [ ] C2. Patlama, duman, gülle izi parçacıkları; kale/hedef çizimleri; mağaza görselleri
+- [ ] C3. Deneme, yayın kontrolü, sürüm (mağazadaysa ayrı dal)
+
+### D. Hisar: Kara Gece
+- [ ] D1. Savaş birlikleri (Sekban, Okçu, Kalkancı, Akıncı, Humbaracı, Deli, Alp Er) ve düşmanlar (gulyabani…) vektör, yürüme/vuruş canlandırması
+- [ ] D2. Hisar ve Kara Kule, savaş arka planı (gece, ay, ışık), birlik kartları resimleri
+- [ ] D3. Menü ekranlarına cila (panel derinliği, kayıt defteri renkleri); deneme, sürüm (mağazadaysa ayrı dal)
+
+### E. Kafa Topu (Legend Heads) — cila
+- [ ] E1. Kafalara ışık/gölge, kontur tutarlılığı; stat derinliği, gece/gün ışığı, gol parçacıkları. Panolar ortak pano setinden. Deneme, sürüm.
+
+### F. Kaptan Mecit + Champion Battle Manager (tek oyun kuralı: ikisine birden)
+- [ ] F1. Ortak yüz çizicisi: oyuncu, teknik direktör, asistan, gazeteci; addan tohumlu (aynı ad = aynı yüz), saç/sakal/ten/yaş; KM3'teki beş saç modeliyle uyumlu. Kadro, transfer, maç sonu, basın ekranlarına. CBM'de FM2010 menajer çizgisi BOZULMAZ: yalnız portre yeri eklenir.
+- [ ] F2. Ortak arma çizicisi (kulüp rengi + şehir/simge, kalkan biçimleri) ve kupa çizimleri (kupa kaldırma anı)
+- [ ] F3. Reklam panolarına çizimli Mr. Anduv! oyun panoları (Temür ve Bozbörü, Tulpar, Gökalp, Demir Kağnı…): önce kaptan-mecit `km3/veri/takimlar.json` "panolar" kaynak listesine, sonra bütün repolara. KM Klasik'in piksel oyuncularına dokunma (nostaljik kimlik).
+- [ ] F4. Her ikisi ayrı dalda; main'e birleştirme Emre'nin TestFlight/kapalı test onayından sonra.
+
+### G. Malazgirt Akıncıları (mağazada, 3D) — ayrı dal `gorsel-1.7`
+- [ ] G1. Akıncı, at, sancak modellerini Tamga HD insan kiti düzeyine (yüz, kaftan, börk, eklem); ışık yumuşatma, gök geçişi (kamera yere baktığından gökyüzü görünmüyor: ufku kadraja alacak hafif kamera eğimi düşün). Deneme kodu: önceki oturumda yapılan zemin/yol dokusu fark yaratmadı, model işi şart.
+- [ ] G2. Önizleme (Artifact) + Emre'nin cihazda onayı için not. main'e birleştirme YOK.
+
+### H. Kırmızı Yalı — piksel kimliği korunur
+- [ ] H1. Pikseli koruyarak cila: tuval netliği (tamsayı büyütme), fener ışığı/hale, sis, yağmur, su yansıması. Tam vektör çizime geçme (karar: Claude, 15 Kas; Emre isterse sonra).
+
+### Z. Kapanış
+- [ ] Z1. Gelişim Defteri (G42 satırı) ve Kayıt Defteri tablosunu güncelle (hangi oyun ✔).
+- [ ] Z2. Emre'ye "Japonya dönüşü yapılacaklar" listesi: her oyun için hangi dal/derleme, cihazda neye bakacağı, hangi mağazaya ne gönderileceği (gönderimi o yapar), yenilenecek mağaza ekran görüntüleri. Bu listeyi aşağıya "Emre'ye liste" başlığıyla yaz ve mesajla gönder.
+
+## Günlük
+- 2026-11-15: A1, A2 bitti (kurt-yolu `cizim-hd`, commit'ler 15 Kas). Analiz: Hisar/Topçular büyük kazanç, Kafa Topu cila, Kırmızı Yalı piksel kalır, Malazgirt 3D model işi ister, KM/CBM yüz+arma+pano.
