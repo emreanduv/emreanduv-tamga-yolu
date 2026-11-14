@@ -35,12 +35,14 @@ export const bitigAcik = () => acik;
 function yukle() {
   const id = KIT_TURLERI[sira], Y = YARATIK[id];
   if (model) doner.remove(model);
-  model = yaratikModel(id); doner.add(model);
-  // ölçüye göre kamerayı ayarla
+  model = yaratikModel(id);
+  // ölçüye göre kamerayı ayarla (model döner'e eklenmeden ölçülür; yoksa önceki türün ölçeği/açısı karışır)
+  model.updateMatrixWorld(true);
   const kutu = new THREE.Box3().setFromObject(model), boy = kutu.getSize(new THREE.Vector3());
+  doner.add(model);
   model.position.x = -(kutu.min.x + kutu.max.x) / 2; model.position.z = -(kutu.min.z + kutu.max.z) / 2;
   const olcek = 1.6 / Math.max(boy.x, boy.y * 1.2, boy.z); doner.scale.setScalar(Math.min(1.6, olcek));
-  uzak = 4.2; doner.userData.yuk = boy.y * doner.scale.x;
+  uzak = 4.2 + Math.max(0, boy.y * doner.scale.x - 1.1) * 1.4; doner.userData.yuk = boy.y * doner.scale.x;
   $('bitigAd').textContent = cevir(Y.ad);
   $('bitigNo').textContent = Y.no ? 'No. ' + String(Y.no).padStart(3, '0') : '';
   $('bitigTip').innerHTML = Y.t.map((t) => `<span style="background:${TIP[t].renk}">${cevir(TIP[t].ad)}</span>`).join('');
@@ -51,8 +53,9 @@ function boyutla() {
   const r = tuval.getBoundingClientRect(); if (!r.width) return;
   ciz.setSize(r.width, r.height, false); kam.aspect = r.width / r.height; kam.updateProjectionMatrix();
 }
-export function bitigAc() {
+export function bitigAc(id) {
   if (acik || oyun.durum !== 'dunya') return;
+  if (typeof id === 'string' && KIT_TURLERI.includes(id)) sira = KIT_TURLERI.indexOf(id);
   acik = true; onceDurum = oyun.durum; oyun.durum = 'bitig';
   $('bitig').style.display = 'flex'; $('bitigBaslik').textContent = dil === 'en' ? 'BITIG' : 'BİTİG';
   $('bitigKapat').textContent = dil === 'en' ? 'CLOSE' : 'KAPAT';
@@ -68,6 +71,8 @@ export function bitigKapat() {
 export function bitigKaydir(n) { if (!acik) return; sira = (sira + n + KIT_TURLERI.length) % KIT_TURLERI.length; aci = -0.6; yukle(); }
 
 $('bitigAc').addEventListener('click', (e) => { e.stopPropagation(); bitigAc(); });
+// deneme kısayolu: adresin sonuna #bitig=pars → oyun başlayınca Bitig o türde açılır
+export function bitigKisayol() { if (location.hash.startsWith('#bitig')) setTimeout(() => bitigAc(location.hash.slice(7)), 300); }
 $('bitigKapat').addEventListener('click', (e) => { e.stopPropagation(); bitigKapat(); });
 $('bitigOnce').addEventListener('click', (e) => { e.stopPropagation(); bitigKaydir(-1); });
 $('bitigSonra').addEventListener('click', (e) => { e.stopPropagation(); bitigKaydir(1); });

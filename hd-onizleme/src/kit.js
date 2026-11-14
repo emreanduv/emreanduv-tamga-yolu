@@ -24,7 +24,7 @@ function parca(geo, m, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) {
   const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); return o;
 }
 function eksen(o, rx = 0, ry = 0, rz = 0) { o.rotation.set(rx, ry, rz); return o; }
-function golgeli(g) { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; }
+function golgeli(g) { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = !m.userData.golgeAlmaz; } }); return g; }
 // Göz: ak + bebek (oyunun sevimli tarzı); parlayan göz için renk verilir.
 function goz(r, x, y, z, bebek = '#1a120a', isik = null) {
   const g = new THREE.Group(); g.position.set(x, y, z);
@@ -70,6 +70,30 @@ function dortAyakli(id, o) {
       c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n.clone().add(new THREE.Vector3(-0.6, 0, 0)).normalize());
       govde.add(c);
     }
+  }
+  // hörgüç (Buğra)
+  if (o.horguc) govde.add(parca(top(R * 0.62, 1), mat(ana), -L * 0.05, R * 0.75, 0, 1.2, 1, 0.85));
+  // benekler (pars, irbis): gövde elipsinin üst yarısına yassı lekeler
+  if (o.benek) {
+    const bm = mat(renk(id, o.benek)), rx = L * 0.62, ry = R * 0.92, rz = R * 0.95;
+    for (let i = 0; i < 26; i++) {
+      const th = 0.15 * Math.PI + Math.random() * 0.7 * Math.PI, ph = 0.12 * Math.PI + Math.random() * 0.76 * Math.PI;
+      const n = new THREE.Vector3(Math.cos(th) / rx, Math.sin(th) * Math.sin(ph) / ry, Math.sin(th) * Math.cos(ph) / rz).normalize();
+      const b = parca(top(R * (0.09 + Math.random() * 0.06), 0), bm, rx * Math.cos(th) * 1.0, ry * Math.sin(th) * Math.sin(ph) * 1.0, rz * Math.sin(th) * Math.cos(ph) * 1.0, 1, 0.35, 1);
+      b.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); govde.add(b);
+    }
+  }
+  // kanatlar (Tulpar): sırtta, tüy katmanlı
+  const kanatlar = [];
+  if (o.kanat) {
+    const k1 = mat(renk(id, o.kanat)), k2 = mat(renk(id, o.kanat2 || o.kanat));
+    [1, -1].forEach((yon) => {
+      const k = new THREE.Group(); k.position.set(L * 0.12, gy + R * 0.7, yon * R * 0.45); g.add(k); kanatlar.push(k);
+      for (let i = 0; i < 5; i++) { // öndeki uzun uçuş tüylerinden arkadaki kısalara, geriye taranmış
+        const uz = R * (3.4 - i * 0.5), pv = new THREE.Group(); pv.position.set(-i * R * 0.22, -i * R * 0.03, 0); pv.rotation.y = -yon * (0.15 + i * 0.2); k.add(pv);
+        const t = parca(top(R * 0.5, 1), i % 2 ? k2 : k1, 0, 0, yon * uz * 0.5, 0.75, 0.12, uz / R); t.userData.golgeAlmaz = true; pv.add(t);
+      }
+    });
   }
   // bacaklar
   const ayak = [];
@@ -128,13 +152,41 @@ function dortAyakli(id, o) {
     }
   }
   // boynuz (koç)
-  if (o.boynuz) [1, -1].forEach((yon) => bas.add(eksen(parca(new THREE.TorusGeometry(B * 0.35, B * 0.12, 5, 10, Math.PI * 1.4), mat(renk(id, o.boynuz))), 0, 0, 0.6).translateZ(yon * B * 0.6)));
+  // koç boynuzu: başın iki yanında, yandan bakınca sarmal
+  if (o.boynuz) [1, -1].forEach((yon) => {
+    const bm2 = mat(renk(id, o.boynuz));
+    bas.add(eksen(parca(new THREE.TorusGeometry(B * 0.4, B * 0.16, 5, 12, Math.PI * 1.55), bm2, -B * 0.2, B * 0.3, yon * B * 0.78), yon * 0.25, 0, 0.9));
+    bas.add(parca(top(B * 0.17, 0), bm2, -B * 0.05, B * 0.72, yon * B * 0.62)); // dip
+  });
+  // geyik boynuzu (maral, ak geyik): her yanda ana dal + üç çatal
+  if (o.geyik) {
+    const gm = mat(renk(id, o.geyik), o.geyikIsik ? parlak(renk(id, o.geyik), 0.6) : {});
+    [1, -1].forEach((yon) => {
+      const d = new THREE.Group(); d.position.set(-B * 0.15, B * 0.75, yon * B * 0.35); d.rotation.set(yon * -0.35, 0, 0.35); bas.add(d);
+      const boy = B * 2.4 * (o.geyikBoy || 1);
+      d.add(parca(new THREE.CylinderGeometry(B * 0.06, B * 0.1, boy, 5), gm, 0, boy / 2, 0));
+      [0.3, 0.55, 0.8].forEach((f, i) => d.add(eksen(parca(new THREE.CylinderGeometry(B * 0.04, B * 0.07, boy * 0.4, 4), gm, boy * 0.12, boy * f + boy * 0.12, 0), 0, 0, -0.9 + i * 0.15)));
+      d.add(eksen(parca(new THREE.CylinderGeometry(B * 0.03, B * 0.05, boy * 0.35, 4), gm, -boy * 0.1, boy * 1.05, 0), 0, 0, 0.6));
+    });
+  }
+  // keçi/ceylan boynuzu: yukarı kalkıp geriye kıvrılan yay
+  if (o.keci) {
+    const km2 = mat(renk(id, o.keci)), r = B * (o.keciBoy || 0.6);
+    [1, -1].forEach((yon) => {
+      const d = new THREE.Group(); d.position.set(-B * 0.05, B * 0.7, yon * B * 0.28); d.rotation.x = yon * -0.15; bas.add(d);
+      d.add(parca(new THREE.TorusGeometry(r, B * 0.09, 4, 9, Math.PI * 0.75), km2, -r, 0, 0));
+    });
+  }
   // kuyruk
   const kuyruk = new THREE.Group(); kuyruk.position.set(-L * 0.52, gy + R * 0.3, 0); g.add(kuyruk);
   const ku = o.kuyruk || 'ince', kr = mat(o.kuyrukRenk ? renk(id, o.kuyrukRenk) : ana);
   if (ku === 'at') { kuyruk.add(eksen(parca(top(R * 0.35, 1), mat(renk(id, o.yeleRenk)), -R * 0.25, -R * 0.75, 0, 0.6, 2.2, 0.6), 0, 0, -0.35)); }
   else if (ku === 'firca') { kuyruk.add(eksen(parca(new THREE.CylinderGeometry(0.035 * s, 0.05 * s, L * 0.55, 5), kr, -L * 0.18, -L * 0.12, 0), 0, 0, -1.0)); kuyruk.add(parca(top(0.09 * s, 0), mat(o.yeleRenk ? renk(id, o.yeleRenk) : koyu), -L * 0.38, -L * 0.3, 0)); }
   else if (ku === 'kivrik') { kuyruk.add(eksen(parca(new THREE.TorusGeometry(R * 0.35, R * 0.12, 5, 10, Math.PI * 1.3), kr, -R * 0.15, R * 0.35, 0), 0, 0, -0.6)); }
+  else if (ku === 'gur') { // kurt/tilki: gür, aşağı sarkan; ucu ak olabilir
+    kuyruk.add(eksen(parca(top(R * 0.36, 1), kr, -R * 0.55, -R * 0.45, 0, 0.75, 2.1, 0.75), 0, 0, -0.9));
+    if (o.kuyrukUc) kuyruk.add(parca(top(R * 0.2, 1), mat(renk(id, o.kuyrukUc)), -R * 1.15, -R * 0.95, 0));
+  } else if (ku === 'kurek') kuyruk.add(eksen(parca(new THREE.BoxGeometry(R * 1.1, R * 0.12, R * 0.6), mat(koyu), -R * 0.6, -R * 0.45, 0), 0, 0, 0.35));
   else if (ku === 'ponpon' || ku === 'kisa') kuyruk.add(parca(top(R * (ku === 'ponpon' ? 0.38 : 0.22), 1), mat(ku === 'ponpon' ? acik : ana), -R * 0.1, 0, 0));
   else { const c = parca(new THREE.CylinderGeometry(0.03 * s, 0.07 * s, L * 0.75, 5), kr, -L * 0.25, L * 0.25, 0); c.rotation.z = 0.75; kuyruk.add(c); } // ince, yukarı kalkık
   // od tayının kıvılcımları
@@ -145,7 +197,8 @@ function dortAyakli(id, o) {
     anim: (t) => {
       govde.scale.y = 1 + Math.sin(t * 2.4) * 0.025;
       bas.rotation.z = Math.sin(t * 1.3) * 0.05; bas.rotation.y = Math.sin(t * 0.7) * 0.12;
-      kuyruk.rotation.y = Math.sin(t * (ku === 'kivrik' ? 9 : 4)) * 0.35;
+      kuyruk.rotation.y = Math.sin(t * (ku === 'kivrik' ? 9 : 4)) * (ku === 'gur' ? 0.2 : 0.35);
+      kanatlar.forEach((k, i) => { k.rotation.x = (i ? 1 : -1) * (0.35 + Math.sin(t * 2.6) * 0.4); });
       kulak.forEach((k, i) => { k.rotation.x = Math.max(0, Math.sin(t * 0.9 + i * 0.4) - 0.85) * 2 * (i ? -1 : 1); });
       kivilcim.forEach((k) => { const f = (t * 1.4 + k.userData.f) % 1; k.position.set(B * 0.7 + bL + f * 0.35, -B * 0.1 + f * 0.25, Math.sin(f * 9 + k.userData.f * 6) * 0.12); k.scale.setScalar(1 - f); });
     },
@@ -159,19 +212,43 @@ function dortAyakli(id, o) {
 function kus(id, o) {
   const g = new THREE.Group(), s = o.olcek || 1;
   const ana = renk(id, o.ana), acik = renk(id, o.acik || o.ana), koyu = o.koyu ? renk(id, o.koyu) : koyult(ana);
-  const R = 0.32 * s, H = o.zar ? 0 : 0.32 * s;
-  const govde = new THREE.Group(); govde.position.y = H + R + (o.zar ? 0.55 : 0); g.add(govde);
-  govde.add(eksen(parca(top(R, 1), mat(ana), 0, 0, 0, 1.25, 0.95, 0.9), 0, 0, o.zar ? 0 : 0.25));
-  govde.add(parca(top(R * 0.75, 1), mat(acik), R * 0.45, -R * 0.15, 0, 0.9, 1, 0.85)); // göğüs
+  const R = 0.32 * s, H = o.zar ? 0 : (o.bacak || 0.32) * s, by = o.baykus;
+  const govde = new THREE.Group(); govde.position.y = H + R * (by ? 1.15 : 1) + (o.zar ? 0.55 : 0); g.add(govde);
+  if (by) govde.add(parca(top(R, 1), mat(ana), 0, 0, 0, 0.95, 1.25, 0.95)); // baykuş dik durur
+  else govde.add(eksen(parca(top(R, 1), mat(ana), 0, 0, 0, 1.25, 0.95, 0.9), 0, 0, o.zar ? 0 : 0.25));
+  govde.add(parca(top(R * 0.75, 1), mat(acik), R * (by ? 0.35 : 0.45), -R * 0.15, 0, by ? 0.7 : 0.9, by ? 1.3 : 1, 0.85)); // göğüs
+  // uzun boyun (leylek, turna, flamingo, kaz)
+  const BY = (o.boyun || 0) * s;
+  if (BY) govde.add(eksen(parca(new THREE.CylinderGeometry(R * 0.16, R * 0.24, BY, 6), mat(o.boyunRenk ? renk(id, o.boyunRenk) : ana), R * 1.0 + BY * 0.12, R * 0.6 + BY * 0.45, 0), 0, 0, -0.25));
   // baş
-  const bas = new THREE.Group(); bas.position.set(R * 1.05, R * 0.75, 0); govde.add(bas);
-  const B = R * 0.62;
-  bas.add(parca(top(B, 1), mat(o.basRenk ? renk(id, o.basRenk) : ana)));
+  const bas = new THREE.Group(); bas.position.set(R * (by ? 0.25 : 1.05) + BY * 0.25, R * (by ? 1.25 : 0.75) + BY * 0.9, 0); govde.add(bas);
+  const B = R * (by ? 0.85 : 0.62) * (o.basOlcek || 1);
+  bas.add(parca(top(B, 1), mat(o.basRenk ? renk(id, o.basRenk) : ana), 0, 0, 0, by ? 0.6 : 1, 1, 1));
+  // taç tüyleri (hüdhüd, kelaynak)
+  if (o.tepelik) {
+    const tm = mat(renk(id, o.tepelik)), um = mat(renk(id, o.tepelikUc || o.tepelik));
+    for (let i = 0; i < 5; i++) {
+      const a = -0.9 + i * 0.4, uz = B * (o.tepelikBoy || 1.1);
+      const tg = new THREE.Group(); tg.position.set(-B * 0.1, B * 0.6, 0); tg.rotation.z = a; bas.add(tg);
+      tg.add(parca(new THREE.BoxGeometry(B * 0.16, uz, B * 0.08), tm, 0, uz / 2, 0));
+      tg.add(parca(new THREE.BoxGeometry(B * 0.17, uz * 0.25, B * 0.09), um, 0, uz * 0.95, 0));
+    }
+  }
+  // baykuş: kulak tüyleri ve yüz diski
+  if (by) {
+    [1, -1].forEach((y) => bas.add(eksen(parca(new THREE.ConeGeometry(B * 0.16, B * 0.6, 4), mat(koyu), -B * 0.05, B * 0.95, y * B * 0.5), y * 0.35, 0, 0.15)));
+    bas.add(parca(new THREE.CylinderGeometry(B * 0.85, B * 0.85, B * 0.1, 12), mat(acik), B * 0.66, 0, 0, 1, 1, 1).rotateZ(Math.PI / 2));
+  }
   if (o.boyunluk) bas.add(eksen(parca(new THREE.TorusGeometry(B * 0.85, B * 0.2, 4, 12), mat(renk(id, o.boyunluk), { metalness: 0.4, roughness: 0.4 }), -B * 0.3, -B * 0.6, 0), 0, Math.PI / 2, 0.4));
-  gozCifti(bas, B * 0.3, B * 0.55, B * 0.2, B * 0.5, '#1a120a', o.isikGoz ? renk(id, o.isikGoz) : null);
+  if (by) [1, -1].forEach((y) => { // iri, öne bakan baykuş gözleri: altın halka + kara bebek
+    bas.add(eksen(parca(new THREE.CylinderGeometry(B * 0.32, B * 0.32, B * 0.06, 12), mat(renk(id, o.gozHalka || 'z'), parlak(renk(id, o.gozHalka || 'z'), 0.25)), B * 0.73, B * 0.1, y * B * 0.36), 0, 0, Math.PI / 2));
+    bas.add(eksen(parca(new THREE.CylinderGeometry(B * 0.16, B * 0.16, B * 0.07, 10), mat('#1a120a'), B * 0.76, B * 0.1, y * B * 0.36), 0, 0, Math.PI / 2));
+  });
+  else gozCifti(bas, B * 0.3, B * 0.55, B * 0.2, B * 0.5, '#1a120a', o.isikGoz ? renk(id, o.isikGoz) : null);
   if (o.gaga) {
     const gm = mat(renk(id, o.gaga));
-    const ga = eksen(parca(new THREE.ConeGeometry(B * 0.32, B * (o.kanca ? 0.8 : 0.65), 5), gm, B * 1.05, -B * 0.12, 0), 0, 0, -Math.PI / 2);
+    const gu = B * (o.kanca ? 0.8 : 0.65) * (o.gagaBoy || 1);
+    const ga = eksen(parca(new THREE.ConeGeometry(B * 0.32 * (by ? 0.6 : 1), gu, 5), gm, B * 0.7 + gu * 0.5, -B * 0.12, 0), 0, 0, -Math.PI / 2 - (o.gagaEgik || 0));
     bas.add(ga);
     if (o.kanca) bas.add(eksen(parca(new THREE.ConeGeometry(B * 0.12, B * 0.35, 4), gm, B * 1.35, -B * 0.32, 0), 0, 0, Math.PI));
   }
@@ -181,6 +258,7 @@ function kus(id, o) {
   const kanatlar = [];
   [1, -1].forEach((yon) => {
     const k = new THREE.Group(); k.position.set(R * 0.1, R * 0.35, yon * R * 0.75); govde.add(k); kanatlar.push(k);
+    if (by) { k.position.set(-R * 0.05, R * 0.45, yon * R * 0.72); k.rotation.order = 'XZY'; k.rotation.z = 1.2; } // baykuş kanatlarını yanına katlar
     if (o.zar) {
       const sek = new THREE.Shape(); sek.moveTo(0, 0); sek.lineTo(-0.2, 1.0); sek.quadraticCurveTo(-0.35, 0.8, -0.45, 0.95); sek.quadraticCurveTo(-0.55, 0.6, -0.75, 0.75); sek.quadraticCurveTo(-0.7, 0.35, -0.9, 0.4); sek.lineTo(-0.3, 0);
       const z = new THREE.Mesh(new THREE.ShapeGeometry(sek), mat(renk(id, o.zar), { side: THREE.DoubleSide }));
@@ -235,6 +313,12 @@ function bocek(id, o) {
     govde.add(eksen(parca(new THREE.ConeGeometry(R * 0.12, R * 0.4, 4), kara, -R * 1.75, 0, 0), 0, 0, Math.PI / 2)); // iğne
     govde.add(parca(top(R * 0.62, 1), mat(renk(id, o.ana)), R * 0.65, 0.02, 0)); // göğüs
   }
+  let isikK = null;
+  if (o.isikKuyruk) {
+    const c = renk(id, o.isikKuyruk);
+    isikK = parca(top(R * 0.5, 1), mat(c, parlak(c, 1.8)), -R * 1.05, -R * 0.15, 0, 1.1, 0.8, 0.9); govde.add(isikK);
+    const pl = new THREE.PointLight(new THREE.Color(c), 2.5, 2.5); pl.position.set(-R * 1.3, 0, 0); govde.add(pl); isikK.userData.pl = pl;
+  }
   const bas = new THREE.Group(); bas.position.set(R * (o.kabuk ? 1.05 : 1.2), o.kabuk ? -R * 0.05 : R * 0.1, 0); govde.add(bas);
   bas.add(parca(top(R * 0.48, 1), kara));
   if (o.kabuk) [1, -1].forEach((y) => bas.add(parca(top(R * 0.1, 0), mat('#f4f0e6'), R * 0.15, R * 0.3, y * R * 0.25)));
@@ -261,6 +345,7 @@ function bocek(id, o) {
     anim: (t) => {
       if (ucan) { kanat.forEach((k, i) => { k.rotation.x = (i ? 1 : -1) * (0.3 + Math.sin(t * 38) * 0.45); }); govde.position.y = 0.75 + Math.sin(t * 3) * 0.06; govde.rotation.z = Math.sin(t * 1.7) * 0.06; }
       else bacak.forEach((b, i) => { b.rotation.z = Math.sin(t * 9 + i) * 0.12; });
+      if (isikK) { const p = 0.6 + Math.max(0, Math.sin(t * 2.2)) * 1.6; isikK.material.emissiveIntensity = p; isikK.userData.pl.intensity = p * 1.5; }
       bas.rotation.y = Math.sin(t * 0.9) * 0.2;
     },
   };
@@ -345,7 +430,11 @@ function kabuklu(id, o) {
   bas.add(parca(top(R * 0.36, 1), dm, 0, 0, 0, 1.25, 0.9, 0.95));
   gozCifti(bas, R * 0.11, R * 0.25, R * 0.12, R * 0.2);
   const ayak = [];
-  [[0.65, 0.75], [0.65, -0.75], [-0.65, 0.75], [-0.65, -0.75]].forEach(([x, z]) => { const a = parca(top(R * 0.24, 0), dm, x * R, -0.05 * s, z * R, 1.2, 0.9, 1); govde.add(a); ayak.push(a); });
+  [[0.65, 0.75], [0.65, -0.75], [-0.65, 0.75], [-0.65, -0.75]].forEach(([x, z], i) => {
+    const on = i < 2, yz = o.yuzgec;
+    const a = parca(top(R * 0.24, 0), dm, x * R, -0.05 * s, z * R * (yz ? 1.15 : 1), yz ? (on ? 1.6 : 1.1) : 1.2, yz ? 0.3 : 0.9, yz ? (on ? 2.2 : 1.3) : 1);
+    if (yz) a.rotation.y = z > 0 ? -0.5 : 0.5; govde.add(a); ayak.push(a);
+  });
   govde.add(eksen(parca(new THREE.ConeGeometry(R * 0.08, R * 0.35, 4), dm, -R * 1.3, -0.02, 0), 0, 0, Math.PI / 2));
   g.userData = {
     bas,
@@ -386,10 +475,72 @@ export const TARIF = {
   bozayi: { plan: dortAyakli, ana: 'h', acik: 'H', uzun: 1.1, kalin: 0.48, bacak: 0.42, bas: 0.33, burun: 0.5, kulak: 'yuvarlak', kuyruk: 'kisa', bacakKalin: 0.16, olcek: 1.1 },
   tosbaga: { plan: kabuklu, kabuk: 'v', desen: 'o', deri: 'V' },
   ankaratavsani: { plan: dortAyakli, ana: 'w', yun: 'w', yuz: 'w', acik: 'i', kulakIc: 's', uzun: 0.55, kalin: 0.3, bacak: 0.14, bas: 0.25, burun: 0.2, kulak: 'tavsan', kuyruk: 'ponpon', bacakKalin: 0.07, gozBebek: 'u' },
+
+  // ---- 3b (14 Kasım, 2. çalışma): evrimler önce, sonra dört ayaklılar, kuşlar ----
+  gokboru: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'k', uzun: 1.0, kalin: 0.32, bacak: 0.5, bas: 0.26, burun: 0.85, kulak: 'sivri', kuyruk: 'gur', kuyrukRenk: 'g', kuyrukUc: 'G', olcek: 1.12, gozBebek: 'z' },
+  akboru: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'k', uzun: 1.05, kalin: 0.34, bacak: 0.55, bas: 0.27, burun: 0.9, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'w', olcek: 1.25, gozBebek: 'B' },
+  yagiz: { plan: dortAyakli, ana: 'E', acik: 'E', koyu: 'e', at: true, uzun: 1.1, kalin: 0.33, bacak: 0.72, bas: 0.24, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'N', kuyruk: 'at', toynak: true, bacakKalin: 0.08, kivilcim: true, olcek: 1.1 },
+  kirat: { plan: dortAyakli, ana: 'E', acik: 'E', koyu: 'e', at: true, uzun: 1.15, kalin: 0.34, bacak: 0.78, bas: 0.25, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'n', kuyruk: 'at', toynak: true, bacakKalin: 0.08, kivilcim: true, olcek: 1.25 },
+  sungur: { plan: kus, ana: 'x', acik: 'x', koyu: 'X', kanatRenk: 'X', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.25 },
+  tugrul: { plan: kus, ana: 'T', acik: 'w', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.5, tepelik: 'z', tepelikBoy: 0.7 },
+  yelati: { plan: dortAyakli, ana: 'E', acik: 'N', koyu: 'e', at: true, uzun: 1.1, kalin: 0.32, bacak: 0.72, bas: 0.23, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'i', kuyruk: 'at', toynak: true, bacakKalin: 0.075, olcek: 1.1 },
+  tulpar: { plan: dortAyakli, ana: 'w', acik: 'i', koyu: 'I', at: true, uzun: 1.15, kalin: 0.33, bacak: 0.75, bas: 0.24, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'z', kuyruk: 'at', toynak: true, bacakKalin: 0.08, kanat: 'w', kanat2: 'I', olcek: 1.25 },
+  karakus: { plan: kus, ana: 'x', acik: 'X', kanatRenk: 'x', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.35 },
+  arslan: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'F', uzun: 0.95, kalin: 0.36, bacak: 0.48, bas: 0.33, burun: 0.35, kulak: 'yuvarlak', yele: 'arslan', yeleRenk: 'F', kuyruk: 'firca', olcek: 1.15 },
+  uluarslan: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'F', uzun: 1.0, kalin: 0.38, bacak: 0.52, bas: 0.35, burun: 0.35, kulak: 'yuvarlak', yele: 'arslan', yeleRenk: 'F', kuyruk: 'firca', kivilcim: true, olcek: 1.3 },
+  kangal: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'g', maske: 'w', uzun: 1.0, kalin: 0.36, bacak: 0.5, bas: 0.3, burun: 0.6, kulak: 'sarkik', kuyruk: 'kivrik', bacakKalin: 0.12, olcek: 1.2 },
+  karsak: { plan: dortAyakli, ana: 'D', acik: 'w', koyu: 'D', uzun: 0.75, kalin: 0.24, bacak: 0.34, bas: 0.23, burun: 0.75, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'w', bacakKalin: 0.06 },
+  sukarsagi: { plan: dortAyakli, ana: 'D', acik: 'w', koyu: 'D', uzun: 0.85, kalin: 0.27, bacak: 0.38, bas: 0.25, burun: 0.75, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'd', bacakKalin: 0.065, olcek: 1.1 },
+  gokkarsagi: { plan: dortAyakli, ana: 'D', acik: 'w', koyu: 'D', uzun: 0.85, kalin: 0.27, bacak: 0.38, bas: 0.25, burun: 0.75, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'd', bacakKalin: 0.065, diken: 'd', diken2: 'D', olcek: 1.1 },
+  odkarsagi: { plan: dortAyakli, ana: 'D', acik: 'w', koyu: 'D', uzun: 0.85, kalin: 0.27, bacak: 0.38, bas: 0.25, burun: 0.75, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'd', bacakKalin: 0.065, kivilcim: true, olcek: 1.1 },
+  malaklicik: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'g', maske: 'w', uzun: 0.8, kalin: 0.3, bacak: 0.4, bas: 0.29, burun: 0.6, kulak: 'sarkik', kuyruk: 'kivrik' },
+  malakli: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'g', maske: 'w', uzun: 1.05, kalin: 0.38, bacak: 0.52, bas: 0.33, burun: 0.65, kulak: 'sarkik', kuyruk: 'kivrik', bacakKalin: 0.13, olcek: 1.25 },
+  akbas: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'g', uzun: 1.0, kalin: 0.36, bacak: 0.5, bas: 0.3, burun: 0.6, kulak: 'sarkik', kuyruk: 'kivrik', bacakKalin: 0.12, olcek: 1.2 },
+  tazi: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'D', uzun: 0.95, kalin: 0.24, bacak: 0.62, bas: 0.21, burun: 1.0, kulak: 'sarkik', kuyruk: 'ince', bacakKalin: 0.055 },
+  vankedisi: { plan: dortAyakli, ana: 'w', acik: 'w', koyu: 'D', uzun: 0.7, kalin: 0.25, bacak: 0.32, bas: 0.24, burun: 0.25, kulak: 'sivri', kulakIc: 's', kuyruk: 'gur', kuyrukRenk: 'D', bacakKalin: 0.065, gozBebek: 'B' },
+  ankarakedisi: { plan: dortAyakli, ana: 'w', acik: 'w', koyu: 'G', uzun: 0.7, kalin: 0.25, bacak: 0.32, bas: 0.24, burun: 0.25, kulak: 'sivri', kulakIc: 's', kuyruk: 'gur', bacakKalin: 0.065, gozBebek: 'V' },
+  pars: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'k', benek: 'k', uzun: 0.95, kalin: 0.3, bacak: 0.42, bas: 0.26, burun: 0.3, kulak: 'yuvarlak', kuyruk: 'ince', bacakKalin: 0.085, gozBebek: 'v' },
+  irbis: { plan: dortAyakli, ana: 'D', acik: 'w', koyu: 'X', benek: 'X', uzun: 0.95, kalin: 0.31, bacak: 0.42, bas: 0.26, burun: 0.3, kulak: 'yuvarlak', kuyruk: 'gur', bacakKalin: 0.09, gozBebek: 'I' },
+  kaplancik: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'k', cizgi: true, uzun: 0.75, kalin: 0.28, bacak: 0.36, bas: 0.28, burun: 0.3, kulak: 'yuvarlak', kuyruk: 'ince', bacakKalin: 0.08 },
+  turankaplani: { plan: dortAyakli, ana: 'D', acik: 'd', koyu: 'F', cizgi: true, uzun: 1.05, kalin: 0.36, bacak: 0.48, bas: 0.32, burun: 0.32, kulak: 'yuvarlak', kuyruk: 'ince', bacakKalin: 0.11, olcek: 1.25 },
+  // kuşlar
+  leylek: { plan: kus, ana: 'w', acik: 'w', kanatRenk: 'x', koyu: 'x', gaga: 'z', gagaBoy: 2.2, bacakRenk: 'z', bacak: 0.75, boyun: 0.35, olcek: 1.05 },
+  akturna: { plan: kus, ana: 'w', acik: 'w', kanatRenk: 'w', koyu: 'k', gaga: 'z', gagaBoy: 1.8, bacakRenk: 'k', bacak: 0.75, boyun: 0.42, boyunRenk: 'w', basRenk: 'w', tepelik: 'u', tepelikBoy: 0.3, olcek: 1.05 },
+  turnacik: { plan: kus, ana: 'w', acik: 'w', koyu: 'k', gaga: 'F', gagaBoy: 1.4, bacakRenk: 'k', bacak: 0.5, boyun: 0.22, olcek: 0.85 },
+  kelaynak: { plan: kus, ana: 'w', acik: 'w', koyu: 'w', basRenk: 'u', gaga: 'z', gagaBoy: 2.0, gagaEgik: 0.45, bacakRenk: 'z', bacak: 0.4, tepelik: 'w', tepelikBoy: 0.9 },
+  flamingo: { plan: kus, ana: 'w', acik: 'w', kanatRenk: 'w', koyu: 'u', gaga: 'u', gagaBoy: 1.4, gagaEgik: 0.6, bacakRenk: 'w', bacak: 0.95, boyun: 0.5, olcek: 1.0 },
+  marti: { plan: kus, ana: 'w', acik: 'w', kanatRenk: 'x', koyu: 'k', gaga: 'u', bacakRenk: 'u' },
+  kuzgun: { plan: kus, ana: 'T', acik: 'T', koyu: 'z', gaga: 'z', gagaBoy: 1.3, bacakRenk: 'T', olcek: 1.05 },
+  burkut: { plan: kus, ana: 'T', acik: 'z', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.45 },
+  sulun: { plan: kus, ana: 'T', acik: 'T', basRenk: 'z', gaga: 'w', bacakRenk: 'G', boyunluk: 'w', olcek: 1.0 },
+  hudhud: { plan: kus, ana: 'O', acik: 'O', kanatRenk: 'k', koyu: 'w', gaga: 'k', gagaBoy: 1.8, bacakRenk: 'k', tepelik: 'O', tepelikUc: 'k', tepelikBoy: 1.3, olcek: 0.9 },
+  baykuscuk: { plan: kus, baykus: true, ana: 'g', acik: 'G', koyu: 'k', gaga: 'l', gagaBoy: 0.55, bacakRenk: 'l', olcek: 0.8 },
+  bozbaykus: { plan: kus, baykus: true, ana: 'g', acik: 'G', koyu: 'k', gaga: 'l', gagaBoy: 0.55, bacakRenk: 'l', olcek: 1.15 },
+  karskazi: { plan: kus, ana: 'w', acik: 'w', kanatRenk: 'G', koyu: 'g', gaga: 'f', bacakRenk: 'f', bacak: 0.3, boyun: 0.28, olcek: 1.05 },
+  // geyikler, atlar, keçiler
+  ceylan: { plan: dortAyakli, ana: 'w', acik: 'i', koyu: 'T', uzun: 0.8, kalin: 0.24, bacak: 0.62, bas: 0.2, burun: 0.6, kulak: 'uzun', keci: 'T', keciBoy: 0.55, kuyruk: 'kisa', toynak: true, bacakKalin: 0.045 },
+  maral: { plan: dortAyakli, ana: 'w', acik: 'z', koyu: 'T', uzun: 1.0, kalin: 0.32, bacak: 0.68, bas: 0.24, burun: 0.7, kulak: 'uzun', geyik: 'd', kuyruk: 'kisa', toynak: true, bacakKalin: 0.065, olcek: 1.15 },
+  akgeyik: { plan: dortAyakli, ana: 'w', acik: 'i', koyu: 'T', uzun: 1.0, kalin: 0.32, bacak: 0.7, bas: 0.24, burun: 0.7, kulak: 'uzun', geyik: 'z', geyikIsik: true, geyikBoy: 1.15, kuyruk: 'kisa', toynak: true, bacakKalin: 0.065, olcek: 1.2 },
+  kulan: { plan: dortAyakli, ana: 'E', acik: 'w', koyu: 'k', at: true, uzun: 0.95, kalin: 0.31, bacak: 0.6, bas: 0.23, burun: 0.8, kulak: 'uzun', yele: 'at', yeleRenk: 'k', kuyruk: 'firca', toynak: true, bacakKalin: 0.07 },
+  ahalteke: { plan: dortAyakli, ana: 'E', acik: 'E', koyu: 'n', at: true, uzun: 1.1, kalin: 0.29, bacak: 0.78, bas: 0.22, burun: 0.95, kulak: 'sivri', yele: 'at', yeleRenk: 'n', kuyruk: 'at', toynak: true, bacakKalin: 0.065, olcek: 1.1 },
+  kocbasi: { plan: dortAyakli, ana: 'w', yun: 'w', yuz: 'd', acik: 'd', koyu: 'L', uzun: 0.95, kalin: 0.38, bacak: 0.42, bas: 0.26, burun: 0.45, kulak: 'yan', boynuz: 'l', kuyruk: 'kisa', bacakKalin: 0.08, toynak: true, olcek: 1.1 },
+  argali: { plan: dortAyakli, ana: 'w', acik: 'd', koyu: 'L', uzun: 1.0, kalin: 0.34, bacak: 0.55, bas: 0.25, burun: 0.5, kulak: 'yan', boynuz: 'l', kuyruk: 'kisa', bacakKalin: 0.075, toynak: true, olcek: 1.2 },
+  tiftikcik: { plan: dortAyakli, ana: 'w', yun: 'w', yuz: 'w', acik: 'd', uzun: 0.65, kalin: 0.28, bacak: 0.32, bas: 0.21, burun: 0.45, kulak: 'yan', keci: 'l', keciBoy: 0.35, kuyruk: 'kisa', bacakKalin: 0.055, toynak: true },
+  ankarakecisi: { plan: dortAyakli, ana: 'w', yun: 'w', yuz: 'w', acik: 'd', uzun: 0.9, kalin: 0.34, bacak: 0.45, bas: 0.25, burun: 0.5, kulak: 'yan', keci: 'l', keciBoy: 0.75, kuyruk: 'kisa', bacakKalin: 0.07, toynak: true, olcek: 1.15 },
+  kunduz: { plan: dortAyakli, ana: 'h', acik: 'H', uzun: 0.75, kalin: 0.32, bacak: 0.12, bas: 0.24, burun: 0.35, kulak: 'yuvarlak', kuyruk: 'kurek', bacakKalin: 0.08 },
+  bugra: { plan: dortAyakli, ana: 'x', acik: 'X', koyu: 'k', at: true, horguc: true, uzun: 1.1, kalin: 0.36, bacak: 0.75, bas: 0.22, burun: 0.7, kulak: 'yuvarlak', kuyruk: 'firca', bacakKalin: 0.08, olcek: 1.25 },
+  sarlik: { plan: dortAyakli, ana: 'h', yun: 'h', yuz: 'h', acik: 'H', koyu: 'k', uzun: 1.05, kalin: 0.42, bacak: 0.38, bas: 0.28, burun: 0.45, kulak: 'yan', keci: 'q', keciBoy: 0.45, kuyruk: 'firca', yeleRenk: 'h', bacakKalin: 0.12, toynak: true, olcek: 1.2 },
+  alazkurt: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'k', uzun: 1.0, kalin: 0.32, bacak: 0.5, bas: 0.26, burun: 0.85, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'w', kivilcim: true, olcek: 1.15, gozBebek: 'w' },
+  taskanat: { plan: kus, ana: 'g', acik: 'G', koyu: 'k', gaga: 'w', kanca: true, bacakRenk: 'G', olcek: 1.3 },
+  kariyesi: { plan: iye, tur: 'su', ana: 'i', acik: 'I', gozIsik: 'B' },
+  // böcek, kabuklu
+  atesbocegi: { plan: bocek, kabuk: 'w', isikKuyruk: 'z', olcek: 1.15 },
+  caretta: { plan: kabuklu, kabuk: 'v', desen: 'o', deri: 'V', yuzgec: true, olcek: 1.25 },
+  kayakabuk: { plan: kabuklu, kabuk: 'D', desen: 'd', deri: 'B', olcek: 1.3 },
 };
 const EL = { bozboru: kurt, kazcik };
-// Bitig sırası: önce elle yapılmış yoldaş, sonra kitle kurulanlar.
-export const KIT_TURLERI = ['bozboru', 'aktay', 'atmaca', 'arslancik', 'kazcik', ...Object.keys(TARIF).filter((k) => !['aktay', 'atmaca', 'arslancik'].includes(k))];
+// Bitig sırası klasik oyundaki sırayla aynı (YARATIK sırası); yalnız modeli olanlar.
+export const KIT_TURLERI = Object.keys(YARATIK).filter((k) => EL[k] || TARIF[k]);
 export const modelVar = (id) => !!(EL[id] || TARIF[id]);
 
 // Türün 3D modelini kurar (yoksa Kazcık). userData.anim(t) varsa her karede çağrılır.

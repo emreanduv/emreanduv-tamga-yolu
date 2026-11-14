@@ -13,7 +13,7 @@ import { soyle, ilerle, diyalogAcik } from './src/diyalog.js';
 import { temur, korkut, yuru, yoldas } from './src/oyuncu.js';
 import { karsilasma, savasAnim, savasA } from './src/savas.js';
 import { kamera } from './src/kamera.js';
-import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle } from './src/bitig.js';
+import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle, bitigKisayol } from './src/bitig.js';
 
 aBasinca(() => {
   if (bitigAcik()) { bitigKaydir(1); return; }
@@ -50,5 +50,6 @@ document.querySelectorAll('[data-dil]').forEach((b) => b.addEventListener('click
 $('basla').addEventListener('click', () => {
   $('perde').style.display = 'none'; oyun.durum = 'dunya';
   if (location.hash.startsWith('#savas')) { temur.position.set(UZUN.x - 4, 0, UZUN.z); setTimeout(karsilasma, 400); } // deneme kısayolu: doğrudan dövüş
+  bitigKisayol();
 });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
