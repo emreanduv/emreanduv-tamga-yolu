@@ -62,6 +62,19 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G24 | Ortak karakter her oyunda aynı görünüşte (ör. Yelbegen yedi başlı) | TU · 14 Kas 2026 | Evren kitabı kuralı |
 | G25 | İngilizce içerik: kamu malı resmî çeviri varsa o (ör. Nutuk 1929), yoksa bizim çeviri; özgün söz Türkçe kalır | NS 1.2 · 12 Kas 2026 | Dil seçimi tam olsun |
 | G26 | App Store Connect araçları Apple'ın yeni uç noktalarında (IAP v2 sürüm tabanlı; ad değiştirme aracı) | KM · 14 Kas 2026 | Apple: eski uç noktalar 2027 başında kalkıyor |
+| G27 | Transfer talebi (mutsuz / az oynayan oyuncu gitmek ister; ikna et ya da kabul et) | CBM 4.9.0 · 14 Kas 2026 | FM derinliği (Emre: FM2027 hayali) |
+| G28 | Bireysel talimatlar + oyuncu rolleri (bindiren bek, sahte 9…; yapay zekâ özelliklere göre seçer) | CBM 4.9.0–4.9.5 · 14 Kas 2026 | FM derinliği |
+| G29 | Takım oyun anlayışı (Savunma / Dengeli / Hücum) | KM3 · 14 Kas 2026 | CBM zihniyetinin KM karşılığı |
+| G30 | Tesisler (antrenman, altyapı; yönetimden yatırım) + altyapı alım günü raporu | CBM 4.9.1 · 14 Kas 2026 | FM derinliği |
+| G31 | Transfer söylentileri + basın açıklaması (oyuncu/taraftar tepkisi) | CBM 4.9.2 · 14 Kas 2026 | FM derinliği |
+| G32 | Sezon ödülleri (yılın oyuncusu, genç, menajer, sezonun 11'i) + menajer karnesi | CBM 4.9.3 · 14 Kas 2026 | FM derinliği |
+| G33 | İstatistik ekranı (krallıklar, kartlar, iç saha/deplasman, seriler, sıralanabilir kulüp tablosu) | CBM 4.9.4 · 14 Kas 2026 | FM derinliği |
+| G34 | Maç analizi: motora göre ayarlı xG, şut haritası, analist yorumu, sezon xG tablosu | CBM 4.9.6 · 14 Kas 2026 | FM derinliği |
+| G35 | Scout bilgi yüzdesi, öneri ("İmza at / İzle / Unut") + veri analisti araması | CBM 4.9.7 · 14 Kas 2026 | FM derinliği |
+| G36 | Soyunma odası: hiyerarşi, sosyal gruplar, takım uyumu, takım toplantısı | CBM 4.9.8 · 14 Kas 2026 | FM derinliği |
+| G37 | Sözleşme maddeleri (imza parası, serbest kalma, maç primi, sonraki satıştan pay) + maaş/gelir denetimi | CBM 4.9.9 · 14 Kas 2026 | FM derinliği |
+| G38 | İzleme modunda vuran oyuncu topun gittiği yöne döner (topukla gol görüntüsü) | CBM/KM3 `dis_mac.gd` · 14 Kas 2026 | Emre: "topukla vurup gol attı" |
+| G39 | Ders: derleme komut zincirinde `set -o pipefail` (derleme hatası eski dosyanın gönderilmesine yol açmasın) | CBM 4.9.6 · 14 Kas 2026 | Kesme işareti derlemeyi bozdu, eski sayfa itildi; yayın öncesi kontrol durdurdu |
 
 ## Durum matrisi
 
@@ -80,7 +93,7 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
 | G12 ortak panolar | ✓ | ✓ | — | — | — | — | ? | — | — | — | — | — | — |
 | G13 tek ad | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G14 telefon ölçüsünde deneme | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G14 telefon ölçüsünde deneme | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G15 parmakla kaydırma / ana eylem görünür | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G16 Godot yedek yazı | ✓ | ✓ | — | — | — | ? | ? | — | ? | ? | ? | — | — |
 | G17 düzenleme + paket | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
@@ -93,6 +106,19 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — |
 | G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
 | G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — |
+| G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G30 tesisler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G34 xG / maç analizi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G39 pipefail dersi | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 
 ## Notlar
 
@@ -106,3 +132,5 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 - **G24** HK 1.3.2: Yelbegen iki başlıydı, yedi başlı yapıldı. GÖ'de güncellenmeli (evren kitabı 4c).
 - **G25** NS 1.2: Tam Metin 1929 İngilizce baskısı (Leipzig), 398 kısımla hizalı; Salon ve VR dahil.
 - **G26** KM `araclar/asc_iap.py` v2 yerelleştirmelere geçti (şema 4.6'dan doğrulandı; yalnız yeni ürün kurulurken çalışır, canlı denenmedi). legend-heads `asc-ad-degistir.yml` (mağaza adı) ve `asc-sema.yml` (uç nokta arama).
+- **CBM** 14 Kas (4.9.0–4.9.9): G27–G37 FM derinliği yol haritası; her yeni ekran 390×844 ve 844×390'da denendi (G14 ✓). Kod: `core/iliski.js` (talep), `core/taktik.js` (ROL, TALIMAT), `core/tesis.js`, `core/soylenti.js`, `core/oduller.js`, `core/istatistik.js`, `mac/motor.js` (xG ayarı, şut kaydı), `core/muzakere.js` (bilgi yüzdesi, scout raporu, sözleşme maddeleri), `core/dinamik.js`. KM'de G29 (`km3/ana.gd` sec_zih, `motor/mac.gd`), G32/G33 KM3 lig modunda zaten vardı. G34 KM3 maç sonu ekranına xG eklenebilir.
+- **G39**: yerel derleme + kopyala + itme zincirlerinde `set -o pipefail`; ürünlerin derleme iş akışlarında da `| tail`/`| tee` ardından hata yutulmuyor mu bakılmalı.
