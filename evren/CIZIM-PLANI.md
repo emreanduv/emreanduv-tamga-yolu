@@ -17,7 +17,7 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 ### A. Kurt Yolu (dal `cizim-hd`)
 - [x] A1. Netlik + kalem + kadro: Temür, Bozbörü yavru/kurt, Dede Korkut, Altay Ata, oba halkı (15 Kas)
 - [x] A2. Altınorda Otağı: otağlar, çit, tuğ, kazan, tulum, saman, seren, bozkır zemini (15 Kas)
-- [ ] A3. Orman (ormanSanat.js) ve Idil (idilSanat.js) bölgeleri
+- [x] A3. Orman (ormanSanat.js) ve Idil (idilSanat.js) bölgeleri (15 Kas)
 - [ ] A4. Ural, Kızılkum, Ergenekon, Altay bölgeleri
 - [ ] A5. Düşmanlar ve yaratıklar (sprites.js: ONCU, ALKARISI, KARAKUS, IYE, TEPEGOZ, OKCU, KARIYESI, TULPAR, SAHMERAN, BAHADIR, YELBEGEN, GOLGE, MUHAFIZ, KARACOR, KAYIKCI, SUIYESI, AKTURNA, BATAKCIN, EVREN, ALBASTI, KUMEJDERI, AKINCI, BOZDOGAN, SARUCA, YARASA, DEMIRCIN, ODIYESI, KAYAIYESI, BEKCI) — küçük + `b_` savaş boyu
 - [ ] A6. Yiğitler (YIGIT_KALIP), at/deve/Buğra, eşyalar (kemer, ağ, yumurta, koruk, tamga, kopuz, yay), Boot.js efekt dokuları (ok, yaprak, alev…)
@@ -61,5 +61,9 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - [ ] Z1. Gelişim Defteri (G42 satırı) ve Kayıt Defteri tablosunu güncelle (hangi oyun ✔).
 - [ ] Z2. Emre'ye "Japonya dönüşü yapılacaklar" listesi: her oyun için hangi dal/derleme, cihazda neye bakacağı, hangi mağazaya ne gönderileceği (gönderimi o yapar), yenilenecek mağaza ekran görüntüleri. Bu listeyi aşağıya "Emre'ye liste" başlığıyla yaz ve mesajla gönder.
 
+## Deneme ipuçları
+- Kurt Yolu'nda bir bölgeye doğrudan `scene.start('Idil')` ile atlamak oyunu kilitliyor (eski kodda da; kayıt durumu eksik). Çizimleri denemek için `src/_onizleme/*.html` sayfaları: `src` klasörünü `python3 -m http.server` ile sun, sayfa çizim modülünü doğrudan içe aktarıp tuvale çizer (örnek: `_onizleme/idil.html`). Otağ ve Orman, menüden Enter'larla girilip `getScenes(true)[0].scene.start('Orman')` ile açılabiliyor.
+
 ## Günlük
 - 2026-11-15: A1, A2 bitti (kurt-yolu `cizim-hd`, commit'ler 15 Kas). Analiz: Hisar/Topçular büyük kazanç, Kafa Topu cila, Kırmızı Yalı piksel kalır, Malazgirt 3D model işi ister, KM/CBM yüz+arma+pano.
+- 2026-11-15 (2): A3 bitti: `cizim/orman.js`, `cizim/idil.js` (kurt-yolu `cizim-hd`). Plan ve zamanlanmış görev "Çizim planı" kuruldu (Tokyo 00:14, 04:14, 08:14, 12:14, 16:14, 20:14).
