@@ -14,6 +14,8 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
 - [x] 1. Proje düzeni (12 Kasım): `main.js`'i modüllere böl (sahne, karakterler, giriş, diyalog, savaş, kamera, xr); klasik veriyi içe aktar (`../src/veri.js`: YARATIK, HAMLE, tip tablosu). Önizleme aynen çalışmaya devam etsin.
 - [x] 2. Gerçek dövüş (13 Kasım): klasik oyunun dövüş kurallarıyla (hasar formülü, tip etkinliği, PP, seviye/deneyim) 3D dövüş. Hamle menüsü 4 hamle, DEĞİŞ, HEYBE (kement ile yakalama), KAÇ.
 - [ ] 3. Yaratık yapım kiti: parçalardan (gövde, baş, burun/gaga, kulak/boynuz, kanat, kuyruk, bacak) türe göre kurulan düşük poligonlu modeller; renkler piksel çizimin paletinden. Önce 20 tür (yoldaşlar ve ilk bölümlerin yabanileri), sonra hepsi. Bitig'de 3D döndürülebilir görünüm.
+  - [x] 3a (14 Kasım): kit (`src/kit.js`: dört ayaklı, kuş/yarasa, böcek, iye, kabuklu planları), ilk 20 tür + Bozbörü/Kazcık, Bozkır Yolu yabanileri uzun otta, Bitig 3D (`src/bitig.js`).
+  - [ ] 3b: kalan türler (evrimler önce: Gökbörü/Akbörü, Yağız/Kırat, Sungur/Tuğrul, Arslan…), sonra hepsi.
 - [ ] 4. Haritadan 3D dönüştürücü: klasik haritaların karo dizilerini (`karo`, `binalar`, `kisiler`, `gecis`) otomatik 3D'ye çevir (duvar/kaya, su, ağaç, uzun ot, yol, otağ/ev/tamga otağı). Ak Oba ve Bozkır Yolu ile başla.
 - [ ] 5. İlk oynanabilir dilim: Ak Oba → Bozkır Yolu → Kayın Ormanı → Orhun Obası, kişilerle konuşma (klasik diyaloglar), geçişler, Basat'la ilk tamga dövüşü, kayıt.
 - [ ] 6. VR: Quest'te birinci şahıs yürüyüş (sol çubuk), dönüş (sağ çubuk, adım adım), ışınla seçme ile konuşma ve dövüş menüsü.

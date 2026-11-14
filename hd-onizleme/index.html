@@ -39,6 +39,21 @@
   #a{position:absolute;right:30px;bottom:calc(36px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:#a8322a;border:3px solid #e0a83a;color:#f6d37a;font:bold 30px Georgia;pointer-events:auto}
   #ipucu{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 146px);text-align:center;font-size:14px;opacity:.85;pointer-events:none;text-shadow:0 2px 4px #000;z-index:7}
   @media (orientation:landscape) and (max-height:560px){#menu,#diyalog{bottom:calc(env(safe-area-inset-bottom) + 10px);left:170px;right:130px}#menu{padding:8px}.mizgara{gap:6px}.mizgara button{padding:8px 6px}#ipucu{bottom:calc(env(safe-area-inset-bottom) + 8px)}}
+  #bitigAc{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 36px);z-index:8;padding:8px 14px;border-radius:12px;border:2px solid #e0a83a;background:rgba(18,13,8,.8);color:#f6d37a;font:bold 14px Georgia,serif;letter-spacing:.15em}
+  #bitig{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,7,4,.78);padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
+  #bitig .kart{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#3a2a1c,#1e150c);border:2px solid #c9a24a;border-radius:16px;box-shadow:0 10px 40px #000;overflow:hidden}
+  #bitig .bust{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #6b4423;letter-spacing:.3em;color:#e0c070;font-size:14px}
+  #bitigTuval{width:100%;height:min(46vh,360px);display:block;touch-action:none;background:radial-gradient(circle at 50% 60%,#5a4030,#2a1d10 75%)}
+  #bitig .bilgi{padding:10px 16px 6px;text-align:center}
+  #bitigAd{font-size:24px;font-weight:bold;color:#f6d37a;letter-spacing:.12em}
+  #bitigTip span{display:inline-block;font-size:11px;padding:2px 8px;border-radius:7px;color:#fff;margin:6px 3px 0;letter-spacing:.05em}
+  #bitigYazi{font-size:14px;line-height:1.45;opacity:.9;margin-top:8px;min-height:3em}
+  #bitig .bdug{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 12px;gap:8px}
+  #bitig .bdug button{min-width:58px;padding:10px;border-radius:12px;border:2px solid #c9a24a;background:rgba(40,28,16,.95);color:#f6d37a;font:bold 18px Georgia,serif}
+  #bitig .bdug #bitigKapat{flex:1;font-size:15px;letter-spacing:.15em}
+  #bitigSay{font-size:12px;opacity:.75;min-width:52px;text-align:center}
+  #bitigNot{font-size:11px;opacity:.55;text-align:center;padding-bottom:8px}
+  @media (orientation:landscape) and (max-height:560px){#bitig .kart{max-width:760px;flex-direction:row;flex-wrap:wrap}#bitig .bust{width:100%;box-sizing:border-box;padding:6px 14px}#bitigTuval{width:50%;height:calc(100vh - 120px)}#bitig .yan{width:50%;display:flex;flex-direction:column;justify-content:center}}
   #VRButton{bottom:auto!important;top:calc(env(safe-area-inset-top) + 40px)!important}
 </style>
 </head>
@@ -62,6 +77,16 @@
   <div class="can" id="canD" style="top:calc(env(safe-area-inset-top) + 50px);left:14px"><span id="adD"></span><div class="bar"><i id="barD" style="width:100%"></i></div></div>
   <div class="can" id="canB" style="top:calc(env(safe-area-inset-top) + 50px);right:14px;text-align:right"><span id="adB"></span><div class="bar"><i id="barB" style="width:100%"></i></div><div id="canYazi"></div><div class="xpbar"><i id="xp"></i></div></div>
 </div>
+<button id="bitigAc">BİTİG</button>
+<div id="bitig"><div class="kart">
+  <div class="bust"><span id="bitigBaslik">BİTİG</span><span id="bitigNo"></span></div>
+  <canvas id="bitigTuval"></canvas>
+  <div class="yan">
+    <div class="bilgi"><div id="bitigAd"></div><div id="bitigTip"></div><div id="bitigYazi"></div></div>
+    <div class="bdug"><button id="bitigOnce">&#9664;&#xFE0E;</button><span id="bitigSay"></span><button id="bitigKapat">KAPAT</button><button id="bitigSonra">&#9654;&#xFE0E;</button></div>
+    <div id="bitigNot"></div>
+  </div>
+</div></div>
 <div id="menu"></div>
 <div id="ipucu"></div>
 <div id="kumanda"><div id="cubuk"><div id="topuz"></div></div><button id="a">A</button></div>

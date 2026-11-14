@@ -2,7 +2,7 @@
 // burada 3D sahneleme, can kutuları, menüler (SAVAŞ / HEYBE / DEĞİŞ / KAÇ) ve animasyonlar var.
 import * as THREE from 'three';
 import { scene, yukseklik, ezik } from './sahne.js';
-import { kazcik, kurt } from './karakterler.js';
+import { yaratikModel } from './kit.js';
 import { M, durumKisa } from './dil.js';
 import { oyun, $, bekle } from './durum.js';
 import { temur, bozboru, korkut } from './oyuncu.js';
@@ -11,9 +11,14 @@ import { Dovus } from './dovus.js';
 import { takim, heybe, takimIyilestir } from './takim.js';
 import { menuAc } from './menu.js';
 
-// Önizlemede uzun otun yabanileri (3D modeli olanlar; yaratık kiti 3. adımda)
-const YABANILER = [['kazcik', 3, 6]];
-const MODEL = { bozboru: kurt, kazcik };
+// Uzun otun yabanileri: klasik Bozkır Yolu listesi (tür, en az sv, en çok sv, ağırlık) + Kazcık.
+// Modelleri yaratık kitinden (kit.js).
+const YABANILER = [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12], ['tekir', 2, 4, 8], ['gelinbocegi', 2, 4, 10], ['kirpi', 2, 4, 8], ['guvercin', 2, 4, 10], ['kazcik', 3, 5, 20]];
+function yabaniSec() {
+  let r = Math.random() * YABANILER.reduce((t, y) => t + y[3], 0);
+  for (const y of YABANILER) { r -= y[3]; if (r < 0) return y; }
+  return YABANILER[0];
+}
 
 // ---------- mesaj: A ile ya da kendiliğinden ilerler ----------
 let mesajBitir = null;
@@ -45,7 +50,7 @@ function kutuYaz(k, m, biz) {
 }
 
 // ---------- 3D yardımcılar ----------
-function modelKur(id) { const g = (MODEL[id] || kazcik)(); g.userData.id = id; return g; }
+const modelKur = (id) => yaratikModel(id);
 function yereKoy(o, x, z) { o.position.set(x, yukseklik(x, z), z); }
 function patlama(pos, renk) {
   const g = new THREE.Group(); const m = new THREE.MeshBasicMaterial({ color: renk, transparent: true });
@@ -80,7 +85,8 @@ function mat2() { return new THREE.MeshStandardMaterial({ color: 0xa8322a, rough
 export async function karsilasma() {
   if (!takim.some((m) => m.can > 0)) return;
   oyun.durum = 'savas';
-  const [id, a, b] = YABANILER[Math.floor(Math.random() * YABANILER.length)];
+  const istek = location.hash.startsWith('#savas=') && location.hash.slice(7); // deneme: #savas=tur
+  const [id, a, b] = istek && YARATIK[istek] ? [istek, 3, 3] : yabaniSec();
   const dusman = yeniYoldas(id, a + Math.floor(Math.random() * (b - a + 1)));
   const merkez = temur.position.clone();
   const yabani = modelKur(id); yereKoy(yabani, merkez.x + 4.5, merkez.z); yabani.rotation.y = Math.PI; yabani.scale.setScalar(0.01);
@@ -217,7 +223,9 @@ export function savasAnim(dt, t) {
   if (s.t < 0.45) y.scale.setScalar(Math.min(1, 0.01 + s.t * 2.5));
   if (A.cik2) { A.cik2.t += dt; y.scale.setScalar(Math.min(1, A.cik2.t * 3)); if (A.cik2.t > 0.4) A.cik2 = null; }
   if (b && A.cik) { A.cik.t += dt; b.scale.setScalar(Math.min(1, 0.01 + A.cik.t * 3)); if (A.cik.t > 0.4) A.cik = null; }
-  // nefes / kanat
+  // nefes / kanat (kitle kurulan modeller kendi canlandırmasını taşır)
+  if (y.userData.anim) y.userData.anim(t);
+  if (b && b.userData.anim) b.userData.anim(t + 1.3);
   if (y.userData.kanat) { y.userData.kanat.rotation.x = Math.sin(t * 10) * 0.2; y.userData.kanat2.rotation.x = -Math.sin(t * 10) * 0.2; }
   if (b && b.userData.kuyruk) b.userData.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
   if (b && b.userData.kanat) { b.userData.kanat.rotation.x = Math.sin(t * 8) * 0.15; b.userData.kanat2.rotation.x = -Math.sin(t * 8) * 0.15; }

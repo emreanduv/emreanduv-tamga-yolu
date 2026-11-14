@@ -13,8 +13,10 @@ import { soyle, ilerle, diyalogAcik } from './src/diyalog.js';
 import { temur, korkut, yuru, yoldas } from './src/oyuncu.js';
 import { karsilasma, savasAnim, savasA } from './src/savas.js';
 import { kamera } from './src/kamera.js';
+import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle } from './src/bitig.js';
 
 aBasinca(() => {
+  if (bitigAcik()) { bitigKaydir(1); return; }
   if (menuAcik()) { menuA(); return; }
   if (savasA()) return;
   if (diyalogAcik()) { ilerle(); return; }
@@ -24,7 +26,7 @@ aBasinca(() => {
   }
 });
 
-bBasinca(() => { if (menuAcik()) menuB(); });
+bBasinca(() => { if (bitigAcik()) { bitigKapat(); return; } if (menuAcik()) menuB(); });
 
 const saat = new THREE.Clock();
 renderer.setAnimationLoop(() => {
@@ -34,6 +36,7 @@ renderer.setAnimationLoop(() => {
   menuGuncelle(dt, vc.x, vc.z);
   yuru(dt, karsilasma); yoldas(dt, t); savasAnim(dt, t); kamera(dt);
   obaGuncelle(t);
+  bitigGuncelle(dt, t);
   korkut.rotation.z = Math.sin(t * 1.3) * 0.02; // Dede Korkut hafifçe sallanır
   renderer.render(scene, camera);
 });
@@ -46,6 +49,6 @@ function baslikGoster() {
 document.querySelectorAll('[data-dil]').forEach((b) => b.addEventListener('click', () => { dilAyarla(b.dataset.dil); baslikGoster(); }));
 $('basla').addEventListener('click', () => {
   $('perde').style.display = 'none'; oyun.durum = 'dunya';
-  if (location.hash === '#savas') { temur.position.set(UZUN.x - 4, 0, UZUN.z); setTimeout(karsilasma, 400); } // deneme kısayolu: doğrudan dövüş
+  if (location.hash.startsWith('#savas')) { temur.position.set(UZUN.x - 4, 0, UZUN.z); setTimeout(karsilasma, 400); } // deneme kısayolu: doğrudan dövüş
 });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
