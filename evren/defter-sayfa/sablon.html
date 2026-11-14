@@ -1,0 +1,90 @@
+<title>Mr. Anduv! Gelişim Defteri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Bricolage+Grotesque:wght@700&display=swap">
+<style>
+/* Atölye defteri: üstte ürün şeridi (dokununca o ürünün eksikleri), altta iyileştirme × ürün matrisi */
+:root {
+  --bg: #f3f1ec; --kart: #fffdf8; --fg: #1d2526; --soluk: #5d6869; --cizgi: #d9d4c8;
+  --vurgu: #1f5c5a; --ok: #2f7d4a; --ok-z: #dff0e3; --bek: #b26a10; --bek-z: #fbe9cf; --yok: #9aa3a4; --bil: #7a6fa8; --bil-z: #ebe7f6;
+  --f-bas: "Bricolage Grotesque", "Segoe UI", sans-serif; --f-gov: "IBM Plex Sans", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141a1b; --kart: #1c2425; --fg: #e8ecea; --soluk: #9aa7a6; --cizgi: #2f3b3c;
+  --vurgu: #6cc3bd; --ok: #7fd197; --ok-z: #1e3a28; --bek: #f0b45c; --bek-z: #3d2c12; --yok: #5e6a6b; --bil: #b6aaf0; --bil-z: #2b2640; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141a1b; --kart: #1c2425; --fg: #e8ecea; --soluk: #9aa7a6; --cizgi: #2f3b3c;
+  --vurgu: #6cc3bd; --ok: #7fd197; --ok-z: #1e3a28; --bek: #f0b45c; --bek-z: #3d2c12; --yok: #5e6a6b; --bil: #b6aaf0; --bil-z: #2b2640; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-gov); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+main { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-family: var(--f-bas); font-size: 28px; margin: 0; text-wrap: balance; }
+.alt { color: var(--soluk); margin: 4px 0 0; max-width: 62ch; }
+.lejant { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--soluk); }
+.lejant span { display: inline-flex; align-items: center; gap: 6px; }
+.durum { display: inline-grid; place-items: center; min-width: 26px; height: 24px; border-radius: 6px; font-family: var(--f-mono); font-size: 13px; }
+.d-ok { background: var(--ok-z); color: var(--ok); } .d-bek { background: var(--bek-z); color: var(--bek); font-weight: 600; }
+.d-yok { color: var(--yok); } .d-bil { background: var(--bil-z); color: var(--bil); }
+.urunler { display: flex; flex-wrap: wrap; gap: 8px; }
+.urunler button { font: inherit; font-size: 14px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--fg); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.urunler button[aria-pressed="true"] { border-color: var(--vurgu); box-shadow: 0 0 0 2px var(--vurgu) inset; }
+.urunler button:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.sayac { font-family: var(--f-mono); font-size: 12px; color: var(--bek); }
+.sayac.sifir { color: var(--ok); }
+.odak { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 14px 16px; }
+.odak h2 { font-family: var(--f-bas); font-size: 18px; margin: 0 0 8px; }
+.odak ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.odak .kim { font-family: var(--f-mono); font-size: 12px; color: var(--soluk); }
+.kap { overflow-x: auto; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--kart); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 6px; border-bottom: 1px solid var(--cizgi); text-align: center; white-space: nowrap; }
+th { font-family: var(--f-mono); font-size: 12px; color: var(--soluk); font-weight: 500; position: sticky; top: 0; background: var(--kart); }
+td.ad, th.ad { text-align: left; white-space: normal; min-width: 210px; position: sticky; left: 0; background: var(--kart); }
+td.ad b { font-family: var(--f-mono); font-size: 12px; color: var(--soluk); font-weight: 500; margin-right: 6px; }
+td.ad small { display: block; color: var(--soluk); font-size: 12px; }
+th.secili, td.secili { background: color-mix(in srgb, var(--vurgu) 10%, var(--kart)); }
+.notlar { color: var(--soluk); font-size: 13px; display: grid; gap: 6px; padding-left: 18px; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .urunler button { transition: box-shadow .15s; } }
+</style>
+<main>
+  <header>
+    <h1>Gelişim Defteri</h1>
+    <p class="alt">Bütün Mr. Anduv! oyun ve uygulamalarında hangi iyileştirme uygulandı, hangisi bekliyor. Bir ürüne dokun, o ürünün bekleyenleri üstte listelensin.</p>
+  </header>
+  <div class="lejant" aria-label="İşaretler">
+    <span><i class="durum d-ok">✓</i> uygulandı</span><span><i class="durum d-bek">⏳</i> bekliyor</span>
+    <span><i class="durum d-yok">—</i> bu ürüne uymaz</span><span><i class="durum d-bil">?</i> henüz taranmadı</span>
+  </div>
+  <nav class="urunler" id="urunler" aria-label="Ürünler"></nav>
+  <section class="odak" id="odak"></section>
+  <div class="kap"><table id="tablo"></table></div>
+  <section><h2 style="font-family:var(--f-bas);font-size:18px;margin:0 0 6px">Notlar</h2><ul class="notlar" id="notlar"></ul></section>
+</main>
+<script>
+const V = /*VERI*/null;
+const ad = Object.fromEntries(V.urun.map(([k, a]) => [k, a]));
+const sinif = d => d === '✓' ? 'd-ok' : d === '⏳' ? 'd-bek' : d === '—' ? 'd-yok' : 'd-bil';
+const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let secili = null;
+try { secili = localStorage.getItem('defter-urun'); } catch (x) {}
+if (!V.kol.includes(secili)) secili = V.kol[0];
+function ciz() {
+  document.getElementById('urunler').innerHTML = V.kol.map((k, j) => {
+    const n = V.satir.filter(r => r[4][j] === '⏳').length;
+    return `<button type="button" data-k="${k}" aria-pressed="${k === secili}">${e(ad[k] || k)} <span class="sayac ${n ? '' : 'sifir'}">${n ? n + ' bekliyor' : 'tamam'}</span></button>`;
+  }).join('');
+  const j = V.kol.indexOf(secili);
+  const bek = V.satir.filter(r => r[4][j] === '⏳'), bil = V.satir.filter(r => r[4][j] === '?');
+  document.getElementById('odak').innerHTML = `<h2>${e(ad[secili] || secili)}</h2>` +
+    (bek.length ? `<ul>${bek.map(r => `<li>${e(r[1])} <span class="kim">${e(r[0])} · ${e(r[2])}</span></li>`).join('')}</ul>` : `<p class="alt" style="margin:0">Bu üründe bekleyen iyileştirme yok.</p>`) +
+    (bil.length ? `<p class="alt" style="margin:10px 0 0">${bil.length} satır henüz taranmadı: ${bil.map(r => e(r[0])).join(', ')}.</p>` : '');
+  document.getElementById('tablo').innerHTML = `<thead><tr><th class="ad">İyileştirme</th>${V.kol.map(k => `<th class="${k === secili ? 'secili' : ''}" title="${e(ad[k] || k)}">${e(k)}</th>`).join('')}</tr></thead><tbody>` +
+    V.satir.map(r => `<tr><td class="ad"><b>${e(r[0])}</b>${e(r[1])}<small>${e(r[2])}</small></td>${r[4].map((d, i) => `<td class="${V.kol[i] === secili ? 'secili' : ''}"><i class="durum ${sinif(d)}">${e(d)}</i></td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+document.getElementById('urunler').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  secili = b.dataset.k; try { localStorage.setItem('defter-urun', secili); } catch (x) {}
+  ciz();
+});
+document.getElementById('notlar').innerHTML = V.not.map(n => `<li>${e(n).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>')}</li>`).join('');
+ciz();
+</script>

@@ -10,6 +10,8 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 4. **Bilmiyorsan** `?` bırak; tahminle `✓` yazma. Bir ürünü tararken `?`'leri gerçek duruma çevir.
 5. Emre'nin geri bildirimi, test ekibinin önerisi ve yayında çıkan her ders buraya girer. Ürünün kendi CLAUDE.md'sindeki ayrıntılı tarif orada kalır; burada yalnız satır ve durum.
 
+**Telefondan bakış:** Emre'nin takip sayfası https://claude.ai/artifact/BjFjVbyrGYPpULswECaQmx bu dosyadan üretilir (`evren/defter-sayfa/uret.py GELISIM.md cikti.html sablon.html`). Defteri değiştiren oturum sayfayı da aynı URL'ye yeniden yayımlar (Artifact `url` ile).
+
 İşaretler: `✓` uygulandı · `⏳` bekliyor (bu ürüne uyar) · `—` bu ürüne uymaz · `?` henüz taranmadı
 
 ## Ürünler
