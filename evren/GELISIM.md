@@ -128,7 +128,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
 | G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
-| G43 WASD + oklar | ⏳ | ? | ✓ | ✓ | ✓ | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| G43 WASD + oklar | ⏳ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 
 ## Notlar
 
