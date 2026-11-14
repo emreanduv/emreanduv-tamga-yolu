@@ -130,10 +130,11 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 
 - **Legend Heads:** ✔ 1.4.0'da yurda dönüş yolu: Şahmeran (Tarsus), Köroğlu (Çamlıbel), Deli Dumrul (köprü), final Tepegöz; kupada 1923. Nasreddin Hoca yerine Deli Dumrul seçildi: Hoca tarihî bir din adamı, yüzünü kafa topu karikatürüne çevirmek saygı kuralına takılır; Dumrul da Tepegöz gibi Dede Korkut Kitabı'ndan. Sıradaki aday: Karakoncolos (kış gecesi maçı).
 - **Kaptan Mecit / CBM:** Tribün pankartlarında ve takım maskotlarında evren hayvanları (Malaklı, Van kedisi, Kars kazı).
-- **Hisar: Kara Gece:** ✔ 1.3.1: Karabasan (Ay Ormanı, 1301. bölümden). Sıradaki: Van Gölü Canavarı patron adayı (hangi bölgede: Van Gölü gerçek bir yer, bölge adı ona göre seçilmeli).
-- **Tulpar:** ✔ Van Gölü Kıyısı (Süphan, turkuaz göl; gölden sıçrayan **İnci kefali** düşman, bitiş direğinin yanında tek gözü mavi tek gözü kehribar **Van kedisi**) ve Peri Bacaları (Kapadokya; uzakta Erciyes, gökte balonlar, **balon sepetleri** asansör). Yelbegen artık yedi başlı. Sıradaki: Van Gölü Canavarı göl dünyasında uzaktan görünen bir gölge olarak (yaşayan efsane; düşman değil), Kapadokya yeraltı şehri yeraltı bölümlerinin teması.
+- **Hisar: Kara Gece:** ✔ 1.3.1: Karabasan (Ay Ormanı, 1301. bölümden). ✔ 1.3.2: Kanlı Irmak bölgesi **Van Gölü** oldu (Göl Kıyısı, Balıkçı Köyü, Süphan Eteği, İnci Kefali Göçü, Canavarın Koyu); **Van Gölü Canavarı** 1410. bölümden dev ("gölde gördüğünü söyleyenlerin anlattığı gölge": efsane efsane olarak). Yelbegen yedi başlı çizildi. Sıradaki: Kırmızı Yalı ile ortak Hıdrellez gecesi.
+- **Tulpar:** ✔ Van Gölü Kıyısı (Süphan, turkuaz göl; gölden sıçrayan **İnci kefali** düşman, bitiş direğinin yanında tek gözü mavi tek gözü kehribar **Van kedisi**) ve Peri Bacaları (Kapadokya; uzakta Erciyes, gökte balonlar, **balon sepetleri** asansör). Yelbegen artık yedi başlı. ✔ Van Gölü Canavarı göl dünyasında uzakta suyun altından seçilen gölge (düşman değil). Sıradaki: Kapadokya yeraltı şehri yeraltı bölümlerinin teması.
 - **Gökalp:** Yelbegen çizimi Tulpar'daki yedi başlı hâline güncellenmeli.
 - **Gökalp:** ✔ 0.5: Temir Kazık (Kutup Yıldızı), Ay Dede (Nasreddin Hoca fıkrasındaki kuyu; Hoca tasvir edilmez, yalnız kuyu ve ayın yansıması), Ülker (yedi ada, Yelbegen), Yedigen (yedi han ateşi, Tepegöz), Çolpan (Venüs, ışık köprüleri), Gök Göl (Van Gölü Canavarı boss; inci kefali sürüleri; sonunda Van kedisi). Sıradaki: Kapadokya (peribacaları, yeraltı şehri), Lagari Hasan Çelebi'nin roketi gemi olarak, Uluğ Bey'in yıldız haritası (Zîc) dünya haritası olarak. Uluğ Bey, Ali Kuşçu ve Takiyüddin gibi tarihî bilginler karakter olarak çizilecekse önce Emre'ye sorulur.
+- **Malazgirt Akıncıları:** Evren hayvanları sancakta: önerim dost sancağına **Kınık boyunun damgası** (Selçuklular Kınık boyundandır; 22 Oğuz damgası Kaşgarlı Mahmud'un Dîvânu Lugâti't-Türk'ünde, 1072–74, yani Malazgirt'le aynı yıllar). Bugünkü sancakta hilal var; değişiklik sancağın kimliğini etkilediği için Emre'ye sorulacak. Kurt başlı tuğ Göktürklere aittir, Malazgirt'e konursa tarih karışır: konmaz.
 - **Tamga Yolu:** Hıdrellez gecesi olayı; nazar boncuğu eşyası; Kız Kulesi ve Sümela gibi yerler ileri bölümlerde.
 - **Tamga Yolu 0.25:** Orhun Obası'nda Oduncu Derviş (Yunus–Taptuk hikâyesi, ad anılmadan), İdil Obası'nda Neyzen (ayrılık ve kavuşma), Kaşgar'da Nasreddin Hoca (dönen fıkralar), MENÜ → YOL artık Dede Korkut'un posta güverciniyle gelen mektup.
 - **Topçular:** Akşemseddin, 1428 Güvercinlik kuşatmasının döneminde yaşamış bilgin; topçulara "hastalığı gözle görülmeyen canlılar yapar" öğüdüyle sağlık sandığının hikâyesi.
@@ -151,14 +152,14 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Tamga Yolu | var | 1923 basamak | evrenin merkezi | mağaza hazırlığı |
 | Legend Heads | **1.3.0'da eklendi** | **1.4.0: kupa** | Keloğlan, Şahmeran, Köroğlu, Deli Dumrul, Tepegöz | Türk efsanesi rakipler (Nasreddin Hoca, Şahmeran, Köroğlu), 1923 imzası |
 | Topçular | **1.4.0'da eklendi** | **1.4.0: 29 Ekim 1923, 101 pare** | Osmanlı seferleri | 1923 imzası (ör. sonsuz kuşatma kipi), topçu adları evrenle |
-| Tulpar | var | 1923 bölüm | Tulpar, Yelbegen (7 baş), Albastı, İnci kefali, Van kedisi, Kuzgun | Van Gölü Canavarı gölgesi, Kapadokya yeraltı şehri |
+| Tulpar | var | 1923 bölüm | Tulpar, Yelbegen (7 baş), Albastı, İnci kefali, Van kedisi, Kuzgun, Van Gölü Canavarı (gölge) | Kapadokya yeraltı şehri |
 | Gökalp | var | 1923 yıldız tozu | Yelbegen, Tepegöz, Van Gölü Canavarı, Van kedisi, inci kefali, Erlik Gölgesi, posta güvercini | Kapadokya dünyası |
-| Malazgirt Akıncıları | var | var | tarih ekseni | evren hayvanları sancak/binek olarak |
+| Malazgirt Akıncıları | var | var | tarih ekseni | sancakta Kınık damgası (Emre'ye soruldu) |
 | Kaptan Mecit | var | var | yok | tribün maskotları (Malaklı, Van kedisi, Kars kazı) |
-| Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları | Karabasan ve Van Gölü Canavarı |
+| Hisar: Kara Gece | **1.3.0'da eklendi** | var | halk inançları, Karabasan, Van Gölü Canavarı, Yelbegen (7 baş) | Hıdrellez gecesi |
 | Kırmızı Yalı | **1.3.0'da eklendi** | **N. 1923 tencere** | Karakoncolos | Kız Kulesi ve Gulyabani evrenle |
 | Kurt Yolu | **1.4.0'da eklendi** | var | Bozbörü, Dede Korkut | — |
-| Nutuk Salonu | kısmi | var | Cumhuriyet ekseni | İngilizce (Nutuk'un 1929 İngilizce çevirisi kaynak olabilir) |
+| Nutuk Salonu | **1.2'de tam** (1929 İngilizce baskısı, Salon ve VR dahil) | var | Cumhuriyet ekseni | Meta'da yayına alma (Emre) |
 | Yaşam Rehberi | var | var | — | — |
 
 Ortak dil paketi: emreanduv/legend-heads `www/dil.js` (cümle cümle çeviri ve kalıp sıralaması Hisar 1.3.0 ile eklendi; büyük oyunlarda sözlük `araclar/ceviri` altında Python sözlüklerinden üretilir, örnek hisar-kara-gece) (ilk açılışta Türkçe/English sorusu, sayfa ve tuval metinlerini sözlükle çevirir, `{0}` kalıpları). Yeni oyunlara ve İngilizcesi olmayanlara bu dosya kopyalanır, sözlük `www/dil-en.js`'e yazılır, Ayarlar'a "🌐 Dil" düğmesi konur, yayın kontrolüne dil denetimi eklenir.

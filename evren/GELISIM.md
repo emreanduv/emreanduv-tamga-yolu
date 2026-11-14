@@ -59,23 +59,26 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G21 | Klasik kumanda (Gameboy modu) — yalnız listedeki oyunlar | KY 1.3.5 · 11 Kas 2026 | Emre'nin onayladığı ölçü |
 | G22 | Maç/oyun saati: gece / gün batımı / gündüz | KM 0.10.1 · 14 Kas 2026 | Görsel çeşit |
 | G23 | Oyuncu yüzleri ve saç modelleri (addan sabit) | KM 1.7.1 · 14 Kas 2026 | FIFA hissi, yakın çekim |
+| G24 | Ortak karakter her oyunda aynı görünüşte (ör. Yelbegen yedi başlı) | TU · 14 Kas 2026 | Evren kitabı kuralı |
+| G25 | İngilizce içerik: kamu malı resmî çeviri varsa o (ör. Nutuk 1929), yoksa bizim çeviri; özgün söz Türkçe kalır | NS 1.2 · 12 Kas 2026 | Dil seçimi tam olsun |
+| G26 | App Store Connect araçları Apple'ın yeni uç noktalarında (IAP v2 sürüm tabanlı; ad değiştirme aracı) | KM · 14 Kas 2026 | Apple: eski uç noktalar 2027 başında kalkıyor |
 
 ## Durum matrisi
 
 | | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| G01 rehber | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G02 nasıl oynanır | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G03 puan | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G04 paylaş | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G05 bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G06 verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
+| G01 rehber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G02 nasıl oynanır | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G03 puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G04 paylaş | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G05 bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G06 verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G08 dil sorusu | ✓ | ✓ | ? | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
+| G08 dil sorusu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
 | G09 sade varsayılanlar | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G10 yayın öncesi kontrol | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ⏳ | ⏳ | ? | ? | ? | ? | ? | ? | ✓ | ? |
-| G12 ortak panolar | ✓ | ✓ | — | — | — | ? | ? | ? | ? | ? | ? | — | — |
+| G10 yayın öncesi kontrol | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
+| G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
+| G12 ortak panolar | ✓ | ✓ | — | — | — | — | ? | — | — | — | — | — | — |
 | G13 tek ad | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G14 telefon ölçüsünde deneme | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G15 parmakla kaydırma / ana eylem görünür | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
@@ -87,6 +90,9 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G21 klasik kumanda | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
 | G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
 | G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — |
+| G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
+| G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
@@ -94,4 +100,9 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 - **CBM** G16, G19, G23: Modern maç görünümü KM3 web derlemesi olduğu için bir sonraki CBM derlemesiyle gelir (✓ kodda, mağazada sonraki sürüm). G17: CBM'in kendi editörü ve veri paketleri var; KM paketiyle (`KMPAKET1`) ortak biçim bekliyor. G22: izleme ekranında maç saati seçimi bekliyor.
 - **KY, TY** G11: yayın öncesi kontrolde `turkce-yazi-kontrol.py` çağrısı görünmüyor (14 Kas taraması); eklenmeli.
 - **G21** listesi CLAUDE.md'deki "Klasik kumandalı oyunlar listesi"nden alındı (Gökalp 13 Kas'ta eklendi).
-- **?** sütunları (TU, GÖ, LH, TO, HK, KR, NS, YR) bu oturumdan okunamadı; o ürünlere dokunan ilk oturum tarayıp doldurur.
+- **14 Kas taraması** (TU, LH, TO, HK, KR, NS, YR, KY, TY): G01–G06, G08, G10, G11 kodda arandı ve dolduruldu. GÖ deposu bu oturumda yoktu, `?` kaldı.
+- **G11** 14 Kas: `araclar/turkce-yazi-kontrol.py` (HTML varlığı `&#xFE0E;` da kabul edilir) KY, TY, LH, TO, HK, KR'ye kondu ve yayın öncesi kontrolden çağrılıyor. KY 1.4.1, LH 1.4.1, HK 1.3.2'de iPhone ok işaretleri düzeltildi.
+- **YR** G08/G10/G11: Yaşam Rehberi'nde ilk ekranda dil sorusu ve yayın öncesi kontrol yok. İngilizcesi için kamu malı bir İngilizce meal seçilmeli; Emre'ye sorulacak.
+- **G24** HK 1.3.2: Yelbegen iki başlıydı, yedi başlı yapıldı. GÖ'de güncellenmeli (evren kitabı 4c).
+- **G25** NS 1.2: Tam Metin 1929 İngilizce baskısı (Leipzig), 398 kısımla hizalı; Salon ve VR dahil.
+- **G26** KM `araclar/asc_iap.py` v2 yerelleştirmelere geçti (şema 4.6'dan doğrulandı; yalnız yeni ürün kurulurken çalışır, canlı denenmedi). legend-heads `asc-ad-degistir.yml` (mağaza adı) ve `asc-sema.yml` (uç nokta arama).
