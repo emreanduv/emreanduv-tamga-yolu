@@ -75,6 +75,7 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G37 | Sözleşme maddeleri (imza parası, serbest kalma, maç primi, sonraki satıştan pay) + maaş/gelir denetimi | CBM 4.9.9 · 14 Kas 2026 | FM derinliği |
 | G38 | İzleme modunda vuran oyuncu topun gittiği yöne döner (topukla gol görüntüsü) | CBM/KM3 `dis_mac.gd` · 14 Kas 2026 | Emre: "topukla vurup gol attı" |
 | G39 | Ders: derleme komut zincirinde `set -o pipefail` (derleme hatası eski dosyanın gönderilmesine yol açmasın) | CBM 4.9.6 · 14 Kas 2026 | Kesme işareti derlemeyi bozdu, eski sayfa itildi; yayın öncesi kontrol durdurdu |
+| G40 | Oynanabilir 2. ligler: küçük kulüple başla, çık; küme düşünce yönetim güveniyorsa devam | CBM 4.10.0 · 14 Kas 2026 | FM derinliği ("aşağıdan yukarı" kariyer) |
 
 ## Durum matrisi
 
@@ -119,6 +120,7 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G39 pipefail dersi | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
@@ -134,3 +136,4 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 - **G26** KM `araclar/asc_iap.py` v2 yerelleştirmelere geçti (şema 4.6'dan doğrulandı; yalnız yeni ürün kurulurken çalışır, canlı denenmedi). legend-heads `asc-ad-degistir.yml` (mağaza adı) ve `asc-sema.yml` (uç nokta arama).
 - **CBM** 14 Kas (4.9.0–4.9.9): G27–G37 FM derinliği yol haritası; her yeni ekran 390×844 ve 844×390'da denendi (G14 ✓). Kod: `core/iliski.js` (talep), `core/taktik.js` (ROL, TALIMAT), `core/tesis.js`, `core/soylenti.js`, `core/oduller.js`, `core/istatistik.js`, `mac/motor.js` (xG ayarı, şut kaydı), `core/muzakere.js` (bilgi yüzdesi, scout raporu, sözleşme maddeleri), `core/dinamik.js`. KM'de G29 (`km3/ana.gd` sec_zih, `motor/mac.gd`), G32/G33 KM3 lig modunda zaten vardı. G34 KM3 maç sonu ekranına xG eklenebilir.
 - **G39**: yerel derleme + kopyala + itme zincirlerinde `set -o pipefail`; ürünlerin derleme iş akışlarında da `| tail`/`| tee` ardından hata yutulmuyor mu bakılmalı.
+- **G40** CBM 4.10.0: `core/altlig.js` altKadroHazirla, `core/sezon.js` serbestKur (2. lig fikstürü), `core/kariyer.js` (çıkma/düşme kararı). KM3 lig modunda 2. lig yok; eklenebilir (⏳). Gerçek 2. lig kadroları (openfootball en.2 + Wikidata) için `kadro_turet.py`'ye `en2` eklenip deneme koşusu yapılacak.
