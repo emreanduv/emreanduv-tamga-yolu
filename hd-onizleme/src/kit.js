@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { P } from '../../src/cizimler.js';
 import { YARATIK } from '../../src/veri.js';
+import { TARIF2 } from './kit2.js';
 
 // ---------- renk ve malzeme ----------
 const renk = (id, h) => (YARATIK[id] && YARATIK[id].r && YARATIK[id].r[h]) || P[h] || h;
@@ -270,6 +271,15 @@ function kus(id, o) {
   });
   // kuyruk yelpazesi
   if (!o.zar) for (let i = -1; i <= 1; i++) govde.add(eksen(parca(new THREE.BoxGeometry(R * 0.9, R * 0.08, R * 0.32), mat(i ? koyu : ana), -R * 1.35, -R * 0.15, i * R * 0.22), 0, i * 0.35, 0.35));
+  // uzun kuyruk tüyleri (Zümrüdüanka, Hüma): kilim gibi sarkan, rüzgârda dalgalanan
+  const uzunTuy = [];
+  if (o.kuyrukUzun) o.kuyrukUzun.forEach((h, i, a) => {
+    const c = renk(id, h), t = new THREE.Group(); t.position.set(-R * 1.2, -R * 0.1, (i - (a.length - 1) / 2) * R * 0.28); govde.add(t); uzunTuy.push(t);
+    const uz = R * (4.2 - Math.abs(i - (a.length - 1) / 2) * 0.9);
+    t.add(eksen(parca(top(R * 0.3, 1), mat(c, o.parlakTuy ? parlak(c, 0.35) : {}), -uz * 0.5, 0, 0, uz / R / 0.6 * 0.5, 0.18, 0.75), 0, 0, 0));
+    t.add(parca(top(R * 0.22, 1), mat(renk(id, o.tuyUc || h), parlak(renk(id, o.tuyUc || h), 0.4)), -uz, 0, 0, 1, 0.3, 1));
+    t.rotation.z = 0.35; t.rotation.y = (i - (a.length - 1) / 2) * 0.18;
+  });
   // bacaklar
   if (!o.zar) {
     const bm = mat(renk(id, o.bacakRenk || o.gaga || 'm'));
@@ -283,6 +293,7 @@ function kus(id, o) {
     anim: (t) => {
       const h = o.zar ? 9 : 2.2, a = o.zar ? 0.65 : 0.12;
       kanatlar.forEach((k, i) => { k.rotation.x = (i ? 1 : -1) * Math.sin(t * h) * a; });
+      uzunTuy.forEach((u, i) => { u.rotation.z = 0.35 + Math.sin(t * 1.6 + i * 0.6) * 0.12; });
       if (o.zar) govde.position.y = 0.55 + R + Math.sin(t * 4.5) * 0.08;
       bas.rotation.y = Math.sin(t * 1.1) * 0.25 + (Math.sin(t * 0.37) > 0.8 ? 0.4 : 0);
       bas.rotation.z = o.zar ? 0 : Math.max(0, Math.sin(t * 1.7) - 0.7) * 0.8;
@@ -539,10 +550,13 @@ export const TARIF = {
   kariyesi: { plan: iye, tur: 'su', ana: 'i', acik: 'I', gozIsik: 'B' },
   // böcek, kabuklu
   atesbocegi: { plan: bocek, kabuk: 'w', isikKuyruk: 'z', olcek: 1.15 },
+  anka: { plan: kus, ana: 'V', acik: 'v', kanatRenk: 'v', gaga: 'z', kanca: true, bacakRenk: 'z', tepelik: 'F', tepelikUc: 'f', tepelikBoy: 1.2, kuyrukUzun: ['f', 'V', 'F', 'V', 'f'], tuyUc: 'F', parlakTuy: true, olcek: 1.55 },
+  huma: { plan: kus, ana: 'x', acik: 'X', kanatRenk: 'X', gaga: 'z', bacakRenk: 'X', tepelik: 'X', tepelikUc: 'z', tepelikBoy: 0.9, kuyrukUzun: ['X', 'x', 'X', 'x', 'X'], tuyUc: 'e', parlakTuy: true, olcek: 1.5 },
   caretta: { plan: kabuklu, kabuk: 'v', desen: 'o', deri: 'V', yuzgec: true, olcek: 1.25 },
   kayakabuk: { plan: kabuklu, kabuk: 'D', desen: 'd', deri: 'B', olcek: 1.3 },
 };
 const EL = {}; // elle yapılan model kalmadı; hepsi kitten
+Object.assign(TARIF, TARIF2); // 3c: kit2.js'teki planlar (balık, ejder, dev, hayalet, ağaç…)
 // Bitig sırası klasik oyundaki sırayla aynı (YARATIK sırası); yalnız modeli olanlar.
 export const KIT_TURLERI = Object.keys(YARATIK).filter((k) => EL[k] || TARIF[k]);
 export const modelVar = (id) => !!(EL[id] || TARIF[id]);
@@ -556,3 +570,6 @@ export function yaratikModel(id) {
   g.userData.id = id;
   return g;
 }
+
+// kit2.js bu yardımcıları kullanır
+export { renk, mat, koyult, parlak, top, parca, eksen, goz, gozCifti };
