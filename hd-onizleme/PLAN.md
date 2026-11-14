@@ -4,6 +4,8 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
 
 **Temel karar:** Modern görünüm ayrı bir oyun değil, aynı oyunun ikinci yüzü. İleride Ayarlar'da "Klasik / Modern" seçeneği olacak; oyunun tamamı hazır olmadan bu düğme açılmaz. Klasik oyun (`src/`) bu çalışmada **değiştirilmez**; yalnız okunur ve verisi (`src/veri.js`, harita tanımları, `src/dil-en.json`) içe aktarılır.
 
+**Emre'nin onayı (14 Kasım):** HD, 2D oyunun birebir 3D hâlidir. Senaryo, diyaloglar, haritalar, kişiler, yaratıklar, dövüş kuralları ve ilerleme klasik oyunla **aynı**; yalnız görüntü 2D'den 3D'ye geçer. HD'ye kendine özgü hikâye/içerik eklenmez; her şey klasik dosyalardan okunur (yeni içerik gerekiyorsa önce klasik oyuna ve evren kitabına girer). Önizlemedeki geçici sahneler (oba, uzun ot denemesi) 4. ve 5. adımda klasik haritalarla değişir.
+
 **Yer:** `hd-onizleme/` (Vite + three.js, tek dosya derleme). Önizleme artifact'i: slug `4511272f-1b64-4560-abc5-51828c8e782c` (her yayından önce `get_artifact` ile güncel sürümü al, `publish_files` ile `dist/index.html`'i yayınla).
 
 **Kurallar:** Evren kitabı (`evren/EVREN.md`) ve CLAUDE.md geçerli. İlk ekranda dil sorusu, "Bir Mr. Anduv! yapımıdır.", Türkçe + İngilizce. Ücretsiz/açık kaynak araçlar. Telefon (dik ekran, dokunmatik), klavye/oyun kolu ve WebXR (Quest) birlikte çalışır.
