@@ -114,7 +114,7 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 | G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G34 xG / maç analizi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G35 scout + veri analisti | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
@@ -134,6 +134,6 @@ Evren kitabının (EVREN.md) kardeşi. Evren kitabı **ne anlattığımızı**, 
 - **G24** HK 1.3.2: Yelbegen iki başlıydı, yedi başlı yapıldı. GÖ'de güncellenmeli (evren kitabı 4c).
 - **G25** NS 1.2: Tam Metin 1929 İngilizce baskısı (Leipzig), 398 kısımla hizalı; Salon ve VR dahil.
 - **G26** KM `araclar/asc_iap.py` v2 yerelleştirmelere geçti (şema 4.6'dan doğrulandı; yalnız yeni ürün kurulurken çalışır, canlı denenmedi). legend-heads `asc-ad-degistir.yml` (mağaza adı) ve `asc-sema.yml` (uç nokta arama).
-- **CBM** 14 Kas (4.9.0–4.9.9): G27–G37 FM derinliği yol haritası; her yeni ekran 390×844 ve 844×390'da denendi (G14 ✓). Kod: `core/iliski.js` (talep), `core/taktik.js` (ROL, TALIMAT), `core/tesis.js`, `core/soylenti.js`, `core/oduller.js`, `core/istatistik.js`, `mac/motor.js` (xG ayarı, şut kaydı), `core/muzakere.js` (bilgi yüzdesi, scout raporu, sözleşme maddeleri), `core/dinamik.js`. KM'de G29 (`km3/ana.gd` sec_zih, `motor/mac.gd`), G32/G33 KM3 lig modunda zaten vardı. G34 KM3 maç sonu ekranına xG eklenebilir.
+- **CBM** 14 Kas (4.9.0–4.9.9): G27–G37 FM derinliği yol haritası; her yeni ekran 390×844 ve 844×390'da denendi (G14 ✓). Kod: `core/iliski.js` (talep), `core/taktik.js` (ROL, TALIMAT), `core/tesis.js`, `core/soylenti.js`, `core/oduller.js`, `core/istatistik.js`, `mac/motor.js` (xG ayarı, şut kaydı), `core/muzakere.js` (bilgi yüzdesi, scout raporu, sözleşme maddeleri), `core/dinamik.js`. KM'de G29 (`km3/ana.gd` sec_zih, `motor/mac.gd`), G32/G33 KM3 lig modunda zaten vardı. G34 KM3 ✓ (14 Kas): maç raporunda "Gol beklentisi (xG)" satırı; `motor/mac.gd` xg_hesap (CBM modeli + baskı payı, XG_K=2.4 bu motorun gol oranına ayarlı; `dene/xg_dene.gd` 10 maçta ölçer).
 - **G39**: yerel derleme + kopyala + itme zincirlerinde `set -o pipefail`; ürünlerin derleme iş akışlarında da `| tail`/`| tee` ardından hata yutulmuyor mu bakılmalı.
-- **G40** CBM 4.10.0: `core/altlig.js` altKadroHazirla, `core/sezon.js` serbestKur (2. lig fikstürü), `core/kariyer.js` (çıkma/düşme kararı). KM3 lig modunda 2. lig yok; eklenebilir (⏳). Gerçek 2. lig kadroları (openfootball en.2 + Wikidata) için `kadro_turet.py`'ye `en2` eklenip deneme koşusu yapılacak.
+- **G40** CBM 4.10.0: `core/altlig.js` altKadroHazirla, `core/sezon.js` serbestKur (2. lig fikstürü), `core/kariyer.js` (çıkma/düşme kararı). KM3 lig modunda 2. lig yok; eklenebilir (⏳). Gerçek 2. lig kadroları (openfootball en.2 + Wikidata) deneme koşusu yapıldı (14 Kas, `LIGLER=en2,tr2` ile, yalnız `deneme.json`): en2 24 kulüp / 672 oyuncu, mevki %97; tr2 20 kulüp / 583 oyuncu, mevki %49 (kalanı tahmin). Oyuna girmesi için: `uyumlu()` bilinmeyen ligi reddettiği için haftalık koşuya katılmıyor; oyunda altlig kurgusal kulüpler yerine bu kadroları eşleyecek bir yol ve tr2 mevki iyileştirmesi gerekiyor.
