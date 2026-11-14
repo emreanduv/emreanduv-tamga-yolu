@@ -38,6 +38,7 @@ renderer.setAnimationLoop(() => {
   obaGuncelle(t);
   bitigGuncelle(dt, t);
   korkut.rotation.z = Math.sin(t * 1.3) * 0.02; // Dede Korkut hafifçe sallanır
+  temur.userData.anim(t); korkut.userData.anim(t + 2.1); // nefes, göz kırpma, diz/dirsek
   renderer.render(scene, camera);
 });
 
