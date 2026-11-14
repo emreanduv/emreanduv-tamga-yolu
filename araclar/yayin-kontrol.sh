@@ -11,6 +11,7 @@ done
 grep -q "Bir Mr. Anduv! yapımıdır." src/baslik.js || hata "Ana ekranda 'Bir Mr. Anduv! yapımıdır.' yok."
 grep -q "DilSecimi" src/main.js || hata "Açılışta dil seçimi yok."
 grep -q 'id="hac"' index.html || hata "Klasik kumanda yok."
+python3 araclar/turkce-yazi-kontrol.py src || hata "Türkçe yazı / iOS işaret denetimi tutmadı."
 SURUM=$(node -p "require('./package.json').version"); SON=$(cat store/SON-SURUM)
 node -e "const a='$SURUM'.split('.').map(Number),b='$SON'.split('.').map(Number);for(let i=0;i<3;i++){if(a[i]>b[i])process.exit(0);if(a[i]<b[i])process.exit(1)}process.exit(1)" \
   || hata "Sürüm ($SURUM) son yayınlanandan ($SON) büyük olmalı."
