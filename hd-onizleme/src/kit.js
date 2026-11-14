@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { P } from '../../src/cizimler.js';
 import { YARATIK } from '../../src/veri.js';
-import { kurt, kazcik } from './karakterler.js';
+import { kazcik } from './karakterler.js';
 
 // ---------- renk ve malzeme ----------
 const renk = (id, h) => (YARATIK[id] && YARATIK[id].r && YARATIK[id].r[h]) || P[h] || h;
@@ -193,7 +193,7 @@ function dortAyakli(id, o) {
   const kivilcim = [];
   if (o.kivilcim) for (let i = 0; i < 4; i++) { const k = parca(top(0.035 * s, 0), mat('#ffb04a', parlak('#ff9a3a', 2.5))); k.userData.f = i / 4; bas.add(k); kivilcim.push(k); }
   g.userData = {
-    ayak, bas, kuyruk2: kuyruk, kulak, kivilcim,
+    ayak, bas, kuyruk, kuyruk2: kuyruk, kulak, kivilcim,
     anim: (t) => {
       govde.scale.y = 1 + Math.sin(t * 2.4) * 0.025;
       bas.rotation.z = Math.sin(t * 1.3) * 0.05; bas.rotation.y = Math.sin(t * 0.7) * 0.12;
@@ -453,6 +453,9 @@ function kabuklu(id, o) {
 // =========================================================================
 export const TARIF = {
   // yoldaşlar
+  // Bozbörü (14 Kasım, Emre'nin isteğiyle): ilk denemedeki kutu kurdun yerine kitten kurt yavrusu;
+  // klasik YAVRU çiziminin boz paleti (g/G/k), iri baş ve kulaklar, gür kuyruk. Evrimleri Gökbörü/Akbörü ile aynı soy.
+  bozboru: { plan: dortAyakli, ana: 'g', acik: 'G', koyu: 'k', uzun: 0.85, kalin: 0.3, bacak: 0.42, bas: 0.3, burun: 0.7, kulak: 'sivri', kuyruk: 'gur', kuyrukUc: 'G', bacakKalin: 0.085 },
   aktay: { plan: dortAyakli, ana: 'E', acik: 'E', koyu: 'e', at: true, uzun: 1.0, kalin: 0.3, bacak: 0.62, bas: 0.22, burun: 0.9, kulak: 'sivri', yele: 'at', yeleRenk: 'e', kuyruk: 'at', toynak: true, bacakKalin: 0.07, kivilcim: true },
   atmaca: { plan: kus, ana: 'T', acik: 'w', gaga: 'z', kanca: true, bacakRenk: 'z', olcek: 1.05 },
   arslancik: { plan: dortAyakli, ana: 'd', acik: 'd', koyu: 'D', uzun: 0.75, kalin: 0.3, bacak: 0.38, bas: 0.3, burun: 0.35, kulak: 'yuvarlak', yele: 'arslan', yeleRenk: 'F', kuyruk: 'firca' },
@@ -538,7 +541,7 @@ export const TARIF = {
   caretta: { plan: kabuklu, kabuk: 'v', desen: 'o', deri: 'V', yuzgec: true, olcek: 1.25 },
   kayakabuk: { plan: kabuklu, kabuk: 'D', desen: 'd', deri: 'B', olcek: 1.3 },
 };
-const EL = { bozboru: kurt, kazcik };
+const EL = { kazcik };
 // Bitig sırası klasik oyundaki sırayla aynı (YARATIK sırası); yalnız modeli olanlar.
 export const KIT_TURLERI = Object.keys(YARATIK).filter((k) => EL[k] || TARIF[k]);
 export const modelVar = (id) => !!(EL[id] || TARIF[id]);

@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { scene, yukseklik, UZUN } from './sahne.js';
 import { otaglar, etkilesim } from './oba.js';
-import { insan, kurt } from './karakterler.js';
+import { insan } from './karakterler.js';
+import { yaratikModel } from './kit.js';
 import { T, M } from './dil.js';
 import { takimIyilestir } from './takim.js';
 import { oyun } from './durum.js';
@@ -11,7 +12,7 @@ import { vrde, vrYon } from './xr.js';
 
 export const temur = insan({ kaftan: 0xa8322a, kusak: 0xe0a83a, sapka: 0x2f5f8f });
 temur.position.set(0, 0, 6); scene.add(temur);
-export const bozboru = kurt(); bozboru.position.set(-1.6, 0, 7); scene.add(bozboru);
+export const bozboru = yaratikModel('bozboru'); bozboru.position.set(-1.6, 0, 7); scene.add(bozboru);
 export const korkut = insan({ kaftan: 0xefe9dc, kusak: 0x7a5230, sakal: true });
 korkut.position.set(-9.5, yukseklik(-9.5, -2.8), -2.8); korkut.lookAt(0, korkut.position.y, 6); scene.add(korkut);
 etkilesim.push({ nesne: korkut, yaricap: 2.4, soz: () => { takimIyilestir(); return [...T().korkut, M().korkutSifa]; } });
@@ -55,4 +56,5 @@ export function yoldas(dt, t) {
   } else u.ayak.forEach((a) => { a.rotation.z *= 0.8; });
   bozboru.position.y = yukseklik(bozboru.position.x, bozboru.position.z);
   u.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
+  if (u.anim) u.anim(t); // nefes, baş, kulak
 }
