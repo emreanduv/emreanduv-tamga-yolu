@@ -67,6 +67,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G27 | Transfer talebi (mutsuz / az oynayan oyuncu gitmek ister; ikna et ya da kabul et) | CBM 4.9.0 · 14 Kas 2026 | FM derinliği (Emre: FM2027 hayali) |
 | G28 | Bireysel talimatlar + oyuncu rolleri (bindiren bek, sahte 9…; yapay zekâ özelliklere göre seçer) | CBM 4.9.0–4.9.5 · 14 Kas 2026 | FM derinliği |
 | G29 | Takım oyun anlayışı (Savunma / Dengeli / Hücum) | KM3 · 14 Kas 2026 | CBM zihniyetinin KM karşılığı |
+| G30 | Klavye: WASD + oklar aynı işi yapar (`e.code`), Boşluk ana eylem, Esc/P mola, Q/E ikinci eylem; tıkla-gez oyunlarında WASD ile yürü + E ile dokun | KR 1.3.1, HK 1.3.3, MA 2.0.1, TO 1.4.1 · 14 Kas 2026 | Emre: FIFA nesli WASD'ye alışkın |
 | G30 | Tesisler (antrenman, altyapı; yönetimden yatırım) + altyapı alım günü raporu | CBM 4.9.1 · 14 Kas 2026 | FM derinliği |
 | G31 | Transfer söylentileri + basın açıklaması (oyuncu/taraftar tepkisi) | CBM 4.9.2 · 14 Kas 2026 | FM derinliği |
 | G32 | Sezon ödülleri (yılın oyuncusu, genç, menajer, sezonun 11'i) + menajer karnesi | CBM 4.9.3 · 14 Kas 2026 | FM derinliği |
@@ -114,6 +115,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G30 WASD + oklar | ⏳ | ? | ✓ | ✓ | ✓ | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | G30 tesisler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
