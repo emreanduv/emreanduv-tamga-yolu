@@ -1,6 +1,6 @@
 // Oba: otağlar, tuğ, ocak, kıvılcımlar ve konuşulabilen nesneler.
 import * as THREE from 'three';
-import { scene, yukseklik } from './sahne.js';
+import { scene, yukseklik, obaNesneleri } from './sahne.js';
 import { T } from './dil.js';
 
 const keceMat = new THREE.MeshStandardMaterial({ color: 0xf1e8d6, roughness: 0.95 });
@@ -25,7 +25,7 @@ function otag(x, z, r, buyuk) {
   }
   g.position.set(x, y - 0.05, z);
   g.lookAt(0, y, 0);
-  scene.add(g);
+  scene.add(g); obaNesneleri.push(g);
   return g;
 }
 const bayraklar = [];
@@ -40,7 +40,7 @@ const tug = new THREE.Group();
   const puskul = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.6, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xece6da, roughness: 1, side: THREE.DoubleSide })); puskul.position.y = 6.1; puskul.rotation.x = Math.PI;
   const bay = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.2, 10, 4), new THREE.MeshStandardMaterial({ color: 0xa8322a, side: THREE.DoubleSide })); bay.position.set(0.95, 5, 0); bayraklar.push(bay);
   [direk, tepe, puskul, bay].forEach((m) => { m.castShadow = true; tug.add(m); });
-  tug.position.set(3, yukseklik(3, -4), -4); scene.add(tug);
+  tug.position.set(3, yukseklik(3, -4), -4); scene.add(tug); obaNesneleri.push(tug);
   etkilesim.push({ nesne: tug, yaricap: 2.4, soz: () => [T().tug] });
 }
 // ocak ve ateş
@@ -53,7 +53,7 @@ const atesIsik = new THREE.PointLight(0xff8a3a, 6, 14, 1.6);
   }
   for (let i = 0; i < 4; i++) { const o = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.3, 6), ahsap); o.rotation.z = Math.PI / 2; o.rotation.y = i * 0.8; o.position.y = 0.15; ocak.add(o); }
   atesIsik.position.y = 1; ocak.add(atesIsik);
-  ocak.position.set(-2, yukseklik(-2, 3), 3); scene.add(ocak);
+  ocak.position.set(-2, yukseklik(-2, 3), 3); scene.add(ocak); obaNesneleri.push(ocak);
   etkilesim.push({ nesne: ocak, yaricap: 2.2, soz: () => [T().ates] });
 }
 const kivilcim = [];

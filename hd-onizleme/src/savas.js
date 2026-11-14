@@ -10,14 +10,16 @@ import { HAMLE, YARATIK, TIP, ESYA, yeniYoldas, xpSeviye } from './klasik.js';
 import { Dovus } from './dovus.js';
 import { takim, heybe, takimIyilestir } from './takim.js';
 import { menuAc } from './menu.js';
+import { aktifHarita } from './harita3d.js';
 
 // Uzun otun yabanileri: klasik Bozkır Yolu listesi (tür, en az sv, en çok sv, ağırlık) + Kazcık.
 // Modelleri yaratık kitinden (kit.js).
 const YABANILER = [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12], ['tekir', 2, 4, 8], ['gelinbocegi', 2, 4, 10], ['kirpi', 2, 4, 8], ['guvercin', 2, 4, 10], ['kazcik', 3, 5, 20]];
 function yabaniSec() {
-  let r = Math.random() * YABANILER.reduce((t, y) => t + y[3], 0);
-  for (const y of YABANILER) { r -= y[3]; if (r < 0) return y; }
-  return YABANILER[0];
+  const L = aktifHarita()?.h.yabani?.filter((y) => YARATIK[y[0]]) || YABANILER; // klasik haritadaysa onun listesi
+  let r = Math.random() * L.reduce((t, y) => t + y[3], 0);
+  for (const y of L) { r -= y[3]; if (r < 0) return y; }
+  return L[0];
 }
 
 // ---------- mesaj: A ile ya da kendiliğinden ilerler ----------

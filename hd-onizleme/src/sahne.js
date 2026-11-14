@@ -38,7 +38,12 @@ scene.add(gunes); scene.add(gunes.target);
 function gurultu(x, z) {
   return Math.sin(x * 0.045) * Math.cos(z * 0.05) * 3.2 + Math.sin(x * 0.11 + z * 0.07) * 1.1 + Math.cos(z * 0.13 - x * 0.04) * 0.8;
 }
+// Klasik haritadan kurulan bir yerdeyken yükseklik o haritanın zemininden okunur (harita3d.js).
+let yerFn = null;
+const yerAyarla = (f) => { yerFn = f; };
+const obaNesneleri = []; // önizleme obasının nesneleri; klasik haritaya geçince gizlenir
 function yukseklik(x, z) {
+  if (yerFn) return yerFn(x, z);
   const d = Math.hypot(x, z);
   const duz = THREE.MathUtils.smoothstep(d, 18, 40);
   return gurultu(x, z) * duz + (d > 90 ? (d - 90) * 0.35 : 0);
@@ -56,7 +61,7 @@ function yukseklik(x, z) {
   g.setAttribute('color', new THREE.Float32BufferAttribute(renk, 3));
   g.computeVertexNormals();
   const zemin = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
-  zemin.receiveShadow = true; scene.add(zemin);
+  zemin.receiveShadow = true; scene.add(zemin); obaNesneleri.push(zemin);
 }
 // uzak karlı dağlar
 for (let i = 0; i < 26; i++) {
@@ -98,11 +103,11 @@ function otlar(adet, alan, boy, renk) {
     const s = 0.7 + Math.random() * 0.6; o.scale.set(s, s, s);
     o.updateMatrix(); m.setMatrixAt(n++, o.matrix);
   }
-  m.castShadow = false; m.receiveShadow = true; scene.add(m);
+  m.castShadow = false; m.receiveShadow = true; scene.add(m); obaNesneleri.push(m);
 }
 otlar(5000, () => { const a = Math.random() * 6.283, r = 16 + Math.random() * 80; return [Math.cos(a) * r, Math.sin(a) * r]; }, 0.7, 0x8aa84a);
 // uzun ot (yabani alanı): doğuda
 const UZUN = { x: 32, z: 4, r: 9 };
 otlar(2600, () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * UZUN.r; return [UZUN.x + Math.cos(a) * r, UZUN.z + Math.sin(a) * r]; }, 1.5, 0x4e8a3a);
 
-export { renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN };
+export { renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };
