@@ -26,8 +26,7 @@ Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kay
 - [x] B0a. Bölüm 1 karoları: . , " : # = T ~ r v ^ M Y ve iç: e k o s w y z m c x
 - [x] B0b. Bölüm 1 yapıları: yurt, otağ, ev, otacı, pazar, tamga otağı
 - [x] B0c. Bozkır Yolu yabanileri: doğancık, kangalcık, su iyesi, balarısı, eşek, kuzucuk, tekir, gelinböceği, kirpi, güvercin
-- [ ] B0d. Kayın Ormanı yabanileri: ipekçik, koza, iye, vankedisi, baykuşçuk, ateşböceği, sülün
-  - kalan: ipekçik, koza, vankedisi, baykuşçuk, ateşböceği (iye ve sülün bitti)
+- [x] B0d. Kayın Ormanı yabanileri: ipekçik, koza, iye, vankedisi, baykuşçuk, ateşböceği, sülün
 - [ ] B0e. Kızılkaya Yolu yabanileri: kaya iyesi, demircin, od iyesi, yarasa, bozayı, tosbağa, pars, karakoncolos, albastı, şahmeran, Ankara tavşanı, kuzgun; Kara Tümen eri (oncu) ve Karaçor
   - kalan: bozayı, tosbağa, pars, karakoncolos, Ankara tavşanı (öbürleri Kurt Yolu ortak çiziminden bitti; `src/cizim/dusman2d.js`). Bölüm 1 eğitmen takımlarındaki türlere de bak.
 - [ ] B0f. Bölüm 1'i baştan sona oyna-dene (Playwright), önizlemeyi yayımla, Emre'ye haber ver
@@ -92,3 +91,4 @@ Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kay
 - 2026-11-15 (6): Emre telefondan bakınca başlangıç seçiminde yalnız Bozbörü yeniydi; B3'ten öne alınıp Atmaca ve at soyu çizildi (dal `cizim-2d`). Oynanabilir önizleme: Artifact "Tamga Yolu 2D Önizleme" (https://claude.ai/artifact/7PvYixwuGEgcXcQb5EULu7), her adımda aynı adrese yeniden yayımlanır.
 - 2026-11-15 (7): Emre: "önce ilk bölüm, ben test edeyim" → plan B0 eklendi, çalışma tutumu yazıldı. B0a (karolar, `src/cizim/karo2d.js`) ve B0b (yapılar, `src/cizim/bina2d.js`) bitti; önizleme yeniden yayımlandı. Ders: karo zemininde dikey degrade her sırada bant yapıyor, zemin düz boyanmalı; yumuşatmalı karo bir gerçek piksel taşırılarak çizilmeli (`__tasma`). Sırada B0c (Bozkır Yolu yabanileri).
 - 2026-11-15 (8): B0c bitti (`src/cizim/yaban2d.js`: Kangalcık, Balarısı, Gelin Böceği, Eşek, Kuzucuk, Tekir, Kirpi). Kurt Yolu `dusman.js` Tamga'ya kopyalandı (kutular birebir aynı): 20 yaratık + kuş kalıbından 5 tür + Kara Tümen eri + Karaçor tek seferde HD (`src/cizim/dusman2d.js`; kaynağa `kusHD`/`KUS_P` dışa açıldı, kurt-yolu `cizim-hd`). Önizleme yayımlandı.
+- 2026-11-15 (9): B0d bitti (`src/cizim/orman2d.js`, dal `cizim-2d` 12f2611): İpekçik (dut yaprağında, ipek ipliği), Koza (ipek sargısı, aralıktan bakan gözler), Van Kedisi (bir göz gök mavisi bir göz kehribar, kızıl halkalı kuyruk), Baykuşçuk (dalda, yüz diskleri), Ateş Böceği (yanan karın, ışık zerreleri). Savaş 390×844 / 844×390 hatasız; önizleme yeniden yayımlandı. Sırada B0e (bozayı, tosbağa, pars, karakoncolos, Ankara tavşanı).
