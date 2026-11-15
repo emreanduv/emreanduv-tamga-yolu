@@ -203,7 +203,7 @@ export function baslat(tuvalEl) {
       if (s.tamEkran) { ghAyarla(GHR); s.ciz(ctx); ghAyarla(GH0); continue; }   // dünya: uzayan görüşün tamamı
       // 224'e göre dizili ekran: alta hizalı çiz; opaksa üstteki şeridi ekranın kendi zemin rengiyle doldur
       ctx.save(); ctx.translate(0, ofs); s.ciz(ctx); ctx.restore();
-      if (s.opak) {
+      if (s.opak && !s.ustDoldurur) {
         const p = ctx.getImageData(Math.round(2 * S), Math.round((ofs + 2) * S), 1, 1).data;
         ctx.fillStyle = `rgb(${p[0]},${p[1]},${p[2]})`; ctx.fillRect(0, 0, GW, ofs);
       }

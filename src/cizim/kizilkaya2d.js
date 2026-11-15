@@ -1,4 +1,4 @@
-// Tamga Yolu 2D — Kızılkaya Yolu yabanileri HD (Çizim planı B0e): Bozayı, Tosbağa, Pars, Karakoncolos, Ankara Tavşanı.
+// Tamga Yolu 2D — Kızılkaya Yolu yabanileri HD (Çizim planı B0e, B0f): Bozayı, Tosbağa, Pars, Karakoncolos, Ankara Tavşanı, Buğra.
 // Aynı kalıbı renk değişimiyle paylaşanlara kendi paletleriyle: Caretta (tosbağa kalıbı), İrbis (pars), Gulyabani (karakoncolos).
 // (Kaya İyesi, Demircin, Od İyesi, Yarasa, Albastı, Şahmeran, Kuzgun dusman2d.js'te.)
 // Kutular eski piksel kalıbının 3 katı; yön eski kalıpla aynı (savaşta yoldaş aynalanır).
@@ -275,9 +275,69 @@ export function ankaratavsani(g) {
   for (const [x, y, r] of [[2, 6, 0.8], [30.6, 8, 0.9], [34.4, 13, 0.6], [1.6, 24, 0.7]]) { tuylu(g, x, y, r, r, 6, 0.3); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fill(); }
 }
 
+/* Buğra — 45×30, sağa bakar (baş sağda): iki hörgüçlü kervan devesi; hörgüç ve boyunda koyu kışlık yün,
+   iki hörgüç arasında dürülü kilim, kırmızı püsküllü yular, boyunda pirinç çan; ağır kirpikli, sakin göz */
+export function bugra(g, P = { ana: '#c09060', acik: '#dcb884', yun: '#7a5232', kilim: '#a8322a' }) {
+  const { ana, acik, yun, kilim } = P, koyu = ton(ana, -0.32);
+  yerGolgesi(g, 22, 29.2, 19, 1.6, 0.32);
+  // uzak bacaklar (gölgede)
+  for (const x of [14.4, 30.6]) { kapsul(g, x, 19, x + 0.2, 27.6, 1.5); boya(g, govdeBoya(g, x - 1.5, x + 1.5, koyu), OL, 0.45); elips(g, x + 0.4, 28.2, 2, 0.8); boya(g, ton(koyu, -0.2), OL, 0.35); }
+  // kısa püsküllü kuyruk
+  g.beginPath(); g.moveTo(5.6, 12.6); g.quadraticCurveTo(3.4, 15, 4.2, 19.4); g.strokeStyle = OL; g.lineWidth = 1.3; g.stroke();
+  g.beginPath(); g.moveTo(5.6, 12.6); g.quadraticCurveTo(3.4, 15, 4.2, 19.4); g.strokeStyle = ana; g.lineWidth = 0.8; g.stroke();
+  elips(g, 4.2, 20, 1, 1.6); boya(g, yun, OL, 0.35);
+  // gövde (iki hörgüç)
+  const govde = [5, 21, 4.6, 12, 6.6, 6, 8.6, 0.8, 13.6, 0.8, 15.6, 7.8, 18.2, 7.6, 20.2, 0.6, 25.4, 0.8, 27.6, 8, 31.4, 10.4, 33.6, 18, 27, 22.6, 15, 22.6];
+  egri(g, govde); boya(g, dai(g, 16, 8, 1, 22, [ton(acik, 0.2), acik, ana, koyu]));
+  g.save(); egri(g, govde); g.clip();
+  // hörgüç tepelerinde koyu kışlık yün
+  for (const [x, y] of [[11.2, 3.4], [22.8, 3.2]]) { elips(g, x, y, 4.6, 3.8); g.fillStyle = dog(g, 0, y - 4, 0, y + 4, [ton(yun, 0.15), yun, `rgba(${parseInt(yun.slice(1, 3), 16)},${parseInt(yun.slice(3, 5), 16)},${parseInt(yun.slice(5, 7), 16)},0)`]); g.fill(); }
+  kurkCiz(g, 7, 0, 28, 8, 'rgba(50,28,12,0.45)', 1.6, 1.4, 0.3, 5);
+  elips(g, 19, 22, 16, 3.4); g.fillStyle = 'rgba(30,14,4,0.25)'; g.fill();            // karın gölgesi
+  elips(g, 17, 9.4, 9, 1.6); g.fillStyle = 'rgba(255,240,210,0.3)'; g.fill();          // sırt ışığı
+  g.restore();
+  // hörgüçler arasında dürülü kilim (kervan yükü)
+  kapsul(g, 14.6, 9.6, 19, 9.4, 2.4); boya(g, dog(g, 0, 7, 0, 12, [ton(kilim, 0.2), kilim, ton(kilim, -0.3)]), OL, 0.45);
+  for (const x of [15.4, 17, 18.6]) cizgi(g, x, 7.4, x, 11.8, '#f2c060', 0.45);
+  g.beginPath(); g.moveTo(14.2, 12); g.lineTo(13.8, 18); g.moveTo(19.2, 12); g.lineTo(19.8, 18); g.strokeStyle = '#5a3a1c'; g.lineWidth = 0.5; g.stroke();   // bağ ipi
+  // boyun (öne ve yukarı), altında sarkan yün yele
+  const boyun = [29.6, 17, 30, 10, 33, 6.4, 36.6, 3.6, 39.4, 5.2, 37.4, 8.6, 35.4, 12.6, 34, 19];
+  egri(g, boyun); boya(g, dog(g, 30, 0, 38, 0, [ton(acik, 0.15), ana, koyu]));
+  g.beginPath(); g.moveTo(37, 8.8);
+  for (let i = 0; i <= 8; i++) { const t = i / 8, x = 37 - t * 3.6, y = 8.8 + t * 9; g.quadraticCurveTo(x + 1.6, y + 0.4, x + 0.4, y + 1.6); }
+  g.lineTo(32.6, 16); g.quadraticCurveTo(34.6, 12, 35.6, 9); g.closePath();
+  boya(g, dog(g, 32, 0, 38, 0, [ton(yun, 0.2), yun]), OL, 0.4);
+  // yakın bacaklar: ince uzun, boğumlu diz, geniş taban
+  for (const x of [10.2, 27]) {
+    kapsul(g, x, 19, x - 0.2, 24, 1.9); boya(g, govdeBoya(g, x - 2, x + 2, ana), OL, 0.5);
+    kapsul(g, x - 0.2, 24, x, 27.8, 1.5); boya(g, govdeBoya(g, x - 1.6, x + 1.6, ana), OL, 0.5);
+    elips(g, x - 0.1, 24.2, 1.9, 1.2); boya(g, ton(ana, -0.18), OL, 0.4);   // diz nasırı
+    elips(g, x + 0.4, 28.4, 2.4, 0.9); boya(g, dog(g, 0, 27.6, 0, 29.2, [ton(koyu, 0.1), ton(koyu, -0.25)]), OL, 0.4);
+  }
+  // baş: uzun yüz, küçük kulak, sarkık dudak
+  elips(g, 37.6, 2.6, 0.9, 1.4, -0.5); boya(g, koyu, OL, 0.4);
+  const bas = [35.6, 4.6, 37.2, 1.2, 41.2, 1.2, 44.6, 3.6, 45, 6.8, 42.8, 8.6, 39, 8.2, 36, 7.2];
+  egri(g, bas); boya(g, dai(g, 39.6, 3, 0.4, 6, [ton(acik, 0.2), acik, ana]));
+  g.beginPath(); g.moveTo(42.2, 7.2); g.quadraticCurveTo(43.6, 7.4, 44.4, 6.8); g.strokeStyle = '#6a4a30'; g.lineWidth = 0.4; g.stroke();   // ağız yarığı
+  g.beginPath(); g.moveTo(43.4, 4.6); g.quadraticCurveTo(44, 4.4, 44.2, 5); g.strokeStyle = '#3a2414'; g.lineWidth = 0.45; g.stroke();   // burun yarığı
+  goz(g, 39.4, 3.9, 0.95, '#3a2414', 1);
+  g.beginPath(); g.moveTo(38.4, 3.4); g.quadraticCurveTo(39.4, 2.7, 40.4, 3.4); g.lineTo(40.4, 3.7); g.quadraticCurveTo(39.4, 3.2, 38.4, 3.7); g.closePath(); g.fillStyle = ton(ana, -0.1); g.fill();   // ağır göz kapağı
+  for (const d of [0, 0.6, 1.2]) cizgi(g, 38.6 + d, 3.5, 38.3 + d * 1.1, 2.7, '#2a1a0e', 0.25);   // uzun kirpikler
+  // kırmızı yular ve püsküller
+  g.strokeStyle = ton(kilim, -0.1); g.lineWidth = 0.5;
+  g.beginPath(); g.moveTo(37.4, 1.8); g.quadraticCurveTo(36.8, 5, 37.8, 7.8); g.moveTo(37.6, 6.2); g.quadraticCurveTo(40.6, 5.6, 43.8, 5.8); g.stroke();
+  for (const [x, y] of [[37.9, 8.2]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x - 0.8, y + 2.4); g.lineTo(x + 0.8, y + 2.4); g.closePath(); g.fillStyle = kilim; g.fill(); daire(g, x, y, 0.5); g.fillStyle = '#f2c060'; g.fill(); }
+  // boyunda pirinç çan
+  cizgi(g, 34.6, 13.4, 34.4, 15.4, '#5a3a1c', 0.4);
+  g.beginPath(); g.moveTo(33.4, 18); g.quadraticCurveTo(33.4, 15.2, 34.4, 15.2); g.quadraticCurveTo(35.4, 15.2, 35.4, 18); g.closePath();
+  boya(g, dog(g, 33.4, 0, 35.4, 0, ['#f6d37a', '#c8902a', '#8a5a1a']), OL, 0.4);
+  daire(g, 34.4, 18.2, 0.4); g.fillStyle = '#5a3a1a'; g.fill();
+  elips(g, 33.9, 16.2, 0.3, 0.7); g.fillStyle = 'rgba(255,255,230,0.8)'; g.fill();
+}
+
 const ucte = (ciz) => (g) => { g.scale(1 / 3, 1 / 3); ciz(g); };
 const KIZILKAYA = {
-  bozayi, tosbaga, pars, karakoncolos, ankaratavsani,
+  bozayi, tosbaga, pars, karakoncolos, ankaratavsani, bugra,
   // aynı kalıbı paylaşan türler, kendi paletleriyle
   caretta: (g) => tosbaga(g, { kab: '#b8893e', kabK: '#8a5a2e', cizgi: '#5a3a1c', ten: '#c8a878', yuzgec: true }),
   irbis: (g) => pars(g, { ana: '#c8c6be', acik: '#eceae2', karin: '#f8f6f0', benek: '#3a3a40', goz: '#a8d8c0', hale: '#c0f0e0' }),

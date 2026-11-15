@@ -1,6 +1,8 @@
 // Sıra tabanlı dövüş: hamleler, tip üstünlüğü, kementle yakalama, deneyim, yeni hamle ve dönüşüm
 import { G, GIRIS } from './motor.js';
-import { GW, GH, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, GH0, GHR, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { HARITA } from './haritalar.js';
+import { savasZemini, savasBolgesi } from './cizim/savaszemin.js';
 import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
 import { D, gor, yakala, esyaKullan, ayakta } from './durum.js';
 import { SES, muzik } from './ses.js';
@@ -23,6 +25,7 @@ class Savas {
     this.ekCan = { d: this.dusman.can, b: this.biz.can };
     this.egiticiX = null; this.kacis = 0; this.katilan = new Set([this.biz]);
     this.anim = 0;
+    this.bolge = savasBolgesi(HARITA[D().harita], D().harita); this.ustDoldurur = true;   // manzara üst şeridi de doldurur
   }
   gir() { this.akis().catch((e) => { console.error(e); this.bitir('kacti'); }); }
   get dusman() { return this.dusmanTakim[this.di]; }
@@ -411,13 +414,8 @@ class Savas {
 
   // ---- ÇİZİM ----
   ciz(ctx) {
-    ctx.fillStyle = '#f3ead2'; ctx.fillRect(0, 0, GW, GH);
-    ctx.fillStyle = '#e8dcbc'; for (let y = 0; y < 170; y += 6) ctx.fillRect(0, y, GW, 2);
-    // zemin halkaları
-    ctx.fillStyle = '#b8d890'; ctx.beginPath(); ctx.ellipse(178, 84, 50, 11, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#98c070'; ctx.beginPath(); ctx.ellipse(178, 86, 44, 7, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#b8d890'; ctx.beginPath(); ctx.ellipse(62, 160, 58, 12, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#98c070'; ctx.beginPath(); ctx.ellipse(62, 162, 50, 8, 0, 0, 7); ctx.fill();
+    // bölgeye göre vektör manzara (uzayan görüşte üst şerit dahil) ve yaratıkların bastığı yerler (cizim/savaszemin.js)
+    savasZemini(ctx, this.bolge, Math.max(0, GHR - GH0), G.kare);
 
     // eğitici
     if (this.ayar.egitici && this.egiticiX != null && !this.dg.gor) {
