@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+import * as N from '../netlik.js';
+import '../cizim/yaban2d.js'; import '../cizim/dusman2d.js';
+const c = document.getElementById('c'), S = 5; c.width = 380 * S; c.height = 70 * S; const g = c.getContext('2d'); g.scale(S, S);
+const L = [['kangalcik',11,11],['balarisi',10,10],['gelinbocegi',10,10],['esek',14,11],['kuzucuk',12,10],['tekir',14,11],['kirpi',12,9],['dogancik',14,10],['guvercin',14,10],['suiyesi',12,14],['sulun',14,10],['kuzgun',14,10],['iye',12,14],['kayaiyesi',12,12],['yarasa',14,7],['albasti',12,13],['sahmeran',12,15]];
+let x = 2, y = 2; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); g.drawImage(t.__hd, x, y, w*1.4, h*1.4); x += w*1.4 + 3; if (x > 340) { x = 2; y += 28; } }
+</script>
