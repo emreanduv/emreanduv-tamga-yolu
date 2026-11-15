@@ -238,8 +238,12 @@ export class Dovus {
       for (const [l, hid] of YARATIK[m.id].h) {
         if (l !== m.lv || m.hamle.some((x) => x.id === hid)) continue;
         if (m.hamle.length < 4) { m.hamle.push({ id: hid, pp: HAMLE[hid].pp }); await g.yaz(M().ogrendi(M().ad(m), M().hamle(hid))); }
+        else if (g.hamleOgret) await g.hamleOgret(m, hid); // klasik: 4 doluysa birini unutsun mu?
         else await g.yaz(M().ogrenemedi(M().ad(m), M().hamle(hid)));
       }
+      // klasik: dönüşüm seviyesine gelen yoldaş dövüş bitince dönüşür
+      const ev = YARATIK[m.id].ev;
+      if (ev && m.lv >= ev[0]) m.donusecek = true;
     }
   }
 

@@ -13,6 +13,9 @@ import { kisiKur, aktifHarita } from './harita3d.js';
 import { D, gor, yakala } from '../../src/durum.js';
 import { muzik } from '../../src/ses.js';
 import { html } from './kopru/motor.js';
+import { hamleOgret } from '../../src/savas.js';
+import { SES } from '../../src/ses.js';
+import { hesapla } from './klasik.js';
 
 // ---------- mesaj: A ile ya da kendiliğinden ilerler ----------
 let mesajBitir = null;
@@ -124,8 +127,37 @@ export async function savasAc(ayar) {
     if (d.takim.length > 6) d.agil.push(d.takim.pop()); // takım dolu: ağıla (klasikteki gibi)
   }
   for (const k of Object.keys(d.heybe)) if (!(d.heybe[k] > 0)) delete d.heybe[k];
+  // klasik bitir(): dönüşecek yoldaşlar dövüş alanında dönüşür
+  for (const m of d.takim) if (m.donusecek) { delete m.donusecek; try { await donusum(m); } catch (e) { console.error(e); } }
   await bitir(sonuc);
   return sonuc;
+}
+
+// ---------- dönüşüm (klasik donustur'un 3D sahnesi: aynı kural ve cümleler) ----------
+// Yoldaş alanın ortasına çıkar, ışık gittikçe hızlanarak yanıp söner, ak bir parlamayla yeni biçimine geçer.
+export async function donusum(m, hedef) {
+  const sv = oyun.savas, d = D();
+  const eskiId = m.id, yeniId = hedef || YARATIK[m.id].ev[1];
+  if (sv.biz) scene.remove(sv.biz);
+  if (sv.yabani) sv.yabani.visible = false;
+  if (sv.egModel) sv.egModel.visible = false;
+  sv.biz = modelKur(eskiId); scene.add(sv.biz); sv.anim.cik = null; sv.anim.bayil = null;
+  $('canD').style.visibility = 'hidden'; kutuYaz('B', m, true);
+  muzik(null); SES.karsilasma();
+  sv.anim.donusum = { t: 0 };
+  await yaz(html(`Ne? ${YARATIK[eskiId].ad} değişiyor!`), 2400);
+  while (sv.anim.donusum.t < 3.2) await bekle(50);
+  // yeni biçim
+  m.id = yeniId; hesapla(m); d.bitig.gorulen[yeniId] = true; d.bitig.yakalanan[yeniId] = true;
+  scene.remove(sv.biz); sv.biz = modelKur(yeniId); scene.add(sv.biz);
+  sv.biz.traverse((o) => { if (o.isMesh && o.material.emissive) { o.material = o.material.clone(); o.material.emissive.setHex(0xffffff); } });
+  sv.anim.donusum = { t: 0, son: true };
+  patlama(sv.biz.position, 0xfff6d0); patlama(sv.biz.position, 0xf6d37a);
+  SES.yakalandi(); kutuYaz('B', m, true);
+  await yaz(html(`${YARATIK[eskiId].ad}, ${YARATIK[yeniId].ad} oldu!`), 2600);
+  sv.anim.donusum = null; sv.biz.traverse((o) => o.isMesh && o.material.emissive?.setHex(0));
+  for (const [l, h] of YARATIK[m.id].h) if (l === m.lv) await hamleOgret(m, h, (t) => yaz(html(t), 2200));
+  $('canD').style.visibility = '';
 }
 
 async function bitir(sonuc) {
@@ -146,6 +178,8 @@ function kancalar() {
   return {
     yaz: (h) => yaz(h),
     klasik: (s) => html(s),
+    // klasik hamleOgret: dört hamle doluysa UNUTSUN / VAZGEÇ, sonra hangisi (klasik cümleler, HD menüsü)
+    hamleOgret: (m, h) => hamleOgret(m, h, (t) => yaz(html(t), 2200)),
     akce: (n) => { D().akce += n; },
     async dusmanCik(d) {
       const s = sv(); scene.remove(s.yabani);
@@ -267,6 +301,20 @@ export function savasAnim(dt, t) {
       o.traverse((m) => { if (m.isMesh) m.material.emissive?.setHex(Math.floor(A.vurus.t * 8) % 2 ? 0x662222 : 0); });
       if (A.vurus.t > 2) { o.traverse((m) => m.isMesh && m.material.emissive?.setHex(0)); A.vurus = null; }
     } else A.vurus = null;
+  }
+  // dönüşüm: ışık gittikçe hızlanarak yanıp söner, sonunda ak parlama söner
+  if (A.donusum && b) {
+    const T = (A.donusum.t += dt);
+    if (!A.donusum.son) {
+      const hiz = 2 + T * T * 3, ac = Math.sin(T * hiz * Math.PI) > 0;
+      b.traverse((o) => { if (o.isMesh && o.material.emissive) o.material.emissive.setHex(ac ? 0xfff2c0 : 0); });
+      b.scale.setScalar(1 + (ac ? 0.06 : 0) + Math.sin(T * 3) * 0.04);
+      b.rotation.y = T * T * 1.2;
+    } else {
+      const k = Math.max(0, 1 - T / 1.2), c = Math.round(255 * k);
+      b.traverse((o) => { if (o.isMesh && o.material.emissive) o.material.emissive.setRGB(k, k, k * 0.9); });
+      b.scale.setScalar(1 + k * 0.25); b.rotation.y *= 0.92; void c;
+    }
   }
   // bayılma
   if (A.bayil) {

@@ -68,9 +68,12 @@ async function denemeKisayolu() {
   // #harita=akOba ya da #harita=kayinYolu,10,20: klasik haritaya doğrudan (yoldaşlı yeni kayıt)
   const hm = location.hash.startsWith('#bitig') ? [0, 'akOba', '10', '8'] : location.hash.match(/^#harita=(\w+)(?:,(\d+),(\d+))?/);
   // #savas ya da #savas=tur: Bozkır Yolu'nun uzun otunda doğrudan dövüş
-  const sv = location.hash.match(/^#savas(?:=(\w+))?/);
+  // #donusum: Bozbörü (Sv 14, dört hamle dolu) bir dövüşte iki seviye atlar: klasik hamle unutturma + Gökbörü'ye dönüşüm
+  const dn = location.hash.startsWith('#donusum');
+  const sv = dn ? [0, 'kazcik'] : location.hash.match(/^#savas(?:=(\w+))?/);
   if (!hm && !sv) return false;
   yeniOyun(); denemeHazirla(yeniYoldas);
+  if (dn) { const m = yeniYoldas('bozboru', 14); m.xp = 16 * 16 * 16 - 1; D().takim[0] = m; }
   if (hm && HARITA[hm[1]]) {
     const h = HARITA[hm[1]];
     w.yukle(hm[1], hm[2] != null ? +hm[2] : Math.floor(h.karo[0].length / 2), hm[3] != null ? +hm[3] : Math.floor(h.karo.length / 2), 'asagi');
@@ -81,7 +84,7 @@ async function denemeKisayolu() {
   oyun.durum = 'dunya'; G.karanlik = 0;
   if (sv) {
     const L = HARITA.kayinYolu.yabani, id = sv[1] && sv[1] in (await import('../src/veri.js')).YARATIK ? sv[1] : L[0][0];
-    setTimeout(() => w.kilitli(async () => { await w.savasSonu(await savasAc({ yabani: { id, lv: 3 } })); }), 400);
+    setTimeout(() => w.kilitli(async () => { await w.savasSonu(await savasAc({ yabani: { id, lv: dn ? 2 : 3 } })); }), 400);
   }
   return true;
 }
