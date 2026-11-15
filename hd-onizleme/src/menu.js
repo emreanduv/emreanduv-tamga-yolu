@@ -53,8 +53,7 @@ function kaydir(dx, dy) {
 // Klavye okları ve WASD: her basış bir adım.
 addEventListener('keydown', (e) => {
   if (!acik) return;
-  const k = e.key.toLowerCase();
-  const y = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] }[k];
+  const y = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] }[e.code];
   if (y) { kaydir(y[0], y[1]); e.preventDefault(); }
 });
 

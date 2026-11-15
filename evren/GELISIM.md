@@ -81,6 +81,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G41 | Modern görünüm (3D): 2D oyunun birebir 3D hâli (senaryo, harita, diyalog, kurallar klasikten); yaratık kiti (parçalardan, klasik paletten) ve eklemli, yüzlü insan kiti (dirsek/diz, göz kırpma, kaftan, börk) | TY HD · 14 Kas 2026 | Emre: "tahta kol tahta bacaktan daha iyi bir yere"; Kurt Yolu gibi ilerlemeli oyunlara da |
 | G42 | Görsel kalite tabanı: vektör çizim kalemi + ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) + netlik (tuval gerçek pikselde, oyun mantığı aynı) | KY · 15 Kas 2026 | Emre: "dandika çizimler" yok; Tamga Yolu kalitesi her oyunda. Plan: `evren/CIZIM-PLANI.md` |
 | G43 | Klavye: WASD + oklar aynı işi yapar (`e.code`), Boşluk ana eylem, Esc/P mola, Q/E ikinci eylem; tıkla-gez oyunlarında WASD ile yürü + E ile dokun | KR 1.3.1, HK 1.3.3, MA 2.0.1, TO 1.4.1 · 14 Kas 2026 | Emre: FIFA nesli WASD'ye alışkın |
+| G44 | Yeni görünüm içeriği çatallamaz: klasik hikâye dosyaları (diyalog, tetik, eğitici, bayrak, kayıt) yeni görünümde **olduğu gibi çalıştırılır**; yalnız ekran çağrıları (soyle, sor, karart, savas) derlemede köprü dosyalarına yönlendirilir | TY HD · 15 Kas 2026 | Emre'nin "HD, 2D'nin birebir 3D hâli" onayı; bir metin düzeltmesi iki görünüme birden girer |
 
 ## Durum matrisi
 
@@ -129,6 +130,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
 | G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
 | G43 WASD + oklar | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| G44 klasik içerik köprüyle (yeni görünüm) | — | — | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | — | — | — |
 
 ## Notlar
 
@@ -147,3 +149,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G40** CBM 4.10.0: `core/altlig.js` altKadroHazirla, `core/sezon.js` serbestKur (2. lig fikstürü), `core/kariyer.js` (çıkma/düşme kararı). KM3 lig modunda 2. lig yok; eklenebilir (⏳). Gerçek 2. lig kadroları (openfootball en.2 + Wikidata) deneme koşusu yapıldı (14 Kas, `LIGLER=en2,tr2` ile, yalnız `deneme.json`): en2 24 kulüp / 672 oyuncu, mevki %97; tr2 20 kulüp / 583 oyuncu, mevki %49 (kalanı tahmin). Oyuna girmesi için: `uyumlu()` bilinmeyen ligi reddettiği için haftalık koşuya katılmıyor; oyunda altlig kurgusal kulüpler yerine bu kadroları eşleyecek bir yol ve tr2 mevki iyileştirmesi gerekiyor.
 - **G41** TY: `hd-onizleme/` (Vite + three.js). Yaratık kiti `src/kit.js` (79/114 tür), insan kiti `src/karakterler.js` `insan()`; ilerleme `hd-onizleme/PLAN.md`. KY'ye (Phaser, yandan platform) uyarlarken: aynı kitler, yandan kamera, klasik bölüm verisinden 3D bölüm; Emre önerdi (14 Kas). TU, GÖ, LH, TO, HK, MA'ya uyup uymadığı ürün taranınca yazılacak. KM zaten 3D (Godot).
 - **G42** KY dal `cizim-hd`: `src/netlik.js` (WebGL viewport/scissor S ile, `hdDoku` mantıksal ölçüde yüksek çözünürlüklü doku), `src/cizim/kalem.js`, `src/cizim/kadro.js`, `src/cizim/oba.js`. TU/GÖ ✓ (`www/gorsel.js`, 14 Kas). KR'de piksel kimliği korunur (yalnız ışık/netlik cilası). KM'de Klasik piksel oyuncular kalır; KM+CBM'e yüz/arma/kupa/pano. Sıra ve durum: `evren/CIZIM-PLANI.md`. **Ders (15 Kas):** tuval degradesinde sönüşü `rgba(0,0,0,0)`'a yapma; ara tonlar griye kayar (karda/kumda kirli gri hale). Aynı rengin `…,0)` hâline söndür (KY `src/cizim/*.js` `leke` düzeltildi). Gradyanlı parıltı/hale yazan her oyunda bakılmalı.
+- **G44** TY HD (15 Kas): `hd-onizleme/araclar/klasik-kopru.js` (Vite `resolveId`: klasik `src/` içinden gelen `./motor.js`, `./savas.js`, `./menuler.js`, `./rehber.js`, `./dunya.js`, `./bulut.js` → `hd-onizleme/src/kopru/`), `src/akis.js` (klasik `Dunya.prototype` yöntemleri 3D kişi/oyuncu/harita ile). Klasik `src/` hiç değişmedi; `durum.js`, `veri.js`, `dil.js`, `ses.js`, `grafik.js` olduğu gibi. KY'ye modern görünüm gelirse aynı yol (bölüm verisi ve olaylar klasikten).

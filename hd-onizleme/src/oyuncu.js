@@ -1,31 +1,52 @@
-// Oyuncu (Temür), yoldaşı Bozbörü ve Dede Korkut; yürüyüş, yoldaş takibi, uzun otta karşılaşma.
+// Oyuncu (Temür ya da Aybike, klasik açılıştaki seçim), yoldaşı (takımın ilki) ve önizlemenin Dede Korkut'u.
+// Yürüyüş, yoldaş takibi, uzun otta karşılaşma. Oyuncu ve yoldaş birer kap: içindeki model klasik duruma göre değişir.
 import * as THREE from 'three';
 import { scene, yukseklik, UZUN } from './sahne.js';
-import { otaglar, etkilesim } from './oba.js';
+import { otaglar } from './oba.js';
 import { insan } from './karakterler.js';
 import { yaratikModel } from './kit.js';
-import { T, M } from './dil.js';
-import { takimIyilestir } from './takim.js';
 import { oyun } from './durum.js';
 import { yonOku } from './giris.js';
 import { vrde, vrYon } from './xr.js';
 import { aktifHarita } from './harita3d.js';
 
-export const temur = insan({ kaftan: 0xa8322a, kusak: 0xe0a83a, sapka: 0x2f5f8f });
-temur.position.set(0, 0, 6); scene.add(temur);
-export const bozboru = yaratikModel('bozboru'); bozboru.position.set(-1.6, 0, 7); scene.add(bozboru);
+// Klasik oyuncu renkleri (src/grafik.js: TEMÜR paleti ve KISI_RENK.aybike)
+const OYUNCU = {
+  temur: { kaftan: 0xa8322a, kusak: 0xe0a83a, sapka: 0x2f5f8f },
+  aybike: { kaftan: 0x2f6f6a, kusak: 0xe0a83a, yaka: 0x3f8f88, sac: 0x2a1a12, sapka: 0x3f8f88 },
+};
+export const temur = new THREE.Group(); temur.position.set(0, 0, 6); scene.add(temur);
+let oyuncuTur = null;
+export function oyuncuKur(tur = 'temur') {
+  if (tur === oyuncuTur) return; oyuncuTur = tur;
+  temur.clear(); const m = insan(OYUNCU[tur] || OYUNCU.temur);
+  if (tur === 'aybike') m.scale.setScalar(0.95);
+  temur.add(m); temur.userData = m.userData;
+}
+oyuncuKur('temur');
+
+export const bozboru = new THREE.Group(); bozboru.position.set(-1.6, 0, 7); scene.add(bozboru);
+let yoldasTur = null;
+export function yoldasKur(id) {
+  if (id === yoldasTur) return; yoldasTur = id;
+  bozboru.clear(); bozboru.userData = {};
+  if (!id) { bozboru.visible = false; return; }
+  const m = yaratikModel(id); bozboru.add(m); bozboru.userData = m.userData; bozboru.visible = !oyun.savas;
+}
+yoldasKur('bozboru');
+
 export const korkut = insan({ kaftan: 0xefe9dc, kusak: 0x7a5230, sakal: true });
-korkut.position.set(-9.5, yukseklik(-9.5, -2.8), -2.8); korkut.lookAt(0, korkut.position.y, 6); scene.add(korkut);
-etkilesim.push({ nesne: korkut, yaricap: 2.4, soz: () => { takimIyilestir(); return [...T().korkut, M().korkutSifa]; } });
+korkut.visible = false; scene.add(korkut); // önizleme obası kalktı; Dede Korkut artık klasik haritalarda
 
 let adimFazi = 0;
 const sonKonum = new THREE.Vector3();
-export function yuru(dt, karsilasma) {
+// serbest: oyuncu kendi yürüyebilir mi (akis.js: konuşma/tetik/olay sırasında hayır)
+export function yuru(dt, karsilasma, serbest = true) {
   let { x, z } = yonOku();
   if (vrde()) ({ x, z } = vrYon(x, z));
   const l = Math.hypot(x, z);
   const hiz = 5.2;
-  if (l > 0.12 && oyun.durum === 'dunya') {
+  if (l > 0.12 && oyun.durum === 'dunya' && serbest) {
     x /= Math.max(1, l); z /= Math.max(1, l);
     const nx = temur.position.x + x * hiz * dt, nz = temur.position.z + z * hiz * dt;
     const H = aktifHarita();
@@ -38,32 +59,35 @@ export function yuru(dt, karsilasma) {
     temur.rotation.y = Math.atan2(x, z);
     adimFazi += dt * 10;
   } else adimFazi *= 0.85;
-  temur.position.y = yukseklik(temur.position.x, temur.position.z);
-  const u = temur.userData, s = Math.sin(adimFazi) * 0.6;
-  u.bacakS.rotation.x = s; u.bacakD.rotation.x = -s; u.kolS.rotation.x = -s * 0.8; u.kolD.rotation.x = s * 0.8;
+  bacak(adimFazi);
 
-  // uzun otta karşılaşma (klasik haritada '"' karosu ve haritanın yabani listesi)
-  const H = aktifHarita();
-  const otta = H ? (H.h.yabani && H.karo(...H.karoOf(temur.position.x, temur.position.z)) === '"') : Math.hypot(temur.position.x - UZUN.x, temur.position.z - UZUN.z) < UZUN.r;
-  if (oyun.durum === 'dunya' && otta && l > 0.12) {
+  // uzun otta karşılaşma (önizleme alanı; klasik haritalarda akis.js klasik kuralla yapar)
+  if (!aktifHarita() && oyun.durum === 'dunya' && serbest && l > 0.12 && Math.hypot(temur.position.x - UZUN.x, temur.position.z - UZUN.z) < UZUN.r) {
     if (temur.position.distanceTo(sonKonum) > 1.2) {
       sonKonum.copy(temur.position);
       if (performance.now() - oyun.sonKarsilasma > 4000 && Math.random() < 0.22) karsilasma();
     }
   }
 }
+export function bacak(faz) {
+  temur.position.y = yukseklik(temur.position.x, temur.position.z);
+  const u = temur.userData, s = Math.sin(faz) * 0.6;
+  if (!u.bacakS) return;
+  u.bacakS.rotation.x = s; u.bacakD.rotation.x = -s; u.kolS.rotation.x = -s * 0.8; u.kolD.rotation.x = s * 0.8;
+}
 
 export function yoldas(dt, t) {
-  if (oyun.savas) return;
+  if (oyun.savas || !bozboru.visible) return;
   const hedef = temur.position.clone().add(new THREE.Vector3(Math.sin(temur.rotation.y + 2.4) * 1.8, 0, Math.cos(temur.rotation.y + 2.4) * 1.8));
   const fark = hedef.sub(bozboru.position); fark.y = 0;
   const d = fark.length(), u = bozboru.userData;
-  if (d > 0.3) {
+  if (d > 12) bozboru.position.copy(temur.position); // ışınlanınca peşinden
+  else if (d > 0.3) {
     bozboru.position.addScaledVector(fark.normalize(), Math.min(d, dt * (d > 3 ? 7 : 4.5)));
     bozboru.rotation.y = Math.atan2(-fark.z, fark.x);
-    u.ayak.forEach((a, i) => { a.rotation.z = Math.sin(t * 14 + (i % 2 ? Math.PI : 0) + (i > 1 ? 1 : 0)) * 0.5; });
-  } else u.ayak.forEach((a) => { a.rotation.z *= 0.8; });
+    u.ayak?.forEach((a, i) => { a.rotation.z = Math.sin(t * 14 + (i % 2 ? Math.PI : 0) + (i > 1 ? 1 : 0)) * 0.5; });
+  } else u.ayak?.forEach((a) => { a.rotation.z *= 0.8; });
   bozboru.position.y = yukseklik(bozboru.position.x, bozboru.position.z);
-  u.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
+  if (u.kuyruk) u.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
   if (u.anim) u.anim(t); // nefes, baş, kulak
 }

@@ -6,6 +6,9 @@ import { $, oyun } from './durum.js';
 import { YARATIK, TIP } from './klasik.js';
 import { cevir, dil } from './dil.js';
 import { kolVeCubuk } from './giris.js';
+import { D } from '../../src/durum.js';
+// Bitig klasikteki gibi Dede Korkut verince açılır (deneme kısayollarında hep açık)
+const bitigVar = () => !!D().bayrak.bitig || /^#(bitig|harita|savas)/.test(location.hash);
 import { yaratikModel, KIT_TURLERI } from './kit.js';
 
 const tuval = $('bitigTuval');
@@ -85,11 +88,11 @@ const birak = () => { surukle = null; sonDokunma = performance.now(); };
 tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
 tuval.addEventListener('wheel', (e) => { uzak = Math.max(2.6, Math.min(6, uzak + e.deltaY * 0.003)); e.preventDefault(); }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (!acik) { if (e.key === 'Tab' && oyun.durum === 'dunya') { bitigAc(); e.preventDefault(); } return; }
-  const k = e.key.toLowerCase();
-  if (k === 'arrowleft' || k === 'a') bitigKaydir(-1);
-  else if (k === 'arrowright' || k === 'd') bitigKaydir(1);
-  else if (k === 'tab') { bitigKapat(); e.preventDefault(); }
+  if (!acik) { if (e.key === 'Tab' && oyun.durum === 'dunya' && bitigVar()) { bitigAc(); e.preventDefault(); } return; }
+  const k = e.code;
+  if (k === 'ArrowLeft' || k === 'KeyA') bitigKaydir(-1);
+  else if (k === 'ArrowRight' || k === 'KeyD') bitigKaydir(1);
+  else if (k === 'Tab') { bitigKapat(); e.preventDefault(); }
 });
 addEventListener('resize', () => { if (acik) boyutla(); });
 
@@ -97,7 +100,7 @@ addEventListener('resize', () => { if (acik) boyutla(); });
 let kolOnce = '', secOnce = false;
 export function bitigGuncelle(dt, t) {
   // Bitig düğmesi yalnız dünyada görünür
-  const goster = oyun.durum === 'dunya' ? '' : 'none';
+  const goster = oyun.durum === 'dunya' && bitigVar() ? '' : 'none';
   if ($('bitigAc').style.display !== goster) $('bitigAc').style.display = goster;
   // oyun kolunda Seç (8) Bitig'i açar/kapatır
   const kollar = navigator.getGamepads ? navigator.getGamepads() : [];

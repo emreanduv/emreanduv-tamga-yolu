@@ -2,8 +2,10 @@
 // olduğu gibi 3D'ye çevirir. Harita, kişi ve geçişler klasik dosyalardan okunur (virtual:klasik-haritalar);
 // HD'ye kendine özgü içerik eklenmez. 1 karo = K birim; haritanın ortası dünyanın ortasıdır.
 import * as THREE from 'three';
-import { scene, yerAyarla, otMalzeme, zaman } from './sahne.js';
-import { HARITA, KISI_RENK, BINA_OLCU, YURUNUR } from 'virtual:klasik-haritalar';
+import { scene, yerAyarla, otMalzeme, zaman, icMekan } from './sahne.js';
+// Haritalar klasik hikâye dosyalarının kendisinden (işlevleriyle); ölçü/renk sabitleri derlemede okunur.
+import { HARITA } from '../../src/haritalar.js';
+import { KISI_RENK, BINA_OLCU, YURUNUR } from 'virtual:klasik-haritalar';
 import { insan } from './karakterler.js';
 import { cevir } from './dil.js';
 
@@ -170,26 +172,17 @@ export function haritaKur(ad) {
     const lev = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.75, 0.12), mat('#a0703a')); lev.position.y = 1.35; t.add(lev);
     const kenar = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.87, 0.08), mat('#3a2a1c')); kenar.position.set(0, 1.35, -0.03); t.add(kenar);
     t.traverse((m) => { m.castShadow = true; }); t.position.set(wx, yer(wx, wz), wz); grup.add(t);
-    etkilesim.push({ nesne: t, yaricap: 1.6, soz: () => { const [bas, ...g] = cevir(yazi).split('\n'); return [`<b>${bas}</b>${g.length ? '<br>' + g.join('<br>') : ''}`]; } });
   }
 
-  // ---- kişiler (klasik konumları ve bakışlarıyla) ----
+  // Kişiler, konuşmalar, tetikler ve geçişler klasik dünya mantığıyla akis.js'te (kişi modelleri kisiKur ile).
   const kisiler = [];
-  for (const k of h.kisiler || []) {
-    if (k.x == null) continue;
-    const m = kisiKur(k.kisi);
-    const [wx, wz] = dunya(k.x, k.y); m.position.set(wx, yer(wx, wz), wz); m.rotation.y = yon2rot[k.yon || 'asagi'];
-    grup.add(m); kisiler.push(m);
-    const soz = typeof k.soz === 'string' ? k.soz : null;
-    if (soz) etkilesim.push({ nesne: m, yaricap: 1.5, soz: () => { const s = cevir(soz), a = s.match(/^([^:]{2,24}): (.*)$/); return [a ? `<b>${a[1]}:</b> ${a[2]}` : s]; } });
-  }
-  const kisiKaro = new Set((h.kisiler || []).filter((k) => k.x != null).map((k) => `${k.x},${k.y}`));
+  const dis = { karo: null, kisiOrada: null }; // akis.js bağlar: bayrağa göre değişen karo, kişi engeli
 
   const gecilir = (x, y, dy = 0) => {
-    const t = karo(x, y);
+    const t = dis.karo ? dis.karo(x, y) : karo(x, y);
     if (t === 'v') return dy > 0;          // basamaktan yalnız aşağı inilir
     if (!GECER.has(t)) return false;
-    if (blok.has(`${x},${y}`) || kisiKaro.has(`${x},${y}`)) return false;
+    if (blok.has(`${x},${y}`) || (dis.kisiOrada && dis.kisiOrada(x, y))) return false;
     return x >= 0 && y >= 0 && x < gen && y < yuk;
   };
   const yerY = (wx, wz) => {
@@ -200,9 +193,8 @@ export function haritaKur(ad) {
   };
 
   return {
-    ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler,
+    ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis,
     guncelle(t) {
-      kisiler.forEach((m, i) => m.userData.anim && m.userData.anim(t + i * 1.7));
       isiklar.forEach((l) => { if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },
   };
@@ -211,7 +203,7 @@ export function haritaKur(ad) {
 // ---------- kişiler: klasik kişi renkleriyle insan kiti ----------
 const SAKALLI = new Set(['yasli', 'hoca', 'dervis', 'ahi', 'kam']);
 const BASLIKLI = new Set(['er', 'avci', 'asik', 'satici', 'kervanci', 'basat', 'tarhan', 'koroglu']);
-function kisiKur(tur) {
+export function kisiKur(tur) {
   if (tur === 'korkut') return insan({ kaftan: 0xefe9dc, kusak: 0x7a5230, sakal: true });
   const r = KISI_RENK[tur] || { r: '#6b4423', R: '#8a5a2e', h: '#2a1a12' };
   const m = insan({
@@ -292,15 +284,14 @@ function binaKur(b, dunya, yer) {
 // ---------- harita değiştirme ----------
 let aktif = null;
 export const aktifHarita = () => aktif;
-export function haritaDegis(ad, ortak) {
+export function haritaDegis(ad) {
   if (!HARITA[ad]) return null;
   if (aktif) {
     scene.remove(aktif.grup);
     aktif.grup.traverse((m) => { if (m.isInstancedMesh) m.dispose(); });
-    for (const e of aktif.etkilesim) { const i = ortak.indexOf(e); if (i >= 0) ortak.splice(i, 1); }
   }
   aktif = haritaKur(ad);
-  scene.add(aktif.grup); ortak.push(...aktif.etkilesim);
+  scene.add(aktif.grup); icMekan(!!aktif.h.ic);
   yerAyarla(aktif.yer);
   return aktif;
 }

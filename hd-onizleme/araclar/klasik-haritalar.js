@@ -57,7 +57,7 @@ export default function klasikHaritalar() {
     load(id) {
       if (id !== RID) return null;
       const dosyalar = ['haritalar.js', 'acilis.js', ...readdirSync(src).filter((f) => /^bolum\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))), 'grafik.js'];
-      const HARITA = {}, SABIT = { KISI_RENK: null, BINA_OLCU: null, YURUNUR: null };
+      const HARITA = {}, SABIT = { KISI_RENK: null, BINA_OLCU: null, YURUNUR: null, BESIK: null };
       for (const f of [...dosyalar, 'dunya.js']) { const yol = resolve(src, f); this.addWatchFile(yol); haritalariOku(yol, HARITA, SABIT); }
       return `export const HARITA = ${JSON.stringify(HARITA)};\n` + Object.entries(SABIT).map(([k, v]) => `export const ${k} = ${JSON.stringify(v)};\n`).join('');
     },

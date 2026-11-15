@@ -10,8 +10,15 @@ export const bBasinca = (f) => { bDinleyici = f; };
 export const aBas = () => aDinleyici();
 export const bBas = () => bDinleyici();
 
-addEventListener('keydown', (e) => { tus[e.key.toLowerCase()] = true; if (e.repeat) return; if (e.key === ' ' || e.key === 'Enter') { aDinleyici(); e.preventDefault(); } if (e.key === 'Escape' || e.key === 'Backspace' || e.key.toLowerCase() === 'x') bDinleyici(); });
-addEventListener('keyup', (e) => { tus[e.key.toLowerCase()] = false; });
+// Tuşlar yerinden okunur (e.code): Caps Lock'ta, Türkçe F/Q ve AZERTY klavyede W-A-S-D aynı yerde çalışır (CLAUDE.md).
+export const KOD = { KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', ArrowUp: 'arrowup', ArrowDown: 'arrowdown', ArrowLeft: 'arrowleft', ArrowRight: 'arrowright' };
+addEventListener('keydown', (e) => {
+  const k = KOD[e.code]; if (k) tus[k] = true;
+  if (e.repeat) return;
+  if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') { aDinleyici(); e.preventDefault(); }
+  if (e.code === 'Escape' || e.code === 'Backspace' || e.code === 'KeyX' || e.code === 'KeyP') bDinleyici();
+});
+addEventListener('keyup', (e) => { const k = KOD[e.code]; if (k) tus[k] = false; });
 
 const cub = $('cubuk'), topuz = $('topuz');
 cub.addEventListener('pointerdown', (e) => { cubuk.id = e.pointerId; cub.setPointerCapture(e.pointerId); cubukGuncel(e); });

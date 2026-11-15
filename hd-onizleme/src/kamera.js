@@ -5,6 +5,7 @@ import { oyun } from './durum.js';
 import { temur } from './oyuncu.js';
 import { vrde } from './xr.js';
 import { aktifHarita } from './harita3d.js';
+import { acilisOdak } from './akis.js';
 
 const kamHedef = new THREE.Vector3(), kamPoz = new THREE.Vector3(0, 6, 16);
 export function kamera(dt) {
@@ -17,6 +18,9 @@ export function kamera(dt) {
   if (oyun.savas) {
     const m = oyun.savas.merkez;
     const dik = camera.aspect < 1, uzak = dik ? 12.5 : 7.2; hedefPoz = new THREE.Vector3(m.x + 2.3, m.y + (dik ? 6.2 : 3.4), m.z + uzak); bak = new THREE.Vector3(m.x + 2.3, m.y + (dik ? -0.6 : 0.6), m.z);
+  } else if (oyun.durum === 'acilis' && acilisOdak()) {
+    // açılış (Dede Korkut'un karşılaması): kamera konuşana ya da gösterilene yakın
+    bak = acilisOdak(); hedefPoz = bak.clone().add(new THREE.Vector3(0, camera.aspect < 1 ? 3.4 : 2.2, camera.aspect < 1 ? 8 : 6));
   } else {
     // klasik haritada daha yukarıdan: yol, binalar ve kişiler ağaçların ardında kalmasın
     hedefPoz = temur.position.clone().add(aktifHarita() ? new THREE.Vector3(0, camera.aspect < 1 ? 11 : 8.5, camera.aspect < 1 ? 10.5 : 10) : new THREE.Vector3(0, 5.2, 9.5)); bak = temur.position.clone().add(new THREE.Vector3(0, 1.4, 0));

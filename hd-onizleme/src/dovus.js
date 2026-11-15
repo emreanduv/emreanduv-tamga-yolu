@@ -11,13 +11,16 @@ const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
 export class Dovus {
   // takim: oyuncunun yoldaşları (dizi), heybe: { kement: 5, ot: 3 }, dusman: yeniYoldas(...)
-  constructor({ takim, heybe, dusman }, g) {
-    this.takim = takim; this.heybe = heybe; this.dusman = dusman; this.g = g;
+  // Eğitici dövüşü (klasik savas.js gibi): dusmanTakim sırayla çıkar, kement atılmaz, kaçılmaz,
+  // deneyim ×1,5, sonunda akçe; kaybedilebilir dövüşte (Tarhan) yenilince 'kaybetti'.
+  constructor({ takim, heybe, dusman, dusmanTakim, egitici, kaybedilebilir }, g) {
+    this.dusmanTakim = dusmanTakim || [dusman]; this.di = 0; this.egitici = egitici || null; this.kaybedilebilir = !!kaybedilebilir;
+    this.takim = takim; this.heybe = heybe; this.dusman = this.dusmanTakim[0]; this.g = g;
     this.biz = takim.find((m) => m.can > 0);
     this.bizK = { atk: 0, def: 0, hiz: 0 }; this.dK = { atk: 0, def: 0, hiz: 0 };
     this.kacis = 0; this.katilan = new Set([this.biz]);
   }
-  adOf(m) { return m === this.dusman ? M().yabaniAd(this.dusman) : M().ad(m); }
+  adOf(m) { return m === this.dusman ? (this.egitici ? M().ad(m) : M().yabaniAd(this.dusman)) : M().ad(m); }
 
   // Sonuç: 'kazandi' | 'kacti' | 'yakaladi' | 'yenildi'
   async oyna() {
@@ -35,6 +38,7 @@ export class Dovus {
       } else if (s.tur === 'esya') {
         const e = ESYA[s.id];
         if (!(this.heybe[s.id] > 0)) continue;
+        if (e.kement && this.egitici) { await g.yaz(g.klasik('Başkasının yoldaşına kement atılmaz!')); continue; }
         if (e.kement) {
           this.heybe[s.id]--;
           if (await this.kementAt(e.kement, s.id)) return 'yakaladi';
@@ -51,6 +55,7 @@ export class Dovus {
         if (m.can <= 0) { await g.yaz(M().bayilanSavasamaz); continue; }
         await this.degis(m);
       } else if (s.tur === 'kac') {
+        if (this.egitici) { await g.yaz(g.klasik('Savaştan kaçılmaz! Töre bunu yasaklar.')); continue; }
         this.kacis++;
         const p = this.biz.hiz >= this.dusman.hiz ? 1 : (this.biz.hiz * 32 / Math.max(1, (this.dusman.hiz / 4)) + 30 * this.kacis) / 256;
         if (Math.random() < p) { await g.yaz(M().sivistin); return 'kacti'; }
@@ -74,11 +79,28 @@ export class Dovus {
           g.vurus(m === this.biz, 1); g.canGoster(this);
         }
       }
-      if (this.dusman.can <= 0) { await this.dusmanBayildi(); return 'kazandi'; }
+      if (this.dusman.can <= 0) {
+        await this.dusmanBayildi();
+        if (this.egitici && this.di < this.dusmanTakim.length - 1) {
+          this.dusman = this.dusmanTakim[++this.di]; this.dK = { atk: 0, def: 0, hiz: 0 }; this.katilan = new Set([this.biz]);
+          await g.dusmanCik(this);
+          await g.yaz(g.klasik(`${this.egitici.ad}, ${YARATIK[this.dusman.id].ad} çıkardı!`));
+          continue;
+        }
+        if (this.egitici) {
+          await g.yaz(g.klasik(`${this.egitici.ad} yenildi!`));
+          if (this.egitici.yenilgi) await g.yaz(g.klasik(this.egitici.yenilgi));
+          if (this.egitici.para) { g.akce(this.egitici.para); await g.yaz(g.klasik(`${this.egitici.para} akçe kazandın!`)); }
+        }
+        return 'kazandi';
+      }
       if (this.biz.can <= 0) {
         await g.bayil(true); await g.yaz(M().bayildi(this.adOf(this.biz)));
         const siradaki = this.takim.find((m) => m.can > 0);
-        if (!siradaki) { await g.yaz(M().gozKarardi); return 'yenildi'; }
+        if (!siradaki) {
+          if (this.kaybedilebilir) { await g.yaz(g.klasik(`${this.egitici ? this.egitici.ad : ''} kazandı...`)); return 'kaybetti'; }
+          await g.yaz(g.klasik('Savaşacak yoldaşın kalmadı...')); await g.yaz(g.klasik('Gözlerin karardı!')); return 'yenildi';
+        }
         const m = await g.yoldasSec(this, true);
         await this.degis(m || siradaki, true);
       }
@@ -202,7 +224,7 @@ export class Dovus {
     await g.bayil(false);
     await g.yaz(M().bayildi(this.adOf(this.dusman)));
     const kat = [...this.katilan].filter((m) => m.can > 0 && this.takim.includes(m));
-    const toplam = Math.floor(YARATIK[this.dusman.id].xp * this.dusman.lv / 7);
+    const toplam = Math.floor(YARATIK[this.dusman.id].xp * this.dusman.lv / 7 * (this.egitici ? 1.5 : 1));
     for (const m of kat) await this.xpVer(m, Math.max(1, Math.floor(toplam / kat.length)));
   }
 

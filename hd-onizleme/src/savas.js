@@ -5,22 +5,14 @@ import { scene, yukseklik, ezik } from './sahne.js';
 import { yaratikModel } from './kit.js';
 import { M, durumKisa } from './dil.js';
 import { oyun, $, bekle } from './durum.js';
-import { temur, bozboru, korkut } from './oyuncu.js';
+import { temur, bozboru } from './oyuncu.js';
 import { HAMLE, YARATIK, TIP, ESYA, yeniYoldas, xpSeviye } from './klasik.js';
 import { Dovus } from './dovus.js';
-import { takim, heybe, takimIyilestir } from './takim.js';
 import { menuAc } from './menu.js';
-import { aktifHarita } from './harita3d.js';
-
-// Uzun otun yabanileri: klasik Bozkır Yolu listesi (tür, en az sv, en çok sv, ağırlık) + Kazcık.
-// Modelleri yaratık kitinden (kit.js).
-const YABANILER = [['dogancik', 2, 4, 40], ['kangalcik', 2, 4, 20], ['suiyesi', 3, 5, 15], ['balarisi', 2, 4, 15], ['esek', 3, 4, 10], ['kuzucuk', 2, 4, 12], ['tekir', 2, 4, 8], ['gelinbocegi', 2, 4, 10], ['kirpi', 2, 4, 8], ['guvercin', 2, 4, 10], ['kazcik', 3, 5, 20]];
-function yabaniSec() {
-  const L = aktifHarita()?.h.yabani?.filter((y) => YARATIK[y[0]]) || YABANILER; // klasik haritadaysa onun listesi
-  let r = Math.random() * L.reduce((t, y) => t + y[3], 0);
-  for (const y of L) { r -= y[3]; if (r < 0) return y; }
-  return L[0];
-}
+import { kisiKur, aktifHarita } from './harita3d.js';
+import { D, gor, yakala } from '../../src/durum.js';
+import { muzik } from '../../src/ses.js';
+import { html } from './kopru/motor.js';
 
 // ---------- mesaj: A ile ya da kendiliğinden ilerler ----------
 let mesajBitir = null;
@@ -83,47 +75,68 @@ function kementKur() {
 }
 function mat2() { return new THREE.MeshStandardMaterial({ color: 0xa8322a, roughness: 0.8 }); }
 
-// ---------- karşılaşma ----------
-export async function karsilasma() {
-  if (!takim.some((m) => m.can > 0)) return;
+// ---------- savaşı aç (klasik savas({ yabani } | { egitici }) çağrısının 3D karşılığı) ----------
+// Takım ve heybe klasik kayıttan (D()); sonuç klasik sözcüklerle: 'kazandi' | 'kaybetti' | 'kacti' | 'yakaladi'.
+export async function savasAc(ayar) {
+  const d = D();
+  if (!d.takim.some((m) => m.can > 0)) return 'kacti';
   oyun.durum = 'savas';
-  const istek = location.hash.startsWith('#savas=') && location.hash.slice(7); // deneme: #savas=tur
-  const [id, a, b] = istek && YARATIK[istek] ? [istek, 3, 3] : yabaniSec();
-  const dusman = yeniYoldas(id, a + Math.floor(Math.random() * (b - a + 1)));
+  const eg = ayar.egitici || null;
+  const dusmanTakim = ayar.yabani ? [yeniYoldas(ayar.yabani.id, ayar.yabani.lv)]
+    : eg.takim.map(([id, lv, hm]) => { const m = yeniYoldas(id, lv); if (hm) m.hamle = hm.map((x) => ({ id: x, pp: HAMLE[x].pp })); return m; });
+  const dusman = dusmanTakim[0]; gor(dusman.id);
+  muzik(eg ? (eg.tamga ? 'tamga' : 'savas') : 'savas');
   const merkez = temur.position.clone();
-  const yabani = modelKur(id); yereKoy(yabani, merkez.x + 4.5, merkez.z); yabani.rotation.y = Math.PI; yabani.scale.setScalar(0.01);
+  const yabani = modelKur(dusman.id); yereKoy(yabani, merkez.x + 4.5, merkez.z); yabani.rotation.y = Math.PI; yabani.scale.setScalar(0.01);
   scene.add(yabani);
+  let egModel = null;
+  if (eg) { egModel = kisiKur(eg.kisi || 'er'); yereKoy(egModel, merkez.x + 5.6, merkez.z - 2.6); egModel.rotation.y = -Math.PI / 2 + 0.5; scene.add(egModel); }
   bozboru.visible = false;
   ezik.value.set(merkez.x + 2.5, merkez.z + 3, 0, 0);
-  const sv = oyun.savas = { yabani, biz: null, merkez, t: 0, efekt: [], anim: {}, dusmanM: dusman };
+  // iç mekânda (otağ, tamga otağı) dövüş alanı odanın eşyalarına girmesin: oda gizlenir, yere kilim serilir
+  const H = aktifHarita(); let arena = null;
+  if (H && H.h.ic) {
+    H.grup.visible = false;
+    arena = new THREE.Mesh(new THREE.CircleGeometry(9, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xa8322a, roughness: 0.95 }));
+    const ic = new THREE.Mesh(new THREE.RingGeometry(5.6, 6, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe0a83a, roughness: 0.8 }));
+    ic.position.y = 0.01; arena.add(ic); arena.position.set(merkez.x + 2.5, 0.01, merkez.z); arena.receiveShadow = ic.receiveShadow = true; scene.add(arena);
+  }
+  oyun.savas = { yabani, biz: null, merkez, t: 0, efekt: [], anim: {}, dusmanM: dusman, egModel, arena };
   temur.rotation.y = Math.PI / 2;
 
   $('savas').style.display = 'block'; $('ipucu').style.display = 'none'; $('kumanda').classList.add('savasta');
-  const d = new Dovus({ takim, heybe, dusman }, kancalar());
+  const isle = (id) => (d.heybe[id] > 0 && ESYA[id] && (ESYA[id].kement || ESYA[id].can) ? 1 : 0);
+  const heybe = new Proxy(d.heybe, { ownKeys: (h) => Reflect.ownKeys(h).filter(isle), getOwnPropertyDescriptor: (h, k) => Reflect.getOwnPropertyDescriptor(h, k) });
+  const dv = new Dovus({ takim: d.takim, heybe, dusmanTakim, egitici: eg, kaybedilebilir: ayar.kaybedilebilir }, kancalar());
   kutuYaz('D', dusman, false);
-  await yaz(M().yabaniCikti(M().ad(dusman)));
-  await kancalar().cik(d); await yaz(M().git(M().ad(d.biz)), 1100);
+  if (eg) { await yaz(html(`${eg.ad} seninle savaşmak istiyor!`)); await yaz(html(`${eg.ad}, ${YARATIK[dusman.id].ad} çıkardı!`)); }
+  else await yaz(M().yabaniCikti(M().ad(dusman)));
+  await kancalar().cik(dv); await yaz(M().git(M().ad(dv.biz)), 1100);
   if (!ipucuGoruldu) {
     ipucuGoruldu = true; try { localStorage.setItem('tamga.hd.ipucu.dovus', '1'); } catch (e) { /* */ }
     await yaz(M().ipucu, 6000);
   }
   let sonuc;
-  try { sonuc = await d.oyna(); } catch (e) { console.error(e); sonuc = 'kacti'; }
+  try { sonuc = await dv.oyna(); } catch (e) { console.error(e); sonuc = 'kacti'; }
+  if (sonuc === 'yenildi') sonuc = 'kaybetti';
+  if (sonuc === 'yakaladi') {
+    yakala(dusman.id);
+    if (d.takim.length > 6) d.agil.push(d.takim.pop()); // takım dolu: ağıla (klasikteki gibi)
+  }
+  for (const k of Object.keys(d.heybe)) if (!(d.heybe[k] > 0)) delete d.heybe[k];
   await bitir(sonuc);
+  return sonuc;
 }
 
 async function bitir(sonuc) {
   const sv = oyun.savas;
   if (sonuc === 'kacti') { sv.anim.kac = { t: 0 }; await bekle(500); }
-  scene.remove(sv.yabani); if (sv.biz) scene.remove(sv.biz); if (sv.kement) scene.remove(sv.kement);
+  scene.remove(sv.yabani); if (sv.biz) scene.remove(sv.biz); if (sv.kement) scene.remove(sv.kement); if (sv.egModel) scene.remove(sv.egModel);
+  if (sv.arena) { scene.remove(sv.arena); const H = aktifHarita(); if (H) H.grup.visible = true; }
   sv.efekt.forEach((e) => { scene.remove(e.g); scene.remove(e.l); });
-  bozboru.visible = true; ezik.value.w = 0;
+  bozboru.visible = !!D().takim.length; ezik.value.w = 0;
   $('savas').style.display = 'none'; $('diyalog').style.display = 'none'; $('ipucu').style.display = 'block'; $('kumanda').classList.remove('savasta');
   oyun.savas = null; oyun.sonKarsilasma = performance.now();
-  if (sonuc === 'yenildi') {
-    takimIyilestir();
-    temur.position.set(korkut.position.x + 2, 0, korkut.position.z + 2.5); bozboru.position.set(korkut.position.x + 3.5, 0, korkut.position.z + 3);
-  }
   oyun.durum = 'dunya';
 }
 
@@ -132,6 +145,13 @@ function kancalar() {
   const sv = () => oyun.savas;
   return {
     yaz: (h) => yaz(h),
+    klasik: (s) => html(s),
+    akce: (n) => { D().akce += n; },
+    async dusmanCik(d) {
+      const s = sv(); scene.remove(s.yabani);
+      s.yabani = modelKur(d.dusman.id); s.yabani.rotation.y = Math.PI; s.yabani.scale.setScalar(0.01); scene.add(s.yabani);
+      s.anim.cik2 = { t: 0 }; gor(d.dusman.id); kutuYaz('D', d.dusman, false); await bekle(450);
+    },
     canGoster: (d) => { kutuYaz('D', d.dusman, false); kutuYaz('B', d.biz, true); },
 
     async secim(d) {

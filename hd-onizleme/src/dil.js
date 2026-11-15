@@ -1,5 +1,6 @@
 // Dil: HD önizlemenin kendi metinleri + klasik oyunun sözlüğü (../../src/dil-en.json).
 import EN from '../../src/dil-en.json';
+import { dilAyarla as klasikDil } from '../../src/dil.js';
 
 const SOZ = {
   tr: {
@@ -26,7 +27,7 @@ const SOZ = {
 
 export let dil = 'tr';
 try { dil = localStorage.getItem('mranduv.dil') || 'tr'; } catch (e) { /* */ }
-export function dilAyarla(d) { dil = d; try { localStorage.setItem('mranduv.dil', d); } catch (e) { /* */ } document.documentElement.lang = d; }
+export function dilAyarla(d) { dil = d; klasikDil(d); try { localStorage.setItem('mranduv.dil', d); } catch (e) { /* */ } document.documentElement.lang = d; }
 export const T = () => SOZ[dil];
 // Klasik oyunun Türkçe metnini (yaratık/hamle adı) seçili dile çevirir.
 export const cevir = (s) => (dil === 'en' ? EN[s] ?? s : s);

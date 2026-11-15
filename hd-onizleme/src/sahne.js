@@ -41,7 +41,7 @@ function gurultu(x, z) {
 // Klasik haritadan kurulan bir yerdeyken yükseklik o haritanın zemininden okunur (harita3d.js).
 let yerFn = null;
 const yerAyarla = (f) => { yerFn = f; };
-const obaNesneleri = []; // önizleme obasının nesneleri; klasik haritaya geçince gizlenir
+const obaNesneleri = [], daglar = []; // önizleme obasının nesneleri; klasik haritaya geçince gizlenir
 function yukseklik(x, z) {
   if (yerFn) return yerFn(x, z);
   const d = Math.hypot(x, z);
@@ -67,9 +67,9 @@ function yukseklik(x, z) {
 for (let i = 0; i < 26; i++) {
   const a = (i / 26) * Math.PI * 2 + Math.random() * 0.1, r = 150 + Math.random() * 40, h = 35 + Math.random() * 45;
   const dag = new THREE.Mesh(new THREE.ConeGeometry(28 + Math.random() * 20, h, 6), new THREE.MeshStandardMaterial({ color: 0x7a7f8a, flatShading: true, roughness: 1 }));
-  dag.position.set(Math.cos(a) * r, h / 2 - 4, Math.sin(a) * r); scene.add(dag);
+  dag.position.set(Math.cos(a) * r, h / 2 - 4, Math.sin(a) * r); scene.add(dag); daglar.push(dag);
   const kar = new THREE.Mesh(new THREE.ConeGeometry(11, h * 0.32, 6), new THREE.MeshStandardMaterial({ color: 0xf4f6fa, flatShading: true }));
-  kar.position.set(dag.position.x, h - 4 - h * 0.16, dag.position.z); kar.scale.set(dag.geometry.parameters.radius / 28, 1, dag.geometry.parameters.radius / 28); scene.add(kar);
+  kar.position.set(dag.position.x, h - 4 - h * 0.16, dag.position.z); kar.scale.set(dag.geometry.parameters.radius / 28, 1, dag.geometry.parameters.radius / 28); scene.add(kar); daglar.push(kar);
 }
 
 // ---------- dalgalanan otlar ----------
@@ -110,4 +110,11 @@ otlar(5000, () => { const a = Math.random() * 6.283, r = 16 + Math.random() * 80
 const UZUN = { x: 32, z: 4, r: 9 };
 otlar(2600, () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * UZUN.r; return [UZUN.x + Math.cos(a) * r, UZUN.z + Math.sin(a) * r]; }, 1.5, 0x4e8a3a);
 
-export { renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };
+// İç mekân (klasik haritada ic: true): gök ve dağlar gizlenir, çevre koyu ocak karanlığı.
+const KOYU = new THREE.Color(0x120d08);
+function icMekan(ic) {
+  gok.visible = !ic; daglar.forEach((d) => { d.visible = !ic; });
+  scene.background = ic ? KOYU : null;
+  scene.fog.color.set(ic ? 0x120d08 : 0xe8c9a0); scene.fog.near = ic ? 14 : 60; scene.fog.far = ic ? 34 : 190;
+}
+export { icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };
