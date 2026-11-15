@@ -23,8 +23,8 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 
 ### B0. Tamga Yolu 2D — 1. BÖLÜM BAŞTAN SONA YENİ ÇİZİMDE (Emre 15 Kas: önce bu; o oynarken gerisi sürer)
 Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kayın Ormanı ve iç mekânlar.
-- [ ] B0a. Bölüm 1 karoları: . , " : # = T ~ r v ^ M Y ve iç: e k o s w y z m c x
-- [ ] B0b. Bölüm 1 yapıları: yurt, otağ, ev, otacı, pazar, tamga otağı
+- [x] B0a. Bölüm 1 karoları: . , " : # = T ~ r v ^ M Y ve iç: e k o s w y z m c x
+- [x] B0b. Bölüm 1 yapıları: yurt, otağ, ev, otacı, pazar, tamga otağı
 - [ ] B0c. Bozkır Yolu yabanileri: doğancık, kangalcık, su iyesi, balarısı, eşek, kuzucuk, tekir, gelinböceği, kirpi, güvercin
 - [ ] B0d. Kayın Ormanı yabanileri: ipekçik, koza, iye, vankedisi, baykuşçuk, ateşböceği, sülün
 - [ ] B0e. Kızılkaya Yolu yabanileri: kaya iyesi, demircin, od iyesi, yarasa, bozayı, tosbağa, pars, karakoncolos, albastı, şahmeran, Ankara tavşanı, kuzgun; Kara Tümen eri (oncu) ve Karaçor
@@ -88,3 +88,4 @@ Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kay
 - 2026-11-15 (4): A5 bitti: `cizim/dusman.js` 29 düşman/yaratık (kurt-yolu `cizim-hd` 58d114d). Tepegöz Gökalp'ten, Yelbegen (yedi baş) ve Albastı Tulpar'dan, Erlik Gölgesi Gökalp'ten taşındı (`sigdir`: kutuya sığdır, kontur kalınlığı sabit). Kara Tümen askerleri ortak insan kalıbına miğfer/pul zırh/mızrak. Önizleme `_onizleme/dusman.html`; savaş ekranı 390×844 ve 844×390'da hatasız. Sırada A6 (yiğitler, binekler, eşyalar, efekt dokuları).
 - 2026-11-15 (5): B1 ve B2 bitti (tamga-yolu dal `cizim-2d` f9c4848, 15c3424). Tuval gerçek pikselde (`src/netlik.js`, NET.S); `hdKaydet(anahtar, çizici)` ile eski kalıp/karo/bina anahtarına HD vektör asılıyor (`karo:<harf>`, `bina:<tür>` kancaları B4 için hazır). `src/cizim/kadro2d.js`: Temür, Aybike, 27 kişi × önden/arkadan/yandan × 3 adım, Dede Korkut, Bozbörü, Gökbörü, Akbörü. Ortak kadroya `p.arka`, `p.adim`, `insanYan` eklendi (kurt-yolu `cizim-hd` 0e46144). Önizleme `src/_onizleme/kadro2d.html`. 390×844 / 844×390 hatasız. Kalan: Kara Tümen öncüsü ve Karaçor kişi kalıpları piksel (B3'te düşmanlarla). Sırada B3 (yaratıklar).
 - 2026-11-15 (6): Emre telefondan bakınca başlangıç seçiminde yalnız Bozbörü yeniydi; B3'ten öne alınıp Atmaca ve at soyu çizildi (dal `cizim-2d`). Oynanabilir önizleme: Artifact "Tamga Yolu 2D Önizleme" (https://claude.ai/artifact/7PvYixwuGEgcXcQb5EULu7), her adımda aynı adrese yeniden yayımlanır.
+- 2026-11-15 (7): Emre: "önce ilk bölüm, ben test edeyim" → plan B0 eklendi, çalışma tutumu yazıldı. B0a (karolar, `src/cizim/karo2d.js`) ve B0b (yapılar, `src/cizim/bina2d.js`) bitti; önizleme yeniden yayımlandı. Ders: karo zemininde dikey degrade her sırada bant yapıyor, zemin düz boyanmalı; yumuşatmalı karo bir gerçek piksel taşırılarak çizilmeli (`__tasma`). Sırada B0c (Bozkır Yolu yabanileri).
