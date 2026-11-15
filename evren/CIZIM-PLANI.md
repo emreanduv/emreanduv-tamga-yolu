@@ -3,6 +3,12 @@
 Emre (15 Kasım 2026, Japonya'dan): "Bana hiç sormana gerek yok artık, önerdiğin şekilde ve belirlediğin kendi metodunla başla ve bitir; Japonya dönüşü bana neler yapmam gerektiğini listelersin."
 Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanmış görev "Çizim planı") her çalışmada işaretsiz İLK adımı alır, bitirir ya da anlamlı bir parçasını bitirip ne kaldığını yazar, işaretler, sonra günlüğe (en altta) bir satır ekler.
 
+## Çalışma tutumu (Emre, 15 Kas 2026 — bütün süreçlerde)
+"Önce oyunun ilk bölümünü tamamla, ben oynayıp test edeyim, notlarımı ileteyim; sen arka planda işlere devam et. Genel tutumumuz bu olsun ki emek ve iş gücümüzü en verimli kullanalım."
+- Önce **oynanabilir bir dilim** bitir (bir bölüm baştan sona yeni çizimde), hemen önizlemeyi yayımla, Emre'ye kısa not at; Emre test ederken sıradaki işe geç.
+- Her anlamlı parçadan sonra aynı önizleme adresine yeniden yayımla (Tamga Yolu 2D: https://claude.ai/artifact/7PvYixwuGEgcXcQb5EULu7).
+- Emre'nin test notları gelince sıradaki işten önce onlar yapılır.
+
 ## Kalite tabanı (her adımda geçerli)
 - Kayıt defteri (Design System artifact "Mr. Anduv! Görsel Kayıt Defteri") ve `/preferences.md` kuralı: kaba/yer tutucu çizim yok; ayrıntılı çizim karakter, ışık, gölge, hale, parçacık, katmanlı arka plan.
 - Ortak kalem: kurt-yolu `src/cizim/kalem.js` (kontur `#1e130b`, `ton`, `hacim`, `kurk`, `goz`, `yerGolgesi`…). Ortak kadro: `src/cizim/kadro.js` (Temür, Bozbörü, Dede Korkut, oba halkı). Başka oyuna taşırken bu dosyaları kopyala, karakteri yeniden icat etme (evren kuralı: ortak karakter her oyunda aynı).
@@ -14,6 +20,15 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - Mağazada olan oyun (Malazgirt, CBM, KM, Kurt Yolu inceleme sırasında olabilir): iş AYRI DALDA yapılır; main'e birleştirme ve mağaza gönderimi Emre'nin cihazda gözle onayından sonra (yayın güvenliği). Mağazada olmayan oyunda iş bitince main'e birleştirilebilir; sürüm numarası artırılır, `araclar/yayin-kontrol.sh` geçmeli. Hiçbir mağazaya gönderim yok, sırlara dokunma.
 
 ## Adımlar
+
+### B0. Tamga Yolu 2D — 1. BÖLÜM BAŞTAN SONA YENİ ÇİZİMDE (Emre 15 Kas: önce bu; o oynarken gerisi sürer)
+Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kayın Ormanı ve iç mekânlar.
+- [ ] B0a. Bölüm 1 karoları: . , " : # = T ~ r v ^ M Y ve iç: e k o s w y z m c x
+- [ ] B0b. Bölüm 1 yapıları: yurt, otağ, ev, otacı, pazar, tamga otağı
+- [ ] B0c. Bozkır Yolu yabanileri: doğancık, kangalcık, su iyesi, balarısı, eşek, kuzucuk, tekir, gelinböceği, kirpi, güvercin
+- [ ] B0d. Kayın Ormanı yabanileri: ipekçik, koza, iye, vankedisi, baykuşçuk, ateşböceği, sülün
+- [ ] B0e. Kızılkaya Yolu yabanileri: kaya iyesi, demircin, od iyesi, yarasa, bozayı, tosbağa, pars, karakoncolos, albastı, şahmeran, Ankara tavşanı, kuzgun; Kara Tümen eri (oncu) ve Karaçor
+- [ ] B0f. Bölüm 1'i baştan sona oyna-dene (Playwright), önizlemeyi yayımla, Emre'ye haber ver
 
 ### B. Tamga Yolu 2D (klasik; Emre 15 Kas: "2D'si de uyarlanabilir") — ÖNCELİKLİ (Emre 15 Kas: 2D'nin yeni çizimlerini görmek istiyor; A6–A8'den önce yapılır)
 - [x] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
