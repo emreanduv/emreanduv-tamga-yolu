@@ -23,6 +23,8 @@ import { cevir } from './dil.js';
 import { scene } from './sahne.js';
 import { diyalogAcik } from './diyalog.js';
 import { menuAcik } from './menu.js';
+import { haritaEylemKur, kesikleriGizle, eylemGuncelle, oltaGoster } from './eylem3d.js';
+import { eylemAl } from './kopru/menuler.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
 const ROT = { asagi: 0, yukari: Math.PI, sol: -Math.PI / 2, sag: Math.PI / 2 };
@@ -40,6 +42,8 @@ w.yukle = function (ad, x, y, yon) {
   const H = haritaDegis(ad); if (!H) return;
   H.dis.karo = (tx, ty) => this.karo(tx, ty);        // bayrağa göre değişen karolar (ör. eriyen demir duvar)
   H.dis.kisiOrada = (tx, ty) => !!this.kisiOrada(tx, ty);
+  H.dis.salda = () => !!D().salda;                        // klasik: salla su karosu geçilir
+  haritaEylemKur(H, this.h.esyalar); kesikleriGizle(this); // yerdeki keseler, kesik fidanlar
   modeller = new Map();
   for (const k of this.h.kisiler || []) {
     if (k.x == null) continue;
@@ -93,6 +97,8 @@ export function akisGuncelle(dt, t) {
   } else if (oyun.durum === 'dunya' && !w.kilit) {
     const [x, y] = H.karoOf(temur.position.x, temur.position.z);
     if (x !== p.x || y !== p.y) {
+      const d0 = D();
+      if (d0.salda && w.karo(x, y) !== '~') d0.salda = false; // klasik: karaya çıkınca sal bırakılır
       p.yon = Math.abs(x - p.x) >= Math.abs(y - p.y) ? (x > p.x ? 'sag' : 'sol') : (y > p.y ? 'asagi' : 'yukari');
       p.x = x; p.y = y; const d = D(); d.x = x; d.y = y; d.yon = p.yon;
       w.kilitli(() => w.adimBitti());
@@ -101,6 +107,9 @@ export function akisGuncelle(dt, t) {
   // yoldaş (klasik f) oyuncunun peşinde; konuşmak için karosu
   const [fx, fy] = H.karoOf(bozboru.position.x, bozboru.position.z); w.f.x = fx; w.f.y = fy;
   yoldasKur(D().takim[0]?.id || null);
+  if (D().salda && bozboru.visible) bozboru.visible = false;                      // klasik: salda yoldaş görünmez
+  else if (!D().salda && !bozboru.visible && D().takim.length && !oyun.savas) bozboru.visible = true;
+  if (w.h.ic && D().binekte) D().binekte = false;                                 // klasik: içeride ata binilmez
   // kişiler
   const gorunen = new Set();
   for (const k of w.kisiler) {
@@ -120,6 +129,26 @@ export function akisGuncelle(dt, t) {
   // ünlem
   if (w.unlem && w.unlem.k) { const m = modeller.get(w.unlem.k.tanim); if (m) { unlemSprite.position.copy(m.position).y += 2.6; unlemSprite.visible = true; } }
   else unlemSprite.visible = false;
+  // binek, sal, olta, yerdeki keseler, devrilen fidanlar (eylem3d.js)
+  const yer2 = Math.hypot(temur.position.x - oncekiX, temur.position.z - oncekiZ) > dt * 0.5; oncekiX = temur.position.x; oncekiZ = temur.position.z;
+  eylemGuncelle(dt, t, w, yer2 || !!p.hareket);
+}
+let oncekiX = 0, oncekiZ = 0;
+
+// ---------- HEYBE'den dünyada kullanılan klasik eylemler (BİNEK AT, ESKİ OLTA, KARTAL TÜYÜ) ----------
+// Klasik: menü kapanır, sonra eylem klasik Dunya yöntemiyle (binekDegis, balikTut, ucus) işler.
+export async function heybeEylemi() {
+  const e = eylemAl(); if (!e) return;
+  if (e === 'binek') { await w.binekDegis(); return; }
+  if (e === 'ucus') { await w.ucus(); return; }
+  if (e === 'olta') {
+    // suya dönük durulmalı (klasik kural); yanında su varsa oyuncu ona döner
+    const su = (y) => w.karo(w.p.x + YON[y][0], w.p.y + YON[y][1]) === '~';
+    const on = rot2yon(temur.rotation.y), yon = su(on) ? on : ['yukari', 'asagi', 'sol', 'sag'].find(su) || on;
+    w.p.yon = yon; temur.rotation.y = ROT[yon];
+    if (su(yon) && w.h.balik) oltaGoster(true);
+    try { await w.balikTut(); } finally { oltaGoster(false); }
+  }
 }
 
 // ---------- A: klasik etkileşim (önündeki karoya; yakında biri varsa ona dönülür) ----------

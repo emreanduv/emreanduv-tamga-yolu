@@ -14,7 +14,7 @@ import { savasAnim, savasA, savasAc } from './src/savas.js';
 import { kamera } from './src/kamera.js';
 import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle, bitigKisayol } from './src/bitig.js';
 import { HARITA, aktifHarita } from './src/harita3d.js';
-import { w, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, kayitVar, denemeHazirla } from './src/akis.js';
+import { w, heybeEylemi, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, kayitVar, denemeHazirla } from './src/akis.js';
 import { G, klasikA, klasikTick } from './src/kopru/motor.js';
 import { startMenu } from './src/kopru/menuler.js';
 import { yeniOyun, D } from '../src/durum.js';
@@ -22,7 +22,7 @@ import { yeniYoldas } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
 
-window.__tamga = { w, D, aktifHarita, G }; // denemeler için (Playwright)
+window.__tamga = { w, D, aktifHarita, G, HARITA, heybeEylemi }; // denemeler için (Playwright)
 obaNesneleri.forEach((o) => { o.visible = false; }); // ilk önizlemenin obası: klasik haritalar geldi
 
 aBasinca(() => {
@@ -34,7 +34,7 @@ aBasinca(() => {
   if (aktifHarita()) akisA();
 });
 // Başlat menüsü (klasik START): dünyada serbestken B / Esc / P, oyun kolunda Start, ekranda MENÜ
-function baslatMenusu() { if (oyun.durum === 'dunya' && serbest() && !bitigAcik() && !oyun.savas) w.kilitli(() => startMenu()); }
+function baslatMenusu() { if (oyun.durum === 'dunya' && serbest() && !bitigAcik() && !oyun.savas) w.kilitli(async () => { await startMenu(); await heybeEylemi(); }); }
 bBasinca(() => { if (bitigAcik()) { bitigKapat(); return; } if (menuAcik()) { menuB(); return; } baslatMenusu(); });
 startBasinca(baslatMenusu);
 $('menuDug').addEventListener('click', (e) => { e.stopPropagation(); baslatMenusu(); });
@@ -66,13 +66,16 @@ document.querySelectorAll('[data-dil]').forEach((b) => b.addEventListener('click
 
 async function denemeKisayolu() {
   // #harita=akOba ya da #harita=kayinYolu,10,20: klasik haritaya doğrudan (yoldaşlı yeni kayıt)
-  const hm = location.hash.startsWith('#bitig') ? [0, 'akOba', '10', '8'] : location.hash.match(/^#harita=(\w+)(?:,(\d+),(\d+))?/);
+  // #eylem: İtil Limanı'nda fidanın önü; heybede BİNEK AT, ESKİ OLTA, KARTAL TÜYÜ, KES ve YÜZ bilgisi (klasik eylemlerin 3D'si)
+  const ey = location.hash.startsWith('#eylem');
+  const hm = location.hash.startsWith('#bitig') ? [0, 'akOba', '10', '8'] : ey ? [0, 'itilLimani', '15', '6'] : location.hash.match(/^#harita=(\w+)(?:,(\d+),(\d+))?/);
   // #savas ya da #savas=tur: Bozkır Yolu'nun uzun otunda doğrudan dövüş
   // #donusum: Bozbörü (Sv 14, dört hamle dolu) bir dövüşte iki seviye atlar: klasik hamle unutturma + Gökbörü'ye dönüşüm
   const dn = location.hash.startsWith('#donusum');
   const sv = dn ? [0, 'kazcik'] : location.hash.match(/^#savas(?:=(\w+))?/);
   if (!hm && !sv) return false;
   yeniOyun(); denemeHazirla(yeniYoldas);
+  if (ey) { const d = D(); for (const e of ['binek', 'olta', 'tuy', 'kes', 'yuz']) d.heybe[e] = 1; d.tamgalar[2] = d.tamgalar[4] = true; d.bayrak.ugr_akOba = d.bayrak.ugr_kayinYolu = true; }
   if (dn) { const m = yeniYoldas('bozboru', 14); m.xp = 16 * 16 * 16 - 1; D().takim[0] = m; }
   if (hm && HARITA[hm[1]]) {
     const h = HARITA[hm[1]];

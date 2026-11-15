@@ -101,7 +101,7 @@ export function haritaKur(ad) {
     cit: mat('#a0703a'), yar: mat('#b07848', { flatShading: true }), duvar: mat('#e8d8b0'), seritK: mat('#a8322a'), tas: mat('#8a8a80', { flatShading: true }),
   };
   const CICEK = ['#f0f0f0', '#e04a3a', '#f6d37a'].map((r) => new THREE.MeshStandardMaterial({ color: r, roughness: 0.6 }));
-  const isiklar = [];
+  const isiklar = [], fidanlar = new Map();
   for (let y = -PAY; y < yuk + PAY; y++) for (let x = -PAY; x < gen + PAY; x++) {
     const ch = karo(x, y), [wx, wz] = dunya(x, y), j = () => (rnd() - 0.5) * K * 0.5;
     const ic2 = x < 0 || y < 0 || x >= gen || y >= yuk; // harita dışı süs
@@ -117,7 +117,13 @@ export function haritaKur(ad) {
       if (ch === ',') for (let i = 0; i < 7; i++) { const tx = wx + (rnd() - 0.5) * K * 0.9, tz = wz + (rnd() - 0.5) * K * 0.9; koy('cicek' + (i % 3), G.cicek, CICEK[i % 3], tx, yer(tx, tz) + 0.18, tz, 1, 0, false); }
     }
     if (ch === 'r') koy('kaya', G.kaya, M.kaya, wx, yer(wx, wz) + 0.25, wz, 1, rnd() * 6, true, 1.1, 0.75, 1);
-    if (ch === 'f') { koy('govde', G.govde, M.govde, wx, yer(wx, wz), wz, 0.6); koy('cali', G.cali, M.cali, wx, yer(wx, wz), wz, 1.1, rnd() * 6); }
+    if (ch === 'f' && !ic2) {
+      // fidan: tek tek model (KES ile kesilince devrilir; akis.js klasik `kesilen` bayrağına bakar)
+      const f = new THREE.Group(); f.position.set(wx, yer(wx, wz), wz);
+      const g1 = new THREE.Mesh(G.govde, M.govde); g1.scale.setScalar(0.6); f.add(g1);
+      const g2 = new THREE.Mesh(G.cali, M.cali); g2.scale.setScalar(1.1); g2.rotation.y = rnd() * 6; f.add(g2);
+      f.traverse((m) => { m.castShadow = true; }); grup.add(f); fidanlar.set(`${x},${y}`, f);
+    }
     if (ch === '^' || ch === 'M') koy('yar', G.yar, M.yar, wx, yer(wx, wz) - 0.1, wz, 1, 0, true, 1, 2.2 + rnd() * 0.8, 1);
     if (ch === 'v') koy('yar', G.yar, M.yar, wx, yer(wx, wz) - 0.35, wz + K * 0.3, 1, 0, true, 1, 0.75, 0.35); // basamak: yalnız aşağı atlanır
     if (ch === 'Y') koy('balbal', G.kutu, M.tas, wx, yer(wx, wz), wz, 1, 0, true, 0.5, 1.7, 0.35);
@@ -176,11 +182,12 @@ export function haritaKur(ad) {
 
   // Kişiler, konuşmalar, tetikler ve geçişler klasik dünya mantığıyla akis.js'te (kişi modelleri kisiKur ile).
   const kisiler = [];
-  const dis = { karo: null, kisiOrada: null }; // akis.js bağlar: bayrağa göre değişen karo, kişi engeli
+  const dis = { karo: null, kisiOrada: null, salda: null }; // akis.js bağlar: bayrağa göre değişen karo, kişi engeli
 
   const gecilir = (x, y, dy = 0) => {
     const t = dis.karo ? dis.karo(x, y) : karo(x, y);
     if (t === 'v') return dy > 0;          // basamaktan yalnız aşağı inilir
+    if (t === '~' && dis.salda && dis.salda()) return !blok.has(`${x},${y}`) && x >= 0 && y >= 0 && x < gen && y < yuk; // salla suda (klasik)
     if (!GECER.has(t)) return false;
     if (blok.has(`${x},${y}`) || (dis.kisiOrada && dis.kisiOrada(x, y))) return false;
     return x >= 0 && y >= 0 && x < gen && y < yuk;
@@ -189,11 +196,12 @@ export function haritaKur(ad) {
     const [x, y] = karoOf(wx, wz);
     if (karo(x, y) === 'v') { const f = (wz + (yuk * K) / 2) / K - y; return yer(wx, wz) + Math.sin(f * Math.PI) * 0.6; }
     if (karo(x, y) === 'b') return -0.1;
+    if (karo(x, y) === '~' && dis.salda && dis.salda()) return -0.12; // sal suyun üstünde yüzer
     return yer(wx, wz);
   };
 
   return {
-    ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis,
+    ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis, fidanlar,
     guncelle(t) {
       isiklar.forEach((l) => { if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },

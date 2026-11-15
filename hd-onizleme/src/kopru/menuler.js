@@ -53,6 +53,8 @@ export async function ozet(m) {
 }
 
 // ---- HEYBE (dünyada kullanma, klasik kurallarla) ----
+let bekleyen = null;
+export const eylemAl = () => { const e = bekleyen; bekleyen = null; return e; };
 export async function heybeAc(ayar = {}) {
   for (;;) {
     const d = D();
@@ -64,7 +66,7 @@ export async function heybeAc(ayar = {}) {
     const id = ids[i], E = ESYA[id];
     if (ayar.savasta) return id;
     if (E.kement) { await G.soyle('Kement yalnız yabani yoldaşa karşı savaşta atılır.'); continue; }
-    if (E.binek || E.olta || E.ucus) { await soyle([kac(t(E.a))]); continue; } // 3D karşılıkları 5b'nin sonraki parçasında
+    if (E.binek || E.olta || E.ucus) { bekleyen = E.binek ? 'binek' : E.olta ? 'olta' : 'ucus'; return 'kapat'; } // klasik: menü kapanır, eylem dünyada (akis.js heybeEylemi)
     if (E.anahtar) { await G.soyle(E.a); continue; }
     if (E.tasi) {
       const k = await takimSec({ baslik: `${E.ad} kime?`, iptal: true }); if (k < 0) continue;
@@ -147,7 +149,7 @@ export async function startMenu() {
     SES.tik();
     const i = await menuAc(null, sec.map((s) => ({ html: kac(t(s[0])) })), { sutun: 2, geri: GERI() });
     if (i < 0) return;
-    await sec[i][1]();
+    if (await sec[i][1]() === 'kapat') return;
   }
 }
 

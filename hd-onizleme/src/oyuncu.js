@@ -9,6 +9,7 @@ import { oyun } from './durum.js';
 import { yonOku } from './giris.js';
 import { vrde, vrYon } from './xr.js';
 import { aktifHarita } from './harita3d.js';
+import { D } from '../../src/durum.js';
 
 // Klasik oyuncu renkleri (src/grafik.js: TEMÜR paleti ve KISI_RENK.aybike)
 const OYUNCU = {
@@ -45,7 +46,7 @@ export function yuru(dt, karsilasma, serbest = true) {
   let { x, z } = yonOku();
   if (vrde()) ({ x, z } = vrYon(x, z));
   const l = Math.hypot(x, z);
-  const hiz = 5.2;
+  const hiz = D().binekte ? 9 : 5.2; // klasik: atla adım 14 yerine 6 kare
   if (l > 0.12 && oyun.durum === 'dunya' && serbest) {
     x /= Math.max(1, l); z /= Math.max(1, l);
     const nx = temur.position.x + x * hiz * dt, nz = temur.position.z + z * hiz * dt;
