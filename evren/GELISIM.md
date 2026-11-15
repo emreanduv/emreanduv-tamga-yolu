@@ -61,6 +61,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G21 | Klasik kumanda (Gameboy modu) — yalnız listedeki oyunlar | KY 1.3.5 · 11 Kas 2026 | Emre'nin onayladığı ölçü |
 | G22 | Maç/oyun saati: gece / gün batımı / gündüz | KM 0.10.1 · 14 Kas 2026 | Görsel çeşit |
 | G23 | Oyuncu yüzleri ve saç modelleri (addan sabit) | KM 1.7.1 · 14 Kas 2026 | FIFA hissi, yakın çekim |
+| G24 | Çizim ara değeri: sabit adımlı oyun mantığı ile ekran çizimi arasında konum harmanlama (düzensiz kare süresinde titreme yok) | KM 0.10.5 web · 16 Kas 2026 | Emre: CBM, KM'den daha akıcı görünüyor |
 | G24 | Ortak karakter her oyunda aynı görünüşte (ör. Yelbegen yedi başlı) | TU · 14 Kas 2026 | Evren kitabı kuralı |
 | G25 | İngilizce içerik: kamu malı resmî çeviri varsa o (ör. Nutuk 1929), yoksa bizim çeviri; özgün söz Türkçe kalır | NS 1.2 · 12 Kas 2026 | Dil seçimi tam olsun |
 | G26 | App Store Connect araçları Apple'ın yeni uç noktalarında (IAP v2 sürüm tabanlı; ad değiştirme aracı) | KM · 14 Kas 2026 | Apple: eski uç noktalar 2027 başında kalkıyor |
@@ -111,6 +112,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G21 klasik kumanda | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
 | G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
 | G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G24 çizim ara değeri | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — |
 | G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
 | G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — |
@@ -139,6 +141,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **KM** G15: `km3/ana.gd` `_kaydirma_girdi`, `_menu_kolon` (1.7.2). G16: `km3/yazi/simge.ttf`. G17: `km3/motor/duzen.gd`, Klasik `kmd*`. G18: `.github/workflows/km-kadro.yml`, emreanduv.github.io `km3-web.yml`. G07: mağaza metinleri 28 lige göre yazıldı (`store/magaza-metinleri.md`), mağazaya konması Emre'nin onayında.
 - **CBM** G16, G19, G23: Modern maç görünümü KM3 web derlemesi olduğu için bir sonraki CBM derlemesiyle gelir (✓ kodda, mağazada sonraki sürüm). G17: CBM'in kendi editörü ve veri paketleri var; KM paketiyle (`KMPAKET1`) ortak biçim bekliyor. G22: izleme ekranında maç saati seçimi bekliyor.
 - **KY, TY** G11: yayın öncesi kontrolde `turkce-yazi-kontrol.py` çağrısı görünmüyor (14 Kas taraması); eklenmeli.
+- **G24**: KM `km3/ana.gd` `_gorunen`, `_gorunen_top` (deneme `km3/dene/akis_dene.gd`: ekran hızı sıçraması 1,82 → 0,19 m/s). CBM izleme modu (`motor/dis_mac.gd`) kareler arasında zaten harmanlıyordu. Phaser/tuval oyunlarında sabit adım kullanılıyorsa aynı ders uyar; taranınca doldurulur.
 - **G21** listesi CLAUDE.md'deki "Klasik kumandalı oyunlar listesi"nden alındı (Gökalp 13 Kas'ta eklendi).
 - **14 Kas taraması** (TU, LH, TO, HK, KR, NS, YR, KY, TY): G01–G06, G08, G10, G11 kodda arandı ve dolduruldu. GÖ deposu bu oturumda yoktu, `?` kaldı.
 - **G11** 14 Kas: `araclar/turkce-yazi-kontrol.py` (HTML varlığı `&#xFE0E;` da kabul edilir) KY, TY, LH, TO, HK, KR'ye kondu ve yayın öncesi kontrolden çağrılıyor. KY 1.4.1, LH 1.4.1, HK 1.3.2'de iPhone ok işaretleri düzeltildi.
