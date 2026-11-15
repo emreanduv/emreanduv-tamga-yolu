@@ -3,6 +3,7 @@ import { t } from './dil.js';
 import * as C from './cizimler.js';
 import * as C2 from './cizimler2.js';
 import { YARATIK } from './veri.js';
+import { hdAs } from './netlik.js';
 
 export const GW = 240, KARO = 16;
 // Onaylı klasik kumanda ölçüsü (Kurt Yolu 1.3.5): telefonda dik tutulunca ekran, kumandanın üstünde kalan kutuyu boşluksuz
@@ -31,6 +32,7 @@ export function kalip(anahtar, harita, renk = null, ayna = false) {
     if (!r) continue;
     x.fillStyle = r; x.fillRect(ayna ? w - 1 - i : i, j, 1, 1);
   }
+  hdAs(c, anahtar, ayna);   // kayıtlı vektör çizimi varsa kalıba asılır (ölçü ve anahtar aynı)
   onbellek.set(k, c);
   return c;
 }
@@ -107,23 +109,24 @@ const R = {
   kilim: '#a8322a', kilimA: '#e0a83a', kilimK: '#6b1a14',
   kk: '#1a120a',
 };
-function karo(ciz) { const c = tuval(16, 16); ciz(c.getContext('2d')); return c; }
+let karoAd = '';
+function karo(ciz) { const c = tuval(16, 16); ciz(c.getContext('2d')); return hdAs(c, 'karo:' + karoAd); }
 const px = (x, r, x0, y0, w = 1, h = 1) => { x.fillStyle = r; x.fillRect(x0, y0, w, h); };
 function cimTaban(x) { px(x, R.cim, 0, 0, 16, 16); for (const [a, b] of [[2, 3], [10, 1], [6, 9], [13, 12], [3, 13]]) { px(x, R.cimK, a, b, 1, 2); px(x, R.cimK, a + 1, b + 1); } }
 
 export const KAROLAR = {};
 function karolariUret() {
-  KAROLAR['.'] = karo(cimTaban);
-  KAROLAR[','] = karo((x) => { cimTaban(x); for (const [a, b, r] of [[3, 3, '#f0f0f0'], [11, 4, '#e04a3a'], [6, 11, '#f6d37a'], [12, 12, '#f0f0f0']]) { px(x, r, a - 1, b, 3, 1); px(x, r, a, b - 1, 1, 3); px(x, '#e0a83a', a, b); } });
-  for (const f of [0, 1]) KAROLAR['"' + f] = karo((x) => {
+  KAROLAR['.'] = (karoAd = '.', karo)(cimTaban);
+  KAROLAR[','] = (karoAd = ',', karo)((x) => { cimTaban(x); for (const [a, b, r] of [[3, 3, '#f0f0f0'], [11, 4, '#e04a3a'], [6, 11, '#f6d37a'], [12, 12, '#f0f0f0']]) { px(x, r, a - 1, b, 3, 1); px(x, r, a, b - 1, 1, 3); px(x, '#e0a83a', a, b); } });
+  for (const f of [0, 1]) KAROLAR['"' + f] = (karoAd = '"' + f, karo)((x) => {
     px(x, R.ot, 0, 0, 16, 16);
     for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
       const bx = i * 4 + (j ? 2 : 0) + (f && j ? 1 : 0), by = j * 8;
       px(x, R.otK, bx, by + 5, 1, 3); px(x, R.otA, bx + 1, by + 1, 1, 6); px(x, R.otK, bx + 2, by + 3, 1, 5); px(x, R.otA, bx + 2, by + 2);
     }
   });
-  KAROLAR[':'] = karo((x) => { px(x, R.yol, 0, 0, 16, 16); for (const [a, b] of [[3, 4], [11, 2], [7, 10], [13, 13], [2, 12]]) px(x, R.yolK, a, b, 2, 1); });
-  KAROLAR['#'] = karo((x) => {
+  KAROLAR[':'] = (karoAd = ':', karo)((x) => { px(x, R.yol, 0, 0, 16, 16); for (const [a, b] of [[3, 4], [11, 2], [7, 10], [13, 13], [2, 12]]) px(x, R.yolK, a, b, 2, 1); });
+  KAROLAR['#'] = (karoAd = '#', karo)((x) => {
     cimTaban(x);
     px(x, R.govde, 6, 11, 4, 5); px(x, R.kk, 6, 15, 4, 1);
     x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 7, 7.5, 0, 7); x.fill();
@@ -131,43 +134,43 @@ function karolariUret() {
     x.fillStyle = R.agacA; x.beginPath(); x.arc(6, 4.5, 3, 0, 7); x.fill();
     px(x, R.agacK, 9, 8, 2, 1); px(x, R.agacK, 4, 9, 2, 1);
   });
-  for (const f of [0, 1]) KAROLAR['~' + f] = karo((x) => {
+  for (const f of [0, 1]) KAROLAR['~' + f] = (karoAd = '~' + f, karo)((x) => {
     px(x, R.su, 0, 0, 16, 16);
     for (const [a, b] of [[2, 3], [9, 7], [4, 12], [12, 13]]) { px(x, R.suA, (a + f * 2) % 16, b, 4, 1); px(x, R.suK, (a + f * 2 + 1) % 16, b + 1, 3, 1); }
   });
-  KAROLAR['='] = karo((x) => { cimTaban(x); px(x, R.citK, 0, 5, 16, 1); px(x, R.cit, 0, 4, 16, 1); px(x, R.citK, 0, 10, 16, 1); px(x, R.cit, 0, 9, 16, 1); for (const a of [1, 9]) { px(x, R.citK, a, 2, 4, 12); px(x, R.cit, a + 1, 2, 2, 11); } });
-  KAROLAR['r'] = karo((x) => { cimTaban(x); x.fillStyle = R.kayaK; x.beginPath(); x.ellipse(8, 9, 7.5, 6, 0, 0, 7); x.fill(); x.fillStyle = R.kaya; x.beginPath(); x.ellipse(8, 8.5, 6.5, 5, 0, 0, 7); x.fill(); px(x, R.kayaA, 4, 5, 4, 2); });
-  KAROLAR['v'] = karo((x) => { cimTaban(x); px(x, R.ucurumK, 0, 11, 16, 3); px(x, R.ucurum, 0, 10, 16, 2); px(x, R.ucurumA, 0, 10, 16, 1); px(x, R.cimK, 0, 14, 16, 2); });
-  KAROLAR['^'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); px(x, R.ucurumK, 0, 12, 16, 4); px(x, R.ucurumA, 2, 2, 5, 2); px(x, R.ucurumA, 9, 6, 4, 2); px(x, R.ucurumK, 6, 7, 3, 2); px(x, R.ucurumK, 11, 1, 2, 2); });
-  KAROLAR['b'] = karo((x) => { px(x, '#8a5a2e', 0, 0, 16, 16); for (let i = 0; i < 16; i += 4) { px(x, '#b07a40', 0, i, 16, 3); px(x, '#5a3a1c', 0, i + 3, 16, 1); } px(x, R.citK, 0, 0, 1, 16); px(x, R.citK, 15, 0, 1, 16); });
-  KAROLAR['T'] = karo((x) => { cimTaban(x); px(x, R.citK, 7, 9, 2, 6); px(x, R.kk, 1, 2, 14, 8); px(x, R.cit, 2, 3, 12, 6); px(x, '#c89050', 3, 4, 10, 1); px(x, R.citK, 4, 6, 8, 1); });
-  KAROLAR['Y'] = karo((x) => { cimTaban(x); px(x, R.kk, 4, 0, 8, 16); px(x, '#8a8a80', 5, 1, 6, 14); px(x, '#b0b0a8', 5, 1, 2, 14); for (let j = 3; j < 13; j += 3) { px(x, R.kk, 6, j, 1, 2); px(x, R.kk, 8, j, 2, 1); px(x, R.kk, 9, j + 1, 1, 1); } px(x, '#5a5a54', 3, 14, 10, 2); });
+  KAROLAR['='] = (karoAd = '=', karo)((x) => { cimTaban(x); px(x, R.citK, 0, 5, 16, 1); px(x, R.cit, 0, 4, 16, 1); px(x, R.citK, 0, 10, 16, 1); px(x, R.cit, 0, 9, 16, 1); for (const a of [1, 9]) { px(x, R.citK, a, 2, 4, 12); px(x, R.cit, a + 1, 2, 2, 11); } });
+  KAROLAR['r'] = (karoAd = 'r', karo)((x) => { cimTaban(x); x.fillStyle = R.kayaK; x.beginPath(); x.ellipse(8, 9, 7.5, 6, 0, 0, 7); x.fill(); x.fillStyle = R.kaya; x.beginPath(); x.ellipse(8, 8.5, 6.5, 5, 0, 0, 7); x.fill(); px(x, R.kayaA, 4, 5, 4, 2); });
+  KAROLAR['v'] = (karoAd = 'v', karo)((x) => { cimTaban(x); px(x, R.ucurumK, 0, 11, 16, 3); px(x, R.ucurum, 0, 10, 16, 2); px(x, R.ucurumA, 0, 10, 16, 1); px(x, R.cimK, 0, 14, 16, 2); });
+  KAROLAR['^'] = (karoAd = '^', karo)((x) => { px(x, R.ucurum, 0, 0, 16, 16); px(x, R.ucurumK, 0, 12, 16, 4); px(x, R.ucurumA, 2, 2, 5, 2); px(x, R.ucurumA, 9, 6, 4, 2); px(x, R.ucurumK, 6, 7, 3, 2); px(x, R.ucurumK, 11, 1, 2, 2); });
+  KAROLAR['b'] = (karoAd = 'b', karo)((x) => { px(x, '#8a5a2e', 0, 0, 16, 16); for (let i = 0; i < 16; i += 4) { px(x, '#b07a40', 0, i, 16, 3); px(x, '#5a3a1c', 0, i + 3, 16, 1); } px(x, R.citK, 0, 0, 1, 16); px(x, R.citK, 15, 0, 1, 16); });
+  KAROLAR['T'] = (karoAd = 'T', karo)((x) => { cimTaban(x); px(x, R.citK, 7, 9, 2, 6); px(x, R.kk, 1, 2, 14, 8); px(x, R.cit, 2, 3, 12, 6); px(x, '#c89050', 3, 4, 10, 1); px(x, R.citK, 4, 6, 8, 1); });
+  KAROLAR['Y'] = (karoAd = 'Y', karo)((x) => { cimTaban(x); px(x, R.kk, 4, 0, 8, 16); px(x, '#8a8a80', 5, 1, 6, 14); px(x, '#b0b0a8', 5, 1, 2, 14); for (let j = 3; j < 13; j += 3) { px(x, R.kk, 6, j, 1, 2); px(x, R.kk, 8, j, 2, 1); px(x, R.kk, 9, j + 1, 1, 1); } px(x, '#5a5a54', 3, 14, 10, 2); });
   // mağara
   const magZemin = (x) => { px(x, '#5a4a3a', 0, 0, 16, 16); for (const [a, b] of [[3, 3], [11, 6], [6, 11], [13, 13], [1, 9]]) { px(x, '#6e5c48', a, b, 2, 1); px(x, '#46392c', a, b + 1, 2, 1); } };
-  KAROLAR['g'] = karo(magZemin);
-  KAROLAR['W'] = karo((x) => { px(x, '#2e241c', 0, 0, 16, 16); px(x, '#46392c', 1, 1, 6, 5); px(x, '#46392c', 9, 7, 6, 6); px(x, '#5a4a3a', 2, 1, 3, 1); px(x, '#5a4a3a', 10, 7, 3, 1); px(x, '#1a120a', 0, 15, 16, 1); px(x, '#1a120a', 7, 3, 1, 9); });
-  KAROLAR['L'] = karo((x) => { magZemin(x); px(x, '#1a120a', 2, 2, 12, 12); px(x, '#000', 3, 3, 10, 10); for (let j = 3; j < 13; j += 3) px(x, '#a0703a', 5, j, 6, 1); px(x, '#a0703a', 5, 3, 1, 10); px(x, '#a0703a', 10, 3, 1, 10); });
-  KAROLAR['U'] = karo((x) => { magZemin(x); px(x, '#7a5230', 4, 0, 2, 16); px(x, '#7a5230', 10, 0, 2, 16); for (let j = 1; j < 16; j += 3) px(x, '#c89050', 4, j, 8, 1); });
-  KAROLAR['D'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5f66', 1, 1, 14, 6); px(x, '#5a5f66', 1, 9, 14, 6); px(x, '#8a909a', 1, 1, 14, 1); px(x, '#8a909a', 1, 9, 14, 1); for (const [a, b] of [[3, 4], [12, 4], [3, 12], [12, 12]]) px(x, '#c8c8d0', a, b, 1, 1); px(x, '#a8322a', 0, 7, 16, 1); });
-  KAROLAR['f'] = karo((x) => { cimTaban(x); px(x, R.govde, 7, 10, 2, 5); x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 8, 5, 0, 7); x.fill(); x.fillStyle = '#5fa040'; x.beginPath(); x.arc(8, 7.5, 4, 0, 7); x.fill(); px(x, '#9ad04a', 6, 5, 2, 2); });
-  KAROLAR['p'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 10, 6, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#b8693a'; x.beginPath(); x.ellipse(8, 10, 5, 4.5, 0, 0, 7); x.fill(); px(x, R.kk, 4, 3, 8, 3); px(x, '#c87a4a', 5, 4, 6, 1); px(x, '#e0a83a', 4, 10, 8, 1); });
-  KAROLAR['n'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); for (let j = 0; j < 4; j++) { px(x, R.kk, 1, j * 4, 14, 1); px(x, j % 2 ? '#8a5a2e' : '#a0703a', 1, j * 4 + 1, 14, 3); } px(x, R.kk, 0, 0, 1, 16); px(x, R.kk, 15, 0, 1, 16); });
-  KAROLAR['q'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 9, 7, 5, 0, 0, 7); x.fill(); x.fillStyle = '#6a4a9a'; x.beginPath(); x.ellipse(8, 9, 6, 4, 0, 0, 7); x.fill(); x.fillStyle = '#c8a8f0'; x.beginPath(); x.ellipse(8, 8, 3, 2, 0, 0, 7); x.fill(); });
-  KAROLAR['M'] = karo((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
-  KAROLAR['i'] = karo((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
+  KAROLAR['g'] = (karoAd = 'g', karo)(magZemin);
+  KAROLAR['W'] = (karoAd = 'W', karo)((x) => { px(x, '#2e241c', 0, 0, 16, 16); px(x, '#46392c', 1, 1, 6, 5); px(x, '#46392c', 9, 7, 6, 6); px(x, '#5a4a3a', 2, 1, 3, 1); px(x, '#5a4a3a', 10, 7, 3, 1); px(x, '#1a120a', 0, 15, 16, 1); px(x, '#1a120a', 7, 3, 1, 9); });
+  KAROLAR['L'] = (karoAd = 'L', karo)((x) => { magZemin(x); px(x, '#1a120a', 2, 2, 12, 12); px(x, '#000', 3, 3, 10, 10); for (let j = 3; j < 13; j += 3) px(x, '#a0703a', 5, j, 6, 1); px(x, '#a0703a', 5, 3, 1, 10); px(x, '#a0703a', 10, 3, 1, 10); });
+  KAROLAR['U'] = (karoAd = 'U', karo)((x) => { magZemin(x); px(x, '#7a5230', 4, 0, 2, 16); px(x, '#7a5230', 10, 0, 2, 16); for (let j = 1; j < 16; j += 3) px(x, '#c89050', 4, j, 8, 1); });
+  KAROLAR['D'] = (karoAd = 'D', karo)((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5f66', 1, 1, 14, 6); px(x, '#5a5f66', 1, 9, 14, 6); px(x, '#8a909a', 1, 1, 14, 1); px(x, '#8a909a', 1, 9, 14, 1); for (const [a, b] of [[3, 4], [12, 4], [3, 12], [12, 12]]) px(x, '#c8c8d0', a, b, 1, 1); px(x, '#a8322a', 0, 7, 16, 1); });
+  KAROLAR['f'] = (karoAd = 'f', karo)((x) => { cimTaban(x); px(x, R.govde, 7, 10, 2, 5); x.fillStyle = R.agacK; x.beginPath(); x.arc(8, 8, 5, 0, 7); x.fill(); x.fillStyle = '#5fa040'; x.beginPath(); x.arc(8, 7.5, 4, 0, 7); x.fill(); px(x, '#9ad04a', 6, 5, 2, 2); });
+  KAROLAR['p'] = (karoAd = 'p', karo)((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 10, 6, 5.5, 0, 0, 7); x.fill(); x.fillStyle = '#b8693a'; x.beginPath(); x.ellipse(8, 10, 5, 4.5, 0, 0, 7); x.fill(); px(x, R.kk, 4, 3, 8, 3); px(x, '#c87a4a', 5, 4, 6, 1); px(x, '#e0a83a', 4, 10, 8, 1); });
+  KAROLAR['n'] = (karoAd = 'n', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); for (let j = 0; j < 4; j++) { px(x, R.kk, 1, j * 4, 14, 1); px(x, j % 2 ? '#8a5a2e' : '#a0703a', 1, j * 4 + 1, 14, 3); } px(x, R.kk, 0, 0, 1, 16); px(x, R.kk, 15, 0, 1, 16); });
+  KAROLAR['q'] = (karoAd = 'q', karo)((x) => { px(x, '#3a3a40', 0, 0, 16, 16); x.fillStyle = R.kk; x.beginPath(); x.ellipse(8, 9, 7, 5, 0, 0, 7); x.fill(); x.fillStyle = '#6a4a9a'; x.beginPath(); x.ellipse(8, 9, 6, 4, 0, 0, 7); x.fill(); x.fillStyle = '#c8a8f0'; x.beginPath(); x.ellipse(8, 8, 3, 2, 0, 0, 7); x.fill(); });
+  KAROLAR['M'] = (karoAd = 'M', karo)((x) => { px(x, R.ucurum, 0, 0, 16, 16); x.fillStyle = '#1a120a'; x.beginPath(); x.ellipse(8, 16, 7, 12, 0, 0, 7); x.fill(); px(x, R.ucurumK, 0, 0, 16, 2); });
+  KAROLAR['i'] = (karoAd = 'i', karo)((x) => { cimTaban(x); x.fillStyle = R.kk; x.beginPath(); x.arc(8, 9, 5, 0, 7); x.fill(); x.fillStyle = '#c89050'; x.beginPath(); x.arc(8, 9, 4, 0, 7); x.fill(); px(x, R.kilim, 4, 8, 8, 2); px(x, '#f6d37a', 6, 6, 2, 1); });
   // iç mekân
-  KAROLAR['z'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.zeminK, 0, 7, 16, 1); px(x, R.zeminK, 0, 15, 16, 1); px(x, R.zeminK, 5, 0, 1, 7); px(x, R.zeminK, 11, 8, 1, 7); });
-  KAROLAR['k'] = karo((x) => { px(x, R.kilim, 0, 0, 16, 16); px(x, R.kilimK, 0, 0, 16, 1); px(x, R.kilimA, 7, 2, 2, 12); px(x, R.kilimA, 2, 7, 12, 2); px(x, R.kilimK, 7, 7, 2, 2); px(x, R.kilimA, 2, 2, 2, 2); px(x, R.kilimA, 12, 2, 2, 2); px(x, R.kilimA, 2, 12, 2, 2); px(x, R.kilimA, 12, 12, 2, 2); });
-  KAROLAR['w'] = karo((x) => { px(x, R.duvar, 0, 0, 16, 16); px(x, R.duvarK, 0, 13, 16, 3); for (let i = 0; i < 16; i += 4) { px(x, R.duvarK, i, 0, 1, 13); } px(x, R.kilim, 0, 3, 16, 2); px(x, R.kilimA, 0, 4, 16, 1); });
-  KAROLAR['m'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 3, 14, 10); px(x, '#8a5a2e', 2, 4, 12, 7); px(x, '#b07a40', 2, 4, 12, 2); px(x, R.kk, 2, 13, 2, 2); px(x, R.kk, 12, 13, 2, 2); });
-  KAROLAR['o'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 1, 6, 14, 9); px(x, '#8a8a80', 2, 7, 12, 2); px(x, '#e0602a', 4, 3, 8, 5); px(x, '#f6b04a', 6, 2, 4, 5); px(x, '#fff2c0', 7, 4, 2, 2); });
-  KAROLAR['s'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 4, 14, 11); px(x, '#a0703a', 2, 5, 12, 9); px(x, '#e0a83a', 2, 8, 12, 1); px(x, '#e0a83a', 7, 9, 2, 2); });
-  KAROLAR['y'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 1, 14, 14); px(x, '#3f7fb5', 2, 2, 12, 12); px(x, '#e9e6dc', 3, 2, 10, 4); px(x, '#7fb8e0', 2, 8, 12, 1); });
-  KAROLAR['e'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#6b1a14', 1, 3, 14, 10); px(x, R.kilim, 2, 4, 12, 8); px(x, R.kilimA, 4, 7, 8, 2); });
-  KAROLAR['c'] = karo((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 0, 0, 16, 16); px(x, '#8a8a80', 1, 1, 14, 14); px(x, '#a0a098', 1, 1, 14, 2); });
-  KAROLAR['x'] = karo((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); px(x, '#2a2a30', 0, 7, 16, 1); px(x, '#2a2a30', 7, 0, 1, 7); px(x, '#2a2a30', 3, 8, 1, 8); px(x, '#2a2a30', 12, 8, 1, 8); });
+  KAROLAR['z'] = (karoAd = 'z', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.zeminK, 0, 7, 16, 1); px(x, R.zeminK, 0, 15, 16, 1); px(x, R.zeminK, 5, 0, 1, 7); px(x, R.zeminK, 11, 8, 1, 7); });
+  KAROLAR['k'] = (karoAd = 'k', karo)((x) => { px(x, R.kilim, 0, 0, 16, 16); px(x, R.kilimK, 0, 0, 16, 1); px(x, R.kilimA, 7, 2, 2, 12); px(x, R.kilimA, 2, 7, 12, 2); px(x, R.kilimK, 7, 7, 2, 2); px(x, R.kilimA, 2, 2, 2, 2); px(x, R.kilimA, 12, 2, 2, 2); px(x, R.kilimA, 2, 12, 2, 2); px(x, R.kilimA, 12, 12, 2, 2); });
+  KAROLAR['w'] = (karoAd = 'w', karo)((x) => { px(x, R.duvar, 0, 0, 16, 16); px(x, R.duvarK, 0, 13, 16, 3); for (let i = 0; i < 16; i += 4) { px(x, R.duvarK, i, 0, 1, 13); } px(x, R.kilim, 0, 3, 16, 2); px(x, R.kilimA, 0, 4, 16, 1); });
+  KAROLAR['m'] = (karoAd = 'm', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 3, 14, 10); px(x, '#8a5a2e', 2, 4, 12, 7); px(x, '#b07a40', 2, 4, 12, 2); px(x, R.kk, 2, 13, 2, 2); px(x, R.kk, 12, 13, 2, 2); });
+  KAROLAR['o'] = (karoAd = 'o', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 1, 6, 14, 9); px(x, '#8a8a80', 2, 7, 12, 2); px(x, '#e0602a', 4, 3, 8, 5); px(x, '#f6b04a', 6, 2, 4, 5); px(x, '#fff2c0', 7, 4, 2, 2); });
+  KAROLAR['s'] = (karoAd = 's', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 4, 14, 11); px(x, '#a0703a', 2, 5, 12, 9); px(x, '#e0a83a', 2, 8, 12, 1); px(x, '#e0a83a', 7, 9, 2, 2); });
+  KAROLAR['y'] = (karoAd = 'y', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, R.kk, 1, 1, 14, 14); px(x, '#3f7fb5', 2, 2, 12, 12); px(x, '#e9e6dc', 3, 2, 10, 4); px(x, '#7fb8e0', 2, 8, 12, 1); });
+  KAROLAR['e'] = (karoAd = 'e', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#6b1a14', 1, 3, 14, 10); px(x, R.kilim, 2, 4, 12, 8); px(x, R.kilimA, 4, 7, 8, 2); });
+  KAROLAR['c'] = (karoAd = 'c', karo)((x) => { px(x, R.zemin, 0, 0, 16, 16); px(x, '#5a5a54', 0, 0, 16, 16); px(x, '#8a8a80', 1, 1, 14, 14); px(x, '#a0a098', 1, 1, 14, 2); });
+  KAROLAR['x'] = (karoAd = 'x', karo)((x) => { px(x, '#3a3a40', 0, 0, 16, 16); px(x, '#5a5a64', 0, 0, 16, 2); px(x, '#2a2a30', 0, 7, 16, 1); px(x, '#2a2a30', 7, 0, 1, 7); px(x, '#2a2a30', 3, 8, 1, 8); px(x, '#2a2a30', 12, 8, 1, 8); });
   KAROLAR['I'] = KAROLAR['x'];
-  KAROLAR['_'] = karo((x) => { px(x, '#000', 0, 0, 16, 16); });
+  KAROLAR['_'] = (karoAd = '_', karo)((x) => { px(x, '#000', 0, 0, 16, 16); });
 }
 
 export function karoCiz(ctx, ch, x, y, kare) {
@@ -184,7 +187,7 @@ export function otOrtu(ctx, x, y, kare) { ctx.drawImage(KAROLAR['"' + kare], 0, 
 export const BINA_OLCU = { kale: [7, 5], kumbet: [3, 3], kurgan: [7, 4], yurt: [5, 3], otag: [7, 4], sifa: [5, 4], bedesten: [5, 3], tamga: [7, 4], ev: [5, 3], otaci: [5, 4], pazar: [5, 3] };
 const binaOnb = {};
 export function binaCiz(ctx, tur, x, y) {
-  if (!binaOnb[tur]) binaOnb[tur] = binaUret(tur);
+  if (!binaOnb[tur]) binaOnb[tur] = hdAs(binaUret(tur), 'bina:' + tur);
   ctx.drawImage(binaOnb[tur], x, y - (binaOnb[tur].height - BINA_OLCU[tur][1] * 16));
 }
 function binaUret(tur) {

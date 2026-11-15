@@ -2,8 +2,12 @@ import { t } from './dil.js';
 // Oyun motoru: döngü, giriş (dokunma / klavye / oyun kolu), sahne yığını, diyalog ve seçim kutuları
 import { GW, GH, kutu, yaz, ok, sar, GH0, GHR, ghAyarla } from './grafik.js';
 import { SES } from './ses.js';
+import { NET, tuvalBoyutla, netlikKur } from './netlik.js';
 
+// Eski sabit ölçek (720 px tuval) yerine gerçek piksel ölçeği: NET.S (netlik.js)
 export const OLCEK = 3;
+let tuvalEl0 = null;
+export function tuvaliYenile() { if (tuvalEl0) tuvalBoyutla(tuvalEl0, GW, GHR); }
 
 // ---- GİRİŞ ----
 const TUSLAR = ['yukari', 'asagi', 'sol', 'sag', 'a', 'b', 'start'];
@@ -168,7 +172,9 @@ function hataBildir(e) { const m = String(e && e.stack || e); if (m !== sonHata)
 // ---- ANA DÖNGÜ ----
 export function baslat(tuvalEl) {
   const ctx = tuvalEl.getContext('2d');
-  tuvalEl.width = GW * OLCEK; tuvalEl.height = GHR * OLCEK;
+  netlikKur();
+  tuvalEl0 = tuvalEl; tuvalBoyutla(tuvalEl, GW, GHR);
+  addEventListener('resize', () => { tuvaliYenile(); setTimeout(tuvaliYenile, 250); setTimeout(tuvaliYenile, 900); });
   let son = performance.now(), birikim = 0;
   const ADIM = 1000 / 60;
   function dongu(t) {
@@ -182,7 +188,9 @@ export function baslat(tuvalEl) {
       // Arka planda çalışan sahneler (ör. dünya animasyonu)
       for (const s of G.sahneler) if (s !== ust && s.arkaGuncelle) s.arkaGuncelle();
     }
-    ctx.setTransform(OLCEK, 0, 0, OLCEK, 0, 0);
+    const S = NET.S;
+    if (Math.abs(tuvalEl.height - GHR * S) > 1.5) tuvalBoyutla(tuvalEl, GW, GHR);   // görüş yüksekliği değiştiyse
+    ctx.setTransform(S, 0, 0, S, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, GW, GHR);
     let bas = 0;
@@ -196,7 +204,7 @@ export function baslat(tuvalEl) {
       // 224'e göre dizili ekran: alta hizalı çiz; opaksa üstteki şeridi ekranın kendi zemin rengiyle doldur
       ctx.save(); ctx.translate(0, ofs); s.ciz(ctx); ctx.restore();
       if (s.opak) {
-        const p = ctx.getImageData(2 * OLCEK, (ofs + 2) * OLCEK, 1, 1).data;
+        const p = ctx.getImageData(Math.round(2 * S), Math.round((ofs + 2) * S), 1, 1).data;
         ctx.fillStyle = `rgb(${p[0]},${p[1]},${p[2]})`; ctx.fillRect(0, 0, GW, ofs);
       }
       } catch (e) { ctx.restore(); ghAyarla(GH0); hataBildir(e); }
