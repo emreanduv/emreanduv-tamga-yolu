@@ -9,6 +9,7 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - Netlik: Phaser oyunlarında kurt-yolu `src/netlik.js` (tuval gerçek pikselde, oyun mantığı aynı); tuval oyunlarında Tulpar/Gökalp `www/gorsel.js` yöntemi (3x iç tampon, yazı kuyruğu).
 - Ölçüler aynı kalır: yeni doku eski anahtar ve eski mantıksal ölçüyle üretilir (`hdDoku`), yerleşim/çarpışma değişmez.
 - Her adımda: derle, Playwright ile 390×844 ve 844×390'da aç (google-chrome, `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`), sayfa hatası yok, ekran görüntüsünü gözle kontrol et. Kötü görünen çizimi düzelt, yayımlamadan önce.
+- Ses (Web Audio kullanan her oyunda, dokunduğun oyuna da uygula): iPhone sessiz anahtarı açıkken Web Audio susar → `navigator.audioSession.type='playback'` (iOS 17+); AudioContext kilidi touchend/click/keydown'da da açılır, boş tampon çalınır, görünürlük dönüşünde `resume()`. Örnek: Demir Kağnı v0.3.1 `ensureAudio` (15 Kas, Emre: "Demir Kağnı'da ses gelmiyor").
 - Saygı kuralları (EVREN.md): kutsal varlık/kişi tasvir edilmez; tema yazıyla söylenmez.
 - Mağazada olan oyun (Malazgirt, CBM, KM, Kurt Yolu inceleme sırasında olabilir): iş AYRI DALDA yapılır; main'e birleştirme ve mağaza gönderimi Emre'nin cihazda gözle onayından sonra (yayın güvenliği). Mağazada olmayan oyunda iş bitince main'e birleştirilebilir; sürüm numarası artırılır, `araclar/yayin-kontrol.sh` geçmeli. Hiçbir mağazaya gönderim yok, sırlara dokunma.
 
