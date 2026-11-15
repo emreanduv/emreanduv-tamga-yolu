@@ -24,6 +24,7 @@ import './cizim/bina2d.js';
 import './cizim/dusman2d.js';
 import './cizim/yaban2d.js';
 import './cizim/orman2d.js';
+import './cizim/kizilkaya2d.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
