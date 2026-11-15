@@ -110,7 +110,7 @@ const R = {
   kk: '#1a120a',
 };
 let karoAd = '';
-function karo(ciz) { const c = tuval(16, 16); ciz(c.getContext('2d')); return hdAs(c, 'karo:' + karoAd); }
+function karo(ciz) { const c = tuval(16, 16); ciz(c.getContext('2d')); hdAs(c, 'karo:' + karoAd); c.__tasma = true; return c; }
 const px = (x, r, x0, y0, w = 1, h = 1) => { x.fillStyle = r; x.fillRect(x0, y0, w, h); };
 function cimTaban(x) { px(x, R.cim, 0, 0, 16, 16); for (const [a, b] of [[2, 3], [10, 1], [6, 9], [13, 12], [3, 13]]) { px(x, R.cimK, a, b, 1, 2); px(x, R.cimK, a + 1, b + 1); } }
 

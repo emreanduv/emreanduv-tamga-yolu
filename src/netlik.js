@@ -56,7 +56,11 @@ export function netlikKur() {
     const n = arguments.length, eski = this.imageSmoothingEnabled;
     this.imageSmoothingEnabled = true;
     try { this.imageSmoothingQuality = 'high'; } catch (x) { /* */ }
-    if (n === 3) asil.call(this, hd, a, b, im.width, im.height);
+    if (n === 3) {
+      // karolar yan yana dizilir: yumuşatmalı kenarlarda ince dikiş görünmesin diye bir gerçek piksel taşır
+      const t = im.__tasma ? 1.1 / NET.S : 0;
+      asil.call(this, hd, a, b, im.width + t, im.height + t);
+    }
     else if (n === 5) asil.call(this, hd, a, b, c, d);
     else asil.call(this, hd, a * DR, b * DR, c * DR, d * DR, e, f, g, h);
     this.imageSmoothingEnabled = eski;
