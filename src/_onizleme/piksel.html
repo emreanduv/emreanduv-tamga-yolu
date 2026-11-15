@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+// Eski piksel kalıpları (HD'siz) yan yana: ?t=orscuk,karabasan,...
+import { YARATIK } from '../veri.js'; import { P } from '../cizimler.js';
+function kalip(_, h, r) { const H=h.length, W=Math.max(...h.map(x=>x.length)); const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d'); for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ch=h[j][i]; if(!ch||ch==='.')continue; const f=(r&&r[ch])||P[ch]; if(!f)continue; x.fillStyle=f; x.fillRect(i,j,1,1);} return c; }
+const L = new URLSearchParams(location.search).get('t').split(',');
+const c = document.getElementById('c'), S = 8; c.width = 1400; c.height = 60 * S; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+let x = 4, y = 4;
+for (const id of L) { const Y = YARATIK[id]; const im = kalip('p_' + id, Y.c, Y.r); g.drawImage(im, x, y, im.width * S, im.height * S); g.font = '14px sans-serif'; g.fillText(id + ' ' + im.width + 'x' + im.height, x, y + im.height * S + 16); x += im.width * S + 16; if (x > 1200) { x = 4; y += 150; } }
+document.title = 'hazir';
+</script>
