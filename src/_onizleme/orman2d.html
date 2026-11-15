@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+import * as N from '../netlik.js';
+import '../cizim/orman2d.js'; import '../cizim/dusman2d.js';
+const c = document.getElementById('c'), S = 6; c.width = 300 * S; c.height = 110 * S; const g = c.getContext('2d'); g.scale(S, S);
+const L = [['ipekcik',12,8],['koza',8,11],['vankedisi',12,11],['baykuscuk',11,10],['atesbocegi',10,10],['iye',12,14],['sulun',14,10]];
+let x = 4, y = 4; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); g.drawImage(t.__hd, x, y, w*3, h*3); x += w*3 + 6; if (x > 250) { x = 4; y += 50; } }
+// küçük boy (oyundaki dünya/menü ölçüsü)
+x = 4; y = 90; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); g.drawImage(t.__hd, x, y, w, h); x += w + 6; }
+document.title = 'hazir';
+</script>
