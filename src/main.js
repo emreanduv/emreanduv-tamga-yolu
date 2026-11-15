@@ -18,6 +18,7 @@ import './bolum8.js';
 import './bolum9.js';
 import './bolum10.js';
 import './cizim/kadro2d.js';
+import './cizim/yoldas2d.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';

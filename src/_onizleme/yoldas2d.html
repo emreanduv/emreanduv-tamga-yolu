@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Tamga 2D yoldaş önizleme</title>
+<body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+import * as Y from '../cizim/yoldas2d.js';
+import * as K from '../cizim/kadro.js';
+const c = document.getElementById('c'), S = 6; c.width = 200 * S; c.height = 90 * S; const g = c.getContext('2d'); g.scale(S, S); g.lineJoin='round';
+g.save(); g.translate(4,20); K.yavru(g); g.restore();
+g.save(); g.translate(48,20); Y.atmaca(g); g.restore();
+g.save(); g.translate(92,22); Y.at(g,'#c0682e'); g.restore();
+g.save(); g.translate(140,22); Y.at(g,'#8a909a'); g.restore();
+g.save(); g.translate(4,58); g.scale(0.5,0.5); Y.atmaca(g); g.restore();
+g.save(); g.translate(30,58); g.scale(0.5,0.5); Y.at(g,'#e0b050'); g.restore();
+</script>
