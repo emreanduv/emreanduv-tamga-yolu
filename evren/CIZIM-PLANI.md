@@ -16,8 +16,8 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 ## Adımlar
 
 ### B. Tamga Yolu 2D (klasik; Emre 15 Kas: "2D'si de uyarlanabilir") — ÖNCELİKLİ (Emre 15 Kas: 2D'nin yeni çizimlerini görmek istiyor; A6–A8'den önce yapılır)
-- [ ] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
-- [ ] B2. Ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) dünya ve savaş ekranlarına
+- [x] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
+- [x] B2. Ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) dünya ve savaş ekranlarına
 - [ ] B3. Yaratıklar (114 tür, `src/cizimler*.js` → vektör): önce yoldaşlar ve ilk bölgelerin yabanileri, sonra hepsi. HD'deki 3D kit renklerini (klasik palet) koru.
 - [ ] B4. Karolar, binalar, otağ/tamga otağı, menü/diyalog kutuları
 - [ ] B5. Deneme, sürüm, main (Tamga Yolu mağazaya çıkmadıysa); HD planıyla çakışma yok (HD `hd-onizleme/` ayrı).
@@ -70,3 +70,4 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - 2026-11-15 (2): A3 bitti: `cizim/orman.js`, `cizim/idil.js` (kurt-yolu `cizim-hd`). Plan ve zamanlanmış görev "Çizim planı" kuruldu (Tokyo 00:14, 04:14, 08:14, 12:14, 16:14, 20:14).
 - 2026-11-15 (3): A4 bitti: `cizim/ural.js`, `kum.js`, `ergenekon.js`, `altay.js` (kurt-yolu `cizim-hd` 5f94ad1). Kızılkum zemini sahne içinde tepe/vaha eklendiği için HD tuval açık tutulup `vaha()` sonunda yenileniyor. Ders: degrade `rgba(0,0,0,0)`'a sönerse gri hale yapıyor; bütün `leke`ler düzeltildi (GELISIM G42). Ergenekon karanlık örtüsü eskisi gibi. Sırada A5 (düşmanlar).
 - 2026-11-15 (4): A5 bitti: `cizim/dusman.js` 29 düşman/yaratık (kurt-yolu `cizim-hd` 58d114d). Tepegöz Gökalp'ten, Yelbegen (yedi baş) ve Albastı Tulpar'dan, Erlik Gölgesi Gökalp'ten taşındı (`sigdir`: kutuya sığdır, kontur kalınlığı sabit). Kara Tümen askerleri ortak insan kalıbına miğfer/pul zırh/mızrak. Önizleme `_onizleme/dusman.html`; savaş ekranı 390×844 ve 844×390'da hatasız. Sırada A6 (yiğitler, binekler, eşyalar, efekt dokuları).
+- 2026-11-15 (5): B1 ve B2 bitti (tamga-yolu dal `cizim-2d` f9c4848, 15c3424). Tuval gerçek pikselde (`src/netlik.js`, NET.S); `hdKaydet(anahtar, çizici)` ile eski kalıp/karo/bina anahtarına HD vektör asılıyor (`karo:<harf>`, `bina:<tür>` kancaları B4 için hazır). `src/cizim/kadro2d.js`: Temür, Aybike, 27 kişi × önden/arkadan/yandan × 3 adım, Dede Korkut, Bozbörü, Gökbörü, Akbörü. Ortak kadroya `p.arka`, `p.adim`, `insanYan` eklendi (kurt-yolu `cizim-hd` 0e46144). Önizleme `src/_onizleme/kadro2d.html`. 390×844 / 844×390 hatasız. Kalan: Kara Tümen öncüsü ve Karaçor kişi kalıpları piksel (B3'te düşmanlarla). Sırada B3 (yaratıklar).
