@@ -1,6 +1,6 @@
 import '@fontsource/press-start-2p';
 import { hazirla, ekranAyarla, GHR, GW } from './grafik.js';
-import { baslat, dokunmaBagla, G, OLCEK } from './motor.js';
+import { baslat, dokunmaBagla, G, tuvaliYenile } from './motor.js';
 import { DilSecimi } from './dilsecim.js';
 import { bulutBaslat } from './bulut.js';
 import { ANAHTAR } from './durum.js';
@@ -43,7 +43,7 @@ function yonDegisti() {
   if (dik) { gh = hesapla_gh(); try { const k = +localStorage.getItem('tamga.GH'); if (k >= 224 && k <= 380) gh = k; } catch (e) { /* */ } }
   ekranAyarla(gh);
   document.body.classList.toggle('dik-telefon', dik);
-  const e = document.getElementById('ekran'); e.style.aspectRatio = GW + ' / ' + GHR; e.height = GHR * OLCEK;
+  const e = document.getElementById('ekran'); e.style.aspectRatio = GW + ' / ' + GHR; tuvaliYenile();
 }
 addEventListener('resize', () => setTimeout(yonDegisti, 120));
 function ekranOlc() {
