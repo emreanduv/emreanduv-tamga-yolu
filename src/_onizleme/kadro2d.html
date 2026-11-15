@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Tamga 2D kadro önizleme</title>
+<body style="margin:0;background:#88c070"><canvas id="c"></canvas>
+<script type="module">
+import * as K from '../cizim/kadro.js';
+const T = K.TEMUR_P;
+const P = { temur: T, aybike: { ...T, kaftan: '#2f6f6a', sapka: 'none', sac: '#2a1a12' }, yasli: { ...T, yay: false, kaftan: '#5a5f66', kenar: '#c8c8d0', sapka: 'kece', sapkaRenk: '#efe8d8', sac: '#dfe6ef', sakal: '#eef2f6' }, keloglan: { ...T, yay: false, kaftan: '#c94a35', kenar: '#4e7d3a', kusak: '#4e7d3a', salvar: '#4e7d3a', sapka: 'kel', sac: '#e8b98a' } };
+const c = document.getElementById('c'), S = 4; c.width = 9 * 40 * S; c.height = 4 * 52 * S + 60 * S; const g = c.getContext('2d'); g.scale(S, S); g.lineJoin='round';
+let y = 0;
+for (const p of Object.values(P)) {
+  let x = 0;
+  for (const a of [0,1,2]) { g.save(); g.translate(x,y); K.insan(g,{...p,adim:a}); g.restore(); x+=40; }
+  for (const a of [0,1,2]) { g.save(); g.translate(x,y); K.insan(g,{...p,arka:true,adim:a}); g.restore(); x+=40; }
+  for (const a of [0,1,2]) { g.save(); g.translate(x,y); K.insanYan(g,p,a); g.restore(); x+=40; }
+  y += 52;
+}
+g.save(); g.translate(0,y); K.korkut(g); g.translate(44,10); K.yavru(g); g.translate(40,10); K.kurt(g); g.restore();
+document.title='hazir';
+</script>
