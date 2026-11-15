@@ -15,6 +15,13 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 
 ## Adımlar
 
+### B. Tamga Yolu 2D (klasik; Emre 15 Kas: "2D'si de uyarlanabilir") — ÖNCELİKLİ (Emre 15 Kas: 2D'nin yeni çizimlerini görmek istiyor; A6–A8'den önce yapılır)
+- [ ] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
+- [ ] B2. Ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) dünya ve savaş ekranlarına
+- [ ] B3. Yaratıklar (114 tür, `src/cizimler*.js` → vektör): önce yoldaşlar ve ilk bölgelerin yabanileri, sonra hepsi. HD'deki 3D kit renklerini (klasik palet) koru.
+- [ ] B4. Karolar, binalar, otağ/tamga otağı, menü/diyalog kutuları
+- [ ] B5. Deneme, sürüm, main (Tamga Yolu mağazaya çıkmadıysa); HD planıyla çakışma yok (HD `hd-onizleme/` ayrı).
+
 ### A. Kurt Yolu (dal `cizim-hd`)
 - [x] A1. Netlik + kalem + kadro: Temür, Bozbörü yavru/kurt, Dede Korkut, Altay Ata, oba halkı (15 Kas)
 - [x] A2. Altınorda Otağı: otağlar, çit, tuğ, kazan, tulum, saman, seren, bozkır zemini (15 Kas)
@@ -24,13 +31,6 @@ Bu dosya o işin tek takip yeri. Kendiliğinden çalışan oturumlar (zamanlanm�
 - [ ] A6. Yiğitler (YIGIT_KALIP), at/deve/Buğra, eşyalar (kemer, ağ, yumurta, koruk, tamga, kopuz, yay), Boot.js efekt dokuları (ok, yaprak, alev…)
 - [ ] A7. Savaş ekranı, menü arka planı (dağlar, ay), BolumSonu/Final sahneleri; ışık/hale/parçacık cilası
 - [ ] A8. Bütün bölgeleri baştan sona oyna-dene (Playwright), `yayin-kontrol.sh`, sürüm artır, `cizim-hd` → main birleştir (Kurt Yolu henüz mağazada değil; inceleme bekleyen 1.1.0 varsa ona dokunma, yeni sürüm sıradaki gönderim olur). Mağaza ekran görüntülerini yeniden üret (`npm run gorseller`).
-
-### B. Tamga Yolu 2D (klasik; Emre 15 Kas: "2D'si de uyarlanabilir")
-- [ ] B1. Netlik: klasik motor 240×224 kendi tuvalinde (`src/grafik.js`, `src/motor.js`); tuvali gerçek pikselde çizecek ölçek katmanı (GW/GH mantığı aynı). Ortak kalemi `src/cizim/` altına kopyala.
-- [ ] B2. Ortak kadro (Temür, Bozbörü, Dede Korkut, oba halkı) dünya ve savaş ekranlarına
-- [ ] B3. Yaratıklar (114 tür, `src/cizimler*.js` → vektör): önce yoldaşlar ve ilk bölgelerin yabanileri, sonra hepsi. HD'deki 3D kit renklerini (klasik palet) koru.
-- [ ] B4. Karolar, binalar, otağ/tamga otağı, menü/diyalog kutuları
-- [ ] B5. Deneme, sürüm, main (Tamga Yolu mağazaya çıkmadıysa); HD planıyla çakışma yok (HD `hd-onizleme/` ayrı).
 
 ### C. Topçular
 - [ ] C1. Netlik (tuval gorsel.js yöntemi), topçular ve toplar vektör (yeniçeri/topçu kıyafeti, yüzlü), arazi dokusu
