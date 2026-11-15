@@ -48,6 +48,8 @@ function cevir(s) {
     d.sira.forEach((n, i) => { deger[n] = x[i + 1]; });
     return d.en.replace(/\{(\d)\}/g, (_, n) => t(deger[n] ?? ''));
   }
+  // Birden çok satırlı metin (ör. rehber kartı "BAŞLIK\ngövde") sözlükte bütün olarak yoksa satır satır çevrilir
+  if (s.includes('\n')) return s.split('\n').map((x) => t(x)).join('\n');
   return s;
 }
 export function t(s) {
