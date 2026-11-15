@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+import * as N from '../netlik.js';
+import '../cizim/bolum3_2d.js';
+const c = document.getElementById('c'), S = 5; c.width = 360 * S; c.height = 200 * S; const g = c.getContext('2d'); g.scale(S, S);
+const L = [['kazcik',10,10],['karskazi',14,13],['turnacik',10,10],['marti',14,15],['flamingo',14,15],['kelaynak',14,15],['ipekkelebegi',14,10],['ankarakedisi',14,11],['kunduz',15,11]];
+let x = 4, y = 4; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); if (!t.__hd) throw new Error('yok '+k); if (x + w*3 > 356) { x = 4; y += 52; } g.drawImage(t.__hd, x, y, w*3, h*3); x += w*3 + 6; }
+x = 4; y = 178; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); g.drawImage(t.__hd, x, y, w, h); x += w + 5; }
+document.title = 'hazir';
+</script>
