@@ -7,6 +7,8 @@ let aDinleyici = () => {};
 export const aBasinca = (f) => { aDinleyici = f; };
 let bDinleyici = () => {};
 export const bBasinca = (f) => { bDinleyici = f; };
+let sDinleyici = () => {};
+export const startBasinca = (f) => { sDinleyici = f; };
 export const aBas = () => aDinleyici();
 export const bBas = () => bDinleyici();
 
@@ -33,7 +35,7 @@ function cubukGuncel(e) {
 $('a').addEventListener('pointerdown', (e) => { e.preventDefault(); aDinleyici(); });
 
 // Oyun kolu: sol çubuk / yön tuşları yürür, A (0) basar.
-let kolA = false, kolB = false;
+let kolA = false, kolB = false, kolS = false;
 export function kolOku() {
   let x = 0, z = 0;
   const kollar = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -49,6 +51,9 @@ export function kolOku() {
     const bb = b(1);
     if (bb && !kolB) bDinleyici();
     kolB = bb;
+    const ss = b(9) || b(3); // Start (klasikteki gibi Y/△ da)
+    if (ss && !kolS) sDinleyici();
+    kolS = ss;
   }
   return { x, z };
 }

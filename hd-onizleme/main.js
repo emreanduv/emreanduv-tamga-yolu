@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { renderer, scene, camera, zaman, obaNesneleri } from './src/sahne.js';
 import { T, dilAyarla } from './src/dil.js';
 import { oyun, $ } from './src/durum.js';
-import { aBasinca, bBasinca } from './src/giris.js';
+import { aBasinca, bBasinca, startBasinca } from './src/giris.js';
 import { menuAcik, menuA, menuB, menuGuncelle, menuAc } from './src/menu.js';
 import { vrde, vrCubuk } from './src/xr.js';
 import './src/vrpanel.js';
@@ -16,6 +16,7 @@ import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle, bitigKisayol } from 
 import { HARITA, aktifHarita } from './src/harita3d.js';
 import { w, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, kayitVar, denemeHazirla } from './src/akis.js';
 import { G, klasikA, klasikTick } from './src/kopru/motor.js';
+import { startMenu } from './src/kopru/menuler.js';
 import { yeniOyun, D } from '../src/durum.js';
 import { yeniYoldas } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
@@ -32,7 +33,11 @@ aBasinca(() => {
   if (klasikA()) return;
   if (aktifHarita()) akisA();
 });
-bBasinca(() => { if (bitigAcik()) { bitigKapat(); return; } if (menuAcik()) menuB(); });
+// Başlat menüsü (klasik START): dünyada serbestken B / Esc / P, oyun kolunda Start, ekranda MENÜ
+function baslatMenusu() { if (oyun.durum === 'dunya' && serbest() && !bitigAcik() && !oyun.savas) w.kilitli(() => startMenu()); }
+bBasinca(() => { if (bitigAcik()) { bitigKapat(); return; } if (menuAcik()) { menuB(); return; } baslatMenusu(); });
+startBasinca(baslatMenusu);
+$('menuDug').addEventListener('click', (e) => { e.stopPropagation(); baslatMenusu(); });
 
 // klasik tam ekran sahneler (bölüm sonu gibi): klasik piksel çizimiyle üst tuvale
 const klasikCiz = (s, ctx) => { ctx.clearRect(0, 0, GW, GH); s.ciz(ctx); };
@@ -47,6 +52,7 @@ renderer.setAnimationLoop(() => {
   yuru(dt, () => {}, serbest()); akisGuncelle(dt, t); yoldas(dt, t); savasAnim(dt, t); kamera(dt);
   aktifHarita()?.guncelle(t);
   bitigGuncelle(dt, t);
+  { const g = oyun.durum === 'dunya' && serbest() ? 'block' : 'none'; const md = $('menuDug'); if (md.style.display !== g) md.style.display = g; }
   temur.userData.anim?.(t); // nefes, göz kırpma, diz/dirsek
   renderer.render(scene, camera);
 });
