@@ -91,6 +91,11 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G51 | Kalıcı arşiv: geçmiş sezonların tam tabloları, krallıklar, sezon sezon transfer arşivi (en pahalılar, kulüp harcamaları), sezon karşılaştırma | CBM 4.12.0 · 16 Kas 2026 | Emre: "ne nerede, kim nereye gitmiş, kümüle bilgi yok" |
 | G52 | Canlı transfer dönemi: transferler pencere boyunca gün gün (yaz 1 Tem–1 Eyl, kış 2 Oca–1 Şub), büyük işler ortada ve son günde; bomba transfer, haftalık özet, son gün | CBM 4.12.1 · 16 Kas 2026 | Emre: "transfer sezonları çok sönük" |
 | G53 | Telefonda tablo yatay kaymaz: uzun ad kısalır (…), dar sütunlar; kaydırınca soldaki adın kesilmesi yok | CBM 4.12.1 · 16 Kas 2026 | Emre'nin uçak testi: puan durumunda kulüp adları kesik |
+| G54 | Camia: adı ve tarzı olan başkan, 5 kişilik yönetim kurulu (destek/çekimser/karşı), başkanla aylık görüşme ve söz takibi, kulüp vizyonu karnesi, üç tribün ve pankart/protesto, 3 yılda bir kongre | CBM 4.13.0 · 16 Kas 2026 | Emre: "başkan, yönetim, futbol şubesi, taraftar… camiaların unsurları oyuna damga vurmalı" |
+| G55 | Gelen teklifler: söylentiden resmî teklife; Kabul / Pazarlık / Ret, dönem dışında "dönem açılınca" anlaşma; cevapsız teklifi SD reddeder | CBM 4.13.0 · 16 Kas 2026 | Emre: "söylentiler var ama ortada ne transfer var ne bir şey" |
+| G56 | Sportif direktör sezon içinde sözleşme uzatır (Ekim–Mayıs); oyuncu reddedebilir, bırakılacaklar önceden bildirilir | CBM 4.13.0 · 16 Kas 2026 | Emre: "SD ne sözleşme yeniliyor ne transfer yapıyor" |
+| G57 | Ülkeye göre derbi: Türkiye'de yalnız dört büyük arası; başka yerlerde aynı şehir; İspanya/Almanya vb. ayrıca büyük maç | CBM 4.13.0 · 16 Kas 2026 | Emre: "küçük kulüple maçı derbi sayıyor" |
+| G58 | Yönetim kurulu toplantısı ve kulübün işleri: stadyum büyütme, taraftar mağazası, banka kredisi (taksitli), tesis yatırımı oylamayla; "Kim ne yapar" görev tablosu | CBM 4.13.0 · 16 Kas 2026 | Emre: "kim alınacak, kredi mi çekilecek, mağaza mı açılacak, stadyum mu büyütülecek… görev dağılımı" |
 
 ## Durum matrisi
 
@@ -149,6 +154,11 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| G54 camia: başkan, kurul, tribünler, kongre | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G55 gelen teklifler (kabul/pazarlık/ret) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G57 ülkeye göre derbi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G58 kurul toplantısı ve kulübün işleri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
