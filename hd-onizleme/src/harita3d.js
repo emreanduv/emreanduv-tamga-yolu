@@ -17,6 +17,33 @@ const GECER = new Set(YURUNUR);
 const hex = (s) => new THREE.Color(s);
 const mats = {};
 const mat = (renk, o = {}) => (mats[renk + JSON.stringify(o)] ??= new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o }));
+
+// Ağaçların ardında kalan oyuncu (Kayın Ormanı gibi sık ormanlarda): kamerayla oyuncu arasındaki ağaç parçaları
+// kafes deseniyle seyrelir, en ortası açılır. Gölgeler değişmez. Uniform'ları kamera.js her karede doldurur.
+export const goruUni = { gKam: { value: new THREE.Vector3() }, gOyuncu: { value: new THREE.Vector3() }, gAcik: { value: 0 } };
+const agacMat = (renk, o = {}) => (mats['agac' + renk + JSON.stringify(o)] ??= (() => {
+  const m = new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o });
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, goruUni);
+    sh.vertexShader = 'varying vec3 vDunya;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      vec4 gdp = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        gdp = instanceMatrix * gdp;
+      #endif
+      vDunya = (modelMatrix * gdp).xyz;`);
+    sh.fragmentShader = 'varying vec3 vDunya;\nuniform vec3 gKam;\nuniform vec3 gOyuncu;\nuniform float gAcik;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+      if (gAcik > 0.5) {
+        vec3 gab = gOyuncu - gKam; float gL = length(gab); vec3 gd = gab / gL;
+        float gt = dot(vDunya - gKam, gd);
+        if (gt > 0.0 && gt < gL - 0.9) {
+          float gr = length(vDunya - gKam - gd * gt), gR = mix(0.4, 2.3, gt / gL);
+          if (gr < gR * 0.55 || (gr < gR && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
+        }
+      }`);
+  };
+  m.customProgramCacheKey = () => 'agacGoru';
+  return m;
+})());
 function tohum(n) { let s = n >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 const yon2rot = { asagi: 0, yukari: Math.PI, sol: -Math.PI / 2, sag: Math.PI / 2 };
 
@@ -96,8 +123,8 @@ export function haritaKur(ad) {
     kutu: new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0),
   };
   const M = {
-    govde: mat('#6b4423'), cam: mat('#2f6b3a', { flatShading: true }), cam2: mat('#3f8040', { flatShading: true }), kayin: mat('#4a8a3c', { flatShading: true }),
-    cali: mat('#5fa040', { flatShading: true }), ot: otMalzeme(0x4e8a3a), cim: otMalzeme(0x8aa84a), kaya: mat('#8a8a80', { flatShading: true }),
+    govde: mat('#6b4423'), cam: agacMat('#2f6b3a', { flatShading: true }), cam2: agacMat('#3f8040', { flatShading: true }), kayin: agacMat('#4a8a3c', { flatShading: true }),
+    gGovde: agacMat('#6b4423'), cali: agacMat('#5fa040', { flatShading: true }), ot: otMalzeme(0x4e8a3a), cim: otMalzeme(0x8aa84a), kaya: mat('#8a8a80', { flatShading: true }),
     cit: mat('#a0703a'), yar: mat('#b07848', { flatShading: true }), duvar: mat('#e8d8b0'), seritK: mat('#a8322a'), tas: mat('#8a8a80', { flatShading: true }),
   };
   const CICEK = ['#f0f0f0', '#e04a3a', '#f6d37a'].map((r) => new THREE.MeshStandardMaterial({ color: r, roughness: 0.6 }));
@@ -107,7 +134,7 @@ export function haritaKur(ad) {
     const ic2 = x < 0 || y < 0 || x >= gen || y >= yuk; // harita dışı süs
     if (ch === '#') {
       const tx = wx + j(), tz = wz + j(), s = 0.85 + rnd() * 0.5, r = rnd() * 6, ty = yer(tx, tz) - 0.05;
-      koy('govde', G.govde, M.govde, tx, ty, tz, s, r);
+      koy('govde', G.govde, M.gGovde, tx, ty, tz, s, r);
       if (rnd() < 0.55) { koy('cam', G.cam, M.cam, tx, ty, tz, s, r); koy('cam2', G.cam2, M.cam2, tx, ty, tz, s, r); } else koy('kayin', G.kayin, M.kayin, tx, ty, tz, s, r);
       if (!ic2 && rnd() < 0.3) koy('cali', G.cali, M.cali, wx + j(), yer(wx, wz) - 0.3, wz + j(), 0.6 + rnd() * 0.4, rnd() * 6, false);
     } else if (ch === '"') {

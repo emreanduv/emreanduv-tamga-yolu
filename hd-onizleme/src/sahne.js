@@ -115,6 +115,6 @@ const KOYU = new THREE.Color(0x120d08);
 function icMekan(ic) {
   gok.visible = !ic; daglar.forEach((d) => { d.visible = !ic; });
   scene.background = ic ? KOYU : null;
-  scene.fog.color.set(ic ? 0x120d08 : 0xe8c9a0); scene.fog.near = ic ? 14 : 60; scene.fog.far = ic ? 34 : 190;
+  scene.fog.color.set(ic ? 0x120d08 : 0xe8c9a0); scene.fog.near = ic ? 24 : 60; scene.fog.far = ic ? 58 : 190; // içeride sis kameradan (≈15 birim) ötede başlar: otağın dibindeki bey kararmasın
 }
 export { icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };

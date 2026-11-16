@@ -85,6 +85,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G45 | Uzayan dik ekranda boş şerit kalmaz: eski 224 yüksekliğe göre dizili ekranlar (savaş, menü) üst şeridi düz renkle değil sahnenin kendi manzarasıyla doldurur; savaş arka planı bölgeye göre katmanlı vektör manzara (gök, uzak dağ, orman huzmesi, yurt içi kerege/tündük) | TY 2D · 15 Kas 2026 | Telefonda dik tutunca savaşın üstünde yarım ekran boş krem şerit kalıyordu |
 | G46 | Çizim ara değeri: sabit adımlı oyun mantığı ile ekran çizimi arasında konum harmanlama (düzensiz kare süresinde titreme yok) | KM 0.10.5 web · 16 Kas 2026 | Emre: CBM, KM'den daha akıcı görünüyor |
 | G47 | Milli takım menajerliği: federasyon teklifleri (itibara göre), kadroyu ülkenin bütün oyuncularından seçme, gerçek FIFA aralarında eleme grubu/hazırlık maçı, gerçek tarihlerde turnuva (grup + uzatmalı/penaltılı eleme turları), federasyon güveni | CBM 4.11.0 · 16 Kas 2026 | Emre: "milli takımları da seçip oynayabiliyor muyuz?" FM derinliği |
+| G48 | Yürüyerek uçtan uca deneme: bir bot oyunun kendi yürüyüş/kapı/tetik mantığıyla haritadan haritaya yürür, konuşur, menü ve dövüşleri geçer, bölüm sonuna varır; her durakta ekran görüntüsü ve konuşma dökümü, sayfa hatası ya da takılmada durur | TY HD · 16 Kas 2026 | Tek tek kısayollarla denemek, haritalar arası akıştaki takılmaları (kapanmayan kilit, yanlış varsayılan seçim, örtülen oyuncu) kaçırıyordu |
 
 ## Durum matrisi
 
@@ -137,6 +138,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G45 dik ekranda manzaralı savaş/üst şerit | — | — | — | ? | ⏳ | ? | ? | ? | ? | ? | ? | ? | ? |
 | G46 çizim ara değeri | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
 | G47 milli takım menajerliği | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G48 yürüyerek uçtan uca deneme | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Notlar
 
@@ -159,3 +161,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G44** TY HD (15 Kas): `hd-onizleme/araclar/klasik-kopru.js` (Vite `resolveId`: klasik `src/` içinden gelen `./motor.js`, `./savas.js`, `./menuler.js`, `./rehber.js`, `./dunya.js`, `./bulut.js` → `hd-onizleme/src/kopru/`), `src/akis.js` (klasik `Dunya.prototype` yöntemleri 3D kişi/oyuncu/harita ile). Klasik `src/` hiç değişmedi; `durum.js`, `veri.js`, `dil.js`, `ses.js`, `grafik.js` olduğu gibi. KY'ye modern görünüm gelirse aynı yol (bölüm verisi ve olaylar klasikten).
 - **G45** TY 2D dal `cizim-2d` (B0f): `src/cizim/savaszemin.js` (`savasZemini`, `savasBolgesi`: bozkır/orman/kaya/kıyı/iç/mağara; durağan katman gerçek pikselde saklanır, zerre/yaprak canlı). Sahne `ustDoldurur = true` derse `motor.js` üst şeridi düz renkle boyamaz, sahne negatif y'ye kendi çizer. Ek ders: `t()` çok satırlı metni (rehber kartı "BAŞLIK\ngövde") sözlükte bütün olarak bulamazsa satır satır çevirmeli; yoksa İngilizcede başlık çevrilip gövde Türkçe kalıyordu (`src/dil.js`). TY main'e B5'te gelir.
 - **G47** CBM 4.11.0: `core/millitakim.js` (teklif, planla, eleme/turnuva, sonucIsle, federasyon güveni), `ui/milliTakim.js`, `core/milli.js` (yönetilen ülkenin çağrısı ve katılımı menajerin kararından), test `test/millitakim.test.mjs`. Milli maçlarda oyuncu rolü kullanılmıyor (kısa kamp; rolleriSec bek rolleri ölçümde yöneten tarafı zayıflattı, ayrıca bakılacak). KM (16 Kas): `araclar/cbm-veri/km28.mjs` en güçlü 32 ülkeyi 'mt' (Milli Takımlar, kıta "Milli") ligi olarak üretir; Klasik ve Modern'de hazırlık maçı ve lig ile oynanıyor, haftalık kadro aktarımında yenilenir. Kalan (⏳): KM3 turnuva modu (Dünya Kupası usulü grup + eleme).
+- **G48** TY HD (16 Kas): `hd-onizleme/araclar/dilim-dene.mjs` (Playwright; klasik karo yolu BFS, uzun otu dolaşır, konuşma/menü/dövüşte A, güçlü hamle başa, konuşma dökümü `konusmalar.txt`). İlk koşuda dört aksaklık buldu (bkz. HD-GUNLUK 16 Kas).

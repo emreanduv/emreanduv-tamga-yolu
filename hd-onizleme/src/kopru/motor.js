@@ -66,8 +66,8 @@ export function klasikTick(dt, ciz) {
   // tam ekran klasik sahne: piksel çizim (ölçek 1, CSS ile büyütülür)
   const ust = [...G.sahneler].reverse().find((s) => s.opak && s.ciz && !s.hdCizme);
   const el = $('klasikEkran');
-  if (!ust) { if (el) el.style.display = 'none'; return; }
-  el.style.display = 'block';
+  if (!ust) { if (el && el.style.display !== 'none') { el.style.display = 'none'; document.body.classList.remove('klasikTam'); } return; }
+  if (el.style.display !== 'block') { el.style.display = 'block'; document.body.classList.add('klasikTam'); el.onclick = () => { GIRIS.basildi.a = true; }; } // dokununca A
   tuval ??= el.getContext('2d');
   try { ciz(ust, tuval); } catch (e) { console.error(e); }
 }

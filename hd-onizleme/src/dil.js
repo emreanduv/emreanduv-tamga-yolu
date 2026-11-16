@@ -5,7 +5,7 @@ import { dilAyarla as klasikDil } from '../../src/dil.js';
 const SOZ = {
   tr: {
     alt: 'HD ÖNİZLEME', basla: 'BAŞLA',
-    ipucu: 'Yürü: çubuk / WASD · Konuş: A / Boşluk · Uzun otlara gir',
+    ipucu: 'Yürü: çubuk / WASD · Konuş: A / Boşluk · Menü: B / Esc',
     korkut: ['<b>DEDE KORKUT:</b> Hoş geldin yiğit. Bu oba, yolun başladığı yerdir.', '<b>DEDE KORKUT:</b> Bozbörü seni seçti. Kurt, yolunu bilenle yürür.', '<b>DEDE KORKUT:</b> Doğudaki uzun otlara gir; yabaniler orada gezer. Haydi, yolun açık olsun!'],
     tug: '<b>TUĞ:</b> Rüzgârda dalgalanan obanın nişanı.', ates: '<b>OCAK:</b> Kımız kokusu, çıtırdayan odun… Ocak hiç sönmez.',
     yabani: (a) => `Yabani bir <b>${a}</b> çıktı!`, git: (a) => `Haydi <b>${a}</b>!`,
@@ -15,7 +15,7 @@ const SOZ = {
   },
   en: {
     alt: 'HD PREVIEW', basla: 'START',
-    ipucu: 'Move: stick / WASD · Talk: A / Space · Walk into the tall grass',
+    ipucu: 'Move: stick / WASD · Talk: A / Space · Menu: B / Esc',
     korkut: ['<b>DEDE KORKUT:</b> Welcome, young hero. This camp is where your road begins.', '<b>DEDE KORKUT:</b> Bozbörü has chosen you. A wolf walks with one who knows the way.', '<b>DEDE KORKUT:</b> Go into the tall grass to the east; the wild ones roam there. Go, may your road be open!'],
     tug: '<b>TUĞ:</b> The camp\'s standard, waving in the wind.', ates: '<b>HEARTH:</b> The smell of kumis, crackling wood… this fire never goes out.',
     yabani: (a) => `A wild <b>${a}</b> appeared!`, git: (a) => `Go, <b>${a}</b>!`,

@@ -10,7 +10,7 @@ export const menuAcik = () => !!acik;
 export function menuAc(baslik, ogeler, { sutun = 2, geri = null } = {}) {
   return new Promise((r) => {
     const tum = geri ? [...ogeler, { html: geri, geri: true, genis: true }] : ogeler;
-    acik = { ogeler: tum, sutun, secili: 0, r };
+    acik = { ogeler: tum, sutun, secili: Math.max(0, tum.findIndex((o) => !o.pasif)), r }; // ilk seçilebilir (ör. bayılan yoldaş değil)
     const m = $('menu');
     m.innerHTML = (baslik ? `<div class="mbaslik">${baslik}</div>` : '') + '<div class="mizgara"></div>';
     const izgara = m.querySelector('.mizgara');

@@ -18,11 +18,15 @@ import { w, heybeEylemi, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, 
 import { G, klasikA, klasikTick } from './src/kopru/motor.js';
 import { startMenu } from './src/kopru/menuler.js';
 import { yeniOyun, D } from '../src/durum.js';
-import { yeniYoldas } from '../src/veri.js';
+import { yeniYoldas, HAMLE, YARATIK } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
 
-window.__tamga = { w, D, aktifHarita, G, HARITA, heybeEylemi }; // denemeler için (Playwright)
+window.__tamga = { w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
+  iyilestir: () => { for (const m of D().takim) { m.can = m.maxCan; m.durum = null; for (const h of m.hamle) h.pp = HAMLE[h.id].pp; } }, // dövüş arası heybeden ot/kımız yerine
+  egit: (n) => { const d = D(); d.takim = d.takim.map((m) => yeniYoldas(m.id, m.lv + n)); }, // yolda geçen eğitimin yerine
+  // deneme oyuncusu en güçlü hamlesini seçer gibi: güçlü (aynı tipse ×1,5) hamle başa
+  hamleSirala: () => { for (const m of D().takim) m.hamle.sort((a, b) => { const g = (h) => HAMLE[h.id].guc * (YARATIK[m.id].t.includes(HAMLE[h.id].tip) ? 1.5 : 1) * (h.pp > 0 ? 1 : 0); return g(b) - g(a); }); } }; // + yürüyerek deneme (araclar/dilim-dene.mjs) // denemeler için (Playwright)
 obaNesneleri.forEach((o) => { o.visible = false; }); // ilk önizlemenin obası: klasik haritalar geldi
 
 aBasinca(() => {
@@ -53,9 +57,24 @@ renderer.setAnimationLoop(() => {
   aktifHarita()?.guncelle(t);
   bitigGuncelle(dt, t);
   { const g = oyun.durum === 'dunya' && serbest() ? 'block' : 'none'; const md = $('menuDug'); if (md.style.display !== g) md.style.display = g; }
+  yuruIpucu();
   temur.userData.anim?.(t); // nefes, göz kırpma, diz/dirsek
   renderer.render(scene, camera);
 });
+
+// İlk "nasıl oynanır" ipucu (rehber standardı): oyuncu gerçekten yürüyene dek dünyada kalır; konuşma/menü/dövüşte gizli.
+let yurudu = false, ipX = null, ipZ = 0;
+try { yurudu = localStorage.getItem('tamga.hd.ipucu.yuru') === '1'; } catch (e) { /* */ }
+function yuruIpucu() {
+  const ip = $('ipucu'), dunyada = oyun.durum === 'dunya' && serbest() && !oyun.savas;
+  if (dunyada && !yurudu) {
+    if (ipX == null) { ipX = temur.position.x; ipZ = temur.position.z; }
+    else if (Math.hypot(temur.position.x - ipX, temur.position.z - ipZ) > 3) { yurudu = true; try { localStorage.setItem('tamga.hd.ipucu.yuru', '1'); } catch (e) { /* */ } }
+  }
+  if (oyun.durum !== 'dunya') ipX = null; // haritaya girişte yeniden ölç
+  const g = (dunyada && !yurudu) || oyun.durum === 'baslik' ? 'block' : 'none';
+  if (ip.style.display !== g) ip.style.display = g;
+}
 
 // ---------- açılış: dil → başlık → (DEVAM / YENİ OYUN, klasik başlıktaki gibi) ----------
 function baslikGoster() {
