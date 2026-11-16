@@ -21,6 +21,8 @@ import './cizim/kadro2d.js';
 import './cizim/yoldas2d.js';
 import './cizim/karo2d.js';
 import './cizim/bina2d.js';
+import './cizim/karo2d_ek.js';
+import './cizim/bina2d_ek.js';
 import './cizim/dusman2d.js';
 import './cizim/yaban2d.js';
 import './cizim/orman2d.js';

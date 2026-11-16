@@ -273,12 +273,36 @@ export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') 
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
   ctx.fillText(t(metin), x, y);
 }
+// Kutu (menü/diyalog): HD vektör çerçeve — koyu mürekkep kenar, parşömen ya da gece zemini, ince altın/ceviz iç çerçeve,
+// köşelerde baklava süs (Çizim planı B4). Ölçü ve iç boşluk eskisiyle aynı: yazılar yerinden oynamaz.
+const yuvarlak = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
 export function kutu(ctx, x, y, w, h, koyu = false) {
-  ctx.fillStyle = '#1a120a'; ctx.fillRect(x, y, w, h);
-  ctx.fillStyle = koyu ? '#3b2614' : '#f3e6c8'; ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
-  ctx.fillStyle = koyu ? '#e0a83a' : '#a0703a'; ctx.fillRect(x + 2, y + 2, w - 4, 1); ctx.fillRect(x + 2, y + h - 3, w - 4, 1); ctx.fillRect(x + 2, y + 2, 1, h - 4); ctx.fillRect(x + w - 3, y + 2, 1, h - 4);
+  ctx.save();
+  yuvarlak(ctx, x, y, w, h, 2.2); ctx.fillStyle = '#1a120a'; ctx.fill();
+  const d = ctx.createLinearGradient(0, y, 0, y + h);
+  if (koyu) { d.addColorStop(0, '#4e3219'); d.addColorStop(1, '#2e1c0c'); } else { d.addColorStop(0, '#fbf2dc'); d.addColorStop(0.55, '#f3e6c8'); d.addColorStop(1, '#e6d3a8'); }
+  yuvarlak(ctx, x + 0.9, y + 0.9, w - 1.8, h - 1.8, 1.6); ctx.fillStyle = d; ctx.fill();
+  // üst ışık, alt gölge
+  ctx.fillStyle = koyu ? 'rgba(255,220,150,0.12)' : 'rgba(255,255,255,0.55)'; ctx.fillRect(x + 2.4, y + 1.2, w - 4.8, 0.5);
+  const cer = koyu ? '#e0a83a' : '#a0703a';
+  yuvarlak(ctx, x + 2.5, y + 2.5, w - 5, h - 5, 1); ctx.strokeStyle = cer; ctx.lineWidth = 0.55; ctx.stroke();
+  if (w > 24 && h > 14) {
+    yuvarlak(ctx, x + 3.4, y + 3.4, w - 6.8, h - 6.8, 0.6); ctx.strokeStyle = koyu ? 'rgba(224,168,58,0.3)' : 'rgba(160,112,58,0.3)'; ctx.lineWidth = 0.3; ctx.stroke();
+    for (const [cx, cy] of [[x + 2.5, y + 2.5], [x + w - 2.5, y + 2.5], [x + 2.5, y + h - 2.5], [x + w - 2.5, y + h - 2.5]]) {
+      ctx.beginPath(); ctx.moveTo(cx, cy - 1.5); ctx.lineTo(cx + 1.5, cy); ctx.lineTo(cx, cy + 1.5); ctx.lineTo(cx - 1.5, cy); ctx.closePath();
+      ctx.fillStyle = koyu ? '#f6d37a' : '#c9932e'; ctx.fill(); ctx.strokeStyle = '#1a120a'; ctx.lineWidth = 0.25; ctx.stroke();
+    }
+  }
+  ctx.restore();
 }
-export function ok(ctx, x, y, renk = '#1a120a') { ctx.fillStyle = renk; for (let i = 0; i < 4; i++) ctx.fillRect(x + i, y + i, 1, 7 - i * 2); }
+// Seçim oku: yuvarlatılmış üçgen, ışıklı kenar
+export function ok(ctx, x, y, renk = '#1a120a') {
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(x + 0.2, y + 0.3); ctx.lineTo(x + 4.2, y + 3.5); ctx.lineTo(x + 0.2, y + 6.7); ctx.closePath();
+  ctx.fillStyle = renk; ctx.fill(); ctx.lineJoin = 'round'; ctx.strokeStyle = renk; ctx.lineWidth = 0.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + 0.9, y + 1.6); ctx.lineTo(x + 2.6, y + 3); ctx.strokeStyle = 'rgba(255,240,200,0.45)'; ctx.lineWidth = 0.4; ctx.stroke();
+  ctx.restore();
+}
 
 // Kelime kaydırma (Press Start 2P her harf 8px → genişlik/8 harf)
 export function sar(metin, harf) {

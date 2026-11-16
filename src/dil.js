@@ -55,6 +55,7 @@ function cevir(s) {
 export function t(s) {
   if (dil === 'tr' || typeof s !== 'string' || !s) return s;
   let r = onbellek.get(s);
-  if (r === undefined) { r = cevir(s); if (onbellek.size > 4000) onbellek.clear(); onbellek.set(s, r); }
+  if (r === undefined) { r = cevir(s); if (typeof r === 'string') r = r.replace(/İ/g, 'I');   // piksel yazıda İ küçük i gibi görünür; İngilizcede İ yok (İtil → Itil)
+    if (onbellek.size > 4000) onbellek.clear(); onbellek.set(s, r); }
   return r;
 }
