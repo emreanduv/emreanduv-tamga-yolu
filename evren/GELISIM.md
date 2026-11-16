@@ -96,6 +96,9 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G56 | Sportif direktör sezon içinde sözleşme uzatır (Ekim–Mayıs); oyuncu reddedebilir, bırakılacaklar önceden bildirilir | CBM 4.13.0 · 16 Kas 2026 | Emre: "SD ne sözleşme yeniliyor ne transfer yapıyor" |
 | G57 | Ülkeye göre derbi: Türkiye'de yalnız dört büyük arası; başka yerlerde aynı şehir; İspanya/Almanya vb. ayrıca büyük maç | CBM 4.13.0 · 16 Kas 2026 | Emre: "küçük kulüple maçı derbi sayıyor" |
 | G58 | Yönetim kurulu toplantısı ve kulübün işleri: stadyum büyütme, taraftar mağazası, banka kredisi (taksitli), tesis yatırımı oylamayla; "Kim ne yapar" görev tablosu | CBM 4.13.0 · 16 Kas 2026 | Emre: "kim alınacak, kredi mi çekilecek, mağaza mı açılacak, stadyum mu büyütülecek… görev dağılımı" |
+| G59 | Futbolun düzeni: federasyon genel kurulu (gündem, kulübün oyu, kurallar değişir), hakem atamaları ve VAR tartışması, disiplin cezaları ve tahkime itiraz, medya baskısı, manşetler, köşe yazarları | CBM 4.14.0 · 16 Kas 2026 | Emre: "yasama, yürütme, yargı, medya da gerçekteki gibi oyuna tesir etmeli" |
+| G60 | Taktik kamera (yüksek, geniş; izlemede varsayılan) | KM3 + CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi: izleme kamerası çok yakın |
+| G61 | Telefonda tekrar şeridi kontrol düğmelerini kapatmaz; kaydırılan içerik iPhone saatinin altına girmez | CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi |
 
 ## Durum matrisi
 
@@ -159,6 +162,9 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G57 ülkeye göre derbi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G58 kurul toplantısı ve kulübün işleri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Notlar
 
