@@ -21,12 +21,15 @@ import { yeniOyun, D } from '../src/durum.js';
 import { yeniYoldas, HAMLE, YARATIK } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
+import { SES } from '../src/ses.js';
 
 window.__tamga = { vrde, vr, w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
   iyilestir: () => { for (const m of D().takim) { m.can = m.maxCan; m.durum = null; for (const h of m.hamle) h.pp = HAMLE[h.id].pp; } }, // dövüş arası heybeden ot/kımız yerine
   egit: (n) => { const d = D(); d.takim = d.takim.map((m) => yeniYoldas(m.id, m.lv + n)); }, // yolda geçen eğitimin yerine
   // deneme oyuncusu en güçlü hamlesini seçer gibi: güçlü (aynı tipse ×1,5) hamle başa
   hamleSirala: () => { for (const m of D().takim) m.hamle.sort((a, b) => { const g = (h) => HAMLE[h.id].guc * (YARATIK[m.id].t.includes(HAMLE[h.id].tip) ? 1.5 : 1) * (h.pp > 0 ? 1 : 0); return g(b) - g(a); }); } }; // + yürüyerek deneme (araclar/dilim-dene.mjs) // denemeler için (Playwright)
+// Klasik ses motoru (../src/ses.js): tarayıcı sesi ancak bir dokunuş/tuşla açar; her ilk dokunuşta uyandır (iOS, Quest dahil).
+for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, () => SES.uyandir(), { capture: true, passive: true });
 obaNesneleri.forEach((o) => { o.visible = false; }); // ilk önizlemenin obası: klasik haritalar geldi
 
 aBasinca(() => {

@@ -2,6 +2,7 @@
 // Sol çubuk yürür (bakış yönüne göre), sağ çubuk adım adım döner (30°), menüde iki çubuk da gezer.
 // Kumandadan çıkan ışın VR levhasındaki düğmeyi seçer; tetik / A-X basar, kavrama / B-Y geri (dünyada başlat menüsü).
 import * as THREE from 'three';
+import { SES } from '../../src/ses.js';
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
 import { renderer, camera, dolly } from './sahne.js';
 import { aBas, bBas } from './giris.js';
@@ -24,6 +25,7 @@ const kumandalar = [0, 1].map((i) => {
   k.addEventListener('connected', (e) => { k.userData.el = e.data.handedness; k.userData.kaynak = e.data; });
   k.addEventListener('disconnected', () => { k.userData.el = ''; k.userData.kaynak = null; });
   // tetik: ışın bir düğmedeyse onu seçer, değilse A (konuşma, ilerleme, dövüş)
+  k.addEventListener('selectstart', () => SES.uyandir());
   k.addEventListener('select', () => { if (!(k.userData.hedef >= 0 && levhaSec(k.userData.hedef))) aBas(); });
   k.addEventListener('squeeze', () => bBas());
   dolly.add(k);

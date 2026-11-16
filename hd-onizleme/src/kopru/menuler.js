@@ -107,10 +107,14 @@ async function kartAc() {
   await soyle([`<b>${kac(t('YİĞİT KARTI'))}</b><br>${kac(t(`AD: ${d.ad}`))}<br>${kac(t(`AKÇE: ${d.akce}`))}<br>${kac(t(`BİTİG: ${Object.keys(d.bitig.yakalanan).length}`))}<br>${kac(t(`SÜRE: ${Math.floor(dk / 60)}:${String(dk % 60).padStart(2, '0')}`))}<br>${kac(t('TAMGALAR'))}: ${tamga}`]);
 }
 
-// ---- AYARLAR (HD önizlemede: dil) ----
+// ---- AYARLAR (HD önizlemede: klasik SES aç/kapa ve dil) ----
 async function ayarlarAc() {
-  const i = await menuAc(kac(t('AYARLAR')), [{ html: 'Türkçe' }, { html: 'English' }], { sutun: 2, geri: GERI() });
-  if (i === 0) dilAyarla('tr'); else if (i === 1) dilAyarla('en');
+  for (;;) {
+    const i = await menuAc(kac(t('AYARLAR')), [{ html: kac(t(SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI')), genis: true }, { html: 'Türkçe' }, { html: 'English' }], { sutun: 2, geri: GERI() });
+    if (i === 0) { SES.degistir(); SES.tik(); continue; }
+    if (i === 1) dilAyarla('tr'); else if (i === 2) dilAyarla('en');
+    return;
+  }
 }
 
 // ---- YOL: sıradaki hedef (klasik metinler, olduğu gibi) ----

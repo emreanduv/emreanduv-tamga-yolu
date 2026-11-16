@@ -88,7 +88,7 @@ export async function savasAc(ayar) {
   const dusmanTakim = ayar.yabani ? [yeniYoldas(ayar.yabani.id, ayar.yabani.lv)]
     : eg.takim.map(([id, lv, hm]) => { const m = yeniYoldas(id, lv); if (hm) m.hamle = hm.map((x) => ({ id: x, pp: HAMLE[x].pp })); return m; });
   const dusman = dusmanTakim[0]; gor(dusman.id);
-  muzik(eg ? (eg.tamga ? 'tamga' : 'savas') : 'savas');
+  muzik(eg ? (eg.tamga ? 'tamga' : 'savas') : 'savas'); SES.karsilasma();
   const merkez = temur.position.clone();
   const yabani = modelKur(dusman.id); yereKoy(yabani, merkez.x + 4.5, merkez.z); yabani.rotation.y = Math.PI; yabani.scale.setScalar(0.01);
   scene.add(yabani);
@@ -181,6 +181,8 @@ function kancalar() {
     // klasik hamleOgret: dört hamle doluysa UNUTSUN / VAZGEÇ, sonra hangisi (klasik cümleler, HD menüsü)
     hamleOgret: (m, h) => hamleOgret(m, h, (t) => yaz(html(t), 2200)),
     akce: (n) => { D().akce += n; },
+    // klasik çip sesleri, klasik savas.js'teki yerlerinde (zafer: ezgi)
+    ses: (ad) => { if (ad === 'zafer') muzik('zafer'); else SES[ad]?.(); },
     async dusmanCik(d) {
       const s = sv(); scene.remove(s.yabani);
       s.yabani = modelKur(d.dusman.id); s.yabani.rotation.y = Math.PI; s.yabani.scale.setScalar(0.01); scene.add(s.yabani);
@@ -248,15 +250,16 @@ function kancalar() {
       const s = sv(), hedef = biz ? s.biz : s.yabani;
       if (tip === 'gok') { simsek(hedef); await bekle(150); }
       if (tip) patlama(hedef.position, TIP[tip].renk);
-      s.anim.vurus = { biz, t: 0, guclu: carpan > 1 };
+      s.anim.vurus = { biz, t: 0, guclu: carpan > 1 }; SES.carp(carpan > 1);
       await bekle(500);
     },
 
-    async bayil(biz) { sv().anim.bayil = { biz, t: 0 }; await bekle(900); },
+    async bayil(biz) { sv().anim.bayil = { biz, t: 0 }; SES.bayildi(); await bekle(900); },
 
     async kement(sallanma) {
       const s = sv(), k = kementKur();
-      s.kement = k; scene.add(k);
+      s.kement = k; scene.add(k); SES.firlat();
+      for (let i = 0; i < Math.min(3, sallanma); i++) setTimeout(() => { if (oyun.savas === s) SES.sallan(); }, (1.1 + i * 0.7) * 1000); // her sallanmada
       s.anim.kement = { t: 0, sallanma, bas: temur.position.clone().add(new THREE.Vector3(0.3, 1.4, 0)), hedef: s.yabani.position.clone() };
       // fırlatış 0,7 sn + içine çekme 0,4 sn + her sallanma 0,7 sn + bekleme (yavaş cihazda animasyonu bekler)
       const son = 1.1 + Math.min(3, sallanma) * 0.7 + 0.5;

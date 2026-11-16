@@ -1,5 +1,6 @@
 // Oyuncu (Temür ya da Aybike, klasik açılıştaki seçim), yoldaşı (takımın ilki) ve önizlemenin Dede Korkut'u.
 // Yürüyüş, yoldaş takibi, uzun otta karşılaşma. Oyuncu ve yoldaş birer kap: içindeki model klasik duruma göre değişir.
+import { SES } from '../../src/ses.js';
 import * as THREE from 'three';
 import { scene, yukseklik, UZUN } from './sahne.js';
 import { otaglar } from './oba.js';
@@ -42,6 +43,7 @@ korkut.visible = false; scene.add(korkut); // önizleme obası kalktı; Dede Kor
 let adimFazi = 0;
 const sonKonum = new THREE.Vector3();
 // serbest: oyuncu kendi yürüyebilir mi (akis.js: konuşma/tetik/olay sırasında hayır)
+let carpma = 0;
 export function yuru(dt, karsilasma, serbest = true) {
   let { x, z } = yonOku();
   if (vrde()) ({ x, z } = vrYon(x, z));
@@ -52,10 +54,13 @@ export function yuru(dt, karsilasma, serbest = true) {
     const nx = temur.position.x + x * hiz * dt, nz = temur.position.z + z * hiz * dt;
     const H = aktifHarita();
     if (H) {
+      const ox = temur.position.x, oz = temur.position.z;
       // klasik haritada karo karo engel (eksen eksen kayarak); önündeki karoya 0,45 birim payla bakılır
       const bos = (px, pz, dy) => { const [tx, ty] = H.karoOf(px, pz); return H.gecilir(tx, ty, dy); };
       if (bos(nx + Math.sign(x) * 0.45, temur.position.z, 0)) temur.position.x = nx;
       if (bos(temur.position.x, nz + Math.sign(z) * 0.45, z)) temur.position.z = nz;
+      // klasik: duvara yürüyünce boğuk çarpma sesi (16 karede bir)
+      if (temur.position.x === ox && temur.position.z === oz && (carpma -= dt) <= 0) { SES.carpisma(); carpma = 16 / 60; }
     } else if (Math.hypot(nx, nz) < 85 && !otaglar.some(([ox, oz, r]) => Math.hypot(nx - ox, nz - oz) < r + 0.5)) { temur.position.x = nx; temur.position.z = nz; }
     temur.rotation.y = Math.atan2(x, z);
     adimFazi += dt * 10;

@@ -1,7 +1,7 @@
 // Dövüş kuralları: klasik Tamga Yolu'nun (../../src/savas.js) kurallarının görüntüden bağımsız kopyası.
 // Hasar formülü, tip etkinliği, aynı tip bonusu (×1,5), kritik (1/16), PP, isabet, kademe, durumlar,
 // hız sırası, yabani yapay zekâsı, deneyim/seviye, kementle yakalama ve kaçış formülü klasikle aynıdır.
-// Görüntü (3D sahne, menüler) `g` kancalarıyla bağlanır.
+// Görüntü (3D sahne, menüler) `g` kancalarıyla bağlanır; sesler klasikteki yerlerinde `g.ses(ad)` ile.
 import { HAMLE, YARATIK, ESYA, etki, hesapla, xpSeviye, OZEL_TIP } from './klasik.js';
 import { M } from './dil.js';
 
@@ -46,7 +46,7 @@ export class Dovus {
           const m = s.m || this.biz;
           if (m.can <= 0 || m.can >= m.maxCan) { await g.yaz(M().etkisiz); continue; }
           this.heybe[s.id]--;
-          m.can = Math.min(m.maxCan, m.can + e.can); g.canGoster(this);
+          m.can = Math.min(m.maxCan, m.can + e.can); g.canGoster(this); g.ses?.('sifa');
           await g.yaz(M().iyilesti(this.adOf(m)));
         }
       } else if (s.tur === 'degis') {
@@ -58,7 +58,7 @@ export class Dovus {
         if (this.egitici) { await g.yaz(g.klasik('Savaştan kaçılmaz! Töre bunu yasaklar.')); continue; }
         this.kacis++;
         const p = this.biz.hiz >= this.dusman.hiz ? 1 : (this.biz.hiz * 32 / Math.max(1, (this.dusman.hiz / 4)) + 30 * this.kacis) / 256;
-        if (Math.random() < p) { await g.yaz(M().sivistin); return 'kacti'; }
+        if (Math.random() < p) { g.ses?.('basamak'); await g.yaz(M().sivistin); return 'kacti'; }
         await g.yaz(M().kacamadin);
       }
 
@@ -88,6 +88,7 @@ export class Dovus {
           continue;
         }
         if (this.egitici) {
+          g.ses?.('zafer');
           await g.yaz(g.klasik(`${this.egitici.ad} yenildi!`));
           if (this.egitici.yenilgi) await g.yaz(g.klasik(this.egitici.yenilgi));
           if (this.egitici.para) { g.akce(this.egitici.para); await g.yaz(g.klasik(`${this.egitici.para} akçe kazandın!`)); }
@@ -195,7 +196,7 @@ export class Dovus {
     }
     if (e.sifa) {
       if (s.can >= s.maxCan) await g.yaz(M().canDolu);
-      else { s.can = Math.min(s.maxCan, s.can + Math.floor(s.maxCan * e.sifa)); g.canGoster(this); await g.yaz(M().iyilesti(a(s))); }
+      else { s.can = Math.min(s.maxCan, s.can + Math.floor(s.maxCan * e.sifa)); g.canGoster(this); g.ses?.('sifa'); await g.yaz(M().iyilesti(a(s))); }
     }
     g.canGoster(this);
     return false;
@@ -233,11 +234,11 @@ export class Dovus {
     m.xp += xp;
     await g.yaz(M().xpKazandi(M().ad(m), xp));
     while (m.lv < 100 && m.xp >= xpSeviye(m.lv + 1)) {
-      m.lv++; hesapla(m); g.canGoster(this);
+      m.lv++; hesapla(m); g.canGoster(this); g.ses?.('seviye');
       await g.yaz(M().seviyeAtladi(M().ad(m), m.lv));
       for (const [l, hid] of YARATIK[m.id].h) {
         if (l !== m.lv || m.hamle.some((x) => x.id === hid)) continue;
-        if (m.hamle.length < 4) { m.hamle.push({ id: hid, pp: HAMLE[hid].pp }); await g.yaz(M().ogrendi(M().ad(m), M().hamle(hid))); }
+        if (m.hamle.length < 4) { m.hamle.push({ id: hid, pp: HAMLE[hid].pp }); g.ses?.('esya'); await g.yaz(M().ogrendi(M().ad(m), M().hamle(hid))); }
         else if (g.hamleOgret) await g.hamleOgret(m, hid); // klasik: 4 doluysa birini unutsun mu?
         else await g.yaz(M().ogrenemedi(M().ad(m), M().hamle(hid)));
       }
@@ -258,7 +259,7 @@ export class Dovus {
     await g.kement(sallanma);
     if (sallanma >= 4) {
       d.durum = null; d.sersem = 0;
-      this.takim.push(d);
+      this.takim.push(d); g.ses?.('yakalandi'); g.ses?.('zafer');
       await g.yaz(M().yakaladin(M().ad(d)));
       return true;
     }

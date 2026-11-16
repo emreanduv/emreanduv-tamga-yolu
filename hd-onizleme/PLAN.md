@@ -28,5 +28,8 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
   - [x] 5b-2 (16 Kas): dilimi baştan sona yürüyerek dene (Bozkır Yolu → Yeşil Oba pazarı, emanet, Bitig → Kayın Ormanı → Orhun Obası → Basat'ı yen, bölüm sonu ekranı); eşya toplama ve binek/olta/uçuş/fidan/sal gibi klasik eylemlerin 3D karşılıkları. Otomatik deneme: `node araclar/dilim-dene.mjs [klasör] [orhun]` (Ak Oba'dan bölüm sonu ekranına kadar yürür, konuşur, dövüşür; hata ya da takılmada durur).
 - [x] 6. VR (16 Kas): Quest'te birinci şahıs yürüyüş (sol çubuk), dönüş (sağ çubuk, adım adım), ışınla seçme ile konuşma ve dövüş menüsü. IWER öykünücüsüyle denendi (`araclar/vr-dene.mjs`); gerçek Quest'te gözle bakılacak.
 - [ ] 7. Cila: ışık/gökyüzü günün saatine göre, sesler (klasik oyunun ses motoru), yürüyüş/saldırı animasyonları, performans (telefonda 60 kare).
+  - [x] 7a (16 Kas, 3): sesler, klasik ses motoru (`../src/ses.js`) klasikteki yerlerinde: harita ezgileri, menü/diyalog tıkı, duvara çarpma, karşılaşma, vuruş (etkili vuruşta güçlü), bayılma, seviye, şifa, hamle öğrenme, kement fırlatma ve sallanma, yakalama, kaçış, eğitici yenilince zafer ezgisi; AYARLAR'da klasik SES: AÇIK/KAPALI; ilk dokunuşta/tuşta/VR tetiğinde ses uyanır.
+  - [ ] 7b: telefon performansı (başsız denemede tarayıcı Kayın Ormanı / Kızılkaya'da birkaç dakika sonra kapanıyor; eski sürümde de aynı: bellek ya da çizim yükü incelenecek).
+  - [ ] 7c: ışık/gök günün saatine göre; yürüyüş/saldırı animasyonları.
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

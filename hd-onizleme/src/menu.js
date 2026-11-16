@@ -2,6 +2,7 @@
 // oyun kolu (yön tuşları/çubuk + A, B geri) ve VR kumandası (çubuk + tetik) aynı menüyü gezer.
 import { $ } from './durum.js';
 import { kolVeCubuk } from './giris.js';
+import { SES } from '../../src/ses.js'; // klasik çip sesi: her seçim ve adımda tık
 
 let acik = null; // { ogeler, sutun, secili, r }
 export const menuAcik = () => !!acik;
@@ -33,14 +34,14 @@ function isaretle() {
 function sec(i) {
   if (!acik) return;
   const o = acik.ogeler[i], r = acik.r;
-  acik = null; $('menu').style.display = 'none';
+  acik = null; $('menu').style.display = 'none'; SES.tik();
   r(o.geri ? -1 : i);
 }
 // VR ışını: düğmenin üstüne gelince işaretle, tetikle seç
 export function menuIsaretle(i) { if (acik && i >= 0 && i < acik.ogeler.length && !acik.ogeler[i].pasif && acik.secili !== i) { acik.secili = i; isaretle(); } }
 export function menuSecIndex(i) { if (!acik || i < 0 || i >= acik.ogeler.length || acik.ogeler[i].pasif) return false; sec(i); return true; }
 export function menuA() { if (acik) sec(acik.secili); }
-export function menuB() { if (!acik) return; if (acik.ogeler.some((o) => o.geri)) { const r = acik.r; acik = null; $('menu').style.display = 'none'; r(-1); } }
+export function menuB() { if (!acik) return; if (acik.ogeler.some((o) => o.geri)) { SES.tik(); const r = acik.r; acik = null; $('menu').style.display = 'none'; r(-1); } }
 
 function kaydir(dx, dy) {
   if (!acik) return;
@@ -50,6 +51,7 @@ function kaydir(dx, dy) {
   if (dy) i = Math.max(0, Math.min(n - 1, i + dy * s));
   if (dy > 0 && i === acik.secili && i < n - 1) i = n - 1;
   if (dx) { const yeni = i + dx; if (Math.floor(yeni / s) === Math.floor(i / s) && yeni >= 0 && yeni < n) i = yeni; }
+  if (i !== acik.secili) SES.tik();
   acik.secili = i; isaretle();
 }
 
