@@ -273,6 +273,12 @@ export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') 
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
   ctx.fillText(t(metin), x, y);
 }
+// Uzun ad kutuya sığmazsa yazı küçülür (tuval gerçek pikselde; 5 px'e kadar okunur kalır). "VAN GÖLÜ CANAVARI" gibi.
+export function yazSig(ctx, metin, x, y, genislik, renk = '#1a120a', boy = 8, hiza = 'left') {
+  ctx.font = `${boy}px ${FONT}`; const w = ctx.measureText(t(metin)).width;
+  const b = w > genislik ? Math.max(5, boy * genislik / w) : boy;
+  yaz(ctx, metin, x, y + (boy - b) / 2, renk, b, hiza);
+}
 // Kutu (menü/diyalog): HD vektör çerçeve — koyu mürekkep kenar, parşömen ya da gece zemini, ince altın/ceviz iç çerçeve,
 // köşelerde baklava süs (Çizim planı B4). Ölçü ve iç boşluk eskisiyle aynı: yazılar yerinden oynamaz.
 const yuvarlak = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };

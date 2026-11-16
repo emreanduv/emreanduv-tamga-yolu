@@ -1,6 +1,6 @@
 // Sıra tabanlı dövüş: hamleler, tip üstünlüğü, kementle yakalama, deneyim, yeni hamle ve dönüşüm
 import { G, GIRIS } from './motor.js';
-import { GW, GH, GH0, GHR, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, GH0, GHR, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip } from './grafik.js';
 import { HARITA } from './haritalar.js';
 import { savasZemini, savasBolgesi } from './cizim/savaszemin.js';
 import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
@@ -451,7 +451,7 @@ class Savas {
     // bilgi kutuları
     if (d && this.dg.gor) {
       kutu(ctx, 6, 8, 118, 34);
-      yaz(ctx, YARATIK[d.id].ad, 12, 14);
+      yazSig(ctx, YARATIK[d.id].ad, 12, 14, 104);
       yaz(ctx, ':S' + d.lv, 118, 24, '#1a120a', 8, 'right');
       canCubugu(ctx, 12, 33, 72, this.ekCan.d / d.maxCan);
       if (D().bitig.yakalanan[d.id] && this.ayar.yabani) { ctx.fillStyle = '#a8322a'; ctx.fillRect(112, 13, 6, 6); }
@@ -459,7 +459,7 @@ class Savas {
     }
     if (b && this.bg.gor) {
       kutu(ctx, 118, 120, 120, 46);
-      yaz(ctx, YARATIK[b.id].ad, 124, 126);
+      yazSig(ctx, YARATIK[b.id].ad, 124, 126, 108);
       yaz(ctx, ':S' + b.lv, 232, 136, '#1a120a', 8, 'right');
       canCubugu(ctx, 124, 146, 76, this.ekCan.b / b.maxCan);
       yaz(ctx, `${Math.ceil(this.ekCan.b)}/${b.maxCan}`, 232, 154, '#1a120a', 6, 'right');

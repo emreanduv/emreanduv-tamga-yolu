@@ -13,6 +13,22 @@ function hazir() {
   } catch (e) { return false; }
 }
 
+// iPhone sessiz anahtarı açıkken Web Audio susar: oturumu "playback" yap (iOS 17+). Kilit her dokunuşta/tuşta açılır,
+// boş tampon çalınır; uygulamaya dönünce yeniden başlar (Çizim planı ses kuralı, Demir Kağnı v0.3.1 ensureAudio).
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* */ }
+let kilitAcik = false;
+function kilidiAc() {
+  if (!hazir()) return;
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+  if (!kilitAcik) {
+    try { const b = ac.createBuffer(1, 1, 22050), k = ac.createBufferSource(); k.buffer = b; k.connect(ac.destination); k.start(0); kilitAcik = true; } catch (e) { /* */ }
+  }
+}
+if (typeof window !== 'undefined') {
+  ['touchend', 'click', 'keydown', 'pointerdown'].forEach((o) => window.addEventListener(o, kilidiAc, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
+}
+
 function nota(frek, bas, sure, { tip = 'square', ses = 0.15, hedef = ana, kay = 0 } = {}) {
   if (!ac || !frek) return;
   const o = ac.createOscillator(), g = ac.createGain();

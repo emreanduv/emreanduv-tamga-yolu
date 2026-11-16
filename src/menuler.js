@@ -1,6 +1,6 @@
 // Menüler: Start menüsü, yoldaş takımı, özet, heybe, Bitig, yiğit kartı, bedesten
 import { G, GIRIS } from './motor.js';
-import { GW, GH, kutu, yaz, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip } from './grafik.js';
 import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye, ogrenebilir } from './veri.js';
 import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
@@ -50,7 +50,7 @@ export function takimSec(ayar = {}) {
           const y = 4 + j * 28;
           if (j === tasinan) { ctx.fillStyle = '#f6d37a'; ctx.fillRect(4, y, GW - 8, 26); }
           kucukIkon(ctx, m.id, 18, y + 4, 18);
-          yaz(ctx, YARATIK[m.id].ad, 42, y + 3, m.can > 0 ? '#1a120a' : '#a0703a');
+          yazSig(ctx, YARATIK[m.id].ad, 42, y + 3, 156, m.can > 0 ? '#1a120a' : '#a0703a');
           yaz(ctx, ':S' + m.lv, 232, y + 3, '#1a120a', 8, 'right');
           canCubugu(ctx, 42, y + 18, 110, m.can / m.maxCan);
           yaz(ctx, `${m.can}/${m.maxCan}`, 232, y + 16, '#1a120a', 7, 'right');
@@ -190,7 +190,7 @@ export function bitigAc() {
           yaz(ctx, String(Y.no).padStart(3, '0'), 22, yy + 5, '#a0703a', 7);
           if (D().bitig.yakalanan[id]) { ctx.drawImage(kalip('tamgaK', C.TAMGA), 52, yy + 4); }
           if (gorul) kucukIkon(ctx, id, 64, yy, 16);
-          yaz(ctx, gorul ? Y.ad : '----------', 86, yy + 5);
+          yazSig(ctx, gorul ? Y.ad : '----------', 86, yy + 5, 140);
         }
         ok(ctx, 10, 35 + (i - ust) * 20);
       },
@@ -207,7 +207,7 @@ function bitigSayfa(id) {
         kutu(ctx, 8, 8, 96, 96);
         kucukIkon(ctx, id, 16, 16, 80);
         yaz(ctx, `No.${String(Y.no).padStart(3, '0')}`, 112, 14, '#a0703a');
-        yaz(ctx, Y.ad, 112, 30);
+        yazSig(ctx, Y.ad, 112, 30, 122);
         Y.t.forEach((t, k) => tipRozet(ctx, t, 112 + k * 44, 46));
         yaz(ctx, yak ? 'YOLDAŞIN' : 'GÖRÜLDÜ', 112, 66, yak ? '#4fa050' : '#a0703a', 7);
         kutu(ctx, 0, 112, GW, 112);

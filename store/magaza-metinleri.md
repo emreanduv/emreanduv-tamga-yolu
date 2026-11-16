@@ -60,3 +60,7 @@ Classic turn-based battles, a type triangle (Sky beats Wind, Wind beats Fire, Fi
 
 No ads. No in-app purchases. Play offline. Turkish and English.
 A Mr. Anduv! production.
+
+## Yenilikler / What's New — 0.28.0
+TR: Bütün oyun yeniden çizildi: 114 yaratık, Temür ve oba halkı, karolar, yapılar ve savaş manzaraları artık ekranın gerçek netliğinde, ışıklı ve gölgeli vektör çizim. Uzun yaratık adları kutuya sığıyor; iPhone'da sessiz anahtarı açıkken de ses geliyor.
+EN: The whole game has been redrawn: all 114 creatures, Temür and the camp folk, tiles, buildings and battle backdrops are now crisp vector art with light and shadow at your screen's true resolution. Long creature names fit their boxes; sound now plays on iPhone even with the silent switch on.
