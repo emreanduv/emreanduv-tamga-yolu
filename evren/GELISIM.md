@@ -87,6 +87,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G47 | Milli takım menajerliği: federasyon teklifleri (itibara göre), kadroyu ülkenin bütün oyuncularından seçme, gerçek FIFA aralarında eleme grubu/hazırlık maçı, gerçek tarihlerde turnuva (grup + uzatmalı/penaltılı eleme turları), federasyon güveni | CBM 4.11.0 · 16 Kas 2026 | Emre: "milli takımları da seçip oynayabiliyor muyuz?" FM derinliği |
 | G48 | Yürüyerek uçtan uca deneme: bir bot oyunun kendi yürüyüş/kapı/tetik mantığıyla haritadan haritaya yürür, konuşur, menü ve dövüşleri geçer, bölüm sonuna varır; her durakta ekran görüntüsü ve konuşma dökümü, sayfa hatası ya da takılmada durur | TY HD · 16 Kas 2026 | Tek tek kısayollarla denemek, haritalar arası akıştaki takılmaları (kapanmayan kilit, yanlış varsayılan seçim, örtülen oyuncu) kaçırıyordu |
 | G49 | VR rahat hareket ve ışınla seçme: sol çubuk bakış yönüne yürür (yavaş), sağ çubuk 30° adım adım döner (baş çevresinde), menü levhası açıldığı yerde durur (başla dönmez), kumanda ışını düğmeyi işaretler, tetik seçer; başsız tarayıcıda IWER (Quest 3 öykünücüsü) ile otomatik VR denemesi | TY HD · 16 Kas 2026 | Kafayla dönen levha ve sürekli dönüş mide bulandırır; VR'ı gözlüksüz de denemek |
+| G50 | Yalnız milli takım kariyeri: kulüpsüz başla, bir ülkenin teknik direktörü ol; sezon sonunda kulüpsüz devam ya da kulüp teklifi | CBM 4.12.0 · 16 Kas 2026 | Emre: "yekpare milli takım seçimi" |
+| G51 | Kalıcı arşiv: geçmiş sezonların tam tabloları, krallıklar, sezon sezon transfer arşivi (en pahalılar, kulüp harcamaları), sezon karşılaştırma | CBM 4.12.0 · 16 Kas 2026 | Emre: "ne nerede, kim nereye gitmiş, kümüle bilgi yok" |
+| G52 | Canlı transfer dönemi: transferler pencere boyunca gün gün (yaz 1 Tem–1 Eyl, kış 2 Oca–1 Şub), büyük işler ortada ve son günde; bomba transfer, haftalık özet, son gün | CBM 4.12.1 · 16 Kas 2026 | Emre: "transfer sezonları çok sönük" |
+| G53 | Telefonda tablo yatay kaymaz: uzun ad kısalır (…), dar sütunlar; kaydırınca soldaki adın kesilmesi yok | CBM 4.12.1 · 16 Kas 2026 | Emre'nin uçak testi: puan durumunda kulüp adları kesik |
 
 ## Durum matrisi
 
@@ -141,6 +145,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G47 milli takım menajerliği | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G48 yürüyerek uçtan uca deneme | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
 | G49 VR rahat hareket + ışın | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — |
+| G50 yalnız milli takım kariyeri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Notlar
 
@@ -165,3 +173,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G47** CBM 4.11.0: `core/millitakim.js` (teklif, planla, eleme/turnuva, sonucIsle, federasyon güveni), `ui/milliTakim.js`, `core/milli.js` (yönetilen ülkenin çağrısı ve katılımı menajerin kararından), test `test/millitakim.test.mjs`. Milli maçlarda oyuncu rolü kullanılmıyor (kısa kamp; rolleriSec bek rolleri ölçümde yöneten tarafı zayıflattı, ayrıca bakılacak). KM (16 Kas): `araclar/cbm-veri/km28.mjs` en güçlü 32 ülkeyi 'mt' (Milli Takımlar, kıta "Milli") ligi olarak üretir; Klasik ve Modern'de hazırlık maçı ve lig ile oynanıyor, haftalık kadro aktarımında yenilenir. Kalan (⏳): KM3 turnuva modu (Dünya Kupası usulü grup + eleme).
 - **G48** TY HD (16 Kas): `hd-onizleme/araclar/dilim-dene.mjs` (Playwright; klasik karo yolu BFS, uzun otu dolaşır, konuşma/menü/dövüşte A, güçlü hamle başa, konuşma dökümü `konusmalar.txt`). İlk koşuda dört aksaklık buldu (bkz. HD-GUNLUK 16 Kas).
 - **G49** TY HD (16 Kas): `hd-onizleme/src/xr.js` (çubuklar, dönüş, ışın), `src/vrpanel.js` (dünyaya sabit levha, düğme alanları), `araclar/vr-dene.mjs` (IWER ile yürüme/dönüş/ışın/dövüş denemesi). KM VR ve NS Salon VR'da benzeri var mı taranmadı.
+- **G50–G53** CBM 4.12 (16 Kas, Emre'nin 13 saatlik uçak testi sonrası): `core/millitakim.js` + `ui/milliTakim.js` milliYeniEkran (issiz.neden 'milli'), `core/arsiv.js` + `ui/arsiv.js` (D.trArsiv dizi kayıt, D.sezonArsiv, D.kulupSezon), `core/sd.js` pencereAc/pencereGunu/pencereBitir + `core/pencere.js` (gelen kutusu ve haberler). KM'de lig modu için arşiv ve milli takım kariyeri uyar (⏳). Aynı testten diğer notlar: TY oda ekranında üst/alt siyah bant ve arkadaş seçiminde karışık çizim (G45/G42 işinde), TY savaşta hamle menüsü oyuncu kutusunu örtüyor; TO (Deli Dumrul) yatayda iki yanda siyah bant; CBM gelen kutusunda başlık saat alanına biniyor, gol tekrarında şerit düğmeleri örtüyor, izleme kamerası çok yakın (CBM'de sırada).
