@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#f3e6c8"><canvas id="c"></canvas>
+<script type="module">
+import * as N from '../netlik.js';
+import '../cizim/otuken2d.js';
+const c = document.getElementById('c'), S = 4; c.width = 360 * S; c.height = 230 * S; const g = c.getContext('2d'); g.scale(S, S);
+const L = [['fidancik',11,11],['ulucinar',14,15],['karsak',14,11],['sukarsagi',14,11],['gokkarsagi',14,11],['odkarsagi',14,11],['arslancik',12,11],['arslan',24,12],['uluarslan',24,12],['turankaplani',24,12],['tazi',20,11],['ceylan',14,14],['kulan',14,11],['argali',20,12]];
+let x = 4, y = 4; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); if (!t.__hd) throw new Error('yok '+k); if (x + w*3 > 356) { x = 4; y += 50; } g.drawImage(t.__hd, x, y, w*3, h*3); x += w*3 + 6; }
+x = 4; y = 205; for (const [k,w,h] of L) { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, 'y_'+k); g.drawImage(t.__hd, x, y, w, h); x += w + 5; }
+document.title = 'hazir';
+</script>
