@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { scene, yukseklik, ezik } from './sahne.js';
 import { yaratikModel } from './kit.js';
+import { birak, isikAl, isikBirak, kalici } from './bellek.js';
 import { M, durumKisa } from './dil.js';
 import { oyun, $, bekle } from './durum.js';
 import { temur, bozboru } from './oyuncu.js';
@@ -57,17 +58,17 @@ function patlama(pos, renk) {
     g.add(p);
   }
   g.position.copy(pos).y += 0.7; scene.add(g);
-  const l = new THREE.PointLight(renk, 18, 6); l.position.copy(g.position); scene.add(l);
+  const l = isikAl(renk, 18, 6, g.position); // ışık havuzundan (sayısı değişmez: takılma yok)
   oyun.savas.efekt.push({ g, l, m, t: 0 });
 }
 function simsek(hedef) {
   const pts = []; const a = hedef.position.clone().add(new THREE.Vector3(0, 6, 0));
   for (let i = 0; i <= 8; i++) pts.push(new THREE.Vector3(a.x + (Math.random() - 0.5) * 0.8, a.y - i * 0.7, a.z + (Math.random() - 0.5) * 0.8));
   const obj = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.06, 5), new THREE.MeshBasicMaterial({ color: 0xfff3b0 }));
-  scene.add(obj); const l = new THREE.PointLight(0xfff3b0, 30, 12); l.position.copy(hedef.position).y += 2; scene.add(l);
-  setTimeout(() => { scene.remove(obj); scene.remove(l); }, 260);
+  scene.add(obj); const l = isikAl(0xfff3b0, 30, 12, hedef.position.clone().setY(hedef.position.y + 2));
+  setTimeout(() => { birak(obj); isikBirak(l); }, 260);
 }
-const ip = new THREE.MeshStandardMaterial({ color: 0xc8a46a, roughness: 0.9 });
+const ip = kalici(new THREE.MeshStandardMaterial({ color: 0xc8a46a, roughness: 0.9 }));
 function kementKur() {
   const g = new THREE.Group();
   const halka = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.04, 6, 24), ip); halka.rotation.x = Math.PI / 2; g.add(halka);
@@ -138,7 +139,7 @@ export async function savasAc(ayar) {
 export async function donusum(m, hedef) {
   const sv = oyun.savas, d = D();
   const eskiId = m.id, yeniId = hedef || YARATIK[m.id].ev[1];
-  if (sv.biz) scene.remove(sv.biz);
+  if (sv.biz) birak(sv.biz);
   if (sv.yabani) sv.yabani.visible = false;
   if (sv.egModel) sv.egModel.visible = false;
   sv.biz = modelKur(eskiId); scene.add(sv.biz); sv.anim.cik = null; sv.anim.bayil = null;
@@ -149,8 +150,8 @@ export async function donusum(m, hedef) {
   while (sv.anim.donusum.t < 3.2) await bekle(50);
   // yeni biçim
   m.id = yeniId; hesapla(m); d.bitig.gorulen[yeniId] = true; d.bitig.yakalanan[yeniId] = true;
-  scene.remove(sv.biz); sv.biz = modelKur(yeniId); scene.add(sv.biz);
-  sv.biz.traverse((o) => { if (o.isMesh && o.material.emissive) { o.material = o.material.clone(); o.material.emissive.setHex(0xffffff); } });
+  birak(sv.biz); sv.biz = modelKur(yeniId); scene.add(sv.biz);
+  sv.biz.traverse((o) => { if (o.isMesh && o.material.emissive) { o.material = o.material.clone(); o.material.userData.kalici = false; o.material.emissive.setHex(0xffffff); } });
   sv.anim.donusum = { t: 0, son: true };
   patlama(sv.biz.position, 0xfff6d0); patlama(sv.biz.position, 0xf6d37a);
   SES.yakalandi(); kutuYaz('B', m, true);
@@ -163,9 +164,10 @@ export async function donusum(m, hedef) {
 async function bitir(sonuc) {
   const sv = oyun.savas;
   if (sonuc === 'kacti') { sv.anim.kac = { t: 0 }; await bekle(500); }
-  scene.remove(sv.yabani); if (sv.biz) scene.remove(sv.biz); if (sv.kement) scene.remove(sv.kement); if (sv.egModel) scene.remove(sv.egModel);
-  if (sv.arena) { scene.remove(sv.arena); const H = aktifHarita(); if (H) H.grup.visible = true; }
-  sv.efekt.forEach((e) => { scene.remove(e.g); scene.remove(e.l); });
+  // dövüşün bütün modelleri GPU'dan bırakılır (PLAN 7b: eskiden her dövüş belleği büyütüyordu)
+  birak(sv.yabani); birak(sv.biz); birak(sv.kement); birak(sv.egModel);
+  if (sv.arena) { birak(sv.arena); const H = aktifHarita(); if (H) H.grup.visible = true; }
+  sv.efekt.forEach((e) => { birak(e.g); isikBirak(e.l); }); sv.efekt = [];
   bozboru.visible = !!D().takim.length; ezik.value.w = 0;
   $('savas').style.display = 'none'; $('diyalog').style.display = 'none'; $('ipucu').style.display = 'block'; $('kumanda').classList.remove('savasta');
   oyun.savas = null; oyun.sonKarsilasma = performance.now();
@@ -184,7 +186,7 @@ function kancalar() {
     // klasik çip sesleri, klasik savas.js'teki yerlerinde (zafer: ezgi)
     ses: (ad) => { if (ad === 'zafer') muzik('zafer'); else SES[ad]?.(); },
     async dusmanCik(d) {
-      const s = sv(); scene.remove(s.yabani);
+      const s = sv(); birak(s.yabani);
       s.yabani = modelKur(d.dusman.id); s.yabani.rotation.y = Math.PI; s.yabani.scale.setScalar(0.01); scene.add(s.yabani);
       s.anim.cik2 = { t: 0 }; gor(d.dusman.id); kutuYaz('D', d.dusman, false); await bekle(450);
     },
@@ -233,7 +235,7 @@ function kancalar() {
 
     async cik(d) {
       const s = sv();
-      if (s.biz) scene.remove(s.biz);
+      if (s.biz) birak(s.biz);
       s.biz = modelKur(d.biz.id); s.biz.scale.setScalar(0.01); s.anim.cik = { t: 0 };
       yereKoy(s.biz, s.merkez.x + 0.5, s.merkez.z + 0.4); scene.add(s.biz);
       kutuYaz('B', d.biz, true); kutuYaz('D', d.dusman, false);
@@ -265,7 +267,7 @@ function kancalar() {
       const son = 1.1 + Math.min(3, sallanma) * 0.7 + 0.5;
       while (s.anim.kement && s.anim.kement.t < son) await bekle(50);
       if (sallanma >= 4) { patlama(k.position, 0xf6d37a); await bekle(600); }
-      else { s.anim.kement = null; scene.remove(k); s.kement = null; s.yabani.visible = true; s.anim.cik2 = { t: 0 }; await bekle(400); }
+      else { s.anim.kement = null; birak(k); s.kement = null; s.yabani.visible = true; s.anim.cik2 = { t: 0 }; await bekle(400); }
     },
   };
 }
@@ -346,8 +348,8 @@ export function savasAnim(dt, t) {
   // efektler
   for (const e of s.efekt) {
     e.t += dt; e.g.children.forEach((p) => { p.position.addScaledVector(p.userData.v, dt); p.userData.v.y -= 9 * dt; });
-    e.m.opacity = Math.max(0, 1 - e.t * 1.6); e.l.intensity = Math.max(0, 18 * (1 - e.t * 3));
+    e.m.opacity = Math.max(0, 1 - e.t * 1.6); if (e.l) e.l.intensity = Math.max(0, 18 * (1 - e.t * 3));
   }
-  s.efekt = s.efekt.filter((e) => { if (e.t > 0.7) { scene.remove(e.g); scene.remove(e.l); return false; } return true; });
+  s.efekt = s.efekt.filter((e) => { if (e.t > 0.7) { birak(e.g); isikBirak(e.l); return false; } return true; });
   temur.position.y = yukseklik(temur.position.x, temur.position.z);
 }

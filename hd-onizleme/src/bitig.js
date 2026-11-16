@@ -10,6 +10,7 @@ import { D } from '../../src/durum.js';
 // Bitig klasikteki gibi Dede Korkut verince açılır (deneme kısayollarında hep açık)
 const bitigVar = () => !!D().bayrak.bitig || /^#(bitig|harita|savas)/.test(location.hash);
 import { yaratikModel, KIT_TURLERI } from './kit.js';
+import { birak as gpuBirak } from './bellek.js';
 
 const tuval = $('bitigTuval');
 const ciz = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, alpha: true });
@@ -37,7 +38,7 @@ export const bitigAcik = () => acik;
 
 function yukle() {
   const id = KIT_TURLERI[sira], Y = YARATIK[id];
-  if (model) doner.remove(model);
+  if (model) gpuBirak(model); // önceki tür GPU'dan bırakılır
   model = yaratikModel(id);
   // ölçüye göre kamerayı ayarla (model döner'e eklenmeden ölçülür; yoksa önceki türün ölçeği/açısı karışır)
   model.updateMatrixWorld(true);

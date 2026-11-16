@@ -1,11 +1,23 @@
 // Sahne: çizici, kamera, ışık, gökyüzü, arazi, dağlar, dalgalanan otlar.
 import * as THREE from 'three';
+import { isikHavuzu, birak } from './bellek.js';
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Telefon (dokunmatik ya da dar ekran): çözünürlük 1,5 ile sınırlı, gölge haritası 1024, otlar seyrek (PLAN 7b).
+// Kare hızı düşerse çözünürlük kendiliğinden iner (main.js kareOlc). Deneme: #yuksek ile telefonda da tam kalite.
+const telefon = !location.hash.includes('yuksek') && (matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600);
+const ENFAZLA_PR = telefon ? 1.5 : 2;
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+let pr = Math.min(devicePixelRatio, ENFAZLA_PR);
+renderer.setPixelRatio(pr);
+// kare hızı düşükse çözünürlüğü bir basamak indir (en az 1); dönerse false
+function cozunurlukIndir() {
+  const yeni = Math.max(1, Math.round((pr - 0.25) * 4) / 4);
+  if (yeni >= pr) return false;
+  pr = yeni; renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight); return true;
+}
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = telefon ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.xr.enabled = true;
@@ -29,10 +41,11 @@ scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x6b5a3a, 0.9));
 const gunes = new THREE.DirectionalLight(0xffd9a0, 2.4);
 gunes.position.set(-40, 30, -50);
 gunes.castShadow = true;
-gunes.shadow.mapSize.set(2048, 2048);
+gunes.shadow.mapSize.setScalar(telefon ? 1024 : 2048);
 Object.assign(gunes.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
 gunes.shadow.bias = -0.0005;
 scene.add(gunes); scene.add(gunes.target);
+isikHavuzu(scene, 4); // ocaklar ve dövüş parıltıları bu dört ışığı paylaşır (sayı hiç değişmez)
 
 // ---------- arazi ----------
 function gurultu(x, z) {
@@ -117,4 +130,6 @@ function icMekan(ic) {
   scene.background = ic ? KOYU : null;
   scene.fog.color.set(ic ? 0x120d08 : 0xe8c9a0); scene.fog.near = ic ? 24 : 60; scene.fog.far = ic ? 58 : 190; // içeride sis kameradan (≈15 birim) ötede başlar: otağın dibindeki bey kararmasın
 }
-export { icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };
+// İlk önizlemenin obası (çayır, 7600 ot, yer) klasik haritalar gelince GPU'dan tamamen bırakılır.
+function obaBirak() { obaNesneleri.forEach((o) => birak(o)); obaNesneleri.length = 0; }
+export { telefon, cozunurlukIndir, obaBirak, icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };

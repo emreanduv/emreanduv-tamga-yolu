@@ -6,6 +6,7 @@ import { scene, yukseklik, UZUN } from './sahne.js';
 import { otaglar } from './oba.js';
 import { insan } from './karakterler.js';
 import { yaratikModel } from './kit.js';
+import { birak } from './bellek.js';
 import { oyun } from './durum.js';
 import { yonOku } from './giris.js';
 import { vrde, vrYon, bakisAci } from './xr.js';
@@ -31,7 +32,7 @@ export const bozboru = new THREE.Group(); bozboru.position.set(-1.6, 0, 7); scen
 let yoldasTur = null;
 export function yoldasKur(id) {
   if (id === yoldasTur) return; yoldasTur = id;
-  bozboru.clear(); bozboru.userData = {};
+  [...bozboru.children].forEach(birak); bozboru.userData = {};
   if (!id) { bozboru.visible = false; return; }
   const m = yaratikModel(id); bozboru.add(m); bozboru.userData = m.userData; bozboru.visible = !oyun.savas;
 }

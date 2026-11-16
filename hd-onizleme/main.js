@@ -1,7 +1,7 @@
 // Tamga Yolu · HD önizleme (three.js). Bir Mr. Anduv! yapımıdır.
 // Giriş noktası: modülleri bağlar, döngüyü ve açılış ekranını kurar. Oyun akışı klasik oyunun kendisi (src/akis.js).
 import * as THREE from 'three';
-import { renderer, scene, camera, zaman, obaNesneleri } from './src/sahne.js';
+import { renderer, scene, camera, zaman, obaBirak, telefon, cozunurlukIndir } from './src/sahne.js';
 import { T, dilAyarla } from './src/dil.js';
 import { oyun, $ } from './src/durum.js';
 import { aBasinca, bBasinca, startBasinca } from './src/giris.js';
@@ -23,14 +23,14 @@ import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
 import { SES } from '../src/ses.js';
 
-window.__tamga = { vrde, vr, w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
+window.__tamga = { renderer, vrde, vr, w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
   iyilestir: () => { for (const m of D().takim) { m.can = m.maxCan; m.durum = null; for (const h of m.hamle) h.pp = HAMLE[h.id].pp; } }, // dövüş arası heybeden ot/kımız yerine
   egit: (n) => { const d = D(); d.takim = d.takim.map((m) => yeniYoldas(m.id, m.lv + n)); }, // yolda geçen eğitimin yerine
   // deneme oyuncusu en güçlü hamlesini seçer gibi: güçlü (aynı tipse ×1,5) hamle başa
   hamleSirala: () => { for (const m of D().takim) m.hamle.sort((a, b) => { const g = (h) => HAMLE[h.id].guc * (YARATIK[m.id].t.includes(HAMLE[h.id].tip) ? 1.5 : 1) * (h.pp > 0 ? 1 : 0); return g(b) - g(a); }); } }; // + yürüyerek deneme (araclar/dilim-dene.mjs) // denemeler için (Playwright)
 // Klasik ses motoru (../src/ses.js): tarayıcı sesi ancak bir dokunuş/tuşla açar; her ilk dokunuşta uyandır (iOS, Quest dahil).
 for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, () => SES.uyandir(), { capture: true, passive: true });
-obaNesneleri.forEach((o) => { o.visible = false; }); // ilk önizlemenin obası: klasik haritalar geldi
+obaBirak(); // ilk önizlemenin obası: klasik haritalar geldi, GPU'dan bırakılır
 
 aBasinca(() => {
   if (bitigAcik()) { bitigKaydir(1); return; }
@@ -51,7 +51,8 @@ const klasikCiz = (s, ctx) => { ctx.clearRect(0, 0, GW, GH); s.ciz(ctx); };
 
 const saat = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  const dt = Math.min(saat.getDelta(), 0.05), t = saat.elapsedTime;
+  const ham = saat.getDelta(), dt = Math.min(ham, 0.05), t = saat.elapsedTime;
+  kareOlc(ham);
   zaman.value = t;
   if (vrde()) vrGuncelle(oyun.durum === 'dunya' && serbest() && !oyun.savas && !menuAcik() && !diyalogAcik());
   const vc = vrCubuk();
@@ -65,6 +66,24 @@ renderer.setAnimationLoop(() => {
   temur.userData.anim?.(t); // nefes, göz kırpma, diz/dirsek
   renderer.render(scene, camera);
 });
+
+// Kare ölçümü (PLAN 7b): telefonda iki saniyelik ortalama 40 karenin altına düşerse çözünürlük bir basamak iner
+// (1,5 → 1,25 → 1). #olcum ile ekranın köşesinde kare hızı, çizim sayısı ve GPU belleği görünür (denemek için).
+const olcum = location.hash.includes('olcum') ? Object.assign(document.body.appendChild(document.createElement('div')), { id: 'olcum' }) : null;
+if (olcum) olcum.style.cssText = 'position:fixed;left:6px;top:calc(env(safe-area-inset-top) + 6px);z-index:99;font:11px/1.35 monospace;color:#fff;background:#0009;padding:4px 6px;border-radius:6px;pointer-events:none;white-space:pre';
+let kSure = 0, kSay = 0, kBekle = 4;
+function kareOlc(ham) {
+  if (renderer.xr.isPresenting || document.hidden || ham > 0.5) return; // VR'da tarayıcı kendi hızını tutar; arka plandan dönüş sayılmaz
+  kSure += ham; kSay++;
+  if (kSure < 2) return;
+  const fps = kSay / kSure; kSure = 0; kSay = 0;
+  if (kBekle > 0) kBekle--; // açılışın ilk saniyeleri (yükleme, derleme) sayılmaz
+  else if (telefon && fps < 40 && oyun.durum === 'dunya' && cozunurlukIndir()) kBekle = 1;
+  if (olcum) {
+    const i = renderer.info;
+    olcum.textContent = `${fps.toFixed(0)} kare/sn · ${renderer.getPixelRatio()}x${telefon ? ' (telefon)' : ''}\nçizim ${i.render.calls} · üçgen ${(i.render.triangles / 1000).toFixed(0)}k\ngeometri ${i.memory.geometries} · doku ${i.memory.textures} · gölgelendirici ${i.programs.length}`;
+  }
+}
 
 // İlk "nasıl oynanır" ipucu (rehber standardı): oyuncu gerçekten yürüyene dek dünyada kalır; konuşma/menü/dövüşte gizli.
 let yurudu = false, ipX = null, ipZ = 0;

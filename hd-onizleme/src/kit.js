@@ -6,13 +6,14 @@ import * as THREE from 'three';
 import { P } from '../../src/cizimler.js';
 import { YARATIK } from '../../src/veri.js';
 import { TARIF2 } from './kit2.js';
+import { kalici } from './bellek.js';
 
 // ---------- renk ve malzeme ----------
 const renk = (id, h) => (YARATIK[id] && YARATIK[id].r && YARATIK[id].r[h]) || P[h] || h;
 const onbellek = new Map();
 function mat(c, opt = {}) {
   const k = c + JSON.stringify(opt);
-  if (!onbellek.has(k)) onbellek.set(k, new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: 0.85, flatShading: true, ...opt }));
+  if (!onbellek.has(k)) onbellek.set(k, kalici(new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: 0.85, flatShading: true, ...opt })));
   return onbellek.get(k);
 }
 const koyult = (c, f = 0.6) => '#' + new THREE.Color(c).multiplyScalar(f).getHexString();

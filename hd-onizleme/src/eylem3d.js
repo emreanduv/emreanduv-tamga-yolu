@@ -10,6 +10,7 @@ import { D } from '../../src/durum.js';
 import { yaratikModel } from './kit.js';
 import { temur } from './oyuncu.js';
 import { oyun } from './durum.js';
+import { kalici } from './bellek.js';
 
 const mat = (r, o = {}) => new THREE.MeshStandardMaterial({ color: r, roughness: 0.85, ...o });
 
@@ -57,12 +58,12 @@ export function oltaGoster(v) { oltaAcik = v; }
 
 // ---------- yerdeki eşyalar ve fidanlar (harita başına) ----------
 let keseler = [], H = null;
-const keseGeo = new THREE.SphereGeometry(0.28, 9, 7).scale(1, 0.85, 1);
-const keseMat = mat('#a0703a'), bagMat = mat('#e0a83a', { roughness: 0.4, metalness: 0.3 });
+const keseGeo = kalici(new THREE.SphereGeometry(0.28, 9, 7).scale(1, 0.85, 1));
+const keseMat = kalici(mat('#a0703a')), bagMat = kalici(mat('#e0a83a', { roughness: 0.4, metalness: 0.3 }));
 const parilti = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
   const g = x.createRadialGradient(32, 32, 0, 32, 32, 30); g.addColorStop(0, 'rgba(255,240,180,1)'); g.addColorStop(0.3, 'rgba(246,211,122,0.6)'); g.addColorStop(1, 'rgba(246,211,122,0)');
-  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return kalici(new THREE.CanvasTexture(c));
 })();
 export function haritaEylemKur(harita, esyalar) {
   H = harita; keseler = [];

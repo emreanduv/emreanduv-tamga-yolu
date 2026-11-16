@@ -2,7 +2,9 @@
 // olduğu gibi 3D'ye çevirir. Harita, kişi ve geçişler klasik dosyalardan okunur (virtual:klasik-haritalar);
 // HD'ye kendine özgü içerik eklenmez. 1 karo = K birim; haritanın ortası dünyanın ortasıdır.
 import * as THREE from 'three';
-import { scene, yerAyarla, otMalzeme, zaman, icMekan } from './sahne.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { scene, yerAyarla, otMalzeme, zaman, icMekan, telefon } from './sahne.js';
+import { birak, kalici, isikAl, isikBirak } from './bellek.js';
 // Haritalar klasik hikâye dosyalarının kendisinden (işlevleriyle); ölçü/renk sabitleri derlemede okunur.
 import { HARITA } from '../../src/haritalar.js';
 import { KISI_RENK, BINA_OLCU, YURUNUR } from 'virtual:klasik-haritalar';
@@ -16,7 +18,7 @@ const GECER = new Set(YURUNUR);
 // ---------- yardımcılar ----------
 const hex = (s) => new THREE.Color(s);
 const mats = {};
-const mat = (renk, o = {}) => (mats[renk + JSON.stringify(o)] ??= new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o }));
+const mat = (renk, o = {}) => (mats[renk + JSON.stringify(o)] ??= kalici(new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o })));
 
 // Ağaçların ardında kalan oyuncu (Kayın Ormanı gibi sık ormanlarda): kamerayla oyuncu arasındaki ağaç parçaları
 // kafes deseniyle seyrelir, en ortası açılır. Gölgeler değişmez. Uniform'ları kamera.js her karede doldurur.
@@ -42,8 +44,12 @@ const agacMat = (renk, o = {}) => (mats['agac' + renk + JSON.stringify(o)] ??= (
       }`);
   };
   m.customProgramCacheKey = () => 'agacGoru';
-  return m;
+  return kalici(m);
 })());
+const otMats = {};
+const otMat = (r) => (otMats[r] ??= kalici(otMalzeme(r)));
+// otların sıklığı: telefonda yarıya yakın (görüntü aynı kalsın diye biraz kalın)
+const OT = telefon ? { uzun: 26, cim: 4, s: 1.2 } : { uzun: 46, cim: 9, s: 1 };
 function tohum(n) { let s = n >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 const yon2rot = { asagi: 0, yukari: Math.PI, sol: -Math.PI / 2, sag: Math.PI / 2 };
 
@@ -124,10 +130,10 @@ export function haritaKur(ad) {
   };
   const M = {
     govde: mat('#6b4423'), cam: agacMat('#2f6b3a', { flatShading: true }), cam2: agacMat('#3f8040', { flatShading: true }), kayin: agacMat('#4a8a3c', { flatShading: true }),
-    gGovde: agacMat('#6b4423'), cali: agacMat('#5fa040', { flatShading: true }), ot: otMalzeme(0x4e8a3a), cim: otMalzeme(0x8aa84a), kaya: mat('#8a8a80', { flatShading: true }),
+    gGovde: agacMat('#6b4423'), cali: agacMat('#5fa040', { flatShading: true }), ot: otMat(0x4e8a3a), cim: otMat(0x8aa84a), kaya: mat('#8a8a80', { flatShading: true }),
     cit: mat('#a0703a'), yar: mat('#b07848', { flatShading: true }), duvar: mat('#e8d8b0'), seritK: mat('#a8322a'), tas: mat('#8a8a80', { flatShading: true }),
   };
-  const CICEK = ['#f0f0f0', '#e04a3a', '#f6d37a'].map((r) => new THREE.MeshStandardMaterial({ color: r, roughness: 0.6 }));
+  const CICEK = ['#f0f0f0', '#e04a3a', '#f6d37a'].map((r) => mat(r, { roughness: 0.6 }));
   const isiklar = [], fidanlar = new Map();
   for (let y = -PAY; y < yuk + PAY; y++) for (let x = -PAY; x < gen + PAY; x++) {
     const ch = karo(x, y), [wx, wz] = dunya(x, y), j = () => (rnd() - 0.5) * K * 0.5;
@@ -138,9 +144,9 @@ export function haritaKur(ad) {
       if (rnd() < 0.55) { koy('cam', G.cam, M.cam, tx, ty, tz, s, r); koy('cam2', G.cam2, M.cam2, tx, ty, tz, s, r); } else koy('kayin', G.kayin, M.kayin, tx, ty, tz, s, r);
       if (!ic2 && rnd() < 0.3) koy('cali', G.cali, M.cali, wx + j(), yer(wx, wz) - 0.3, wz + j(), 0.6 + rnd() * 0.4, rnd() * 6, false);
     } else if (ch === '"') {
-      for (let i = 0; i < 46; i++) { const tx = wx + (rnd() - 0.5) * K, tz = wz + (rnd() - 0.5) * K; koy('ot', G.ot, M.ot, tx, yer(tx, tz) - 0.05, tz, 0.75 + rnd() * 0.5, rnd() * 6, false); }
+      for (let i = 0; i < OT.uzun; i++) { const tx = wx + (rnd() - 0.5) * K, tz = wz + (rnd() - 0.5) * K, s = 0.75 + rnd() * 0.5; koy('ot', G.ot, M.ot, tx, yer(tx, tz) - 0.05, tz, s, rnd() * 6, false, s * OT.s, s, s * OT.s); }
     } else if (ch === '.' || ch === ',' || ch === '=' || ch === 'T' || ch === 'r') {
-      for (let i = 0; i < 9; i++) { const tx = wx + (rnd() - 0.5) * K, tz = wz + (rnd() - 0.5) * K; koy('cim', G.cim, M.cim, tx, yer(tx, tz) - 0.03, tz, 0.7 + rnd() * 0.7, rnd() * 6, false); }
+      for (let i = 0; i < OT.cim; i++) { const tx = wx + (rnd() - 0.5) * K, tz = wz + (rnd() - 0.5) * K; koy('cim', G.cim, M.cim, tx, yer(tx, tz) - 0.03, tz, 0.7 + rnd() * 0.7, rnd() * 6, false); }
       if (ch === ',') for (let i = 0; i < 7; i++) { const tx = wx + (rnd() - 0.5) * K * 0.9, tz = wz + (rnd() - 0.5) * K * 0.9; koy('cicek' + (i % 3), G.cicek, CICEK[i % 3], tx, yer(tx, tz) + 0.18, tz, 1, 0, false); }
     }
     if (ch === 'r') koy('kaya', G.kaya, M.kaya, wx, yer(wx, wz) + 0.25, wz, 1, rnd() * 6, true, 1.1, 0.75, 1);
@@ -168,7 +174,7 @@ export function haritaKur(ad) {
     if (ch === 'c') koy('tezgah', G.kutu, mat('#8a8a80'), wx, 0, wz, 1, 0, true, K * 0.95, 0.95, K * 0.95);
     if (ch === 'o') {
       for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; koy('ocakTas', G.kaya, M.kaya, wx + Math.cos(a) * 0.55, 0.1, wz + Math.sin(a) * 0.55, 0.25); }
-      const isik = new THREE.PointLight(0xff8a3a, 5, 9, 1.6); isik.position.set(wx, 0.9, wz); grup.add(isik); isiklar.push(isik);
+      const isik = isikAl(0xff8a3a, 5, 9, new THREE.Vector3(wx, 0.9, wz), 1.6); if (isik) isiklar.push(isik); // havuzdan (bkz. bellek.js)
       const alev = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8).translate(0, 0.4, 0), new THREE.MeshBasicMaterial({ color: 0xffa040 })); alev.position.set(wx, 0.1, wz); grup.add(alev); isiklar.push(alev);
     }
   }
@@ -181,15 +187,20 @@ export function haritaKur(ad) {
   // ---- su ----
   let suMat = null;
   if (h.karo.some((r) => r.includes('~')) || (h.kenar === '~')) {
-    suMat = new THREE.MeshStandardMaterial({ color: 0x3f86c8, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.85 });
+    suMat = mats.su ??= kalici(new THREE.MeshStandardMaterial({ color: 0x3f86c8, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.85 }));
     suMat.onBeforeCompile = (s) => {
       s.uniforms.zaman = zaman;
       s.vertexShader = 'uniform float zaman;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed.y += sin(zaman*1.6 + position.x*1.3)*0.03 + cos(zaman*1.1 + position.z*1.7)*0.03;');
     };
+    // bütün su karoları tek geometride: göl ne kadar büyük olursa olsun tek çizim (eskiden karo başına bir)
+    const parca = [];
     for (let y = 0; y < yuk; y++) for (let x = 0; x < gen; x++) if (karo(x, y) === '~' || karo(x, y) === 'b') {
       const [wx, wz] = dunya(x, y);
-      const g = new THREE.PlaneGeometry(K, K, 3, 3).rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, suMat); m.position.set(wx, -0.18, wz); m.receiveShadow = true; grup.add(m);
+      parca.push(new THREE.PlaneGeometry(K, K, 3, 3).rotateX(-Math.PI / 2).translate(wx, -0.18, wz));
+    }
+    if (parca.length) {
+      const m = new THREE.Mesh(mergeGeometries(parca), suMat); m.receiveShadow = true; grup.add(m);
+      parca.forEach((g) => g.dispose());
     }
   }
 
@@ -229,6 +240,7 @@ export function haritaKur(ad) {
 
   return {
     ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis, fidanlar,
+    birak() { isiklar.forEach((l) => { if (l.isLight) isikBirak(l); }); birak(grup); },
     guncelle(t) {
       isiklar.forEach((l) => { if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },
@@ -322,8 +334,7 @@ export const aktifHarita = () => aktif;
 export function haritaDegis(ad) {
   if (!HARITA[ad]) return null;
   if (aktif) {
-    scene.remove(aktif.grup);
-    aktif.grup.traverse((m) => { if (m.isInstancedMesh) m.dispose(); });
+    aktif.birak(); // geometri, malzeme, örnek tamponları ve ocak ışıkları bırakılır (PLAN 7b)
   }
   aktif = haritaKur(ad);
   scene.add(aktif.grup); icMekan(!!aktif.h.ic);
