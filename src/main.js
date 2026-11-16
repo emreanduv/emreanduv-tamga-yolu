@@ -28,6 +28,7 @@ import './cizim/kizilkaya2d.js';
 import './cizim/bolum2_2d.js';
 import './cizim/bolum3_2d.js';
 import './cizim/sugok2d.js';
+import './cizim/otuken2d.js';
 import { YARATIK, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
