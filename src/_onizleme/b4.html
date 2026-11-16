@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#88c070"><canvas id="c"></canvas>
+<script type="module">
+import * as N from '../netlik.js';
+import '../cizim/bina2d_ek.js';
+import '../cizim/karo2d_ek.js';
+import { kutu, ok } from '../grafik.js';
+const c = document.getElementById('c'), S = 4; c.width = 480 * S; c.height = 240 * S; const g = c.getContext('2d'); g.scale(S, S);
+const ciz = (k, x, y, w, h) => { const t = document.createElement('canvas'); t.width = w; t.height = h; N.hdAs(t, k); if (!t.__hd) throw new Error('yok ' + k); g.drawImage(t.__hd, x, y, w, h); };
+let x = 4; for (const [k,w,h] of [['kale',112,88],['kumbet',48,56],['kurgan',112,72],['sifa',80,72],['bedesten',80,56]]) { ciz('bina:'+k, x, 4, w, h); x += w + 6; }
+let kx = 4; for (const k of ['b','g','W','L','U','D','f','i','p','n','q']) { ciz('karo:'+k, kx, 100, 16, 16); ciz('karo:'+k, kx, 116, 16, 16); ciz('karo:'+k, kx+16, 100, 16, 16); ciz('karo:'+k, kx+16, 116, 16, 16); kx += 36; }
+kutu(g, 4, 140, 236, 50); g.font = '8px monospace'; g.fillStyle='#1a120a'; g.fillText('DEDE KORKUT: Yol uzundur.', 10, 156); ok(g, 220, 176);
+kutu(g, 250, 140, 110, 62, true); kutu(g, 370, 140, 100, 40); ok(g, 376, 148);
+document.title = 'hazir';
+</script>
