@@ -6,7 +6,7 @@ import { T, dilAyarla } from './src/dil.js';
 import { oyun, $ } from './src/durum.js';
 import { aBasinca, bBasinca, startBasinca } from './src/giris.js';
 import { menuAcik, menuA, menuB, menuGuncelle, menuAc } from './src/menu.js';
-import { vrde, vrCubuk } from './src/xr.js';
+import { vrde, vrCubuk, vrGuncelle, vr } from './src/xr.js';
 import './src/vrpanel.js';
 import { ilerle, diyalogAcik } from './src/diyalog.js';
 import { temur, yuru, yoldas } from './src/oyuncu.js';
@@ -22,7 +22,7 @@ import { yeniYoldas, HAMLE, YARATIK } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
 
-window.__tamga = { w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
+window.__tamga = { vrde, vr, w, D, aktifHarita, G, HARITA, heybeEylemi, temur, serbest, oyun, menuAcik, diyalogAcik, yoldasEkle: (id, sv) => { D().takim.unshift(yeniYoldas(id, sv)); D().bitig.yakalanan[id] = D().bitig.gorulen[id] = true; },
   iyilestir: () => { for (const m of D().takim) { m.can = m.maxCan; m.durum = null; for (const h of m.hamle) h.pp = HAMLE[h.id].pp; } }, // dövüş arası heybeden ot/kımız yerine
   egit: (n) => { const d = D(); d.takim = d.takim.map((m) => yeniYoldas(m.id, m.lv + n)); }, // yolda geçen eğitimin yerine
   // deneme oyuncusu en güçlü hamlesini seçer gibi: güçlü (aynı tipse ×1,5) hamle başa
@@ -50,7 +50,8 @@ const saat = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(saat.getDelta(), 0.05), t = saat.elapsedTime;
   zaman.value = t;
-  const vc = vrde() ? vrCubuk() : { x: 0, z: 0 };
+  if (vrde()) vrGuncelle(oyun.durum === 'dunya' && serbest() && !oyun.savas && !menuAcik() && !diyalogAcik());
+  const vc = vrCubuk();
   menuGuncelle(dt, vc.x, vc.z);
   klasikTick(dt, klasikCiz);
   yuru(dt, () => {}, serbest()); akisGuncelle(dt, t); yoldas(dt, t); savasAnim(dt, t); kamera(dt);

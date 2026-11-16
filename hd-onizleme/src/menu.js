@@ -36,6 +36,9 @@ function sec(i) {
   acik = null; $('menu').style.display = 'none';
   r(o.geri ? -1 : i);
 }
+// VR ışını: düğmenin üstüne gelince işaretle, tetikle seç
+export function menuIsaretle(i) { if (acik && i >= 0 && i < acik.ogeler.length && !acik.ogeler[i].pasif && acik.secili !== i) { acik.secili = i; isaretle(); } }
+export function menuSecIndex(i) { if (!acik || i < 0 || i >= acik.ogeler.length || acik.ogeler[i].pasif) return false; sec(i); return true; }
 export function menuA() { if (acik) sec(acik.secili); }
 export function menuB() { if (!acik) return; if (acik.ogeler.some((o) => o.geri)) { const r = acik.r; acik = null; $('menu').style.display = 'none'; r(-1); } }
 

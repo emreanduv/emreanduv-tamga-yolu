@@ -3,17 +3,14 @@ import * as THREE from 'three';
 import { camera, dolly, gunes } from './sahne.js';
 import { oyun } from './durum.js';
 import { temur } from './oyuncu.js';
-import { vrde } from './xr.js';
+import { vrde, vr } from './xr.js';
 import { aktifHarita, goruUni } from './harita3d.js';
 import { acilisOdak } from './akis.js';
 
 const kamHedef = new THREE.Vector3(), kamPoz = new THREE.Vector3(0, 6, 16);
 export function kamera(dt) {
-  if (vrde()) {
-    dolly.position.set(temur.position.x, temur.position.y, temur.position.z);
-    temur.visible = false; goruUni.gAcik.value = 0; return;
-  }
-  temur.visible = true; dolly.position.set(0, 0, 0);
+  if (vrde()) { vrKamera(); return; }
+  temur.visible = true; dolly.position.set(0, 0, 0); dolly.rotation.y = 0; vrSavas = null;
   let hedefPoz, bak;
   if (oyun.savas) {
     const m = oyun.savas.merkez;
@@ -32,3 +29,25 @@ export function kamera(dt) {
   goruUni.gKam.value.copy(camera.position); goruUni.gOyuncu.value.copy(temur.position).y += 1.1;
   gunes.position.set(temur.position.x - 40, 30, temur.position.z - 50); gunes.target.position.copy(temur.position);
 }
+
+// VR: dünyada birinci şahıs (oyuncunun yerinde), dövüşte alanın yanından seyir (düz ekrandaki dövüş kamerasının yeri).
+// Adım adım dönüş başın çevresinde olur: dönünce dolly kaydırılır, baş yerinde kalır (rahatlık).
+const ofset = new THREE.Vector3(); let sonDonus = 0, vrSavas = null, dunyaDonus = 0;
+function vrKamera() {
+  temur.visible = !!oyun.savas; goruUni.gAcik.value = 0; // dövüşte oyuncu alanda görünür (kement atar)
+  if (oyun.savas !== vrSavas) { // dövüşe giriş/çıkış: dönüşü sakla, alanı karşıdan göster
+    if (oyun.savas && !vrSavas) { dunyaDonus = vr.donus; vr.donus = 0; } else if (!oyun.savas) vr.donus = dunyaDonus;
+    vrSavas = oyun.savas; sonDonus = vr.donus; ofset.set(0, 0, 0);
+  }
+  const taban = oyun.savas ? oyun.savas.merkez.clone().add(new THREE.Vector3(2.4, 0, 5.2)) : temur.position;
+  if (vr.donus !== sonDonus) {
+    const h = new THREE.Vector3(camera.position.x, 0, camera.position.z);
+    const bas = h.clone().applyAxisAngle(Y, sonDonus).add(dolly.position);
+    dolly.position.copy(bas.sub(h.applyAxisAngle(Y, vr.donus)));
+    ofset.copy(dolly.position).sub(taban); ofset.y = 0; sonDonus = vr.donus;
+  }
+  dolly.rotation.y = vr.donus;
+  dolly.position.set(taban.x + ofset.x, oyun.savas ? oyun.savas.merkez.y : taban.y, taban.z + ofset.z);
+  gunes.position.set(temur.position.x - 40, 30, temur.position.z - 50); gunes.target.position.copy(temur.position);
+}
+const Y = new THREE.Vector3(0, 1, 0);

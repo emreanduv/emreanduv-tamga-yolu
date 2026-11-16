@@ -7,7 +7,7 @@ import { insan } from './karakterler.js';
 import { yaratikModel } from './kit.js';
 import { oyun } from './durum.js';
 import { yonOku } from './giris.js';
-import { vrde, vrYon } from './xr.js';
+import { vrde, vrYon, bakisAci } from './xr.js';
 import { aktifHarita } from './harita3d.js';
 import { D } from '../../src/durum.js';
 
@@ -46,7 +46,7 @@ export function yuru(dt, karsilasma, serbest = true) {
   let { x, z } = yonOku();
   if (vrde()) ({ x, z } = vrYon(x, z));
   const l = Math.hypot(x, z);
-  const hiz = D().binekte ? 9 : 5.2; // klasik: atla adım 14 yerine 6 kare
+  const hiz = (D().binekte ? 9 : 5.2) * (vrde() ? 0.62 : 1); // klasik: atla adım 14 yerine 6 kare; VR'da rahatlık için yavaş
   if (l > 0.12 && oyun.durum === 'dunya' && serbest) {
     x /= Math.max(1, l); z /= Math.max(1, l);
     const nx = temur.position.x + x * hiz * dt, nz = temur.position.z + z * hiz * dt;
@@ -59,7 +59,7 @@ export function yuru(dt, karsilasma, serbest = true) {
     } else if (Math.hypot(nx, nz) < 85 && !otaglar.some(([ox, oz, r]) => Math.hypot(nx - ox, nz - oz) < r + 0.5)) { temur.position.x = nx; temur.position.z = nz; }
     temur.rotation.y = Math.atan2(x, z);
     adimFazi += dt * 10;
-  } else adimFazi *= 0.85;
+  } else { adimFazi *= 0.85; if (vrde() && oyun.durum === 'dunya' && !oyun.savas) temur.rotation.y = bakisAci(); } // VR: konuşma bakılan yöne
   bacak(adimFazi);
 
   // uzun otta karşılaşma (önizleme alanı; klasik haritalarda akis.js klasik kuralla yapar)
