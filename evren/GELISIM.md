@@ -116,6 +116,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G71 | Netlik koruması: savaş tuvali gerçek pikselde (üst sınır 2,5), kare çizim süresi ölçülür; 90 kare ortalaması 14 ms'yi geçerse netlik yarım basamak iner (en az 1). Çok askerli sahnede ayrıntılı çizim yavaş telefonu kasmasın | HK D1 · 17 Kas 2026 | Ayrıntılı vektör asker çizimi eski çizimden ≈4 kat pahalı; 70 askerli savaşta yazılım çiziminde 15–40 ms (`www/index.html` netlik/netDenetle) |
 | G62 | 3D sahnede bellek ve takılma: sahneden çıkan her nesnenin (harita, dövüş modeli, efekt) geometri/malzemesi GPU'dan bırakılır, ortak malzemeler `kalici` işaretli; nokta ışık sayısı sabit (havuz: ışık sayısı değişince bütün gölgelendiriciler yeniden derlenir); telefonda çözünürlük 1,5 sınırı, 1024 gölge, seyrek ot, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer; bellek denemesi | TY HD · 16 Kas 2026 | Uzun denemede tarayıcı kapanıyordu: 90 harita turunda GPU'da 10.700 geometri birikiyordu, şimdi sabit 228 |
 | G63 | Netlik denemesi gerçek telefon ölçeğinde: Playwright'ta `deviceScaleFactor: 3` (390×844); 1 ile açınca netlik ölçeği 1'e düşer ve hata gizlenir. Netlik (tuvali S kat büyüten GL sarmalı) varken Phaser `renderTexture`/`DynamicTexture` kullanılmaz: çerçeve tamponu bütün sahneyi karartıyor; yerine yarım çözünürlüklü 2D tuval dokusu (`destination-out` ile ışık deliği) | KY 1.5.0 · 17 Kas 2026 | Ergenekon telefonda ve yan ekranda simsiyahtı; dpr 1 denemesi görmemişti (`src/scenes/Ergenekon.js` karanlik) |
+| G75 | Ekran uyanık kalsın: oyun/uygulama açıkken dokunulmasa da kararmasın (iOS `isIdleTimerDisabled`, Android `FLAG_KEEP_SCREEN_ON`, masaüstü `powerSaveBlocker`, web Wake Lock; Godot'ta varsayılan açık) | CBM 4.22 · 17 Kas 2026 | Emre: CBM'de maç izlerken ekran kapanıyordu |
 
 ## Durum matrisi
 
@@ -199,6 +200,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
 | G70 ücretsiz indir + Tam Sürüm 1,99 $ | ? | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — |
 | G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — |
+| G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
 
