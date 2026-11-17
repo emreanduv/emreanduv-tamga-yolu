@@ -99,6 +99,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G59 | Futbolun düzeni: federasyon genel kurulu (gündem, kulübün oyu, kurallar değişir), hakem atamaları ve VAR tartışması, disiplin cezaları ve tahkime itiraz, medya baskısı, manşetler, köşe yazarları | CBM 4.14.0 · 16 Kas 2026 | Emre: "yasama, yürütme, yargı, medya da gerçekteki gibi oyuna tesir etmeli" |
 | G60 | Taktik kamera (yüksek, geniş; izlemede varsayılan) | KM3 + CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi: izleme kamerası çok yakın |
 | G61 | Telefonda tekrar şeridi kontrol düğmelerini kapatmaz; kaydırılan içerik iPhone saatinin altına girmez | CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi |
+| G62 | Yeni kariyer yaz kampında başlar (1 Temmuz): transfer dönemi açık, başkanla tanışma, ilk gün camia mektupları; genel bakışta Camia kartı | CBM 4.15.0 · 17 Kas 2026 | Emre: "pek bir değişiklik yok, gene 8 Ağustos'tan başladık" |
 | G62 | 3D sahnede bellek ve takılma: sahneden çıkan her nesnenin (harita, dövüş modeli, efekt) geometri/malzemesi GPU'dan bırakılır, ortak malzemeler `kalici` işaretli; nokta ışık sayısı sabit (havuz: ışık sayısı değişince bütün gölgelendiriciler yeniden derlenir); telefonda çözünürlük 1,5 sınırı, 1024 gölge, seyrek ot, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer; bellek denemesi | TY HD · 16 Kas 2026 | Uzun denemede tarayıcı kapanıyordu: 90 harita turunda GPU'da 10.700 geometri birikiyordu, şimdi sabit 228 |
 | G63 | Netlik denemesi gerçek telefon ölçeğinde: Playwright'ta `deviceScaleFactor: 3` (390×844); 1 ile açınca netlik ölçeği 1'e düşer ve hata gizlenir. Netlik (tuvali S kat büyüten GL sarmalı) varken Phaser `renderTexture`/`DynamicTexture` kullanılmaz: çerçeve tamponu bütün sahneyi karartıyor; yerine yarım çözünürlüklü 2D tuval dokusu (`destination-out` ile ışık deliği) | KY 1.5.0 · 17 Kas 2026 | Ergenekon telefonda ve yan ekranda simsiyahtı; dpr 1 denemesi görmemişti (`src/scenes/Ergenekon.js` karanlik) |
 
@@ -167,6 +168,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — |
 | G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
 
