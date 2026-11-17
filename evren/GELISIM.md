@@ -100,6 +100,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G60 | Taktik kamera (yüksek, geniş; izlemede varsayılan) | KM3 + CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi: izleme kamerası çok yakın |
 | G61 | Telefonda tekrar şeridi kontrol düğmelerini kapatmaz; kaydırılan içerik iPhone saatinin altına girmez | CBM 4.14.0 · 16 Kas 2026 | Emre'nin uçak testi |
 | G62 | 3D sahnede bellek ve takılma: sahneden çıkan her nesnenin (harita, dövüş modeli, efekt) geometri/malzemesi GPU'dan bırakılır, ortak malzemeler `kalici` işaretli; nokta ışık sayısı sabit (havuz: ışık sayısı değişince bütün gölgelendiriciler yeniden derlenir); telefonda çözünürlük 1,5 sınırı, 1024 gölge, seyrek ot, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer; bellek denemesi | TY HD · 16 Kas 2026 | Uzun denemede tarayıcı kapanıyordu: 90 harita turunda GPU'da 10.700 geometri birikiyordu, şimdi sabit 228 |
+| G63 | Netlik denemesi gerçek telefon ölçeğinde: Playwright'ta `deviceScaleFactor: 3` (390×844); 1 ile açınca netlik ölçeği 1'e düşer ve hata gizlenir. Netlik (tuvali S kat büyüten GL sarmalı) varken Phaser `renderTexture`/`DynamicTexture` kullanılmaz: çerçeve tamponu bütün sahneyi karartıyor; yerine yarım çözünürlüklü 2D tuval dokusu (`destination-out` ile ışık deliği) | KY 1.5.0 · 17 Kas 2026 | Ergenekon telefonda ve yan ekranda simsiyahtı; dpr 1 denemesi görmemişti (`src/scenes/Ergenekon.js` karanlik) |
 
 ## Durum matrisi
 
@@ -146,7 +147,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G39 pipefail dersi | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
-| G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
+| G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
 | G43 WASD + oklar | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | G44 klasik içerik köprüyle (yeni görünüm) | — | — | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | — | — | — |
 | G45 dik ekranda manzaralı savaş/üst şerit | — | — | — | ? | ⏳ | ? | ? | ? | ? | ? | ? | ? | ? |
@@ -167,6 +168,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — |
+| G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
 
 ## Notlar
 
@@ -194,3 +196,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G50–G53** CBM 4.12 (16 Kas, Emre'nin 13 saatlik uçak testi sonrası): `core/millitakim.js` + `ui/milliTakim.js` milliYeniEkran (issiz.neden 'milli'), `core/arsiv.js` + `ui/arsiv.js` (D.trArsiv dizi kayıt, D.sezonArsiv, D.kulupSezon), `core/sd.js` pencereAc/pencereGunu/pencereBitir + `core/pencere.js` (gelen kutusu ve haberler). KM'de lig modu için arşiv ve milli takım kariyeri uyar (⏳). Aynı testten diğer notlar: TY oda ekranında üst/alt siyah bant ve arkadaş seçiminde karışık çizim (G45/G42 işinde), TY savaşta hamle menüsü oyuncu kutusunu örtüyor; TO (Deli Dumrul) yatayda iki yanda siyah bant; CBM gelen kutusunda başlık saat alanına biniyor, gol tekrarında şerit düğmeleri örtüyor, izleme kamerası çok yakın (CBM'de sırada).
 
 - **G62** TY HD (16 Kas): `hd-onizleme/src/bellek.js` (`birak`, `kalici`, ışık havuzu), `src/sahne.js` (telefon kalitesi, `cozunurlukIndir`), `main.js` (`kareOlc`, `#olcum` ekran ölçümü), `araclar/bellek-dene.mjs` (90 haritayı üç tur yükler, geometri sayısı büyümemeli). three.js kullanan her 3D üründe (NS Salon VR? KY modern görünümü gelirse) aynı kurallar; KM/CBM Godot'ta ayrıca taranacak.
+- **G42/G63** KY 1.5.0 (17 Kas): `cizim-hd` main'e alındı (A1–A8). Denemede Ergenekon telefon ölçeğinde (S=3) ve yan ekranda simsiyahtı: netlik.js'in GL sarmalı Phaser `renderTexture` çerçeve tamponuyla uyuşmuyor. Karanlık örtü yarım çözünürlüklü 2D tuval dokusuna çevrildi (`src/scenes/Ergenekon.js`). Topçular ve Hisar'a netlik taşınırken RenderTexture/DynamicTexture araması yapılmalı ve deneme `deviceScaleFactor: 3` ile yapılmalı.
