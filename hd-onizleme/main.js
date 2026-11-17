@@ -12,6 +12,7 @@ import { ilerle, diyalogAcik } from './src/diyalog.js';
 import { temur, yuru, yoldas } from './src/oyuncu.js';
 import { savasAnim, savasA, savasAc } from './src/savas.js';
 import { kamera } from './src/kamera.js';
+import { gunKare } from './src/gun.js';
 import { bitigAcik, bitigKapat, bitigKaydir, bitigGuncelle, bitigKisayol } from './src/bitig.js';
 import { HARITA, aktifHarita } from './src/harita3d.js';
 import { w, heybeEylemi, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, kayitVar, denemeHazirla } from './src/akis.js';
@@ -58,7 +59,7 @@ renderer.setAnimationLoop(() => {
   const vc = vrCubuk();
   menuGuncelle(dt, vc.x, vc.z);
   klasikTick(dt, klasikCiz);
-  yuru(dt, () => {}, serbest()); akisGuncelle(dt, t); yoldas(dt, t); savasAnim(dt, t); kamera(dt);
+  yuru(dt, () => {}, serbest()); akisGuncelle(dt, t); yoldas(dt, t); savasAnim(dt, t); kamera(dt); gunKare(dt);
   aktifHarita()?.guncelle(t);
   bitigGuncelle(dt, t);
   { const g = oyun.durum === 'dunya' && serbest() ? 'block' : 'none'; const md = $('menuDug'); if (md.style.display !== g) md.style.display = g; }

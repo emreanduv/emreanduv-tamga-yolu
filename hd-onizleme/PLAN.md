@@ -30,6 +30,7 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
 - [ ] 7. Cila: ışık/gökyüzü günün saatine göre, sesler (klasik oyunun ses motoru), yürüyüş/saldırı animasyonları, performans (telefonda 60 kare).
   - [x] 7a (16 Kas, 3): sesler, klasik ses motoru (`../src/ses.js`) klasikteki yerlerinde: harita ezgileri, menü/diyalog tıkı, duvara çarpma, karşılaşma, vuruş (etkili vuruşta güçlü), bayılma, seviye, şifa, hamle öğrenme, kement fırlatma ve sallanma, yakalama, kaçış, eğitici yenilince zafer ezgisi; AYARLAR'da klasik SES: AÇIK/KAPALI; ilk dokunuşta/tuşta/VR tetiğinde ses uyanır.
   - [x] 7b (16 Kas, 4): telefon performansı. Sebep bulundu: harita ve dövüş değiştikçe GPU belleği bırakılmıyordu (90 harita turunda 10.700 geometri birikiyordu). Şimdi her şey bırakılıyor (`src/bellek.js`; üç turda sabit 228), nokta ışıklar sabit havuzda (gölgelendirici sayısı 39 → 14, vuruşta/ocakta yeniden derleme yok), su tek çizim, telefonda çözünürlük ≤1,5, gölge 1024, ot seyrek, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer. `#olcum` ile ekranda kare hızı/çizim/bellek. Dilim yürüyüşü ilk kez baştan sona tarayıcı kapanmadan geçti.
-  - [ ] 7c: ışık/gök günün saatine göre; yürüyüş/saldırı animasyonları.
+  - [x] 7c-1 (17 Kas): ışık/gök günün saatine göre (`src/gun.js`): güneşin yeri oyuncunun saatinden ve tarihinden gerçek hesapla (Kasım'da alçak öğle güneşi, 17 civarı gün batımı); gün batımı/alacakaranlık renkleri, gece ay ışığı, ay diski ve yıldızlar; AYARLAR → IŞIK: GERÇEK SAAT / HEP GÜNDÜZ. Deneme: `#saat=22`, `node araclar/saat-dene.mjs`.
+  - [ ] 7c-2: yürüyüş/saldırı/vuruş animasyonları.
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

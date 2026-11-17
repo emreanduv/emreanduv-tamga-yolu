@@ -31,13 +31,14 @@ const dolly = new THREE.Group(); dolly.add(camera); scene.add(dolly);
 // gökyüzü
 const gok = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
-  uniforms: { ust: { value: new THREE.Color(0x3f6fa8) }, ufuk: { value: new THREE.Color(0xf4c98a) }, gunes: { value: new THREE.Vector3(-0.6, 0.25, -0.75).normalize() } },
+  uniforms: { ust: { value: new THREE.Color(0x3f6fa8) }, ufuk: { value: new THREE.Color(0xf4c98a) }, gunes: { value: new THREE.Vector3(-0.6, 0.25, -0.75).normalize() }, ay: { value: new THREE.Vector3(0.5, 0.6, -0.6).normalize() }, gece: { value: 0 } },
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-  fragmentShader: 'uniform vec3 ust; uniform vec3 ufuk; uniform vec3 gunes; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6,0.0,1.0); vec3 c = mix(ufuk, ust, pow(h,0.7)); float g = max(dot(vP, gunes),0.0); c += vec3(1.0,0.8,0.5)*pow(g,180.0)*1.5 + vec3(1.0,0.6,0.3)*pow(g,8.0)*0.25; gl_FragColor = vec4(c,1.0); }',
+  // gunes: güneş yönü (ufkun altındaysa diski görünmez); ay ve gece (0-1): gece göğünde ay diski ve hâlesi (gun.js)
+  fragmentShader: 'uniform vec3 ust; uniform vec3 ufuk; uniform vec3 gunes; uniform vec3 ay; uniform float gece; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6,0.0,1.0); vec3 c = mix(ufuk, ust, pow(h,0.7)); float g = max(dot(vP, gunes),0.0) * step(-0.02, gunes.y); c += (vec3(1.0,0.8,0.5)*pow(g,180.0)*1.5 + vec3(1.0,0.6,0.3)*pow(g,8.0)*0.25) * (1.0-gece); float a = max(dot(vP, ay),0.0); c += (vec3(0.92,0.94,1.0)*smoothstep(0.9993,0.9996,a) + vec3(0.5,0.6,0.8)*pow(a,60.0)*0.18) * gece; gl_FragColor = vec4(c,1.0); }',
 }));
 scene.add(gok);
 
-scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x6b5a3a, 0.9));
+const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6b5a3a, 0.9); scene.add(hemi);
 const gunes = new THREE.DirectionalLight(0xffd9a0, 2.4);
 gunes.position.set(-40, 30, -50);
 gunes.castShadow = true;
@@ -125,11 +126,12 @@ otlar(2600, () => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()
 
 // İç mekân (klasik haritada ic: true): gök ve dağlar gizlenir, çevre koyu ocak karanlığı.
 const KOYU = new THREE.Color(0x120d08);
+const ortam = { ic: false, sisRenk: new THREE.Color(0xe8c9a0) }; // dış sis rengini günün saati belirler (gun.js)
 function icMekan(ic) {
-  gok.visible = !ic; daglar.forEach((d) => { d.visible = !ic; });
+  ortam.ic = ic; gok.visible = !ic; daglar.forEach((d) => { d.visible = !ic; });
   scene.background = ic ? KOYU : null;
-  scene.fog.color.set(ic ? 0x120d08 : 0xe8c9a0); scene.fog.near = ic ? 24 : 60; scene.fog.far = ic ? 58 : 190; // içeride sis kameradan (≈15 birim) ötede başlar: otağın dibindeki bey kararmasın
+  scene.fog.color.copy(ic ? KOYU : ortam.sisRenk); scene.fog.near = ic ? 24 : 60; scene.fog.far = ic ? 58 : 190; // içeride sis kameradan (≈15 birim) ötede başlar: otağın dibindeki bey kararmasın
 }
 // İlk önizlemenin obası (çayır, 7600 ot, yer) klasik haritalar gelince GPU'dan tamamen bırakılır.
 function obaBirak() { obaNesneleri.forEach((o) => birak(o)); obaNesneleri.length = 0; }
-export { telefon, cozunurlukIndir, obaBirak, icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };
+export { gok, hemi, ortam, daglar, telefon, cozunurlukIndir, obaBirak, icMekan, renderer, scene, camera, dolly, gunes, yukseklik, zaman, ezik, UZUN, yerAyarla, obaNesneleri, otMalzeme };

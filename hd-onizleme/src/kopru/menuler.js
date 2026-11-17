@@ -12,6 +12,7 @@ import { soyle } from '../diyalog.js';
 import { dil, dilAyarla, M } from '../dil.js';
 import { bitigAc as bitig3D, bitigAcik } from '../bitig.js';
 import { oyun, bekle } from '../durum.js';
+import { isikKipi, isikKipiDegis } from '../gun.js';
 
 const kac = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const ad = (m) => kac(t(YARATIK[m.id].ad));
@@ -110,9 +111,11 @@ async function kartAc() {
 // ---- AYARLAR (HD önizlemede: klasik SES aç/kapa ve dil) ----
 async function ayarlarAc() {
   for (;;) {
-    const i = await menuAc(kac(t('AYARLAR')), [{ html: kac(t(SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI')), genis: true }, { html: 'Türkçe' }, { html: 'English' }], { sutun: 2, geri: GERI() });
+    const isik = isikKipi() === 'saat' ? (dil === 'en' ? 'LIGHT: REAL TIME' : 'IŞIK: GERÇEK SAAT') : (dil === 'en' ? 'LIGHT: ALWAYS DAY' : 'IŞIK: HEP GÜNDÜZ');
+    const i = await menuAc(kac(t('AYARLAR')), [{ html: kac(t(SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI')), genis: true }, { html: isik, genis: true }, { html: 'Türkçe' }, { html: 'English' }], { sutun: 2, geri: GERI() });
     if (i === 0) { SES.degistir(); SES.tik(); continue; }
-    if (i === 1) dilAyarla('tr'); else if (i === 2) dilAyarla('en');
+    if (i === 1) { isikKipiDegis(); SES.tik(); continue; } // gök ve ışık günün saatine göre ya da hep gündüz (gun.js)
+    if (i === 2) dilAyarla('tr'); else if (i === 3) dilAyarla('en');
     return;
   }
 }

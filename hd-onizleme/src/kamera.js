@@ -1,6 +1,7 @@
 // Kamera: dünyada omuz üstü takip, savaşta yandan görünüm, VR'da birinci şahıs.
 import * as THREE from 'three';
-import { camera, dolly, gunes } from './sahne.js';
+import { camera, dolly } from './sahne.js';
+import { gunesKonum } from './gun.js';
 import { oyun } from './durum.js';
 import { temur } from './oyuncu.js';
 import { vrde, vr } from './xr.js';
@@ -27,7 +28,7 @@ export function kamera(dt) {
   // ağaç seyreltme: yalnız dünyada (dövüşte ve açılışta kamera başka yere bakar)
   goruUni.gAcik.value = !oyun.savas && oyun.durum === 'dunya' && aktifHarita() ? 1 : 0;
   goruUni.gKam.value.copy(camera.position); goruUni.gOyuncu.value.copy(temur.position).y += 1.1;
-  gunes.position.set(temur.position.x - 40, 30, temur.position.z - 50); gunes.target.position.copy(temur.position);
+  gunesKonum(temur.position);
 }
 
 // VR: dünyada birinci şahıs (oyuncunun yerinde), dövüşte alanın yanından seyir (düz ekrandaki dövüş kamerasının yeri).
@@ -48,6 +49,6 @@ function vrKamera() {
   }
   dolly.rotation.y = vr.donus;
   dolly.position.set(taban.x + ofset.x, oyun.savas ? oyun.savas.merkez.y : taban.y, taban.z + ofset.z);
-  gunes.position.set(temur.position.x - 40, 30, temur.position.z - 50); gunes.target.position.copy(temur.position);
+  gunesKonum(temur.position);
 }
 const Y = new THREE.Vector3(0, 1, 0);
