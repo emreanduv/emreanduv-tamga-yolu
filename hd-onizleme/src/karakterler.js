@@ -1,5 +1,6 @@
 // Karakterler: insan (Temür, Dede Korkut). Yaratıklar kit.js'te.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 function mat(c, opt = {}) { return new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...opt }); }
 function golgeli(g) { g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return g; }
@@ -56,18 +57,18 @@ function insan({ kaftan, kusak, sapka, sakal, yaka = 0xe0a83a, salvar = 0x3a2a1c
   const kafa = new THREE.Mesh(yuvarla(0.27, 18, 14), ten); kafa.scale.set(0.95, 1.05, 0.95); kafa.position.y = 0.3; bas.add(kafa);
   [1, -1].forEach((y) => { const k = new THREE.Mesh(yuvarla(0.06, 8, 6), ten); k.scale.set(0.5, 1, 0.8); k.position.set(y * 0.26, 0.29, 0); bas.add(k); });
   const burun = new THREE.Mesh(yuvarla(0.045, 8, 6), ten); burun.scale.set(0.9, 1, 1.1); burun.position.set(0, 0.26, 0.26); bas.add(burun);
-  const gozler = [];
+  // gözler kendi grubunda (göz kırpınca grup dikeyde ezilir; birleştirilince tek çizim kalır)
+  const gozG = new THREE.Group(); gozG.position.y = 0.33; bas.add(gozG);
   [1, -1].forEach((y) => {
-    const ak = new THREE.Mesh(yuvarla(0.05, 10, 8), mat(0xf6f2ea)); ak.scale.set(1, 1.15, 0.5); ak.position.set(y * 0.095, 0.33, 0.235); bas.add(ak);
-    const bebek = new THREE.Mesh(yuvarla(0.03, 8, 6), kara); bebek.position.set(y * 0.095, 0.325, 0.255); bas.add(bebek);
-    const isil = new THREE.Mesh(yuvarla(0.009, 4, 3), mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 })); isil.position.set(y * 0.085, 0.34, 0.284); bas.add(isil);
+    const ak = new THREE.Mesh(yuvarla(0.05, 10, 8), mat(0xf6f2ea)); ak.scale.set(1, 1.15, 0.5); ak.position.set(y * 0.095, 0, 0.235); gozG.add(ak);
+    const bebek = new THREE.Mesh(yuvarla(0.03, 8, 6), kara); bebek.position.set(y * 0.095, -0.005, 0.255); gozG.add(bebek);
+    const isil = new THREE.Mesh(yuvarla(0.009, 4, 3), mat(0xffffff)); isil.position.set(y * 0.085, 0.01, 0.284); gozG.add(isil);
     const kas = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.022, 0.03), mat(sakal ? 0xf4f2ec : sac)); kas.position.set(y * 0.1, 0.4, 0.24); kas.rotation.z = y * -0.12; bas.add(kas);
-    gozler.push(ak, bebek, isil);
   });
   const agiz = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.009, 4, 10, Math.PI), mat(0x7a2a20)); agiz.rotation.z = Math.PI; agiz.position.set(0, 0.2, 0.25); bas.add(agiz);
   // saç (arkada ve yanlarda)
   const sacM = mat(sakal ? 0xf4f2ec : sac, { roughness: 1 });
-  const sacK = new THREE.Mesh(new THREE.SphereGeometry(0.285, 18, 12, Math.PI * 0.78, Math.PI * 1.44, 0, Math.PI * 0.6), sacM); sacK.position.y = 0.31; // önde yüz açık kalır bas.add(sacK);
+  const sacK = new THREE.Mesh(new THREE.SphereGeometry(0.285, 18, 12, Math.PI * 0.78, Math.PI * 1.44, 0, Math.PI * 0.6), sacM); sacK.position.y = 0.31; bas.add(sacK); // önde yüz açık kalır (eskiden yorumun içinde kalmış, saç hiç eklenmiyordu)
   if (sapka) { // börk: kürk kenar + sivri tepe + püskül
     const kenarB = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.075, 8, 20), mat(kurk, { roughness: 1 })); kenarB.rotation.x = Math.PI / 2; kenarB.position.y = 0.5; bas.add(kenarB);
     const tepe = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.42, 16), mat(sapka)); tepe.position.y = 0.74; tepe.rotation.z = -0.08; bas.add(tepe);
@@ -96,11 +97,51 @@ function insan({ kaftan, kusak, sapka, sakal, yaka = 0xe0a83a, salvar = 0x3a2a1c
       [bacakS, bacakD].forEach((b) => { b.userData.diz.rotation.x = Math.max(0, b.rotation.x) * 0.9 + 0.05; });
       if (!sakal) [kolS, kolD].forEach((k) => { k.userData.dirsek.rotation.x = -0.25 - Math.max(0, -k.rotation.x) * 0.6; });
       // göz kırpma
-      const kapali = (t % 3.7) < 0.12;
-      gozler.forEach((m) => { m.scale.y = kapali ? 0.15 : m === gozler[0] || m === gozler[3] ? 1.15 : 1; });
+      gozG.scale.y = (t % 3.7) < 0.12 ? 0.15 : 1;
     },
   };
+  birlestir(g);
   return golgeli(g);
+}
+
+// Cila (a), 17 Kasım: kişi başına ~40 parça ~40 çizim demekti (gölgeyle iki katı; iç mekânda ~300).
+// Aynı eklemde duran (birlikte dönen) parçalar renkleri köşelere yazılarak tek geometride birleştirilir;
+// malzeme kişi başına bir mat (+ maden parlaklığı olan toka için bir tane). Eklemler (kalça/diz, omuz/dirsek,
+// gövde, baş, gözler, kopuz) ayrı kalır; yürüyüş/dövüş canlandırmaları aynen çalışır. ~40 → ~13 çizim.
+function birlestir(kok) {
+  const malz = {};
+  const al = (anah, m) => malz[anah] || (malz[anah] = new THREE.MeshStandardMaterial({
+    vertexColors: true, roughness: anah === 'maden' ? 0.3 : 0.85, metalness: anah === 'maden' ? 0.7 : 0,
+  }));
+  const gruplar = []; kok.traverse((o) => { if (!o.isMesh) gruplar.push(o); });
+  for (const grup of gruplar) {
+    const kume = {};
+    for (const c of grup.children) {
+      if (!c.isMesh || c.children.length || !c.material?.isMeshStandardMaterial) continue;
+      const anah = c.material.metalness > 0.5 ? 'maden' : 'mat';
+      (kume[anah] ||= []).push(c);
+    }
+    for (const [anah, parcalar] of Object.entries(kume)) {
+      if (parcalar.length < 2) continue;
+      const geos = parcalar.map((c) => {
+        c.updateMatrix();
+        const geo = c.geometry.clone();
+        geo.applyMatrix4(c.matrix);
+        for (const ad of Object.keys(geo.attributes)) if (ad !== 'position' && ad !== 'normal') geo.deleteAttribute(ad);
+        const n = geo.attributes.position.count, renk = c.material.color, dizi = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) { dizi[i * 3] = renk.r; dizi[i * 3 + 1] = renk.g; dizi[i * 3 + 2] = renk.b; }
+        geo.setAttribute('color', new THREE.BufferAttribute(dizi, 3));
+        return geo;
+      });
+      const hepsiIndeksli = geos.every((x) => x.index);
+      const birlesik = mergeGeometries(hepsiIndeksli ? geos : geos.map((x) => (x.index ? x.toNonIndexed() : x)));
+      geos.forEach((x) => x.dispose());
+      if (!birlesik) continue;
+      const tek = new THREE.Mesh(birlesik, al(anah));
+      parcalar.forEach((c) => { grup.remove(c); c.geometry.dispose(); });
+      grup.add(tek);
+    }
+  }
 }
 
 export { mat, golgeli, insan };
