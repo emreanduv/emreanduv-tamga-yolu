@@ -52,7 +52,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P08 | Mağaza görselleri tek dil: aynı çerçeve, afiş renkleri, ilk görselde oyunun sözü, son görselde imza | 14 Kas 2026 | Bir oyunu gören öbürünü tanısın |
 | P09 | Tanıtım videosu 15–30 sn (App Store önizleme, Play tanıtım, sosyal medya kesiti) | 14 Kas 2026 | Mağazada en çok dönüştüren öğe |
 | P10 | İngilizce mağaza sayfası (en-US, en-GB) | NS 1.2 · 12 Kas 2026 | Dünyaya açılmak |
-| P11 | Mağaza fiyatı 0 (ücretsiz indirme); ilk bölüm(ler) bedava, devamı uygulama içi Tam Sürüm 1,99 $ (G70, 17 Kas 2026); mağazada doğru | Emre | Kural |
+| P11 | Mağaza fiyatı 0 (ücretsiz indirme); ilk bölüm(ler) bedava, devamı uygulama içi Tam Sürüm 1,99 $, her mağazada (G70, 17 Kas 2026). YR, NS ve bu türden kamu yararı uygulamaları tamamen ücretsiz: amaç Mr. Anduv! markasının görünürlüğü; mağazada doğru | Emre | Kural |
 | P12 | Uygulama içi puan, başarıdan sonra (= G03) | MA · Kas 2026 | Puan, mağazada sıralama |
 | P13 | Paylaş mesajı mağaza bağlantılı (= G04) | MA · Kas 2026 | Ağızdan ağıza |
 | P14 | Her sürümde sosyal medya paketi: yenilikler görseli + 15 sn video + iki dilde metin (hazırlanır, Emre paylaşır) | 14 Kas 2026 | Güncellemeyi duyurmak |
