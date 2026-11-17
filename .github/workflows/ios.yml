@@ -51,8 +51,11 @@ jobs:
               print('::warning::bundle ID kaydedildi: com.anduv.tamgayolu')
           else:
               print('::warning::bundle ID zaten kayıtlı: %s'%b[0]['id'])
-          apps=api('apps?filter[bundleId]=com.anduv.tamgayolu')['data']
-          print('::warning::App Store Connect uygulama kaydı: %s'%([x['attributes']['name'] for x in apps] or 'YOK'))
+          try:
+              apps=api('apps?filter[bundleId]=com.anduv.tamgayolu')['data']
+              print('::warning::App Store Connect uygulama kaydı: %s'%([x['attributes']['name'] for x in apps] or 'YOK'))
+          except Exception as e:
+              print('::warning::uygulama kaydı sorgulanamadı (%s), devam'%e)
           PY
       - name: Arşivle
         working-directory: ios/App
