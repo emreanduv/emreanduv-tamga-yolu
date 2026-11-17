@@ -103,6 +103,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 | Gerçek veriyle kalibrasyon: ülke ülke gerçek transfer dönemleri, gerçek yayın geliri dağılımı, PFDK ölçüsünde cezalar, gerçek stadyum maliyeti; kaynaklar kodda yazılı, tahmin olanlar "tahmin" diye işaretli | CBM 4.15.1 · 17 Kas 2026 | Emre: "gerçekçilik ve gerçek veriler çok önemli, her zaman her yerde" |
 | G64 | Gerçek ölçekte ekonomi: piyasa değerleri, ligin gerçek maaş eğrisi (Capology 2026-27, UEFA), sponsorluk ve ticari gelir, bonservis tavanı, UEFA %70 kadro maliyeti kuralı; yalnız yeni dünyalar, eski kayıtlar eski ölçekte | CBM 4.16.0 · 17 Kas 2026 | Emre: gerçek veri her yerde |
 | G65 | 🔎 Her ekrandan arama (yazdıkça oyuncu/kulüp/lig/ülke, Türkçe harf duyarsız, kelime başından) ve ayrıntılı oyuncu araması; 🌍 milli takım sayfaları (çağrılan kadrolar ve tarihleri, olası kadro, milli maç/gol/çağrı) | CBM 4.17.0 · 17 Kas 2026 | Emre: "oyuncuyu nereden arayacağım, milli takım kadrolarını nereden göreceğim" |
+| G66 | 🔭 Scout merkezi: bütün raporlar kalıcı arşivde, sezon sezon ve toplam; ülke/lig/mevki/genç/sözleşmesi biten scout görevleri; imza önerilen ve gelecek vaat eden gençler SD listesine kendiliğinden girer | CBM 4.18.0 · 17 Kas 2026 | Emre: FM2010'daki kümüle scout kayıtları; raporu açıp tek tek SD'ye önermek zorunda kalmasın |
+| G67 | 💳 Taksitli bonservis (peşin, 2–4 taksit, taksit başına %2,5 vade farkı; yapay zekâ kulüpleri de bütçeyi aşmadan taksitle alır; finans ekranında borç/alacak) | CBM 4.18.0 · 17 Kas 2026 | Emre: günümüz futbolunda bütçeyi aşmamak için taksit |
+| G68 | ❗ Verilmesi gereken kararlarda oyun durur (gelen resmî teklif, federasyon oylaması); gelen kutusunda mesaj altında önceki/sonraki ve Devam | CBM 4.18.0 · 17 Kas 2026 | Emre: teklif hiç önüne gelmeden SD reddetti; sürekli yukarı kaydırıp Devam'a basma döngüsü |
+| G69 | 🎁 Sürpriz transfer: başkan (dünya yıldızı) ve SD (geleceğin yıldızı, fırsat) dönemde bir kez inisiyatif alır; başkanın tarzına göre | CBM 4.18.0 · 17 Kas 2026 | Emre: yönetim ve SD teknik direktöre hoş sürprizler yapabilsin |
 | G62 | 3D sahnede bellek ve takılma: sahneden çıkan her nesnenin (harita, dövüş modeli, efekt) geometri/malzemesi GPU'dan bırakılır, ortak malzemeler `kalici` işaretli; nokta ışık sayısı sabit (havuz: ışık sayısı değişince bütün gölgelendiriciler yeniden derlenir); telefonda çözünürlük 1,5 sınırı, 1024 gölge, seyrek ot, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer; bellek denemesi | TY HD · 16 Kas 2026 | Uzun denemede tarayıcı kapanıyordu: 90 harita turunda GPU'da 10.700 geometri birikiyordu, şimdi sabit 228 |
 | G63 | Netlik denemesi gerçek telefon ölçeğinde: Playwright'ta `deviceScaleFactor: 3` (390×844); 1 ile açınca netlik ölçeği 1'e düşer ve hata gizlenir. Netlik (tuvali S kat büyüten GL sarmalı) varken Phaser `renderTexture`/`DynamicTexture` kullanılmaz: çerçeve tamponu bütün sahneyi karartıyor; yerine yarım çözünürlüklü 2D tuval dokusu (`destination-out` ile ışık deliği) | KY 1.5.0 · 17 Kas 2026 | Ergenekon telefonda ve yan ekranda simsiyahtı; dpr 1 denemesi görmemişti (`src/scenes/Ergenekon.js` karanlik) |
 
@@ -175,6 +179,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — |
 | G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
 
