@@ -11,6 +11,7 @@ import { yaratikModel } from './kit.js';
 import { temur } from './oyuncu.js';
 import { oyun } from './durum.js';
 import { kalici } from './bellek.js';
+import { dortAyak } from './yuruyus.js';
 
 const mat = (r, o = {}) => new THREE.MeshStandardMaterial({ color: r, roughness: 0.85, ...o });
 
@@ -97,10 +98,12 @@ export function eylemGuncelle(dt, t, w, hareket) {
   else if (u.bacakS) { u.bacakS.rotation.z = 0; u.bacakD.rotation.z = 0; }
   if (binek) {
     const au = at.userData;
-    au.ayak?.forEach((a, i) => { a.rotation.z = hareket ? Math.sin(t * 16 + (i % 2 ? Math.PI : 0) + (i > 1 ? 1.2 : 0)) * 0.6 : a.rotation.z * 0.8; });
+    // dörtnal: saniyede ~2,2 döngü (gerçek atta 2-2,5); durunca bacaklar yavaşça toplanır
+    au.gen = Math.max(0, Math.min(1, (au.gen || 0) + (hareket ? 6 : -4) * dt));
+    if (hareket) au.faz = ((au.faz || 0) + dt * 2.2) % 1;
     if (au.kuyruk) au.kuyruk.rotation.x = Math.sin(t * 5) * 0.2;
     au.anim && au.anim(t);
-    at.position.y = hareket ? Math.abs(Math.sin(t * 16)) * 0.08 : 0;
+    at.position.y = dortAyak(at.children[0], au.faz || 0, 'dortnal', au.gen); // iç model: burnu yerel +x
   }
   // sal: suda oyuncunun altında hafifçe sallanır
   sal.visible = !!d.salda && !oyun.savas;

@@ -7,7 +7,7 @@ import { birak, isikAl, isikBirak, kalici } from './bellek.js';
 import { M, durumKisa } from './dil.js';
 import { oyun, $, bekle } from './durum.js';
 import { temur, bozboru } from './oyuncu.js';
-import { HAMLE, YARATIK, TIP, ESYA, yeniYoldas, xpSeviye } from './klasik.js';
+import { HAMLE, YARATIK, TIP, ESYA, yeniYoldas, xpSeviye, OZEL_TIP } from './klasik.js';
 import { Dovus } from './dovus.js';
 import { menuAc } from './menu.js';
 import { kisiKur, aktifHarita } from './harita3d.js';
@@ -67,6 +67,15 @@ function simsek(hedef) {
   const obj = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.06, 5), new THREE.MeshBasicMaterial({ color: 0xfff3b0 }));
   scene.add(obj); const l = isikAl(0xfff3b0, 30, 12, hedef.position.clone().setY(hedef.position.y + 2));
   setTimeout(() => { birak(obj); isikBirak(l); }, 260);
+}
+// özel saldırının topu: saldıranın başından hedefe yay çizerek uçar, ardında sönen bir iz bırakır
+function mermi(kim, hedef, renk) {
+  const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: renk, transparent: true, opacity: 0.95 });
+  const top = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), m); g.add(top);
+  for (let i = 1; i <= 5; i++) { const iz = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2 * (1 - i * 0.15), 0), m); iz.userData.i = i; g.add(iz); }
+  const bas = kim.position.clone(), son = hedef.position.clone(); bas.y += 0.8; son.y += 0.6;
+  scene.add(g); const l = isikAl(renk, 10, 5, bas);
+  oyun.savas.mermi = { g, l, bas, son, t: 0 };
 }
 const ip = kalici(new THREE.MeshStandardMaterial({ color: 0xc8a46a, roughness: 0.9 }));
 function kementKur() {
@@ -165,7 +174,7 @@ async function bitir(sonuc) {
   const sv = oyun.savas;
   if (sonuc === 'kacti') { sv.anim.kac = { t: 0 }; await bekle(500); }
   // dövüşün bütün modelleri GPU'dan bırakılır (PLAN 7b: eskiden her dövüş belleği büyütüyordu)
-  birak(sv.yabani); birak(sv.biz); birak(sv.kement); birak(sv.egModel);
+  birak(sv.yabani); birak(sv.biz); birak(sv.kement); birak(sv.egModel); if (sv.mermi) { birak(sv.mermi.g); isikBirak(sv.mermi.l); }
   if (sv.arena) { birak(sv.arena); const H = aktifHarita(); if (H) H.grup.visible = true; }
   sv.efekt.forEach((e) => { birak(e.g); isikBirak(e.l); }); sv.efekt = [];
   bozboru.visible = !!D().takim.length; ezik.value.w = 0;
@@ -244,7 +253,10 @@ function kancalar() {
 
     async saldiriAnim(biz, hid) {
       const s = sv(), H = HAMLE[hid];
-      if (H.guc > 0) { s.anim.saldiri = { biz, t: 0 }; await bekle(420); }
+      if (H.guc > 0 && OZEL_TIP.has(H.tip)) { // özel (od, su, ağaç, gök): yerinde kabarır, tip renginde bir top fırlatır
+        s.anim.ozel = { biz, t: 0, renk: TIP[H.tip].renk }; await bekle(300);
+        mermi(biz ? s.biz : s.yabani, biz ? s.yabani : s.biz, TIP[H.tip].renk); await bekle(330);
+      } else if (H.guc > 0) { s.anim.saldiri = { biz, t: 0 }; await bekle(430); } // fiziksel: çömelir, atılır, çarpar
       else { s.anim.durumH = { biz, t: 0 }; patlama((biz ? s.biz : s.yabani).position, TIP[H.tip].renk); await bekle(450); }
     },
 
@@ -256,10 +268,11 @@ function kancalar() {
       await bekle(500);
     },
 
-    async bayil(biz) { sv().anim.bayil = { biz, t: 0 }; SES.bayildi(); await bekle(900); },
+    async bayil(biz) { sv().anim.bayil = { biz, t: 0 }; SES.bayildi(); await bekle(1150); },
 
     async kement(sallanma) {
       const s = sv(), k = kementKur();
+      s.anim.dola = { t: 0 }; await bekle(380); // Temür kementi başının üstünde döndürür
       s.kement = k; scene.add(k); SES.firlat();
       for (let i = 0; i < Math.min(3, sallanma); i++) setTimeout(() => { if (oyun.savas === s) SES.sallan(); }, (1.1 + i * 0.7) * 1000); // her sallanmada
       s.anim.kement = { t: 0, sallanma, bas: temur.position.clone().add(new THREE.Vector3(0.3, 1.4, 0)), hedef: s.yabani.position.clone() };
@@ -291,18 +304,50 @@ export function savasAnim(dt, t) {
   if (b && b.userData.kuyruk) b.userData.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
   if (b && b.userData.kanat) { b.userData.kanat.rotation.x = Math.sin(t * 8) * 0.15; b.userData.kanat2.rotation.x = -Math.sin(t * 8) * 0.15; }
   y.position.copy(yTaban); if (b) b.position.copy(bTaban);
-  // saldırı: saldıran öne atılır
+  // duruş her kare sıfırlanır, animasyonlar üstüne ekler (modellerin burnu yerel +x: rotation.z eğilme, rotation.x yana yatma)
+  y.rotation.z = 0; y.rotation.x = 0; if (b && !A.donusum) { b.rotation.z = 0; b.rotation.x = 0; }
+  const ileri = (biz) => (biz ? 1 : -1); // bizimki +x'e, yabani -x'e bakar
+  const yumus = (x) => x * x * (3 - 2 * x);
+  // fiziksel saldırı (0,75 sn): çömelip geri çekilir → sıçrar, karşıya atılır, başını indirip çarpar → yerine döner
   if (A.saldiri) {
-    A.saldiri.t += dt * 2.4; const k = Math.sin(Math.min(1, A.saldiri.t) * Math.PI);
-    if (A.saldiri.biz) b.position.add(new THREE.Vector3(k * 2.6, k * 0.6, -0.4 * k)); else y.position.add(new THREE.Vector3(-k * 2.4, k * 0.3, 0.3 * k));
-    if (A.saldiri.t >= 1) A.saldiri = null;
+    const S = A.saldiri, o = S.biz ? b : y, yon = ileri(S.biz); S.t += dt / 0.75;
+    const p = Math.min(1, S.t); let x = 0, h = 0, egim = 0, basE = 0;
+    if (p < 0.3) { const k = yumus(p / 0.3); x = -0.35 * k; h = -0.07 * k; egim = -0.12 * k; }
+    else if (p < 0.55) { const k = yumus((p - 0.3) / 0.25); x = -0.35 + 2.95 * k; h = Math.sin(k * Math.PI) * 0.55 - 0.07 * (1 - k); egim = -0.12 + Math.sin(k * Math.PI) * 0.32 - 0.13 * k; basE = -0.55 * k; }
+    else { const k = yumus((p - 0.55) / 0.45); x = 2.6 * (1 - k); egim = -0.25 * (1 - k); basE = -0.55 * Math.max(0, 1 - k * 2.5); }
+    if (o) { o.position.x += x * yon; o.position.y += h; o.position.z += (S.biz ? -0.4 : 0.3) * Math.sin(Math.min(1, p / 0.55) * Math.PI); o.rotation.z += egim; if (o.userData.bas) o.userData.bas.rotation.z += basE; }
+    if (S.t >= 1) A.saldiri = null;
+  }
+  // özel saldırı: geri yaslanıp şahlanır, gövdesi tipin renginde ışır; top fırlayınca öne doğru savrulur
+  if (A.ozel) {
+    const S = A.ozel, o = S.biz ? b : y; S.t += dt / 0.6;
+    const p = Math.min(1, S.t), kalk = p < 0.45 ? yumus(p / 0.45) : 1 - yumus((p - 0.45) / 0.55);
+    if (o) {
+      o.rotation.z += kalk * 0.3 - (p > 0.45 ? Math.sin((p - 0.45) / 0.55 * Math.PI) * 0.18 : 0);
+      o.position.y += kalk * 0.12; o.position.x -= ileri(S.biz) * kalk * 0.2;
+      if (o.userData.bas) o.userData.bas.rotation.z += kalk * 0.35;
+      if (!A.vurus || A.vurus.biz !== S.biz) o.traverse((m) => { if (m.isMesh && m.material.emissive) m.material.emissive.setHex(S.renk).multiplyScalar(kalk * 0.45); });
+    }
+    if (S.t >= 1) { o?.traverse((m) => m.isMesh && m.material.emissive?.setHex(0)); A.ozel = null; }
+  }
+  if (s.mermi) {
+    const M2 = s.mermi; M2.t += dt / 0.33;
+    const p = Math.min(1, M2.t), yer = (q) => new THREE.Vector3().lerpVectors(M2.bas, M2.son, q).setY(THREE.MathUtils.lerp(M2.bas.y, M2.son.y, q) + Math.sin(q * Math.PI) * 0.9);
+    M2.g.children.forEach((c) => { const q = Math.max(0, p - (c.userData.i || 0) * 0.05); c.position.copy(yer(q)); c.rotation.set(M2.t * 9, M2.t * 7, 0); });
+    if (M2.l) M2.l.position.copy(M2.g.children[0].position);
+    if (M2.t >= 1) { birak(M2.g); isikBirak(M2.l); s.mermi = null; }
   }
   if (A.durumH) { A.durumH.t += dt * 2.5; const o = A.durumH.biz ? b : y; o.position.y += Math.abs(Math.sin(A.durumH.t * Math.PI * 2)) * 0.35; if (A.durumH.t >= 1) A.durumH = null; }
-  // vuruş: titreme + kırmızı yanıp sönme
+  // vuruş: darbeyle geri savrulur (çabuk gider, yavaş döner), başı geriye atılır, titrer, kırmızı yanıp söner
   if (A.vurus) {
     A.vurus.t += dt * 4; const o = A.vurus.biz ? b : y;
     if (o) {
-      o.position.x += Math.sin(A.vurus.t * 20) * (A.vurus.guclu ? 0.2 : 0.12) * Math.max(0, 2 - A.vurus.t);
+      const p = A.vurus.t / 2, g = A.vurus.guclu ? 1.6 : 1;
+      const it = p < 0.12 ? p / 0.12 : Math.max(0, 1 - yumus(Math.min(1, (p - 0.12) / 0.7)));
+      o.position.x -= ileri(A.vurus.biz) * it * 0.45 * g;
+      o.position.y += it * 0.05 * g; o.rotation.z += it * 0.22 * g; o.rotation.x += it * 0.08 * g;
+      if (o.userData.bas) o.userData.bas.rotation.z += it * 0.3;
+      o.position.x += Math.sin(A.vurus.t * 20) * (A.vurus.guclu ? 0.12 : 0.07) * Math.max(0, 2 - A.vurus.t) * 0.5;
       o.traverse((m) => { if (m.isMesh) m.material.emissive?.setHex(Math.floor(A.vurus.t * 8) % 2 ? 0x662222 : 0); });
       if (A.vurus.t > 2) { o.traverse((m) => m.isMesh && m.material.emissive?.setHex(0)); A.vurus = null; }
     } else A.vurus = null;
@@ -316,22 +361,35 @@ export function savasAnim(dt, t) {
       b.scale.setScalar(1 + (ac ? 0.06 : 0) + Math.sin(T * 3) * 0.04);
       b.rotation.y = T * T * 1.2;
     } else {
-      const k = Math.max(0, 1 - T / 1.2), c = Math.round(255 * k);
+      const k = Math.max(0, 1 - T / 1.2);
       b.traverse((o) => { if (o.isMesh && o.material.emissive) o.material.emissive.setRGB(k, k, k * 0.9); });
-      b.scale.setScalar(1 + k * 0.25); b.rotation.y *= 0.92; void c;
+      b.scale.setScalar(1 + k * 0.25); b.rotation.y *= 0.92;
     }
   }
-  // bayılma
+  // bayılma: dizleri çözülür, yana devrilir (yere çarpınca hafifçe sekip durur), sonra yere çekilip kaybolur
   if (A.bayil) {
-    A.bayil.t += dt; const o = A.bayil.biz ? b : y;
-    o.scale.setScalar(Math.max(0.01, 1 - A.bayil.t)); o.rotation.z = A.bayil.t * 1.5;
-    if (A.bayil.t > 1) { o.visible = false; A.bayil = null; }
+    const B2 = A.bayil, o = B2.biz ? b : y; B2.t += dt;
+    if (o) {
+      const d1 = Math.min(1, B2.t / 0.5), dus = d1 * d1, sek = B2.t > 0.5 && B2.t < 0.75 ? Math.sin((B2.t - 0.5) / 0.25 * Math.PI) * 0.12 : 0;
+      o.rotation.x = (B2.biz ? -1 : 1) * (dus * 1.45 - sek); o.rotation.z += -0.1 * dus;
+      o.position.y -= 0.05 * dus;
+      if (B2.t > 0.8) { const k = Math.min(1, (B2.t - 0.8) / 0.3); o.position.y -= k * 0.5; o.scale.setScalar(Math.max(0.01, 1 - k)); }
+      if (B2.t > 1.1) { o.visible = false; o.rotation.x = 0; A.bayil = null; }
+    } else A.bayil = null;
   }
   // kaçış: Temür ve yoldaş geri çekilir
   if (A.kac && b) { A.kac.t += dt; b.position.x -= A.kac.t * 4; b.rotation.y = Math.PI; }
+  // kement öncesi: sağ kol başın üstünde, ip halkası el çevresinde döner
+  if (A.dola) {
+    A.dola.t += dt; const kol = temur.userData.kolD;
+    if (kol) { const k = Math.min(1, A.dola.t / 0.15); kol.rotation.x = -2.9 * k; kol.rotation.z = Math.sin(A.dola.t * 22) * 0.25 * k; }
+    if (A.dola.t > 0.38) { if (kol) kol.rotation.z = 0; A.dola = null; }
+  }
   // kement
   if (A.kement && s.kement) {
     const K = A.kement, k = s.kement, u = k.userData; K.t += dt;
+    const kol = temur.userData.kolD; // fırlatış: kol baştan öne savrulur, sonra iner
+    if (kol) { kol.rotation.z = 0; kol.rotation.x = K.t < 0.2 ? THREE.MathUtils.lerp(-2.9, -1.3, K.t / 0.2) : K.t < 0.7 ? THREE.MathUtils.lerp(-1.3, 0, (K.t - 0.2) / 0.5) : 0; }
     if (K.t < 0.7) {
       const p = K.t / 0.7; k.position.lerpVectors(K.bas, K.hedef, p); k.position.y += Math.sin(p * Math.PI) * 2.2 + (1 - p) * 0.4 + p * 1.2;
       k.rotation.y = K.t * 12; u.halka.scale.setScalar(0.6 + p * 0.6);

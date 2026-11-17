@@ -12,6 +12,7 @@ import { yonOku } from './giris.js';
 import { vrde, vrYon, bakisAci } from './xr.js';
 import { aktifHarita } from './harita3d.js';
 import { D } from '../../src/durum.js';
+import { dortAyak, insanZipla } from './yuruyus.js';
 
 // Klasik oyuncu renkleri (src/grafik.js: TEMÜR paleti ve KISI_RENK.aybike)
 const OYUNCU = {
@@ -81,6 +82,7 @@ export function bacak(faz) {
   const u = temur.userData, s = Math.sin(faz) * 0.6;
   if (!u.bacakS) return;
   u.bacakS.rotation.x = s; u.bacakD.rotation.x = -s; u.kolS.rotation.x = -s * 0.8; u.kolD.rotation.x = s * 0.8;
+  if (!D().binekte) temur.position.y += insanZipla(faz); // adımda gövde iner kalkar
 }
 
 export function yoldas(dt, t) {
@@ -89,12 +91,18 @@ export function yoldas(dt, t) {
   const fark = hedef.sub(bozboru.position); fark.y = 0;
   const d = fark.length(), u = bozboru.userData;
   if (d > 12) bozboru.position.copy(temur.position); // ışınlanınca peşinden
-  else if (d > 0.3) {
-    bozboru.position.addScaledVector(fark.normalize(), Math.min(d, dt * (d > 3 ? 7 : 4.5)));
+  let adim = 0;
+  if (d > 0.3) {
+    adim = Math.min(d, dt * (d > 3 ? 7 : 4.5));
+    bozboru.position.addScaledVector(fark.normalize(), adim);
     bozboru.rotation.y = Math.atan2(-fark.z, fark.x);
-    u.ayak?.forEach((a, i) => { a.rotation.z = Math.sin(t * 14 + (i % 2 ? Math.PI : 0) + (i > 1 ? 1 : 0)) * 0.5; });
-  } else u.ayak?.forEach((a) => { a.rotation.z *= 0.8; });
-  bozboru.position.y = yukseklik(bozboru.position.x, bozboru.position.z);
+    u.yurus = d > 3 ? 'tiris' : d > 1.2 && u.yurus === 'tiris' ? 'tiris' : 'yuruyus'; // geride kalınca tırısa geçer
+  }
+  // adım boyu bacak uzunluğuyla orantılı: büyük yoldaş az, küçük yoldaş sık adım atar
+  const boy = u.adimBoy || (u.adimBoy = Math.max(0.5, (u.ayak?.[0]?.position.y || 0.35) * 2.6));
+  u.faz = ((u.faz || 0) + adim / boy) % 1;
+  u.gen = THREE.MathUtils.lerp(u.gen || 0, adim > 0 ? 1 : 0, Math.min(1, dt * 8));
+  bozboru.position.y = yukseklik(bozboru.position.x, bozboru.position.z) + dortAyak(bozboru, u.faz, u.yurus || 'yuruyus', u.gen);
   if (u.kuyruk) u.kuyruk.rotation.x = Math.sin(t * 6) * 0.25;
   if (u.anim) u.anim(t); // nefes, baş, kulak
 }
