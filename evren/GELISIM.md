@@ -102,6 +102,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G62 | Yeni kariyer yaz kampında başlar (1 Temmuz): transfer dönemi açık, başkanla tanışma, ilk gün camia mektupları; genel bakışta Camia kartı | CBM 4.15.0 · 17 Kas 2026 | Emre: "pek bir değişiklik yok, gene 8 Ağustos'tan başladık" |
 | G63 | Gerçek veriyle kalibrasyon: ülke ülke gerçek transfer dönemleri, gerçek yayın geliri dağılımı, PFDK ölçüsünde cezalar, gerçek stadyum maliyeti; kaynaklar kodda yazılı, tahmin olanlar "tahmin" diye işaretli | CBM 4.15.1 · 17 Kas 2026 | Emre: "gerçekçilik ve gerçek veriler çok önemli, her zaman her yerde" |
 | G64 | Gerçek ölçekte ekonomi: piyasa değerleri, ligin gerçek maaş eğrisi (Capology 2026-27, UEFA), sponsorluk ve ticari gelir, bonservis tavanı, UEFA %70 kadro maliyeti kuralı; yalnız yeni dünyalar, eski kayıtlar eski ölçekte | CBM 4.16.0 · 17 Kas 2026 | Emre: gerçek veri her yerde |
+| G65 | 🔎 Her ekrandan arama (yazdıkça oyuncu/kulüp/lig/ülke, Türkçe harf duyarsız, kelime başından) ve ayrıntılı oyuncu araması; 🌍 milli takım sayfaları (çağrılan kadrolar ve tarihleri, olası kadro, milli maç/gol/çağrı) | CBM 4.17.0 · 17 Kas 2026 | Emre: "oyuncuyu nereden arayacağım, milli takım kadrolarını nereden göreceğim" |
 | G62 | 3D sahnede bellek ve takılma: sahneden çıkan her nesnenin (harita, dövüş modeli, efekt) geometri/malzemesi GPU'dan bırakılır, ortak malzemeler `kalici` işaretli; nokta ışık sayısı sabit (havuz: ışık sayısı değişince bütün gölgelendiriciler yeniden derlenir); telefonda çözünürlük 1,5 sınırı, 1024 gölge, seyrek ot, kare hızı 40'ın altına inerse çözünürlük kendiliğinden düşer; bellek denemesi | TY HD · 16 Kas 2026 | Uzun denemede tarayıcı kapanıyordu: 90 harita turunda GPU'da 10.700 geometri birikiyordu, şimdi sabit 228 |
 | G63 | Netlik denemesi gerçek telefon ölçeğinde: Playwright'ta `deviceScaleFactor: 3` (390×844); 1 ile açınca netlik ölçeği 1'e düşer ve hata gizlenir. Netlik (tuvali S kat büyüten GL sarmalı) varken Phaser `renderTexture`/`DynamicTexture` kullanılmaz: çerçeve tamponu bütün sahneyi karartıyor; yerine yarım çözünürlüklü 2D tuval dokusu (`destination-out` ile ışık deliği) | KY 1.5.0 · 17 Kas 2026 | Ergenekon telefonda ve yan ekranda simsiyahtı; dpr 1 denemesi görmemişti (`src/scenes/Ergenekon.js` karanlik) |
 
@@ -173,6 +174,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — |
 | G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
 
