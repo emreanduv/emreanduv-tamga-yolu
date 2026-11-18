@@ -1,0 +1,10 @@
+name: TestFlight iç test grubu
+on: { workflow_dispatch: {} }
+jobs:
+  ic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography
+      - env: { ASC_KEY_ID: DJSHKK6T3P, ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35, P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: python3 araclar/tf_ic_grup.py
