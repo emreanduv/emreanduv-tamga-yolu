@@ -18,6 +18,7 @@ import { BESIK } from 'virtual:klasik-haritalar';
 import { haritaDegis, aktifHarita, kisiKur } from './harita3d.js';
 import { temur, bozboru, oyuncuKur, yoldasKur, bacak } from './oyuncu.js';
 import { yaratikModel } from './kit.js';
+import { dortAyak } from './yuruyus.js';
 import { oyun, $ } from './durum.js';
 import { cevir } from './dil.js';
 import { scene } from './sahne.js';
@@ -130,6 +131,11 @@ export function akisGuncelle(dt, t) {
     m.position.set(wx, H.yer(wx, wz) + z, wz);
     const hedefR = ROT[k.yon] ?? 0; m.rotation.y += Math.atan2(Math.sin(hedefR - m.rotation.y), Math.cos(hedefR - m.rotation.y)) * Math.min(1, dt * 12);
     const u = m.userData, s = k.hareket ? Math.sin(t * 11) * 0.6 : 0;
+    if (u.yaratik) { // yaratık kişi: klasik adım sırasıyla (yuruyus.js)
+      const y = u.yaratik, yu = y.userData; yu.faz = ((yu.faz || 0) + (k.hareket ? dt * 1.6 : 0)) % 1;
+      yu.gen = THREE.MathUtils.lerp(yu.gen || 0, k.hareket ? 1 : 0, Math.min(1, dt * 8));
+      m.position.y += dortAyak(y, yu.faz, 'yuruyus', yu.gen);
+    }
     if (u.bacakS) { u.bacakS.rotation.x = s; u.bacakD.rotation.x = -s; if (!u.yasli) { u.kolS.rotation.x = -s * 0.8; u.kolD.rotation.x = s * 0.8; } }
     u.anim && u.anim(t + wx * 0.37);
   }

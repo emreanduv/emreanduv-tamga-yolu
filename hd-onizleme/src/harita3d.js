@@ -9,6 +9,7 @@ import { birak, kalici, isikAl, isikBirak } from './bellek.js';
 import { HARITA } from '../../src/haritalar.js';
 import { KISI_RENK, BINA_OLCU, YURUNUR } from 'virtual:klasik-haritalar';
 import { insan } from './karakterler.js';
+import { yaratikModel } from './kit.js';
 import { cevir } from './dil.js';
 
 export { HARITA };
@@ -181,7 +182,13 @@ export function haritaKur(ad) {
     if (ch === 'm') koy('masa', G.kutu, mat('#8a5a2e'), wx, 0, wz, 1, 0, true, K * 0.9, 0.75, K * 0.6);
     if (ch === 's') koy('sandik', G.kutu, mat('#a0703a'), wx, 0, wz, 1, 0, true, K * 0.75, 0.7, K * 0.55);
     if (ch === 'y') { koy('dosek', G.kutu, mat('#3f7fb5'), wx, 0, wz, 1, 0, true, K * 0.85, 0.3, K * 0.9); koy('yastik', G.kutu, mat('#e9e6dc'), wx, 0.3, wz - K * 0.3, 1, 0, false, K * 0.7, 0.15, K * 0.25); }
-    if (ch === 'c') koy('tezgah', G.kutu, mat('#8a8a80'), wx, 0, wz, 1, 0, true, K * 0.95, 0.95, K * 0.95);
+    if (ch === 'c' && ad === 'bilgeIc') { // Bilge Kayra'nın ayırma taşları (klasik bilgeIc.ciz: açık mavi taş, ortası koyu)
+      const t = new THREE.Group(); t.position.set(wx, 0, wz);
+      const tas = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.7, 7), mat('#7fb8e0', { roughness: 0.35, metalness: 0.15 })); tas.position.y = 0.85; t.add(tas);
+      const goz = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.12), mat('#1a120a')); goz.position.set(0, 1.0, 0.44); t.add(goz);
+      for (const hy of [0.45, 1.45]) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 4, 14), new THREE.MeshBasicMaterial({ color: 0xbfe8ff })); c.rotation.x = Math.PI / 2; c.position.y = hy; t.add(c); isiklar.push({ cizgi: c }); }
+      t.traverse((m) => { if (m.isMesh) m.castShadow = true; }); grup.add(t);
+    } else if (ch === 'c') koy('tezgah', G.kutu, mat('#8a8a80'), wx, 0, wz, 1, 0, true, K * 0.95, 0.95, K * 0.95);
     if (ch === 'o') {
       for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; koy('ocakTas', G.kaya, M.kaya, wx + Math.cos(a) * 0.55, 0.1, wz + Math.sin(a) * 0.55, 0.25); }
       const isik = isikAl(0xff8a3a, 5, 9, new THREE.Vector3(wx, 0.9, wz), 1.6); if (isik) isiklar.push(isik); // havuzdan (bkz. bellek.js)
@@ -252,7 +259,7 @@ export function haritaKur(ad) {
     ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis, fidanlar,
     birak() { isiklar.forEach((l) => { if (l.isLight) isikBirak(l); }); birak(grup); },
     guncelle(t) {
-      isiklar.forEach((l) => { if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
+      isiklar.forEach((l) => { if (l.cizgi) l.cizgi.material.color.setHSL(0.55, 0.8, 0.72 + Math.sin(t * 3 + l.cizgi.position.y * 4) * 0.18); else if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },
   };
 }
@@ -261,6 +268,14 @@ export function haritaKur(ad) {
 const SAKALLI = new Set(['yasli', 'hoca', 'dervis', 'ahi', 'kam']);
 const BASLIKLI = new Set(['er', 'avci', 'asik', 'satici', 'kervanci', 'basat', 'tarhan', 'koroglu']);
 export function kisiKur(tur) {
+  // Klasik 'y:tür' kişileri (Bilge Kayra'nın Tosbağa'sı, uyuyan Tepegöz, Kırat, Hoca'nın eşeği…) insan değil,
+  // o yaratığın kendisidir (klasik grafik.js: kalip('y_'+id)). Kit modeli +x'e bakar; kişiler +z'ye.
+  if (tur && tur.startsWith('y:')) {
+    const g = new THREE.Group(), y = yaratikModel(tur.slice(2));
+    y.rotation.y = -Math.PI / 2; g.add(y);
+    g.userData.yaratik = y; g.userData.anim = y.userData.anim;
+    return g;
+  }
   if (tur === 'korkut') return insan({ kaftan: 0xefe9dc, kusak: 0x7a5230, sakal: true });
   const r = KISI_RENK[tur] || { r: '#6b4423', R: '#8a5a2e', h: '#2a1a12' };
   const m = insan({

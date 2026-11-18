@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + BASLA[BOLUM]);
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -195,6 +195,38 @@ const SENARYO = {
     await konus('kayan', 'kayan');
     await kontrol('DEMİR TAMGASI', () => window.__tamga.D().bayrak.tamga2);
     if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await resim('son');
+  },
+  async 3() {
+    await hazirla(3);
+    // Demirci Obası'ndan sonra yolda eğitilmiş takım (Sv ~22)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('gokboru', 23); T.yoldasEkle('odiyesi', 21); T.yoldasEkle('kayaiyesi', 21); });
+    await konus('kayikci', 'kayikci'); // EVET → köprünün başı
+    let d = await durum(); log('→', d.ad, d.x, d.y); if (d.ad !== 'idilKoprusu') throw new Error('kayıkçı geçirmedi: ' + d.ad);
+    await resim('kopru-basi');
+    await git(['karo', 10, 3], { harita: 'idilKoprusu' }); // y 3 tetiği: Tarhan (dördüncü)
+    await kontrol('Tarhan (dördüncü) yenildi', () => window.__tamga.D().bayrak.rakip4Bitti);
+    await git(['karo', 10, 5], { harita: 'idilKoprusu' }); await resim('kopru');
+    for (const y of ['yigit1', 'yigit2', 'yigit3', 'yigit4', 'yigit5']) {
+      if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'yigit3' ? 'yigit' : null);
+    }
+    await kontrol('Beş yiğit yenildi', () => ['yigit1', 'yigit2', 'yigit3', 'yigit4', 'yigit5'].every((i) => window.__tamga.D().yenilen[i]));
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.karakopru)) await konus('karakopru', 'kopru-sonu');
+    await kontrol('ALTIN KÜLÇE alındı', () => window.__tamga.D().heybe.kulce > 0);
+    await gecis('idilObasi'); await resim('idil-obasi');
+    await konus('balikci'); await kontrol('ESKİ OLTA alındı', () => window.__tamga.D().heybe.olta > 0);
+    await kapi('suIc'); await resim('su-otagi');
+    for (const y of ['yuzucu1', 'yuzucu2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await konus('aysu', 'aysu');
+    await kontrol('SU TAMGASI', () => window.__tamga.D().bayrak.tamga3);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await cik();
+    // Bilge Kayra (bölüm sonunun gösterdiği sonraki iş)
+    await gecis('kiyiYolu'); await resim('kiyi-yolu');
+    await kapi('bilgeIc'); await konus('bilgeTos', 'tosbaga');
+    await konus('7,2', 'ayirma-tasi');
+    await kontrol('Bilge Kayra ayrıldı', () => window.__tamga.D().bayrak.bilgeAyrildi);
+    await konus('bilge'); await kontrol('GEMİ BELGESİ', () => window.__tamga.D().heybe.gemibelgesi > 0);
     await resim('son');
   },
 };
