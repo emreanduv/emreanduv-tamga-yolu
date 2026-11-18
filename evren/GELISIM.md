@@ -132,7 +132,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G05 bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G06 verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G08 dil sorusu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
+| G08 dil sorusu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G09 sade varsayılanlar | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G10 yayın öncesi kontrol | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
 | G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
@@ -149,7 +149,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
 | G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — |
-| G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ |
+| G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — |
 | G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
@@ -217,7 +217,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G21** listesi CLAUDE.md'deki "Klasik kumandalı oyunlar listesi"nden alındı (Gökalp 13 Kas'ta eklendi).
 - **14 Kas taraması** (TU, LH, TO, HK, KR, NS, YR, KY, TY): G01–G06, G08, G10, G11 kodda arandı ve dolduruldu. GÖ deposu bu oturumda yoktu, `?` kaldı.
 - **G11** 14 Kas: `araclar/turkce-yazi-kontrol.py` (HTML varlığı `&#xFE0E;` da kabul edilir) KY, TY, LH, TO, HK, KR'ye kondu ve yayın öncesi kontrolden çağrılıyor. KY 1.4.1, LH 1.4.1, HK 1.3.2'de iPhone ok işaretleri düzeltildi.
-- **YR** G08/G10/G11: Yaşam Rehberi'nde ilk ekranda dil sorusu ve yayın öncesi kontrol yok. İngilizcesi için kamu malı bir İngilizce meal seçilmeli; Emre'ye sorulacak.
+- **YR** G08/G25 ✓ (1.4.0, 18 Kas): ilk ekranda dil sorusu; İngilizcede telifsiz Pickthall (1930) ve Yusuf Ali (1934) mealleri (`www/data/en.json`, `tools/ingilizce_meal.py`), İngilizce arama dizini ve kavramlar (`www/js/en-kavram.js`), arayüz sözlüğü `tools/ceviri`. G10/G11 (yayın öncesi kontrol, Türkçe yazı denetimi) hâlâ yok.
 - **G24** HK 1.3.2: Yelbegen iki başlıydı, yedi başlı yapıldı. GÖ'de güncellenmeli (evren kitabı 4c).
 - **G25** NS 1.2: Tam Metin 1929 İngilizce baskısı (Leipzig), 398 kısımla hizalı; Salon ve VR dahil.
 - **G26** KM `araclar/asc_iap.py` v2 yerelleştirmelere geçti (şema 4.6'dan doğrulandı; yalnız yeni ürün kurulurken çalışır, canlı denenmedi). legend-heads `asc-ad-degistir.yml` (mağaza adı) ve `asc-sema.yml` (uç nokta arama).
