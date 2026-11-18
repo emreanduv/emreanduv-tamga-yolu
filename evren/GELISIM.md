@@ -163,7 +163,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G39 pipefail dersi | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
 | G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
@@ -205,8 +205,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — |
 | G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G77 ses arka plandan dönüş, hız hatırlama | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G78 gerçek isim, türetilmiş ad (bütün roller) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G77 ses arka plandan dönüş, hız hatırlama | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| G78 gerçek isim, türetilmiş ad (bütün roller) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
@@ -235,3 +235,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 
 - **G62** TY HD (16 Kas): `hd-onizleme/src/bellek.js` (`birak`, `kalici`, ışık havuzu), `src/sahne.js` (telefon kalitesi, `cozunurlukIndir`), `main.js` (`kareOlc`, `#olcum` ekran ölçümü), `araclar/bellek-dene.mjs` (90 haritayı üç tur yükler, geometri sayısı büyümemeli). three.js kullanan her 3D üründe (NS Salon VR? KY modern görünümü gelirse) aynı kurallar; KM/CBM Godot'ta ayrıca taranacak.
 - **G42/G63** KY 1.5.0 (17 Kas): `cizim-hd` main'e alındı (A1–A8). Denemede Ergenekon telefon ölçeğinde (S=3) ve yan ekranda simsiyahtı: netlik.js'in GL sarmalı Phaser `renderTexture` çerçeve tamponuyla uyuşmuyor. Karanlık örtü yarım çözünürlüklü 2D tuval dokusuna çevrildi (`src/scenes/Ergenekon.js`). Topçular ve Hisar'a netlik taşınırken RenderTexture/DynamicTexture araması yapılmalı ve deneme `deviceScaleFactor: 3` ile yapılmalı.
+- **KM 1.7.5 / KM3 0.10.8** (18 Kas): G78 başkan ve teknik direktör adları CBM dünyasının `yonetim` alanından (gerçek veriden isim bozmayla; `araclar/cbm-veri/km-yaz.py` 5. adım, camia.json 5. alan TD, yılın teknik direktöründe TD adı). G77 KM3 web kabuğunda Godot AudioContext izlenir; gizlenince askıya alınır, dönünce ve ilk dokunuşta yeniden başlatılır (`km3/export_presets.cfg` head_include). G39 GitHub iş akışlarında bash varsayılan `-eo pipefail`, `modern-al.sh` `set -euo pipefail`.
