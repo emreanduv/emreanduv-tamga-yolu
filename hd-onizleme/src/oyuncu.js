@@ -58,9 +58,10 @@ export function yuru(dt, karsilasma, serbest = true) {
     if (H) {
       const ox = temur.position.x, oz = temur.position.z;
       // klasik haritada karo karo engel (eksen eksen kayarak); önündeki karoya 0,45 birim payla bakılır
-      const bos = (px, pz, dy) => { const [tx, ty] = H.karoOf(px, pz); return H.gecilir(tx, ty, dy); };
-      if (bos(nx + Math.sign(x) * 0.45, temur.position.z, 0)) temur.position.x = nx;
-      if (bos(temur.position.x, nz + Math.sign(z) * 0.45, z)) temur.position.z = nz;
+      // önü kapalıysa ve orada yenilmiş bir eğitici duruyorsa klasikteki gibi yol verir (akis.js yolVer)
+      const bos = (px, pz, dy, ex, ey) => { const [tx, ty] = H.karoOf(px, pz); const g = H.gecilir(tx, ty, dy); if (!g && H.dis.yolVer) H.dis.yolVer(tx, ty, ex, ey); return g; };
+      if (bos(nx + Math.sign(x) * 0.45, temur.position.z, 0, Math.sign(x), 0)) temur.position.x = nx;
+      if (bos(temur.position.x, nz + Math.sign(z) * 0.45, z, 0, Math.sign(z))) temur.position.z = nz;
       // klasik: duvara yürüyünce boğuk çarpma sesi (16 karede bir)
       if (temur.position.x === ox && temur.position.z === oz && (carpma -= dt) <= 0) { SES.carpisma(); carpma = 16 / 60; }
     } else if (Math.hypot(nx, nz) < 85 && !otaglar.some(([ox, oz, r]) => Math.hypot(nx - ox, nz - oz) < r + 0.5)) { temur.position.x = nx; temur.position.z = nz; }

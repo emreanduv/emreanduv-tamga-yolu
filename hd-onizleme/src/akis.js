@@ -42,6 +42,17 @@ w.yukle = function (ad, x, y, yon) {
   const H = haritaDegis(ad); if (!H) return;
   H.dis.karo = (tx, ty) => this.karo(tx, ty);        // bayrağa göre değişen karolar (ör. eriyen demir duvar)
   H.dis.kisiOrada = (tx, ty) => !!this.kisiOrada(tx, ty);
+  // klasik adim(): yenilmiş bir eğitici dar yolu tıkıyorsa yana çekilir, yer yoksa oyuncuyla yer değiştirir
+  H.dis.yolVer = (nx, ny, dx, dy) => {
+    if (this.kilit || (!dx && !dy)) return;
+    const k = this.kisiOrada(nx, ny), f = this.f, p = this.p;
+    if (!k || k.hareket || !k.tanim.egitici || !D().yenilen[k.tanim.id] || !this.gecilir(nx, ny, true)) return;
+    if (Math.abs(nx - p.x) + Math.abs(ny - p.y) !== 1) return; // yalnız hemen önündeki karo
+    const yan = (dx ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]]).find(([ax, ay]) => this.gecilir(nx + ax, ny + ay) && !(nx + ax === f.x && ny + ay === f.y));
+    const [mx, my] = yan || [-dx, -dy];
+    k.hareket = { dx: mx, dy: my, t: 0, sure: 10 };
+    k.yon = dx > 0 ? 'sol' : dx < 0 ? 'sag' : dy > 0 ? 'yukari' : 'asagi';
+  };
   H.dis.salda = () => !!D().salda;                        // klasik: salla su karosu geçilir
   haritaEylemKur(H, this.h.esyalar); kesikleriGizle(this); // yerdeki keseler, kesik fidanlar
   modeller = new Map();
