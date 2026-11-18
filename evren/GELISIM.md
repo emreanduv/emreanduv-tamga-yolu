@@ -120,6 +120,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G76 | 💶 UEFA finansal sürdürülebilirlik: kadro maliyeti %70 (maaş + bonservis amortismanı / gelir + satış kârı), futbol kazancı (3 yıl, 60 m€ + sağlam kulübe 10 m€/yıl), CFCB ceza ızgarası (Ek L.4), koşullu ceza, uzlaşma, A listesi kayıt kısıtlaması; SD alımda sınırı gözetir | CBM 4.23.0 · 17 Kas 2026 | Emre: FFP ve UEFA cezaları gerçek kurallarla olmalı |
 | G77 | 🔊 Arka plandan dönünce ses motoru baştan kurulur (iOS "running ama sessiz"); maç hızı (x1/x2/x4) bir sonraki maça taşınır | CBM 4.22.5 · 17 Kas 2026 | Emre: uygulamaya dönünce tribün sesi gitti; her maçta x4 seçmek zorunda kalıyordu |
 | G78 | 🏷️ Her isim önce gerçek veriden isim bozmayla (başkan, SD, TD, yardımcı, antrenör, kondisyoner, fizyo, scout); veri yoksa kurmaca; unvanlar (Dr.) ayıklanır; stadyum adları türetilmez | CBM 4.23.1 · 17 Kas 2026 | Emre: Aziz Yıldırım → Azoz Yuldurum gibi |
+| G79 | 🧑 Ortak yüz çizicisi: addan tohumlu vektör portre (oyuncu, TD, asistan, yönetim, gazeteci, hakem); tohum Godot `String.hash()` ile birebir djb2 (JS `MAYuz.hash`), ten/saç/beş saç modeli KM3'teki seçimle aynı; aynı ad = her ekranda ve 3B maçta aynı görünüş | CBM `cizim-yuz` dalı (`www/yuz.js`) · 18 Kas 2026 | Çizim planı F1: menajer ekranlarında yüz yoktu |
 
 ## Durum matrisi
 
@@ -207,6 +208,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 | G77 ses arka plandan dönüş, hız hatırlama | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G78 gerçek isim, türetilmiş ad (bütün roller) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| G79 ortak yüz çizicisi (addan portre) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
@@ -237,3 +239,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G42/G63** KY 1.5.0 (17 Kas): `cizim-hd` main'e alındı (A1–A8). Denemede Ergenekon telefon ölçeğinde (S=3) ve yan ekranda simsiyahtı: netlik.js'in GL sarmalı Phaser `renderTexture` çerçeve tamponuyla uyuşmuyor. Karanlık örtü yarım çözünürlüklü 2D tuval dokusuna çevrildi (`src/scenes/Ergenekon.js`). Topçular ve Hisar'a netlik taşınırken RenderTexture/DynamicTexture araması yapılmalı ve deneme `deviceScaleFactor: 3` ile yapılmalı.
 - **KM 1.7.5 / KM3 0.10.8** (18 Kas): G78 başkan ve teknik direktör adları CBM dünyasının `yonetim` alanından (gerçek veriden isim bozmayla; `araclar/cbm-veri/km-yaz.py` 5. adım, camia.json 5. alan TD, yılın teknik direktöründe TD adı). G77 KM3 web kabuğunda Godot AudioContext izlenir; gizlenince askıya alınır, dönünce ve ilk dokunuşta yeniden başlatılır (`km3/export_presets.cfg` head_include). G39 GitHub iş akışlarında bash varsayılan `-eo pipefail`, `modern-al.sh` `set -euo pipefail`.
 - **G44/G48** TY HD (18 Kas): harita turu (`hd-onizleme/araclar/harita-turu.mjs`): bütün haritalar açılır, her kişiyle konuşulur, sayfa hatası/takılma yazılır; yürüyüş botunun yetişmediği sonraki bölümlere hızlı bakış. Köprü dersi: klasik girişin anlamı da taşınmalı; klasik `Secim`'de B son seçeneği seçiyordu, HD menüsünde karşılığı yoktu, dükkândan B ile çıkılamıyordu. Üçüncü şahıs kameralı her 3D üründe (KY modern görünümü gelirse) binaların da ağaçlar gibi kamerayla oyuncu arasında açılması gerekir.
+- **G79** CBM (18 Kas, dal `cizim-yuz` d97b25e): `www/yuz.js` (MAYuz.ciz/etiket; `<canvas class="yuz-p" data-yuz>` kendiliğinden, gerçek pikselde dolar). Oyuncu kartı, maçın yıldızı, teknik ekip, basın toplantısı; maç motorunda ten/saç addan (Modern 3B'ye de gider). Ders: Godot `String.hash()` = djb2 (5381, kod noktası, uint32) → JS'te `((h<<5)+h+c)>>>0` aynı sayıyı verir (Godot 4.3 ile denendi: "U. Çakel" → 460523820). KM: Klasik (aynı yuz.js) ve KM3 (GDScript portu) bekliyor.
