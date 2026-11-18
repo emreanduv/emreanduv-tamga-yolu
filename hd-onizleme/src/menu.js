@@ -7,11 +7,12 @@ import { SES } from '../../src/ses.js'; // klasik çip sesi: her seçim ve adım
 let acik = null; // { ogeler, sutun, secili, r }
 export const menuAcik = () => !!acik;
 
-// ogeler: [{ html, renk?, pasif?, genis? }]; geri=true ise sonda GERİ düğmesi (-1 döner)
-export function menuAc(baslik, ogeler, { sutun = 2, geri = null } = {}) {
+// ogeler: [{ html, renk?, pasif?, genis? }]; geri=true ise sonda GERİ düğmesi (-1 döner);
+// iptal=true ise düğme eklenmeden B/Esc -1 döndürür (klasik Secim: B son seçenek, ör. VAZGEÇ/ÇIK)
+export function menuAc(baslik, ogeler, { sutun = 2, geri = null, iptal = false } = {}) {
   return new Promise((r) => {
     const tum = geri ? [...ogeler, { html: geri, geri: true, genis: true }] : ogeler;
-    acik = { ogeler: tum, sutun, secili: Math.max(0, tum.findIndex((o) => !o.pasif)), r }; // ilk seçilebilir (ör. bayılan yoldaş değil)
+    acik = { ogeler: tum, sutun, iptal, secili: Math.max(0, tum.findIndex((o) => !o.pasif)), r }; // ilk seçilebilir (ör. bayılan yoldaş değil)
     const m = $('menu');
     m.innerHTML = (baslik ? `<div class="mbaslik">${baslik}</div>` : '') + '<div class="mizgara"></div>';
     const izgara = m.querySelector('.mizgara');
@@ -41,7 +42,7 @@ function sec(i) {
 export function menuIsaretle(i) { if (acik && i >= 0 && i < acik.ogeler.length && !acik.ogeler[i].pasif && acik.secili !== i) { acik.secili = i; isaretle(); } }
 export function menuSecIndex(i) { if (!acik || i < 0 || i >= acik.ogeler.length || acik.ogeler[i].pasif) return false; sec(i); return true; }
 export function menuA() { if (acik) sec(acik.secili); }
-export function menuB() { if (!acik) return; if (acik.ogeler.some((o) => o.geri)) { SES.tik(); const r = acik.r; acik = null; $('menu').style.display = 'none'; r(-1); } }
+export function menuB() { if (!acik) return; if (acik.iptal || acik.ogeler.some((o) => o.geri)) { SES.tik(); const r = acik.r; acik = null; $('menu').style.display = 'none'; r(-1); } }
 
 function kaydir(dx, dy) {
   if (!acik) return;

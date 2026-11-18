@@ -23,9 +23,10 @@ const mat = (renk, o = {}) => (mats[renk + JSON.stringify(o)] ??= kalici(new THR
 // Ağaçların ardında kalan oyuncu (Kayın Ormanı gibi sık ormanlarda): kamerayla oyuncu arasındaki ağaç parçaları
 // kafes deseniyle seyrelir, en ortası açılır. Gölgeler değişmez. Uniform'ları kamera.js her karede doldurur.
 export const goruUni = { gKam: { value: new THREE.Vector3() }, gOyuncu: { value: new THREE.Vector3() }, gAcik: { value: 0 } };
-const agacMat = (renk, o = {}) => (mats['agac' + renk + JSON.stringify(o)] ??= (() => {
-  const m = new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o });
+// Aynı seyrelme binalara da (Ak Oba'da otağın ardına yürüyünce kamera keçenin içinde kalıyordu; cila b).
+function goruYama(m, bina = false) {
   m.onBeforeCompile = (sh) => {
+    if (bina) sh.fragmentShader = '#define GBINA\n' + sh.fragmentShader;
     Object.assign(sh.uniforms, goruUni);
     sh.vertexShader = 'varying vec3 vDunya;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 gdp = vec4(transformed, 1.0);
@@ -38,14 +39,23 @@ const agacMat = (renk, o = {}) => (mats['agac' + renk + JSON.stringify(o)] ??= (
         vec3 gab = gOyuncu - gKam; float gL = length(gab); vec3 gd = gab / gL;
         float gt = dot(vDunya - gKam, gd);
         if (gt > 0.0 && gt < gL - 0.9) {
-          float gr = length(vDunya - gKam - gd * gt), gR = mix(0.4, 2.3, gt / gL);
+          float gr = length(vDunya - gKam - gd * gt);
+          #ifdef GBINA
+            float gR = mix(6.0, 2.3, gt / gL); // bina: kamera içindeyse keçe/duvar kameranın çevresinde de açılır
+          #else
+            float gR = mix(0.4, 2.3, gt / gL);
+          #endif
           if (gr < gR * 0.55 || (gr < gR && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
         }
       }`);
   };
-  m.customProgramCacheKey = () => 'agacGoru';
-  return kalici(m);
-})());
+  m.customProgramCacheKey = () => (bina ? 'binaGoru' : 'agacGoru');
+  return m;
+}
+const agacMat = (renk, o = {}) => (mats['agac' + renk + JSON.stringify(o)] ??= kalici(goruYama(new THREE.MeshStandardMaterial({ color: renk, roughness: 0.9, ...o }))));
+const seyrekler = new Map();
+// önbellekteki ortak malzeme bir kez kopyalanıp yamanır; haritaya özgü olan (bayrak) yerinde yamanır, haritayla bırakılır
+const seyrek = (m) => { if (!m.userData.kalici) return goruYama(m, true); let s = seyrekler.get(m); if (!s) { s = kalici(goruYama(m.clone(), true)); seyrekler.set(m, s); } return s; };
 const otMats = {};
 const otMat = (r) => (otMats[r] ??= kalici(otMalzeme(r)));
 // otların sıklığı: telefonda yarıya yakın (görüntü aynı kalsın diye biraz kalın)
@@ -324,7 +334,7 @@ function binaKur(b, dunya, yer) {
   const [, kz] = dunya(b.x + Math.floor(w / 2), b.y + hh - 1);
   const yari = new THREE.Box3().setFromObject(g).max.z;
   g.position.set(cx, yer(cx, cz) - 0.05, Math.min(cz, kz - yari + K * 0.1));
-  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.material = seyrek(m.material); } });
   return g;
 }
 

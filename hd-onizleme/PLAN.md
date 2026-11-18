@@ -34,6 +34,9 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
   - [x] 7c-2 (17 Kas, 2): yürüyüş/saldırı/vuruş animasyonları (`src/yuruyus.js`, `src/savas.js`): dört ayaklılarda gerçek adım sırası (yavaşta dört vuruşlu yürüyüş, geride kalınca tırıs, binek atta dörtnal ve gövde yaylanması), insanda adımla gövde iner kalkar; dövüşte fiziksel saldırı çömel-sıçra-çarp-dön, özel tipler (od/su/ağaç/gök) şahlanıp tip renginde top fırlatır, vuruşta geri savrulma, bayılmada yana devrilme, kementten önce Temür ipi başının üstünde döndürüp savurur. Deneme: `node araclar/hareket-dene.mjs [klasör] [tur]`.
 - [x] 7. adım bitti (17 Kas). Sıradaki: cila listesi (a) kişileri tek çizime birleştirme, (b) sonraki bölümlerin uçtan uca denemesi, (c) eksik İngilizce, (d) VR rahatlığı.
   - [x] Cila (a) (17 Kas, 3): kişi modelleri eklem eklem tek geometride (renkler köşelerde, kişi başına bir malzeme); kişi başına ~40 → ~13 çizim. 90 haritada ortalama çizim 296 → 133, en kalabalık (İdil Köprüsü) 764 → 275. Saç yorum satırında kalıp hiç eklenmiyormuş, düzeltildi.
-  - [ ] Cila (b) sonraki bölümlerin uçtan uca denemesi · [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
+  - [ ] Cila (b) sonraki bölümlerin uçtan uca denemesi
+    - [x] b-1 (18 Kas): harita turu (`araclar/harita-turu.mjs`): 70 haritanın hepsi + Korkut'un Yolu'nun ilk iki katı açıldı, ~185 kişinin hepsiyle konuşuldu (eğitici dövüşleri dahil), sayfa hatası yok. Bulunan ve düzelen: dükkânda/seçimlerde B/Esc çalışmıyordu (klasikte son seçenek: VAZGEÇ/ÇIK), binaların ardında kamera keçenin içinde kalıyordu (binalar da ağaçlar gibi açılıyor), uzak haritaya geçişte kamera süzülüyordu.
+    - [ ] b-2: Ergenekon → İdil → … bölümlerini dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar).
+  - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

@@ -42,12 +42,12 @@ export const G = {
   soyle(metin) { return soyle([html(metin)]); },
   async sor(metin, secenekler) {
     const d = $('diyalog'); d.innerHTML = html(metin); d.style.display = 'block';
-    const i = await menuAc(null, secenekler.map((s) => ({ html: t(s) })), { sutun: secenekler.length > 3 ? 1 : secenekler.length });
+    const i = await menuAc(null, secenekler.map((s) => ({ html: t(s) })), { sutun: secenekler.length > 3 ? 1 : secenekler.length, iptal: true });
     d.style.display = 'none';
     return i < 0 ? secenekler.length - 1 : i;
   },
   async secim(secenekler, x, y, iptal = true) {
-    const i = await menuAc(null, secenekler.map((s) => ({ html: t(s) })), { sutun: 1 });
+    const i = await menuAc(null, secenekler.map((s) => ({ html: t(s) })), { sutun: 1, iptal });
     return i < 0 && iptal ? secenekler.length - 1 : i;
   },
 };
