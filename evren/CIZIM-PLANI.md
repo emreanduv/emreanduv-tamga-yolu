@@ -89,14 +89,15 @@ Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kay
 - [x] G1. Akıncı, at, sancak modellerini Tamga HD insan kiti düzeyine (yüz, kaftan, börk, eklem); ışık yumuşatma, gök geçişi (kamera yere baktığından gökyüzü görünmüyor: ufku kadraja alacak hafif kamera eğimi düşün). Deneme kodu: önceki oturumda yapılan zemin/yol dokusu fark yaratmadı, model işi şart.
 - [x] G1 notu: dal `gorsel-1.7` 95bdfe4 (main 2.0.3'ten), sürüm 2.1.0, `store/surum-2.1.md`, yenilikler TR/EN.
 - [x] G2. Önizleme (Artifact) + Emre'nin cihazda onayı için not. main'e birleştirme YOK.
-  - not: Artifact yayımı zamanlanmış çalışmada yine izin denetiminden geçmedi; önizleme sayfası dalda `store/onizleme-2.1.html` (önce/sonra görselleri gömülü) ve Emre'ye dosya olarak gönderildi. Cihazda bakılacaklar `store/surum-2.1.md` sonunda.
+  - not: Artifact yayımı zamanlanmış çalışmada yine izin denetiminden geçmedi; önizleme sayfası dalda (son hâli e40299b) `store/onizleme-2.1.html` (önce/sonra görselleri gömülü) ve Emre'ye dosya olarak gönderildi. Cihazda bakılacaklar `store/surum-2.1.md` sonunda.
 
 ### H. Kırmızı Yalı — piksel kimliği korunur
-- [ ] H1. Pikseli koruyarak cila: tuval netliği (tamsayı büyütme), fener ışığı/hale, sis, yağmur, su yansıması. Tam vektör çizime geçme (karar: Claude, 15 Kas; Emre isterse sonra).
+- [x] H1. Pikseli koruyarak cila: tuval netliği (tamsayı büyütme), fener ışığı/hale, sis, yağmur, su yansıması. Tam vektör çizime geçme (karar: Claude, 15 Kas; Emre isterse sonra).
+  - not: dal `cizim-hd` a95c3b4, sürüm 1.4.0 (Kırmızı Yalı mağazada, SON-SURUM 1.2.0 → main'e birleştirme Emre'nin cihaz onayından sonra, Z2). `www/js/cila.js`.
 
 ### Z. Kapanış
-- [ ] Z1. Gelişim Defteri (G42 satırı) ve Kayıt Defteri tablosunu güncelle (hangi oyun ✔).
-- [ ] Z2. Emre'ye "Japonya dönüşü yapılacaklar" listesi: her oyun için hangi dal/derleme, cihazda neye bakacağı, hangi mağazaya ne gönderileceği (gönderimi o yapar), yenilenecek mağaza ekran görüntüleri. Bu listeyi aşağıya "Emre'ye liste" başlığıyla yaz ve mesajla gönder.
+- [x] Z1. Gelişim Defteri (G42 satırı) ve Kayıt Defteri tablosunu güncelle (hangi oyun ✔).
+- [x] Z2. Emre'ye "Japonya dönüşü yapılacaklar" listesi: her oyun için hangi dal/derleme, cihazda neye bakacağı, hangi mağazaya ne gönderileceği (gönderimi o yapar), yenilenecek mağaza ekran görüntüleri. Bu listeyi aşağıya "Emre'ye liste" başlığıyla yaz ve mesajla gönder.
 
 ## Deneme ipuçları
 - Kurt Yolu'nda bir bölgeye doğrudan `scene.start('Idil')` ile atlamak oyunu kilitliyor (eski kodda da; kayıt durumu eksik). Çizimleri denemek için `src/_onizleme/*.html` sayfaları: `src` klasörünü `python3 -m http.server` ile sun, sayfa çizim modülünü doğrudan içe aktarıp tuvale çizer (örnek: `_onizleme/idil.html`). Otağ ve Orman, menüden Enter'larla girilip `getScenes(true)[0].scene.start('Orman')` ile açılabiliyor.
@@ -140,3 +141,27 @@ Haritalar: Ak Oba, Bozkır Yolu, Orhun Obası, Kızılkaya Yolu, Yeşil Oba, Kay
 - 2026-11-19 (6): F3 parçası: CBM klasik maç panolarında çizimli afişler (kaptan-mecit `cizim-pano-cbm` cb3a203; CBM'in pano listesi eski kalmıştı, ortak kaynakla eşitlendi) ve Legend Heads pano.js güncel (`cizim-hd` 6c864a5). 26 afiş TR/EN gözle kontrol edildi, sayfa hatası yok. Ders: maç ekranına kariyerle ulaşmak çok uzun (hazırlık dönemi, gelen kutusu), panolar için çizim fonksiyonunu derlenmiş dosyadan çıkarıp ayrı sayfada denemek daha hızlı. Sırada F3'ün KM3 kısmı (Godot).
 - 2026-11-19 (7): F3 ve F4 bitti. KM3'ün 3B stadyumunda LED panoları çizimli afiş (kaptan-mecit `cizim-pano` 0edc94f; mağazada → birleştirme yok): ortak `pano.js` afişleri `araclar/afis-uret.mjs` ile webp dokuya basıyor, `stadyum.gd` panonun önüne koyuyor; maç 844×390 / 390×844 ve `dene/pano_dene.gd` (TR/EN, 38 panonun 28–30'u afişli, boş pano yok) hatasız. Ders: Godot'da karmaşık 2B çiziciyi yeniden yazmak yerine aynı JS çiziciyle doku üretmek birebir aynı görüntü ve sıfır bakım farkı veriyor (GELISIM G42). Sırada G1 (Malazgirt modelleri).
 - 2026-11-19 (8): G1 ve G2 bitti (malazgirt-akincilari dal `gorsel-1.7`, 2.1.0; mağazada → birleştirme yok). Akıncı Tamga HD insan kiti düzeyinde (kürk kenarlı ak keçe börk, yüz, kaftan, kepenek, sadak, eklemli kol/bacak, Türk yayı), sipahi atı (yuvarlak gövde, yele, eklemli bacak, al-altın çul, dizgin) ve binicisi (sarıklı tolga, kalkan), serdarın ay yıldızlı al sancağı; gök kubbesi (ufukta sis rengi, bulut, gece yıldız), dik ekranda bakış 1,8 birim yukarı. Akıncı ≈1450 üçgen: Grafik: Düşük eski gövde, oyunda 4 sn 36 kare/sn altında o açılış için sadeye iniş (G71). 390×844 / 844×390, Sipahi Gözü, VR deneme, maç kipi hatasız. Önizleme `store/onizleme-2.1.html`. Sırada H1 (Kırmızı Yalı).
+- 2026-11-20 (Tokyo): H1 bitti (kirmizi-yali dal `cizim-hd` a95c3b4, 1.4.0; mağazada → birleştirme yok). `www/js/cila.js`, pikseller 320×200'de kalır: keskin büyütme (tamsayı katına en yakın komşu, sonra cihaz ölçüsüne yumuşak küçültme → titreşim desenleri hareli değil, pikseller eşit), Boğaz/kayıkhane/şafak/sarnıç suyunda satır satır dalgalı yansıma, fener/cumba/eldeki lambaya titrek sıcak titreşimli hale (ay ışıkları soğuk), açık hava ve sarnıçta yer sisi (3. gece rıhtım yoğun), 2. gece açık havada çisenti (taşta sıçrama, suda halka). Yan çevrilmiş telefonda sahne 511 px boyla ekrandan taşıyordu → sahne solda, metin/cep sağda. Mağaza görüntüleri dil sorusunun perdesiyle çekiliyordu → `gorseller.py` düzeltildi, 21 görüntü yenilendi. 390×844 (dpr 3), 844×390, 1280×800 hatasız, 60 kare/sn, dokunma noktası doğru. Z1 (GELISIM G42 satırı + G82) ve Z2 (aşağıdaki liste) yapıldı; plan bitti.
+
+## Emre'ye liste — Japonya dönüşü yapılacaklar (20 Kas 2026)
+
+Genel sıra: her oyunda **önce cihazda bak** (TestFlight / Play kapalı test), beğenirsen dalı `main`'e birleştir, `araclar/yayin-kontrol.sh <sürüm>` geçsin, derle, mağazaya sen gönder. Hiçbir mağazaya gönderim yapılmadı; sır/anahtar/hesaba dokunulmadı.
+
+| Oyun | Dal / commit | Sürüm (son yayın) | Cihazda neye bak | Mağaza | Görseller |
+|---|---|---|---|---|---|
+| Tamga Yolu 2D | `main` 2a9e3cf (çizim B5'te main'e girdi) | 0.28.0 (henüz yayında değil) | 1. bölüm baştan sona: 12 harita, savaş manzaraları, 114 yaratık, uzun adların sığması, sessiz anahtarda ses | İlk gönderim senin kararın | Mağaza görüntüleri yeni çizimle çekilmeli; önizleme artifact'ı (https://claude.ai/artifact/7PvYixwuGEgcXcQb5EULu7) kendi oturumunda `npx vite build` → `dist/index.html` ile yeniden yayımlanmalı (zamanlanmış çalışmada izin verilmedi) |
+| Kurt Yolu | `main` (1.5.0, `cizim-hd` birleşti) | 1.5.0 (SON 1.1.0, incelemede olabilir) | 7 bölge, Ergenekon karanlığı (telefonda ve yan ekranda), bölüm sonu geceleri, final şafağı, savaş | 1.1.0 onaylanınca 1.5.0'ı App Store + Play'e gönder | 24 ekran görüntüsü yenilendi; ikon ve öne çıkan görsel hâlâ piksel kalıptan → yenilensin mi karar senin |
+| Tulpar | `main` 97c6beb | 1.0.1 (yayında değil) | Yol kenarı afiş tabelaları | İlk gönderimle | — |
+| Topçular | `cizim-hd` d220a88 | 1.5.0 (SON 1.2.0) | Topçu/kale çizimleri, patlama-duman, 20 bölüm (botla 20/20 geçti), yan ekran | Onaydan sonra main → App Store + Play | Görüntüler ve öne çıkan görsel dalda yenilendi |
+| Hisar: Kara Gece | `cizim-hd` e6fb945 | 1.4.0 (SON 1.2.0) | Birlikler/düşmanlar, gece arka planı, Hisar ve Kara Kule, menü cilası; eski telefonda akıcılık (netlik kendiliğinden iner); VR maket | Onaydan sonra main → telefon mağazaları + Quest | Mağaza görüntüleri yenilenmedi → birleştirince yeniden çek |
+| Legend Heads | `cizim-hd` 6c864a5 | 1.5.0 (SON 1.1.0) | Kafalarda ışık/kontur, gece projektörleri, gol efektleri, çizimli afiş panoları, klasik kumanda | Onaydan sonra main → App Store + Play | Görüntüler yenilenmedi → birleştirince yeniden çek |
+| Kaptan Mecit (KM3 + Klasik) | `cizim-pano` 0edc94f (`cizim-yuz-km` ve `cizim-arma-km`'yi içerir) | — | KM3: kadro/ödül portreleri, lig armaları, kupa kaldırma anı, 3B stadyumda afişli panolar; Klasik: rapor yıldızı, armalar, LED afişler; dik/yan + VR lig paneli | Onaydan sonra main → bütün mağazalar | Kupa anı ve panolar yeni görüntüye değer |
+| Champion Battle Manager | `cizim-pano-cbm` cb3a203 (`cizim-yuz` → `cizim-arma` → bu) | — | Oyuncu kartı/basın portreleri, armalar, kupa kaldırma, Tarihçe kupa dolabı, klasik maçta afişli panolar | Onaydan sonra champion-4 çizgisine birleştir; KM3 birleşince `araclar/modern-al-champion.sh` ile Modern görünüm de güncellenir | Yeni görüntü önerilir |
+| Malazgirt Akıncıları | `gorsel-1.7` e40299b | 2.1.0 (SON 1.6.2) | `store/onizleme-2.1.html` (önce/sonra) ve `store/surum-2.1.md` sonundaki liste: akıncı/at/sancak modelleri, gök, dik ekran bakış açısı, Grafik: Düşük'te akıcılık | Onaydan sonra main → bütün mağazalar | Görüntüler yenilenmeli |
+| Kırmızı Yalı | `cizim-hd` a95c3b4 | 1.4.0 (SON 1.2.0) | Rıhtımda su yansıması ve fener halesi, 2. gece çisenti, 3. gece rıhtım sisi, sarnıçta yansıma, telefonu yan çevirince sahne solda/yazı sağda, pikseller eşit mi | Onaydan sonra main → App Store + Play | 21 ekran görüntüsü dalda yenilendi |
+
+Açık kalanlar (senin kararın):
+- Yokuş Yolu afişi (sahnesi bilinmeden çizilmedi).
+- "Mr. Anduv! Görsel Kayıt Defteri" (Design System artifact) zamanlanmış çalışmada güncellenemiyor: kendi oturumunda tabloya ✔ işaretleri (TY, KY, TU, GÖ, TO, HK, LH, KM, CBM, MA, KR) işlensin.
+- Kurt Yolu ikon/öne çıkan görselin yeni çizime geçmesi.
+
