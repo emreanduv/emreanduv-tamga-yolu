@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', agac: '#harita=otuken,16,11' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', agac: '#harita=otuken,16,11' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -180,6 +180,11 @@ async function hazirla(n) {
       for (const i of ['denizci1', 'denizci2', 'konuk', 'gokci1', 'gokci2', 'toygar', 'tarhan5']) d.yenilen[i] = true;
       delete d.heybe.gemibelgesi; d.heybe.kes = 1; d.heybe.binek = 1;
     }
+    if (n >= 6) {
+      Object.assign(b, { karsakAlindi: true, gizliAcik: true, karacor1: true, tamga5: true }); d.tamgalar[4] = 'agac';
+      for (const i of ['dagci1', 'dagci2', 's8a', 's8b', 'kgozcu', 'gz1', 'gz2', 'gz3', 'ag1', 'ag2', 'aygul']) d.yenilen[i] = true;
+      d.heybe.ayna = 1; d.akce = Math.max(d.akce || 0, 3000);
+    }
   }, n);
 }
 const SENARYO = {
@@ -307,6 +312,40 @@ const SENARYO = {
     await gecis('gizliYer1'); await gecis('kopuzEvi'); await cik();
     // Ağaç otağının kapısını genç bir fidan kapatıyor (klasikte de): KES ile kesilir (agac içinde)
     await SENARYO.agac();
+  },
+  async 6() {
+    await hazirla(6);
+    // Ağaç otağından sonra yolda eğitilmiş takım (Sv ~38)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('kayaiyesi', 37); T.yoldasEkle('odiyesi', 38); T.yoldasEkle('gokboru', 40); });
+    await resim('balballar');
+    await kapi('kurgan1'); await resim('kurgan');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.kgkam)) await konus('kgkam', 'kam-erdogan');
+    await gecis('kurgan2'); await resim('kurgan-orta');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.kgkam2)) await konus('kgkam2');
+    await gecis('kurgan3'); await resim('kurgan-tepe');
+    await git(['karo', 2, 7], { harita: 'kurgan3' }); // y 7 tetiği: ana ruh (Albastı)
+    await kontrol('Ana ruh huzura kavuştu', () => window.__tamga.D().bayrak.anaRuh);
+    for (const y of ['kt_a', 'kt_b']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'kt_b' ? 'kara-tumen' : null);
+    await kontrol('Ruh Ata kurtuldu', () => window.__tamga.D().bayrak.ruhAtaKurtuldu);
+    await resim('kurtuldu');
+    await gecis('kurgan2'); await gecis('kurgan1'); await cik();
+    await kapi('ruhEvi'); await konus('ruhata', 'ruh-ata'); await cik();
+    await kontrol('ESKİ KOPUZ alındı', () => window.__tamga.D().heybe.kopuz > 0);
+    await kapi('karaIc'); await resim('kara-otagi');
+    for (const y of ['kara1g', 'kara2g']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await konus('karabuga', 'karabuga');
+    await kontrol('KARA TAMGASI', () => window.__tamga.D().bayrak.tamga6);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await cik();
+    // Sürek Yolu: uyuyan Tepegöz kopuzla uyanır; Sürek avı; Sal Ustası'ndan YÜZ
+    await gecis('surekYolu'); await resim('surek-yolu');
+    await konus('tepegozuyku', 'tepegoz');
+    await kontrol('Tepegöz uyandı, yol açıldı', () => window.__tamga.D().bayrak.tepegozUyandi);
+    await gecis('surekAlani'); await resim('surek-alani');
+    await kontrol('Sürek avı başladı', () => !!window.__tamga.D().surek);
+    await kapi('salEvi'); await konus('salusta', 'sal-ustasi');
+    await kontrol('YÜZ bilgisi alındı', () => window.__tamga.D().heybe.yuz > 0);
+    await resim('son');
   },
   async agac() {
     if (!await page.evaluate(() => (window.__tamga.D().kesilen || {})['otuken,17,10'])) { await konus('17,10', 'fidan'); await bekle(1500); await kontrol('Fidan kesildi', () => (window.__tamga.D().kesilen || {})['otuken,17,10']); }

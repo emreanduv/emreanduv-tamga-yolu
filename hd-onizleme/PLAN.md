@@ -39,7 +39,9 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-1 (18 Kas): harita turu (`araclar/harita-turu.mjs`): 70 haritanın hepsi + Korkut'un Yolu'nun ilk iki katı açıldı, ~185 kişinin hepsiyle konuşuldu (eğitici dövüşleri dahil), sayfa hatası yok. Bulunan ve düzelen: dükkânda/seçimlerde B/Esc çalışmıyordu (klasikte son seçenek: VAZGEÇ/ÇIK), binaların ardında kamera keçenin içinde kalıyordu (binalar da ağaçlar gibi açılıyor), uzak haritaya geçişte kamera süzülüyordu.
     - [x] b-2 3. bölüm (18 Kas): İdil Kıyısı → SU TAMGASI → Bilge Kayra (GEMİ BELGESİ); `y:` kişiler yaratık modeliyle.
     - [x] b-2 4. bölüm (18 Kas): İtil Limanı → gemi (KES) → fidan → Gök otağı çömlek bulmacası → GÖK TAMGASI. Eksik 3D karolar eklendi: çömlek, demir kapı, mağara duvarı, merdivenler, mor küp; bayrakla değişen karolar; İtil'de Kara Tümen'in gemisi. Klasikte beşinci Tarhan dövüşü çıkmıyordu; Emre'nin onayıyla klasik `bolum4.js` düzeltildi (19 Kas).
-    - [ ] b-2: Ergenekon → İdil → … bölümlerini dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar).
+    - [x] b-2 5. bölüm (19 Kas): Kaya Tüneli → Balballar → Ötüken (KARSAK) → Kopuz Evi tablosu → Gizli Yer (KAM AYNASI) → AĞAÇ TAMGASI; Kopuz Evi'nin ozan tablosu eklendi.
+    - [x] b-2 6. bölüm (19 Kas, 3): Kurgan üç kat (Albastı ana ruhu, Ruh Ata ve Karabuğa Bey kurtulur) → ESKİ KOPUZ → KARA TAMGASI, bölüm sonu → Sürek Yolu (Tepegöz kopuzla uyanır) → Sürek Avı → Sal Ustası'ndan YÜZ. Harita kenarındaki ağaçlar oyuncunun önünü/yoldaşı örtüyordu, açıldı.
+    - [ ] b-2: 7–10. bölümleri dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar). → İdil → … bölümlerini dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar).
   - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

@@ -48,6 +48,13 @@ function goruYama(m, bina = false) {
           #endif
           if (gr < gR * 0.55 || (gr < gR && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
         }
+        #ifndef GBINA
+          // harita kenarındaki ağaçlar (Sürek Avı'nın güney kenarı gibi): oyuncunun kameraya bakan yanındaki
+          // iki karoluk şerit de açılır, ardından yürüyen yoldaş ve ekranın altı ağaç tepesiyle örtülmez
+          vec2 gh = vDunya.xz - gOyuncu.xz, gc = normalize(gKam.xz - gOyuncu.xz);
+          float gon = dot(gh, gc), gyan = length(gh - gc * gon);
+          if (gon > 0.6 && gon < 5.5 && (gyan < 1.7 || (gyan < 2.8 && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0))) discard;
+        #endif
       }`);
   };
   m.customProgramCacheKey = () => (bina ? 'binaGoru' : 'agacGoru');
