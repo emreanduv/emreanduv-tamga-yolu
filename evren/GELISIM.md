@@ -33,6 +33,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | KR | Kırmızı Yalı | kirmizi-yali | ? |
 | NS | Nutuk Salonu | nutuk-akisi | ? |
 | YR | Yaşam Rehberi | yasam-rehberi | ? |
+| YY | Yokuş Yolu | yokus-yolu | HTML tuval (Capacitor) |
 
 ## İyileştirmeler
 
@@ -121,94 +122,98 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G77 | 🔊 Arka plandan dönünce ses motoru baştan kurulur (iOS "running ama sessiz"); maç hızı (x1/x2/x4) bir sonraki maça taşınır | CBM 4.22.5 · 17 Kas 2026 | Emre: uygulamaya dönünce tribün sesi gitti; her maçta x4 seçmek zorunda kalıyordu |
 | G78 | 🏷️ Her isim önce gerçek veriden isim bozmayla (başkan, SD, TD, yardımcı, antrenör, kondisyoner, fizyo, scout); veri yoksa kurmaca; unvanlar (Dr.) ayıklanır; stadyum adları türetilmez | CBM 4.23.1 · 17 Kas 2026 | Emre: Aziz Yıldırım → Azoz Yuldurum gibi |
 | G79 | 🧑 Ortak yüz çizicisi: addan tohumlu vektör portre (oyuncu, TD, asistan, yönetim, gazeteci, hakem); tohum Godot `String.hash()` ile birebir djb2 (JS `MAYuz.hash`), ten/saç/beş saç modeli KM3'teki seçimle aynı; aynı ad = her ekranda ve 3B maçta aynı görünüş | CBM `cizim-yuz` dalı (`www/yuz.js`) · 18 Kas 2026 | Çizim planı F1: menajer ekranlarında yüz yoktu |
+| G80 | 1923 bölüm görev üreteci: sahne × görev türü (mesafe, akçe, takla, uçuş, bidonsuz) × süreye göre üç yıldız; her sahnenin son bölümü 1923 m menzili | YY 1.0.0 · 19 Kas 2026 | Emre: her oyun 1923 bölüm; uzun yol tek dosyada tutarlı üretilir |
+| G81 | Yol kenarında evrenin yerli simgeleri: Malaklı araç geçince eşlik eder (bir kez bonus), Van kedisi bitişte, gölde Van Gölü Canavarı gölgesi | YY 1.0.0 · 19 Kas 2026 | Evren kitabı seçim mantığı: bugünün simgeleri ve yaşayan efsaneler |
 
 ## Durum matrisi
 
-| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| G01 rehber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G02 nasıl oynanır | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G03 puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G04 paylaş | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G05 bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G06 verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G08 dil sorusu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G09 sade varsayılanlar | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G10 yayın öncesi kontrol | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G12 ortak panolar | ✓ | ✓ | — | — | — | — | ? | — | — | — | — | — | — |
-| G13 tek ad | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G14 telefon ölçüsünde deneme | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| G15 parmakla kaydırma / ana eylem görünür | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G16 Godot yedek yazı | ✓ | ✓ | — | — | — | ? | ? | — | ? | ? | ? | — | — |
-| G17 düzenleme + paket | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
-| G18 haftalık kadro | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G19 hareket yumuşatma / eğim | ✓ | ✓ | — | ? | ? | ? | ? | ? | — | ? | — | — | — |
-| G20 titreşim / vuruş ağırlığı | ✓ | — | ? | ? | ? | ? | ? | ? | ? | ? | — | — | — |
-| G21 klasik kumanda | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
-| G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — |
-| G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — |
-| G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — |
-| G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G30 tesisler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G35 scout + veri analisti | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — |
-| G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
-| G43 WASD + oklar | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| G44 klasik içerik köprüyle (yeni görünüm) | — | — | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | — | — | — |
-| G45 dik ekranda manzaralı savaş/üst şerit | — | — | — | ? | ⏳ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G46 çizim ara değeri | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
-| G47 milli takım menajerliği | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G48 yürüyerek uçtan uca deneme | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
-| G49 VR rahat hareket + ışın | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — |
-| G50 yalnız milli takım kariyeri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G54 camia: başkan, kurul, tribünler, kongre | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G55 gelen teklifler (kabul/pazarlık/ret) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G57 ülkeye göre derbi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G58 kurul toplantısı ve kulübün işleri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G69 sürpriz transfer | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G73 teknik ekip ve scout ağı | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G74 gerçek veriye geçiş (yetişme, FIFA 2027) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — |
-| G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — |
-| G70 ücretsiz indir + Tam Sürüm 1,99 $ | ? | ? | ? | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — |
-| G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — |
-| G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G77 ses arka plandan dönüş, hız hatırlama | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G78 gerçek isim, türetilmiş ad (bütün roller) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| G79 ortak yüz çizicisi (addan portre) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — |
+| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | YY |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G01 rehber | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G02 nasıl oynanır | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G03 puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G04 paylaş | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G05 bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G06 verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| G08 dil sorusu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G09 sade varsayılanlar | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| G10 yayın öncesi kontrol | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G11 Türkçe yazı / iOS işaret | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G12 ortak panolar | ✓ | ✓ | — | — | — | — | ? | — | — | — | — | — | — | ✓ |
+| G13 tek ad | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G14 telefon ölçüsünde deneme | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| G15 parmakla kaydırma / ana eylem görünür | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| G16 Godot yedek yazı | ✓ | ✓ | — | — | — | ? | ? | — | ? | ? | ? | — | — | — |
+| G17 düzenleme + paket | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G18 haftalık kadro | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G19 hareket yumuşatma / eğim | ✓ | ✓ | — | ? | ? | ? | ? | ? | — | ? | — | — | — | — |
+| G20 titreşim / vuruş ağırlığı | ✓ | — | ? | ? | ? | ? | ? | ? | ? | ? | — | — | — | ⏳ |
+| G21 klasik kumanda | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ? |
+| G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — | ✓ |
+| G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | ? |
+| G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G30 tesisler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G40 oynanabilir 2. ligler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G41 modern 3D görünüm + insan/yaratık kiti | — | — | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | — | ⏳ |
+| G42 görsel kalite tabanı (kalem + kadro + netlik) | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ |
+| G43 WASD + oklar | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ |
+| G44 klasik içerik köprüyle (yeni görünüm) | — | — | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | — | — | — | — |
+| G45 dik ekranda manzaralı savaş/üst şerit | — | — | — | ? | ⏳ | ? | ? | ? | ? | ? | ? | ? | ? | — |
+| G46 çizim ara değeri | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? |
+| G47 milli takım menajerliği | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G48 yürüyerek uçtan uca deneme | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ |
+| G49 VR rahat hareket + ışın | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ |
+| G50 yalnız milli takım kariyeri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| G54 camia: başkan, kurul, tribünler, kongre | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G55 gelen teklifler (kabul/pazarlık/ret) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G57 ülkeye göre derbi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G58 kurul toplantısı ve kulübün işleri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — |
+| G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? |
+| G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ |
+| G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ |
+| G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G73 teknik ekip ve scout ağı | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G74 gerçek veriye geçiş (yetişme, FIFA 2027) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — | ? |
+| G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — | ⏳ |
+| G70 ücretsiz indir + Tam Sürüm 1,99 $ | ? | ? | ? | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ✓ |
+| G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — | ⏳ |
+| G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G77 ses arka plandan dönüş, hız hatırlama | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ |
+| G78 gerçek isim, türetilmiş ad (bütün roller) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G79 ortak yüz çizicisi (addan portre) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G80 1923 bölüm görev üreteci | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G81 yol kenarı evren simgeleri | ⏳ | — | — | — | — | ? | ? | — | — | ? | — | — | — | ✓ |
 
 ## Notlar
 
@@ -241,3 +246,5 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G44/G48** TY HD (18 Kas): harita turu (`hd-onizleme/araclar/harita-turu.mjs`): bütün haritalar açılır, her kişiyle konuşulur, sayfa hatası/takılma yazılır; yürüyüş botunun yetişmediği sonraki bölümlere hızlı bakış. Köprü dersi: klasik girişin anlamı da taşınmalı; klasik `Secim`'de B son seçeneği seçiyordu, HD menüsünde karşılığı yoktu, dükkândan B ile çıkılamıyordu. Üçüncü şahıs kameralı her 3D üründe (KY modern görünümü gelirse) binaların da ağaçlar gibi kamerayla oyuncu arasında açılması gerekir.
 - **G79** CBM (18 Kas, dal `cizim-yuz` d97b25e): `www/yuz.js` (MAYuz.ciz/etiket; `<canvas class="yuz-p" data-yuz>` kendiliğinden, gerçek pikselde dolar). Oyuncu kartı, maçın yıldızı, teknik ekip, basın toplantısı; maç motorunda ten/saç addan (Modern 3B'ye de gider). Ders: Godot `String.hash()` = djb2 (5381, kod noktası, uint32) → JS'te `((h<<5)+h+c)>>>0` aynı sayıyı verir (Godot 4.3 ile denendi: "U. Çakel" → 460523820). KM (18 Kas, dal `cizim-yuz-km` 277894e): KM3 `km3/arayuz/yuz.gd` GDScript portu (özellikler JS ile birebir; Kadro, Ödüller, yılın TD'si, başkan, maç raporu yıldızı) ve KM Klasik (aynı yuz.js; rapor yıldızı, oyuncu kariyer kartı). Ders: Godot'da vektör degrade için üçgeni renk değişimine göre böl (ağırlık merkezi + en uzun kenar ortası hatası > 0,008 ise), kırpma `Geometry2D.intersect_polygons` / `intersect_polyline_with_polygon`, dolgu `RenderingServer.canvas_item_add_triangle_array`, kontur `draw_polyline(..., true)`; yüz başına ~3,6 bin üçgen, ~35 ms → sırayla karede 12 ms dilim. **F2 arma/kupa (19 Kas):** CBM `www/arma.js` → KM Klasik `www/klasik/arma.js` → KM3 `km3/arayuz/arma.gd` (aynı `Yuz.Kalem`; tohum kulüp id'si, üçünde aynı arma). Ders: Godot'da tam ekran perdeyi köke doğrudan Control olarak ekleme (çapalar Window altında boyut vermiyor, arayüz CanvasLayer'larının altında kalıyor) → `CanvasLayer(layer 120)` içine koy, boyutu `get_viewport_rect()`'ten al; radyal hale için iç içe daire değil üçgen yelpaze (merkez renkli, kenar saydam) — bant yapmaz.
 - **G42 (ders, 19 Kas):** önbelleğe çizilen tuvalde hilal/oyuk `destination-out` ile açılmaz (alttaki zemini de deler, kara delik kalır); dış daireyi iç daire dışına `clip('evenodd')` ile kırpıp boya (`pano.js` → `hilal`).
+
+- **YY (19 Kas 2026):** Yokuş Yolu 1.0.0 deftere girdi: G01–G15, G24 (Keloğlan evren görünüşü), G43, G70 (ilk 100 bölüm ücretsiz, Tam Sürüm 1,99 $), G75 uygulandı; G80 (1923 bölüm görev üreteci) ve G81 (yol kenarı evren simgeleri) burada doğdu. Bekleyenler: G20 titreşim, G42 görsel taban denetimi, G48 uçtan uca deneme, G49 VR, G71 netlik koruması, G77 ses dönüşü. Klasik kumanda (G21) bu oyuna konacaksa önce Emre sorulur.

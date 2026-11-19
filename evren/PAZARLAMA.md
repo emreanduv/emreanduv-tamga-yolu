@@ -37,6 +37,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | NS | Nutuk Salonu | nutuk-akisi | yok |
 | YR | Yaşam Rehberi | yasam-rehberi | var (saat modülü) |
 | FV | Fırsat Vitrini | yasam-rehberi (firsat-akisi) | yok |
+| YY | Yokuş Yolu | yokus-yolu | var (yol kenarı tabela) |
 
 ## İşler
 
@@ -60,23 +61,23 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 
 ## Durum matrisi
 
-| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P01 tek kaynak pano | ✓ | ✓ | — | — | — | ✓ | ? | ✓ | — | — | — | — | ✓ | — |
-| P02 afiş pano | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — |
-| P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — |
-| P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — |
-| P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — |
-| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P10 İngilizce mağaza sayfası | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? | ? |
-| P11 fiyat doğru | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| P12 uygulama içi puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
-| P13 paylaş + mağaza bağlantısı | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
-| P14 sürüm paylaşım paketi | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P15 haftalık ölçüm | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV | YY |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P01 tek kaynak pano | ✓ | ✓ | — | — | — | ✓ | ? | ✓ | — | — | — | — | ✓ | — | ✓ |
+| P02 afiş pano | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ |
+| P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? |
+| P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? |
+| P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ |
+| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
+| P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P10 İngilizce mağaza sayfası | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? | ? | ✓ |
+| P11 fiyat doğru | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
+| P12 uygulama içi puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
+| P13 paylaş + mağaza bağlantısı | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
+| P14 sürüm paylaşım paketi | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| P15 haftalık ölçüm | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 
 ## Notlar
 
@@ -87,3 +88,5 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 - **P10** Nutuk Salonu İngilizce mağaza metinleri `store/magaza-metinleri.md`'de; öteki ürünlerde yenilikler iki dilde yazılıyor ama tam İngilizce sayfa taranmadı.
 - **Bekleyen Emre adımları:** Nutuk Salonu Meta Horizon'da "Set up release" (onaylı, 5 Kas 2026). Tulpar ve Tamga Yolu App Store kayıtları, fiyat ve sözleşmeler (Japonya dönüşü).
 - **19 Kas 2026, F3 çizimli afiş:** afiş bilgileri artık gerçekten kaptan-mecit `km3/veri/takimlar.json` → `"afisler"`'de (dal `cizim-pano`; 26 afiş, GÖKALP ve DEMİR KAĞNI yeni; Demir Kağnı sözü "Yük ağır, yol uzun" geçici, Emre değiştirebilir). Simge yerine her oyunun küçük çizimli sahnesi (`www/pano.js`, ortak). İlk uygulama Legend Heads `cizim-hd`.
+
+- **YY (19 Kas 2026):** Yokuş Yolu mağaza sayfası TR/EN hazır (ASO ilk satırlar: tepe tırmanma + 1923 bölüm + Kapadokya–Altay), App Store ekran görüntüleri iPhone 6.9" ve iPad 13" iki dilde; uygulama ücretsiz, Tam Sürüm 1,99 $. Yol kenarı tabelaları ortak pano setinden. Bekleyen: tanıtım videosu, afiş pano, sürüm paylaşım paketi (LinkedIn önce).
