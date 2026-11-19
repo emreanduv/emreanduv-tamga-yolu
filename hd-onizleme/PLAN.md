@@ -38,7 +38,7 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-2 2. bölüm (18 Kas): Ergenekon → Demirci Obası → DEMİR TAMGASI, bölüm sonu ekranı; `araclar/bolum-dene.mjs 2`. Yenilen eğiticinin dar yolda kenara çekilmesi HD'de yoktu (Ergenekon'da kilitlenme), eklendi.
     - [x] b-1 (18 Kas): harita turu (`araclar/harita-turu.mjs`): 70 haritanın hepsi + Korkut'un Yolu'nun ilk iki katı açıldı, ~185 kişinin hepsiyle konuşuldu (eğitici dövüşleri dahil), sayfa hatası yok. Bulunan ve düzelen: dükkânda/seçimlerde B/Esc çalışmıyordu (klasikte son seçenek: VAZGEÇ/ÇIK), binaların ardında kamera keçenin içinde kalıyordu (binalar da ağaçlar gibi açılıyor), uzak haritaya geçişte kamera süzülüyordu.
     - [x] b-2 3. bölüm (18 Kas): İdil Kıyısı → SU TAMGASI → Bilge Kayra (GEMİ BELGESİ); `y:` kişiler yaratık modeliyle.
-    - [x] b-2 4. bölüm (18 Kas): İtil Limanı → gemi (KES) → fidan → Gök otağı çömlek bulmacası → GÖK TAMGASI. Eksik 3D karolar eklendi: çömlek, demir kapı, mağara duvarı, merdivenler, mor küp; bayrakla değişen karolar; İtil'de Kara Tümen'in gemisi. Klasikte beşinci Tarhan dövüşü çıkmıyor (klasik hata, Emre'ye).
+    - [x] b-2 4. bölüm (18 Kas): İtil Limanı → gemi (KES) → fidan → Gök otağı çömlek bulmacası → GÖK TAMGASI. Eksik 3D karolar eklendi: çömlek, demir kapı, mağara duvarı, merdivenler, mor küp; bayrakla değişen karolar; İtil'de Kara Tümen'in gemisi. Klasikte beşinci Tarhan dövüşü çıkmıyordu; Emre'nin onayıyla klasik `bolum4.js` düzeltildi (19 Kas).
     - [ ] b-2: Ergenekon → İdil → … bölümlerini dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar).
   - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
 

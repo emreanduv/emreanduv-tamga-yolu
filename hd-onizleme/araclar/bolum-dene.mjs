@@ -250,9 +250,7 @@ const SENARYO = {
     await konus('kaptan', 'kaptan');
     await kontrol('KES bilgisi alındı', () => window.__tamga.D().bayrak.kesAlindi);
     await cik(); // çıkışa giderken 9. sıranın tetiği: Tarhan (beşinci)
-    // Klasikte de çıkmıyor: tarhan5 'gorunur: kesAlindi' ile gemiye girerken süzülür, KES'ten sonra listeye eklenmez,
-    // gemiden inince gemi gidiyor (klasik bolum4.js; HD klasiğe sadık, düzeltme klasik dosyada). Hata sayılmaz, not düşülür.
-    log(await bayrak('rakip5Bitti') ? '✓ Tarhan (beşinci) yenildi' : '• Tarhan (beşinci) çıkmadı (klasikte de; bkz. HD-GUNLUK 18 Kas 4)');
+    await kontrol('Tarhan (beşinci) yenildi', () => window.__tamga.D().bayrak.rakip5Bitti); // klasik bolum4.js düzeltildi (19 Kas)
     let d = await durum(); if (d.ad !== 'itilLimani') { await cik(); d = await durum(); }
     await kontrol('Gemi demir aldı', () => window.__tamga.D().bayrak.gemiGitti);
     await bekle(400); await resim('gemi-gitti');

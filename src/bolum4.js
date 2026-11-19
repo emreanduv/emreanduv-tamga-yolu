@@ -152,7 +152,7 @@ Object.assign(HARITA, {
         egitici: { gorus: 2, para: 360, takim: [['akturna', 19], ['tosbaga', 19]], once: 'DENİZCİ ÖZGÜR: Güvertede dövüşmeden geçilmez!', yenilgi: 'DENİZCİ ÖZGÜR: Dalgalar seni sever!' } },
       { id: 'konuk', kisi: 'yasli', ad: 'ŞÖLEN KONUĞU', x: 15, y: 6, yon: 'sol', soz: 'ŞÖLEN KONUĞU: Kara Tümen şölenle gönül kazanmaya çalışıyor. Ben yemeklere geldim, ha ha!',
         egitici: { gorus: 3, para: 500, takim: [['kangal', 20]], once: 'ŞÖLEN KONUĞU: Yemekten sonra bir dövüş iyi gelir!', yenilgi: 'ŞÖLEN KONUĞU: Midem ağrıdı!' } },
-      { id: 'kaptan', kisi: 'kaptan', ad: 'KAPTAN', x: 18, y: 3, yon: 'sol', konus: async () => {
+      { id: 'kaptan', kisi: 'kaptan', ad: 'KAPTAN', x: 18, y: 3, yon: 'sol', konus: async (w) => {
         if (b().kesAlindi) { await G.soyle('KAPTAN: Sayende iyiyim! KES bilgisini iyi kullan.'); return; }
         await G.soyle('KAPTAN: Ooof... Deniz tuttu... Midem...');
         await G.soyle(`${D().ad}, kaptanın sırtını ovdu... Ovdu... Ovdu...`);
@@ -161,6 +161,7 @@ Object.assign(HARITA, {
         esyaEkle('kes', 1); b().kesAlindi = true; SES.esya();
         await G.soyle(`${D().ad}, KES BİLGİSİ aldı!`);
         await G.soyle('KAPTAN: Yolu kapatan fidanları kesebilirsin artık. Gemi birazdan kalkıyor, sen in!'); kaydet();
+        w.goster('tarhan5'); // gemiye girerken (KES'ten önce) görünmüyordu; inerken Tarhan'ın beşinci dövüşü çıksın
       } },
       { id: 'tarhan5', kisi: 'tarhan', ad: 'TARHAN', x: 9, y: 6, yon: 'asagi', gorunur: () => b().kesAlindi && !b().rakip5Bitti, soz: 'TARHAN: ...',
         egitici: { gorus: 0, para: 700, takim: [], once: ['TARHAN: Sen de mi şölene geldin? Ben kaptanı görmeye geldim ama...', 'TARHAN: Neyse, madem buradasın, dövüşelim!'], yenilgi: 'TARHAN: Hıh! Gemide ayağım kaydı!',
