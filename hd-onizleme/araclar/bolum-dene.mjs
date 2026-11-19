@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + BASLA[BOLUM]);
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -170,6 +170,11 @@ async function hazirla(n) {
     d.yenilen.tarhan = d.yenilen.tarhan2 = true; d.tamgalar[0] = 'yer';
     d.bitig.gorulen.bozboru = d.bitig.yakalanan.bozboru = true;
     if (n >= 3) { Object.assign(b, { ergenekonAcik: true, rakip3Bitti: true, tamga2: true, fosil: 'kanattasi' }); d.tamgalar[1] = 'demir'; }
+    if (n >= 4) {
+      Object.assign(b, { rakip4Bitti: true, olta: true, tamga3: true, bilgeIstek: true, belgeVerildi: true, bilgeAyrildi: true }); d.tamgalar[2] = 'su';
+      for (const i of ['yigit1', 'yigit2', 'yigit3', 'yigit4', 'yigit5', 'karakopru', 'yuzucu1', 'yuzucu2', 'aysu']) d.yenilen[i] = true;
+      d.heybe.olta = 1; d.heybe.gemibelgesi = 1; d.heybe.kulce = 1;
+    }
   }, n);
 }
 const SENARYO = {
@@ -227,6 +232,47 @@ const SENARYO = {
     await konus('7,2', 'ayirma-tasi');
     await kontrol('Bilge Kayra ayrıldı', () => window.__tamga.D().bayrak.bilgeAyrildi);
     await konus('bilge'); await kontrol('GEMİ BELGESİ', () => window.__tamga.D().heybe.gemibelgesi > 0);
+    await resim('son');
+  },
+  async 4() {
+    await hazirla(4);
+    // İdil'den sonra yolda eğitilmiş takım (Sv ~25)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('kayaiyesi', 24); T.yoldasEkle('odiyesi', 25); T.yoldasEkle('gokboru', 27); });
+    await gecis('yeraltiYolu'); await resim('yeralti-yolu');
+    await konus('yolcu');
+    await gecis('itilLimani'); await resim('itil-limani');
+    await kontrol('Kara Tümen gemisi iskelede görünüyor', () => { const H = window.__tamga.aktifHarita(); return H.grup.children.some((c) => c.rotation.y === Math.PI / 2 && c.visible); });
+    await kapi('atOcagi'); await konus('ocakbasi', 'at-ocagi'); await konus('tay1'); await cik();
+    await kontrol('BİNEK AT alındı', () => window.__tamga.D().heybe.binek > 0);
+    await konus('iskeleci');
+    await gecis('gemiIc'); await resim('gemi');
+    for (const y of ['denizci1', 'denizci2', 'konuk']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'konuk' ? 'sole-konugu' : null);
+    await konus('kaptan', 'kaptan');
+    await kontrol('KES bilgisi alındı', () => window.__tamga.D().bayrak.kesAlindi);
+    await cik(); // çıkışa giderken 9. sıranın tetiği: Tarhan (beşinci)
+    // Klasikte de çıkmıyor: tarhan5 'gorunur: kesAlindi' ile gemiye girerken süzülür, KES'ten sonra listeye eklenmez,
+    // gemiden inince gemi gidiyor (klasik bolum4.js; HD klasiğe sadık, düzeltme klasik dosyada). Hata sayılmaz, not düşülür.
+    log(await bayrak('rakip5Bitti') ? '✓ Tarhan (beşinci) yenildi' : '• Tarhan (beşinci) çıkmadı (klasikte de; bkz. HD-GUNLUK 18 Kas 4)');
+    let d = await durum(); if (d.ad !== 'itilLimani') { await cik(); d = await durum(); }
+    await kontrol('Gemi demir aldı', () => window.__tamga.D().bayrak.gemiGitti);
+    await bekle(400); await resim('gemi-gitti');
+    await konus('16,6', 'fidan'); await bekle(1500);
+    await kontrol('Fidan kesildi', () => (window.__tamga.D().kesilen || {})['itilLimani,16,6']);
+    await kapi('gokIc'); await resim('gok-otagi');
+    for (const y of ['gokci1', 'gokci2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    // çömlek bulmacası (klasik): ilk çömlek açılınca kilitler dağıtılır; sonra birinci ve hemen yanındaki ikinci düğme
+    const COMLEK = []; for (const y of [6, 8, 10]) for (const x of [1, 3, 5, 7, 9]) COMLEK.push([x, y]);
+    await konus('1,6', 'comlek');
+    for (let n = 0; n < 4 && !await bayrak('gokAcik'); n++) {
+      const [g1, g2, bul] = await page.evaluate(() => { const b = window.__tamga.D().bayrak; return [b.gok1, b.gok2, b.gok1Bulundu]; });
+      if (!bul) await konus(COMLEK[g1].join(','));
+      await konus(COMLEK[g2].join(','));
+    }
+    await kontrol('Gök kapısı açıldı', () => window.__tamga.D().bayrak.gokAcik);
+    await bekle(300); await resim('kapi-acik');
+    await konus('toygar', 'toygar');
+    await kontrol('GÖK TAMGASI', () => window.__tamga.D().bayrak.tamga4);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
     await resim('son');
   },
 };

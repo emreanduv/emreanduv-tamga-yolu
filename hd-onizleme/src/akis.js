@@ -54,7 +54,8 @@ w.yukle = function (ad, x, y, yon) {
     k.hareket = { dx: mx, dy: my, t: 0, sure: 10 };
     k.yon = dx > 0 ? 'sol' : dx < 0 ? 'sag' : dy > 0 ? 'yukari' : 'asagi';
   };
-  H.dis.salda = () => !!D().salda;                        // klasik: salla su karosu geçilir
+  H.dis.salda = () => !!D().salda;
+  H.dis.bayrak = () => D().bayrak;                        // bayrağa göre görünen şeyler (ör. İtil'deki gemi)
   haritaEylemKur(H, this.h.esyalar); kesikleriGizle(this); // yerdeki keseler, kesik fidanlar
   modeller = new Map();
   for (const k of this.h.kisiler || []) {

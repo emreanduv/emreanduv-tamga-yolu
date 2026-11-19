@@ -142,10 +142,11 @@ export function haritaKur(ad) {
   const M = {
     govde: mat('#6b4423'), cam: agacMat('#2f6b3a', { flatShading: true }), cam2: agacMat('#3f8040', { flatShading: true }), kayin: agacMat('#4a8a3c', { flatShading: true }),
     gGovde: agacMat('#6b4423'), cali: agacMat('#5fa040', { flatShading: true }), ot: otMat(0x4e8a3a), cim: otMat(0x8aa84a), kaya: mat('#8a8a80', { flatShading: true }),
+    magKaya: agacMat('#4a3c2e', { flatShading: true }), magTas: agacMat('#5a4a3a', { flatShading: true }),
     cit: mat('#a0703a'), yar: mat('#b07848', { flatShading: true }), duvar: mat('#e8d8b0'), seritK: mat('#a8322a'), tas: mat('#8a8a80', { flatShading: true }),
   };
   const CICEK = ['#f0f0f0', '#e04a3a', '#f6d37a'].map((r) => mat(r, { roughness: 0.6 }));
-  const isiklar = [], fidanlar = new Map();
+  const isiklar = [], fidanlar = new Map(), ozeller = [];
   for (let y = -PAY; y < yuk + PAY; y++) for (let x = -PAY; x < gen + PAY; x++) {
     const ch = karo(x, y), [wx, wz] = dunya(x, y), j = () => (rnd() - 0.5) * K * 0.5;
     const ic2 = x < 0 || y < 0 || x >= gen || y >= yuk; // harita dışı süs
@@ -194,11 +195,35 @@ export function haritaKur(ad) {
       const isik = isikAl(0xff8a3a, 5, 9, new THREE.Vector3(wx, 0.9, wz), 1.6); if (isik) isiklar.push(isik); // havuzdan (bkz. bellek.js)
       const alev = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8).translate(0, 0.4, 0), new THREE.MeshBasicMaterial({ color: 0xffa040 })); alev.position.set(wx, 0.1, wz); grup.add(alev); isiklar.push(alev);
     }
+    if (ch === 'W') { // mağara duvarı (klasik W: koyu kahve kaya): kaba kaya kütlesi, üstünde yuvarlak taş; kameranın önündeyse seyrelir
+      koy('magKaya', G.yar, M.magKaya, wx, -0.05, wz, 1, 0, true, K, 1.5 + rnd() * 0.6, K);
+      const s = 0.85 + rnd() * 0.35;
+      koy('magTas', G.kaya, M.magTas, wx + j() * 0.5, 1.45 + rnd() * 0.35, wz + j() * 0.5, s, rnd() * 6, true, 1.35 * s, 0.75 * s, 1.35 * s);
+    }
+    // tek tek kurulan karolar (çömlek, demir kapı, merdiven…) ve bayrağa göre değişenler (klasik `dinamik`)
+    if (!ic2 && (OZEL.has(ch) || (h.dinamik && h.dinamik[ch]))) ozeller.push({ x, y, ch: null, g: null });
   }
   for (const e of Object.values(ornek)) {
     const m = new THREE.InstancedMesh(e.geo, e.mat, e.liste.length);
     e.liste.forEach((mt, i) => m.setMatrixAt(i, mt));
     m.castShadow = e.golge; m.receiveShadow = true; grup.add(m);
+  }
+
+  // ---- tek tek kurulan karolar: o anki (bayrağa göre) karonun modeli; değişince yenisi kurulur ----
+  const ozelKur = (o) => {
+    const c = dis.karo ? dis.karo(o.x, o.y) : karo(o.x, o.y);
+    if (c === o.ch) return;
+    if (o.g) { birak(o.g); o.g = null; }
+    o.ch = c;
+    const g = ozelModel(c);
+    if (g) { const [wx, wz] = dunya(o.x, o.y); g.position.set(wx, yer(wx, wz), wz); grup.add(g); o.g = g; }
+  };
+  // İtil Limanı: Kara Tümen'in büyük gemisi iskelenin ucunda (klasik itilLimani.ciz; gemi gidince yok)
+  let gemi = null;
+  if (ad === 'itilLimani') {
+    // iskeleye borda bordaya yanaşmış: baş kuzeyde kıyıya yakın, iskelenin doğusunda; iniş tahtası iskelenin ucuna (20,5. sıra)
+    gemi = gemiKur(); const [wx, wz] = dunya(14.1, 25.2);
+    gemi.rotation.y = Math.PI / 2; gemi.position.set(wx, 0, wz); grup.add(gemi);
   }
 
   // ---- su ----
@@ -211,7 +236,7 @@ export function haritaKur(ad) {
     };
     // bütün su karoları tek geometride: göl ne kadar büyük olursa olsun tek çizim (eskiden karo başına bir)
     const parca = [];
-    for (let y = 0; y < yuk; y++) for (let x = 0; x < gen; x++) if (karo(x, y) === '~' || karo(x, y) === 'b') {
+    for (let y = -PAY; y < yuk + PAY; y++) for (let x = -PAY; x < gen + PAY; x++) if (karo(x, y) === '~' || karo(x, y) === 'b') { // kenar suysa ufka dek su (İtil Limanı'nın güneyi)
       const [wx, wz] = dunya(x, y);
       parca.push(new THREE.PlaneGeometry(K, K, 3, 3).rotateX(-Math.PI / 2).translate(wx, -0.18, wz));
     }
@@ -237,7 +262,7 @@ export function haritaKur(ad) {
 
   // Kişiler, konuşmalar, tetikler ve geçişler klasik dünya mantığıyla akis.js'te (kişi modelleri kisiKur ile).
   const kisiler = [];
-  const dis = { karo: null, kisiOrada: null, salda: null }; // akis.js bağlar: bayrağa göre değişen karo, kişi engeli
+  const dis = { karo: null, kisiOrada: null, salda: null, bayrak: null }; // akis.js bağlar: bayrağa göre değişen karo, kişi engeli
 
   const gecilir = (x, y, dy = 0) => {
     const t = dis.karo ? dis.karo(x, y) : karo(x, y);
@@ -255,13 +280,96 @@ export function haritaKur(ad) {
     return yer(wx, wz);
   };
 
+  ozeller.forEach(ozelKur);
   return {
     ad, h, grup, gen, yuk, karo, dunya, karoOf, gecilir, yer: yerY, kapilar, etkilesim, kisiler, dis, fidanlar,
     birak() { isiklar.forEach((l) => { if (l.isLight) isikBirak(l); }); birak(grup); },
     guncelle(t) {
+      ozeller.forEach(ozelKur);
+      if (gemi) { gemi.visible = !(dis.bayrak && dis.bayrak().gemiGitti); gemi.position.y = Math.sin(t * 0.7) * 0.06; gemi.rotation.z = Math.sin(t * 0.5) * 0.008; }
       isiklar.forEach((l) => { if (l.cizgi) l.cizgi.material.color.setHSL(0.55, 0.8, 0.72 + Math.sin(t * 3 + l.cizgi.position.y * 4) * 0.18); else if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },
   };
+}
+
+// ---------- tek tek kurulan karolar (klasik grafik.js KAROLAR'daki çizimin 3D karşılığı) ----------
+const OZEL = new Set(['p', 'q', 'D', 'n', 'L', 'U']);
+const OG = {}; // ortak geometriler (bir kez kurulur, harita değişince bırakılmaz)
+const og = (ad, f) => (OG[ad] ??= kalici(f()));
+// çömlek: yuvarlak gövde, dar boyun, dışa kıvrık ağız (klasik p: pişmiş toprak #b8693a, ağzı koyu)
+const comlekGeo = () => og('comlek', () => new THREE.LatheGeometry([[0.0, 0], [0.26, 0.02], [0.42, 0.22], [0.47, 0.45], [0.4, 0.68], [0.24, 0.82], [0.2, 0.9], [0.27, 0.98], [0.25, 1.0], [0.17, 0.93], [0.0, 0.9]].map(([x, y]) => new THREE.Vector2(x, y)), 18));
+function ozelModel(c) {
+  const g = new THREE.Group();
+  if (c === 'p') { // çömlek (Gök Tamga Otağı'nın kilit çömlekleri)
+    const m = new THREE.Mesh(comlekGeo(), mat('#b8693a', { roughness: 0.75 })); m.scale.setScalar(1.05); g.add(m);
+    const bant = new THREE.Mesh(og('cBant', () => new THREE.TorusGeometry(0.45, 0.03, 4, 18)), mat('#e0a83a', { roughness: 0.5 }));
+    bant.rotation.x = Math.PI / 2; bant.position.y = 0.44; g.add(bant);
+  } else if (c === 'q') { // Yel otağının üstüne basılan yel taşı (klasik q: koyu kenarlı mor oval, ortası açık leylak; yürünür)
+    const tas = new THREE.Mesh(og('qTas', () => new THREE.CylinderGeometry(0.85, 0.92, 0.1, 20).scale(1, 1, 0.75)), mat('#6a4a9a', { roughness: 0.5 })); tas.position.y = 0.05; g.add(tas);
+    const ic = new THREE.Mesh(og('qIc', () => new THREE.CylinderGeometry(0.42, 0.42, 0.02, 18).scale(1, 1, 0.7)), mat('#c8a8f0', { emissive: '#8a6ac0', emissiveIntensity: 1.1 })); ic.position.y = 0.11; g.add(ic);
+    tas.receiveShadow = ic.receiveShadow = true;
+  } else if (c === 'D') { // demir parmaklıklı kapı (klasik D: koyu demir, iki levha, ortada kırmızı şerit, perçinler)
+    const demir = mat('#4a4f56', { metalness: 0.6, roughness: 0.45 }), acik = mat('#8a909a', { metalness: 0.6, roughness: 0.4 });
+    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(og('dCubuk', () => new THREE.CylinderGeometry(0.07, 0.07, 2.6, 6).translate(0, 1.3, 0)), demir); b.position.x = -0.75 + i * 0.5; g.add(b); }
+    for (const [y, m] of [[0.35, demir], [1.25, mat('#a8322a', { roughness: 0.6 })], [2.2, demir]]) { const k = new THREE.Mesh(og('dKusak', () => new THREE.BoxGeometry(K, 0.18, 0.16)), m); k.position.y = y; g.add(k); }
+    for (const x of [-0.75, -0.25, 0.25, 0.75]) for (const y of [0.35, 2.2]) { const r = new THREE.Mesh(og('dPercin', () => new THREE.SphereGeometry(0.06, 6, 4)), acik); r.position.set(x, y, 0.1); g.add(r); }
+  } else if (c === 'n') { // tahta merdiven (klasik n: dört basamak, koyu kenar): kuzeye doğru yükselir
+    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(og('nBas', () => new THREE.BoxGeometry(K * 0.86, 0.14, K / 4)), mat(i % 2 ? '#8a5a2e' : '#a0703a')); b.position.set(0, 0.07 + i * 0.14, K * 0.375 - i * (K / 4)); b.receiveShadow = true; g.add(b); }
+    for (const x of [-1, 1]) { const y = new THREE.Mesh(og('nYan', () => new THREE.BoxGeometry(0.1, 0.7, K)), mat('#5a3a1c')); y.position.set(x * K * 0.45, 0.3, 0); g.add(y); }
+  } else if (c === 'L' || c === 'U') { // aşağı inen kuyu ağzı ve merdiven (L) / yukarı çıkan merdiven (U)
+    const agac = mat('#7a5230'), basamak = mat('#c89050');
+    const merdiven = new THREE.Group();
+    for (const x of [-0.35, 0.35]) { const d = new THREE.Mesh(og('lDirek', () => new THREE.BoxGeometry(0.1, 3, 0.1).translate(0, 1.5, 0)), agac); d.position.x = x; merdiven.add(d); }
+    for (let i = 0; i < 8; i++) { const b = new THREE.Mesh(og('lBas', () => new THREE.BoxGeometry(0.7, 0.06, 0.08)), basamak); b.position.y = 0.3 + i * 0.36; merdiven.add(b); }
+    if (c === 'L') {
+      const kuyu = new THREE.Mesh(og('lKuyu', () => new THREE.CylinderGeometry(0.75, 0.75, 0.04, 20)), mat('#0a0806', { roughness: 1 })); kuyu.position.y = 0.02; g.add(kuyu);
+      const agiz = new THREE.Mesh(og('lAgiz', () => new THREE.TorusGeometry(0.78, 0.09, 5, 20)), mat('#46392c', { flatShading: true })); agiz.rotation.x = Math.PI / 2; agiz.position.y = 0.05; g.add(agiz);
+      merdiven.position.y = -2.4; merdiven.rotation.x = -0.18; g.add(merdiven); // merdivenin ucu kuyudan çıkar
+    } else {
+      merdiven.position.z = -K * 0.42; merdiven.rotation.x = -0.2; g.add(merdiven);
+      const isik = new THREE.Mesh(og('uIsik', () => new THREE.CylinderGeometry(0.5, 0.9, 3.2, 12, 1, true).translate(0, 1.6, 0)), og('uIsikM', () => new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide })));
+      isik.position.z = -K * 0.3; g.add(isik); // yukarıdan süzülen gün ışığı: çıkış orada
+    }
+  } else if (c === 's') { // klasik dinamikle sandığa dönen karo (Kopuz Evi'nin gizli geçidi kapalıyken)
+    const sd = new THREE.Mesh(og('sKutu', () => new THREE.BoxGeometry(K * 0.75, 0.7, K * 0.55).translate(0, 0.35, 0)), mat('#a0703a')); g.add(sd);
+  } else return null;
+  g.traverse((m) => { if (m.isMesh && !m.material.transparent) m.castShadow = true; });
+  return g;
+}
+
+// Kara Tümen'in büyük gemisi (klasik itilLimani.ciz: kahverengi tekne, koyu küpeşte, altı sarı ışıklı lombar, iki direk,
+// koyu yelken üstünde kırmızı alem). Uzunluk ≈30 m, en ≈7 m; iskele ucundan güverteye bir iniş tahtası.
+function gemiKur() {
+  const g = new THREE.Group(), L = 30, B = 7;
+  const sekil = new THREE.Shape();
+  sekil.moveTo(-L / 2, 0); sekil.bezierCurveTo(-L / 2 + 4, B / 2, -L / 2 + 8, B / 2, -L / 2 + 10, B / 2);
+  sekil.lineTo(L / 2 - 10, B / 2); sekil.bezierCurveTo(L / 2 - 8, B / 2, L / 2 - 4, B / 2, L / 2, 0);
+  sekil.bezierCurveTo(L / 2 - 4, -B / 2, L / 2 - 8, -B / 2, L / 2 - 10, -B / 2); sekil.lineTo(-L / 2 + 10, -B / 2);
+  sekil.bezierCurveTo(-L / 2 + 8, -B / 2, -L / 2 + 4, -B / 2, -L / 2, 0);
+  const govdeGeo = new THREE.ExtrudeGeometry(sekil, { depth: 3.4, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.3, bevelSegments: 2, curveSegments: 14 });
+  govdeGeo.rotateX(-Math.PI / 2); // şekil xz düzleminde, yükseklik y
+  const govde = new THREE.Mesh(govdeGeo, mat('#7a4e28', { roughness: 0.8 })); govde.position.y = -1.2; govde.scale.set(1, 1, 1); g.add(govde);
+  // küpeşte: teknenin kenarında koyu bir halka (içi boş; güverte görünsün)
+  const halka = new THREE.Shape(sekil.getPoints(14)), ic = sekil.getPoints(14).map((p) => new THREE.Vector2(p.x * 0.95, p.y * 0.8)).reverse();
+  halka.holes.push(new THREE.Path(ic));
+  const kup = new THREE.Mesh(new THREE.ExtrudeGeometry(halka, { depth: 0.5, bevelEnabled: false }).rotateX(-Math.PI / 2), mat('#2b2b33', { roughness: 0.7 }));
+  kup.position.y = 2.2; kup.scale.set(1.01, 1, 1.04); g.add(kup);
+  const guv = new THREE.Mesh(new THREE.ShapeGeometry(sekil, 14).rotateX(-Math.PI / 2), mat('#a0703a')); guv.position.y = 2.25; guv.scale.set(0.98, 1, 0.92); guv.receiveShadow = true; g.add(guv);
+  const lombar = mat('#f6d37a', { emissive: '#f6b04a', emissiveIntensity: 0.9 });
+  for (let i = 0; i < 6; i++) for (const zz of [-1, 1]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.1), lombar); l.position.set(-8.75 + i * 3.5, 1.1, zz * (B / 2 + 0.33)); g.add(l); }
+  const direkM = mat('#5a3a1c'), yelkenM = mat('#2b2b33', { roughness: 0.95, side: THREE.DoubleSide }), alemM = mat('#a8322a', { roughness: 0.8, side: THREE.DoubleSide });
+  for (const x of [7, -4]) {
+    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 13, 8).translate(0, 6.5, 0), direkM); d.position.set(x, 2.2, 0); g.add(d);
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 8, 6), direkM); s.rotation.z = Math.PI / 2; s.position.set(x, 13.4, 0); g.add(s);
+    const y = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 6.2, 6, 4), yelkenM); y.position.set(x, 10.2, 0.25); g.add(y);
+    const p = y.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.cos(p.getX(i) / 7.4 * Math.PI) * 0.5); y.geometry.computeVertexNormals(); // rüzgârla şişkin
+    const a = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), alemM); a.position.set(x, 10.4, 0.78); g.add(a);
+  }
+  // iskelenin ucundan güverteye iniş tahtası (gemiye giriş karosu iskelenin ucu)
+  const tahta = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 3.4), mat('#8a5a2e')); tahta.position.set(9.6, 1.1, -B / 2 - 1.2); tahta.rotation.x = -0.6; g.add(tahta);
+  // kameranın önündeyse binalar gibi açılır (kıyıda yürürken kamera teknenin üstünde kalır)
+  g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.material = seyrek(m.material); } });
+  return g;
 }
 
 // ---------- kişiler: klasik kişi renkleriyle insan kiti ----------
