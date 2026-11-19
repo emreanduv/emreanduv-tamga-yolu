@@ -86,3 +86,4 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 - **P12, P13** 14 Kas Gelişim Defteri taramasından (G03, G04) geldi.
 - **P10** Nutuk Salonu İngilizce mağaza metinleri `store/magaza-metinleri.md`'de; öteki ürünlerde yenilikler iki dilde yazılıyor ama tam İngilizce sayfa taranmadı.
 - **Bekleyen Emre adımları:** Nutuk Salonu Meta Horizon'da "Set up release" (onaylı, 5 Kas 2026). Tulpar ve Tamga Yolu App Store kayıtları, fiyat ve sözleşmeler (Japonya dönüşü).
+- **19 Kas 2026, F3 çizimli afiş:** afiş bilgileri artık gerçekten kaptan-mecit `km3/veri/takimlar.json` → `"afisler"`'de (dal `cizim-pano`; 26 afiş, GÖKALP ve DEMİR KAĞNI yeni; Demir Kağnı sözü "Yük ağır, yol uzun" geçici, Emre değiştirebilir). Simge yerine her oyunun küçük çizimli sahnesi (`www/pano.js`, ortak). İlk uygulama Legend Heads `cizim-hd`.
