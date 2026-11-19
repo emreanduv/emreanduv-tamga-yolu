@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', agac: '#harita=otuken,16,11' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', agac: '#harita=otuken,16,11' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -113,11 +113,12 @@ async function bosalt(sn = 240) {
   await resim('takildi'); throw new Error('takıldı (serbest olmadı)');
 }
 // Hedef haritada bir yere yürü; harita değişirse (kapı/geçiş) döner.
-async function git(h, { harita } = {}) {
+async function git(h, { harita, bitti } = {}) {
   for (let n = 0; n < 400; n++) {
     let d = await durum();
     if (!d.serbest) d = await bosalt();
     if (harita && d.ad !== harita) return d;
+    if (bitti && bitti(d)) return d; // ör. aynı haritada ışınlanma (Yel otağının mor taşları)
     await page.evaluate(() => window.__tamga.iyilestir()); // dövüş arası heybeden ot/kımız (oyuncu gibi) // eğiticiler arası heybeden ot/kımız (oyuncu gibi)
     const s = await page.evaluate((h) => window.bot.adim(h), h);
     if (s === 'vardi') return d;
@@ -184,6 +185,11 @@ async function hazirla(n) {
       Object.assign(b, { karsakAlindi: true, gizliAcik: true, karacor1: true, tamga5: true }); d.tamgalar[4] = 'agac';
       for (const i of ['dagci1', 'dagci2', 's8a', 's8b', 'kgozcu', 'gz1', 'gz2', 'gz3', 'ag1', 'ag2', 'aygul']) d.yenilen[i] = true;
       d.heybe.ayna = 1; d.akce = Math.max(d.akce || 0, 3000);
+    }
+    if (n >= 7) {
+      Object.assign(b, { anaRuh: true, ruhAtaKurtuldu: true, tamga6: true, tepegozUyandi: true }); d.tamgalar[5] = 'kara';
+      for (const i of ['kgkam', 'kgkam2', 'kt_a', 'kt_b', 'kara1g', 'kara2g', 'karabuga']) d.yenilen[i] = true;
+      d.heybe.kopuz = 1; d.heybe.yuz = 1; delete d.heybe.kimiz;
     }
   }, n);
 }
@@ -345,6 +351,50 @@ const SENARYO = {
     await kontrol('Sürek avı başladı', () => !!window.__tamga.D().surek);
     await kapi('salEvi'); await konus('salusta', 'sal-ustasi');
     await kontrol('YÜZ bilgisi alındı', () => window.__tamga.D().heybe.yuz > 0);
+    await resim('son');
+  },
+  async 7() {
+    await hazirla(7);
+    // Kara otağından ve Sürek avından sonra yolda eğitilmiş takım (Sv ~45; Tarhan'ın altıncı takımı Sv 36–41)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('suiyesi', 43); T.yoldasEkle('kayaiyesi', 43); T.yoldasEkle('odiyesi', 44); T.yoldasEkle('akboru', 47); });
+    await resim('surek-yolu');
+    // susamış nöbetçi: kımız yoksa geri iter (klasik), varsa ister
+    const tetige = async () => { await git(['karo', 17, 12], { harita: 'surekYolu' }); await page.evaluate(() => window.bot.adim(['karo', 18, 12])); await bekle(300); };
+    await tetige(); await bosalt();
+    await kontrol('Kımızsız nöbetçi geri itti', () => !window.__tamga.D().bayrak.kasgarGecit && window.__tamga.w.p.x < 18);
+    await page.evaluate(() => { window.__tamga.D().heybe.kimiz = 1; }); // pazardan alınmış gibi
+    await tetige(); await resim('nobetci'); await bosalt();
+    await kontrol('Nöbetçi kımızı aldı, Kaşgar yolu açık', () => window.__tamga.D().bayrak.kasgarGecit);
+    await gecis('kasgar'); await resim('kasgar');
+    await konus('kbilgin');
+    await kapi('ahiEvi'); await konus('ahi', 'ahi-usta'); await cik();
+    await kapi('kale1'); await resim('kale');
+    for (const y of ['kl1', 'kl2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'kl1' ? 'kale-eri' : null);
+    await gecis('kale2'); await resim('kale-2');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.kl3)) await konus('kl3');
+    if (await page.evaluate(() => !window.__tamga.D().bayrak.rakip6Bitti)) await konus('tarhan6', 'tarhan');
+    await kontrol('Tarhan (altıncı) yenildi', () => window.__tamga.D().bayrak.rakip6Bitti);
+    await konus('anahtar', 'anahtar');
+    await kontrol('DEMİR ANAHTAR alındı', () => window.__tamga.D().heybe.demiranahtar > 0);
+    await bekle(300); await resim('kapi-acik');
+    await gecis('kale3'); await resim('ust-kat');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.kbasbug)) await konus('kbasbug');
+    await konus('karacor2', 'karacor');
+    await kontrol('Kaşgar kurtuldu (Karaçor Han yenildi)', () => window.__tamga.D().bayrak.karacor2);
+    await konus('kasgarhani', 'kasgar-hani');
+    await kontrol('KAR İYESİ alındı', () => window.__tamga.D().bayrak.hanHediye);
+    await gecis('kale2'); await gecis('kale1'); await cik();
+    await resim('kasgar-kurtuldu');
+    await kapi('yelIc'); await resim('yel-otagi');
+    // mor taşlar (klasik): giriş odası (1,3) → orta oda; orta (7,3) → Şahin Bey'in odası
+    const isin = async (x, y, hx, hy) => { await git(['karo', x, y], { harita: 'yelIc', bitti: (d) => d.x === hx && d.y === hy }); await bosalt(); const d = await durum(); log('ışın →', d.x, d.y); if (d.x !== hx || d.y !== hy) throw new Error(`mor taş ışınlamadı: ${d.x},${d.y}`); };
+    await isin(1, 3, 6, 9); await resim('yel-orta');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.yel1)) await konus('yel1');
+    await isin(7, 3, 11, 9);
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.yel2)) await konus('yel2');
+    await konus('sahin', 'sahin-bey');
+    await kontrol('YEL TAMGASI', () => window.__tamga.D().bayrak.tamga7);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
     await resim('son');
   },
   async agac() {

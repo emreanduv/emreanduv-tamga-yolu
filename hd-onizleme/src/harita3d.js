@@ -46,7 +46,13 @@ function goruYama(m, bina = false) {
           #else
             float gR = mix(0.4, 2.3, gt / gL);
           #endif
-          if (gr < gR * 0.55 || (gr < gR && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
+          #ifdef GBINA
+            // bina: açıklığın içi tam boş, kafes yalnız ince kenarda (Kaşgar'da kale kapısından çıkınca önündeki
+            // bedestenin damı ekranın altını kafesli kırmızı bir perdeyle kaplıyordu; cila b-2, 7. bölüm)
+            if (gr < gR || (gr < gR * 1.12 && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
+          #else
+            if (gr < gR * 0.55 || (gr < gR && mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0)) discard;
+          #endif
         }
         #ifndef GBINA
           // harita kenarındaki ağaçlar (Sürek Avı'nın güney kenarı gibi): oyuncunun kameraya bakan yanındaki
