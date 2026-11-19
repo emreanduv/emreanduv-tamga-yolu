@@ -225,6 +225,17 @@ export function haritaKur(ad) {
     gemi = gemiKur(); const [wx, wz] = dunya(14.1, 25.2);
     gemi.rotation.y = Math.PI / 2; gemi.position.set(wx, 0, wz); grup.add(gemi);
   }
+  // Kopuz Evi: arka duvarda kopuz çalan ozanın tablosu (klasik kopuzEvi.ciz, 9,1 karosu; ardında gizli düğme).
+  // Klasik piksel dikdörtgenleri olduğu gibi: koyu çerçeve, açık kahve tuval, kopuz gövdesi, kırmızı kaftan.
+  if (ad === 'kopuzEvi') {
+    const [wx, wz] = dunya(9, 1), u = K / 16, t = new THREE.Group();
+    t.position.set(wx, 1.45, wz + K / 2 + 0.02);
+    for (const [rx, ry, rw, rh, renk, d] of [[1, 1, 14, 12, '#1a120a', 0.06], [2, 2, 12, 10, '#c89050', 0.08], [5, 4, 3, 6, '#7a5230', 0.1], [9, 3, 3, 4, '#a8322a', 0.1]]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(rw * u, rh * u, d), mat(renk));
+      m.position.set((rx + rw / 2 - 8) * u, (7 - (ry + rh / 2)) * u, d / 2); t.add(m);
+    }
+    grup.add(t);
+  }
 
   // ---- su ----
   let suMat = null;

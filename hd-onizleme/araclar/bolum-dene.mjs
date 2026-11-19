@@ -27,8 +27,8 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18' };
-await page.goto('file://' + path.join(kok, 'dist/index.html') + BASLA[BOLUM]);
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', agac: '#harita=otuken,16,11' };
+await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
 // sayfa içi yardımcılar: klasik karo yolu (BFS, uzun otu mümkünse dolaşır) ve bir karo adım
@@ -175,6 +175,11 @@ async function hazirla(n) {
       for (const i of ['yigit1', 'yigit2', 'yigit3', 'yigit4', 'yigit5', 'karakopru', 'yuzucu1', 'yuzucu2', 'aysu']) d.yenilen[i] = true;
       d.heybe.olta = 1; d.heybe.gemibelgesi = 1; d.heybe.kulce = 1;
     }
+    if (n >= 5) {
+      Object.assign(b, { binekAlindi: true, kesAlindi: true, rakip5Bitti: true, gemiGitti: true, gokAcik: true, tamga4: true }); d.tamgalar[3] = 'gok';
+      for (const i of ['denizci1', 'denizci2', 'konuk', 'gokci1', 'gokci2', 'toygar', 'tarhan5']) d.yenilen[i] = true;
+      delete d.heybe.gemibelgesi; d.heybe.kes = 1; d.heybe.binek = 1;
+    }
   }, n);
 }
 const SENARYO = {
@@ -270,6 +275,45 @@ const SENARYO = {
     await bekle(300); await resim('kapi-acik');
     await konus('toygar', 'toygar');
     await kontrol('GÖK TAMGASI', () => window.__tamga.D().bayrak.tamga4);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await resim('son');
+  },
+  async 5() {
+    await hazirla(5);
+    if (process.env.ATLA === 'agac') { await page.evaluate(() => { const T = window.__tamga, d = T.D(); Object.assign(d.bayrak, { karsakAlindi: true, gizliAcik: true, karacor1: true }); d.heybe.ayna = 1; T.D().takim = []; T.yoldasEkle('kayaiyesi', 29); T.yoldasEkle('odiyesi', 31); T.yoldasEkle('gokboru', 32); }); return await SENARYO.agac(); }
+    // Gök otağından sonra yolda eğitilmiş takım (Sv ~30)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('kayaiyesi', 29); T.yoldasEkle('odiyesi', 31); T.yoldasEkle('gokboru', 32); });
+    await gecis('kayaTuneli'); await resim('kaya-tuneli');
+    for (const y of ['dagci1', 'dagci2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'dagci1' ? 'dagci' : null);
+    await gecis('balballar'); await resim('balballar');
+    await konus('bkam');
+    await kapi('ruhEvi'); await konus('rboru', 'ruh-evi'); await cik();
+    await gecis('sekizinciYol'); await resim('sekizinci-yol');
+    for (const y of ['s8a', 's8b']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await gecis('otuken'); await resim('otuken');
+    await kapi('konakIc'); await konus('konakbey', 'konak'); await cik();
+    await kontrol('KARSAK alındı', () => window.__tamga.D().bayrak.karsakAlindi);
+    await kapi('pazarKat1'); await resim('buyuk-pazar'); await gecis('pazarKat2'); await resim('pazar-ust'); await gecis('pazarKat1'); await cik();
+    await kapi('kopuzEvi'); await resim('kopuz-evi');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.kgozcu)) await konus('kgozcu');
+    await konus('9,1', 'tablo');
+    await kontrol('Gizli geçit açıldı', () => window.__tamga.D().bayrak.gizliAcik);
+    await gecis('gizliYer1'); await resim('gizli-yer');
+    for (const y of ['gz1', 'gz2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await gecis('gizliYer2'); await resim('gizli-dip');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.gz3)) await konus('gz3');
+    await konus('karacor1', 'karacor');
+    await kontrol('KAM AYNASI alındı', () => window.__tamga.D().heybe.ayna > 0);
+    await gecis('gizliYer1'); await gecis('kopuzEvi'); await cik();
+    // Ağaç otağının kapısını genç bir fidan kapatıyor (klasikte de): KES ile kesilir (agac içinde)
+    await SENARYO.agac();
+  },
+  async agac() {
+    if (!await page.evaluate(() => (window.__tamga.D().kesilen || {})['otuken,17,10'])) { await konus('17,10', 'fidan'); await bekle(1500); await kontrol('Fidan kesildi', () => (window.__tamga.D().kesilen || {})['otuken,17,10']); }
+    await kapi('agacIc'); await resim('agac-otagi');
+    for (const y of ['ag1', 'ag2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await konus('aygul', 'aygul');
+    await kontrol('AĞAÇ TAMGASI', () => window.__tamga.D().bayrak.tamga5);
     if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
     await resim('son');
   },
