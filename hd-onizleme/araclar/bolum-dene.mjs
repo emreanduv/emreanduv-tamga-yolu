@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', agac: '#harita=otuken,16,11' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', 8: '#harita=kasgar,12,12', agac: '#harita=otuken,16,11' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -51,7 +51,7 @@ await page.evaluate(() => {
   function yol(h, otaBas) {
     const w = T.w, p = w.p, hed = new Set(adaylar(h).map((a) => a.join(',')));
     if (hed.has(`${p.x},${p.y}`)) return [];
-    const once = new Map([[`${p.x},${p.y}`, null]]), q = [[p.x, p.y]];
+    const once = new Map([[`${p.x},${p.y}`, null]]), q = [[p.x, p.y]]; const adimKaro = new Map(); // kayılan yerin ilk basılan oku
     while (q.length) {
       const [x, y] = q.shift();
       for (const [dx, dy] of YON) {
@@ -63,8 +63,18 @@ await page.evaluate(() => {
         const yv = (() => { const k = w.kisiOrada(nx, ny); return k && k.tanim.egitici && window.__tamga.D().yenilen[k.tanim.id] && w.gecilir(nx, ny, true); })(); // yenilmiş eğitici yol verir
         if (!w.gecilir(nx, ny) && !yv && !(son && h[0] === 'karo' && (nx < 0 || ny < 0 || nx >= w.gen || ny >= w.yuk || w.gecilir(nx, ny, true)))) continue; // hedefte biri duruyorsa yolda çekilir (tetik)
         if (!otaBas && w.karo(nx, ny) === '"' && !son) continue;
+        // kaydıran ok (OD otağı, klasik kay): basınca oyuncu duvara/engele dek kayar, yolda başka oka basarsa yön değişir
+        const kay = w.h.kay && w.h.kay[a];
+        if (kay && !son) {
+          let [kx, ky] = [nx, ny], yon = kay;
+          for (let n = 0; n < 80; n++) { const [ex, ey] = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] }[yon]; if (!w.gecilir(kx + ex, ky + ey)) break; kx += ex; ky += ey; if (w.h.kay[`${kx},${ky}`]) yon = w.h.kay[`${kx},${ky}`]; }
+          const ka = `${kx},${ky}`; if (once.has(ka)) continue;
+          once.set(ka, [x, y]); adimKaro.set(ka, [nx, ny]);
+          if (hed.has(ka)) { const l = []; let c = [kx, ky]; while (c) { l.unshift(adimKaro.get(c.join(',')) || c); c = once.get(c.join(',')); } return l.slice(1); }
+          q.push([kx, ky]); continue;
+        }
         once.set(a, [x, y]);
-        if (son) { const l = []; let c = [nx, ny]; while (c) { l.unshift(c); c = once.get(c.join(',')); } return l.slice(1); }
+        if (son) { const l = []; let c = [nx, ny]; while (c) { l.unshift(adimKaro.get(c.join(',')) || c); c = once.get(c.join(',')); } return l.slice(1); }
         q.push([nx, ny]);
       }
     }
@@ -190,6 +200,11 @@ async function hazirla(n) {
       Object.assign(b, { anaRuh: true, ruhAtaKurtuldu: true, tamga6: true, tepegozUyandi: true }); d.tamgalar[5] = 'kara';
       for (const i of ['kgkam', 'kgkam2', 'kt_a', 'kt_b', 'kara1g', 'kara2g', 'karabuga']) d.yenilen[i] = true;
       d.heybe.kopuz = 1; d.heybe.yuz = 1; delete d.heybe.kimiz;
+    }
+    if (n >= 8) {
+      Object.assign(b, { kasgarGecit: true, rakip6Bitti: true, karacor2: true, hanHediye: true, tamga7: true, ugr_yesilOba: true }); d.tamgalar[6] = 'yel';
+      for (const i of ['kl1', 'kl2', 'kl3', 'tarhan6', 'kbasbug', 'yel1', 'yel2', 'sahin']) d.yenilen[i] = true;
+      d.heybe.demiranahtar = 1;
     }
   }, n);
 }
@@ -394,6 +409,35 @@ const SENARYO = {
     if (!await page.evaluate(() => window.__tamga.D().yenilen.yel2)) await konus('yel2');
     await konus('sahin', 'sahin-bey');
     await kontrol('YEL TAMGASI', () => window.__tamga.D().bayrak.tamga7);
+    if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await resim('son');
+  },
+  async 8() {
+    await hazirla(8);
+    // Yel otağından sonra yolda eğitilmiş takım (Sv ~50; Karaçor Han'ın takımı Sv 45–50)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; T.yoldasEkle('odiyesi', 49); T.yoldasEkle('kayaiyesi', 50); T.yoldasEkle('suiyesi', 50); T.yoldasEkle('akboru', 53); });
+    await resim('kasgar');
+    await konus('kuscu', 'kuscu-baba');
+    await kontrol('KARTAL TÜYÜ alındı', () => window.__tamga.D().heybe.tuy > 0);
+    // Bilgi Evi: Ergenekon'un KANAT TAŞI ocakta; Kaşgar'a her girişte ısınır (klasik ks.girince), Sözlükçü Bilgin canlandırır.
+    // Deneme Kaşgar'ın içinden başladığı için ilk konuşmada "Sabır!" der; çıkıp yeniden girince taş çatlar.
+    await kapi('bilgiEvi'); await resim('bilgi-evi'); await konus('sozlukcu', 'sozlukcu'); await cik();
+    if (!await bayrak('fosilBitti')) { await kapi('bilgiEvi'); await konus('sozlukcu', 'taskanat'); await cik(); }
+    await kontrol('KANAT TAŞI canlandı (TAŞKANAT)', () => window.__tamga.D().bayrak.fosilBitti);
+    // KARTAL TÜYÜ: açık havada Yeşil Oba'ya uçuş (ilk seçenek)
+    await page.evaluate(() => { const w = window.__tamga.w; w.kilitli(() => w.ucus()); }); await bekle(300); await resim('ucus'); await bosalt();
+    let d = await durum(); log('→', d.ad, d.x, d.y); if (d.ad !== 'yesilOba') throw new Error('uçuş tutmadı: ' + d.ad);
+    await resim('yesil-oba');
+    if (await page.evaluate(() => window.__tamga.w.kisiler.some((k) => k.tanim.id === 'ykt'))) await konus('ykt', 'kara-tumen-eri');
+    await kapi('odIc'); await resim('od-otagi');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.od1)) await konus('od1');
+    if (!await page.evaluate(() => window.__tamga.D().yenilen.od2)) await konus('od2');
+    await konus('odrehber', 'yasli');
+    // kaydıran oklar: önce 8. sıranın oklarına bas (kaymayı görmek için), sonra Han'a dek
+    await git(['karo', 6, 9], { harita: 'odIc' }); await resim('oklar');
+    for (const y of ['od3', 'od4']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'od3' ? 'basbug' : null);
+    await konus('karacor3', 'karacor');
+    await kontrol('OD TAMGASI', () => window.__tamga.D().bayrak.tamga8 && window.__tamga.D().tamgalar[7] === 'od');
     if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
     await resim('son');
   },

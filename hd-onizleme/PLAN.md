@@ -41,7 +41,9 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-2 4. bölüm (18 Kas): İtil Limanı → gemi (KES) → fidan → Gök otağı çömlek bulmacası → GÖK TAMGASI. Eksik 3D karolar eklendi: çömlek, demir kapı, mağara duvarı, merdivenler, mor küp; bayrakla değişen karolar; İtil'de Kara Tümen'in gemisi. Klasikte beşinci Tarhan dövüşü çıkmıyordu; Emre'nin onayıyla klasik `bolum4.js` düzeltildi (19 Kas).
     - [x] b-2 5. bölüm (19 Kas): Kaya Tüneli → Balballar → Ötüken (KARSAK) → Kopuz Evi tablosu → Gizli Yer (KAM AYNASI) → AĞAÇ TAMGASI; Kopuz Evi'nin ozan tablosu eklendi.
     - [x] b-2 6. bölüm (19 Kas, 3): Kurgan üç kat (Albastı ana ruhu, Ruh Ata ve Karabuğa Bey kurtulur) → ESKİ KOPUZ → KARA TAMGASI, bölüm sonu → Sürek Yolu (Tepegöz kopuzla uyanır) → Sürek Avı → Sal Ustası'ndan YÜZ. Harita kenarındaki ağaçlar oyuncunun önünü/yoldaşı örtüyordu, açıldı.
-    - [ ] b-2: 7–10. bölümleri dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar). → İdil → … bölümlerini dilim-dene gibi hikâye sırasıyla yürüyerek denemek (bölüm sonu ekranları, tetikler, anahtar eşyalar).
+    - [x] b-2 7. bölüm (19 Kas, 4): susamış nöbetçi → Kaşgar → Kara Tümen Kalesi (Tarhan altıncı, DEMİR ANAHTAR) → KAR İYESİ → Yel otağının mor taşları → YEL TAMGASI; bina açıklığı kafes perdesiz.
+    - [x] b-2 8. bölüm (19 Kas, 5): KARTAL TÜYÜ → Bilgi Evi (TAŞKANAT) → Yeşil Oba'ya uçuş → Od otağı (kaydıran oklar, Karaçor Han) → OD TAMGASI; Od otağının okları 3D'de eklendi.
+    - [ ] b-2: 9–10. bölümleri (Kurultay, Korkut'un Yolu) hikâye sırasıyla yürüyerek denemek.
   - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

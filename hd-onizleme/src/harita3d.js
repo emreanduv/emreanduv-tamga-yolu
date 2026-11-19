@@ -250,6 +250,21 @@ export function haritaKur(ad) {
     grup.add(t);
   }
 
+  // OD otağı: kaydıran oklar (klasik `kay` + bolum8 okCiz): koyu kızıl taban levhası, üstünde yanıp sönen turuncu ok.
+  // Ok klasik piksel çokgeniyle (16'lık karoda), yönü klasik `kay` değeri; iki renk arasında klasikteki hızla (8 karede bir) yanıp söner.
+  if (h.kay) {
+    const u = K / 16, sekil = new THREE.Shape([[0, -6], [5, 0], [2, 0], [2, 5], [-2, 5], [-2, 0], [-5, 0]].map(([a, b]) => new THREE.Vector2(a * u, b * u)));
+    const okGeo = new THREE.ShapeGeometry(sekil).rotateX(Math.PI / 2), okMat = new THREE.MeshBasicMaterial({ color: 0xf6b04a, side: THREE.DoubleSide });
+    const levGeo = new THREE.BoxGeometry(14 * u, 0.04, 14 * u), levMat = mat('#5a1e14');
+    const DON = { yukari: 0, sag: -Math.PI / 2, asagi: Math.PI, sol: Math.PI / 2 };
+    for (const [k, yon] of Object.entries(h.kay)) {
+      const [x, y] = k.split(',').map(Number), [wx, wz] = dunya(x, y), y0 = yer(wx, wz);
+      const lev = new THREE.Mesh(levGeo, levMat); lev.position.set(wx, y0 + 0.02, wz); lev.receiveShadow = true; grup.add(lev);
+      const ok = new THREE.Mesh(okGeo, okMat); ok.position.set(wx, y0 + 0.05, wz); ok.rotation.y = DON[yon] ?? 0; grup.add(ok);
+    }
+    isiklar.push({ okMat });
+  }
+
   // ---- su ----
   let suMat = null;
   if (h.karo.some((r) => r.includes('~')) || (h.kenar === '~')) {
@@ -311,7 +326,7 @@ export function haritaKur(ad) {
     guncelle(t) {
       ozeller.forEach(ozelKur);
       if (gemi) { gemi.visible = !(dis.bayrak && dis.bayrak().gemiGitti); gemi.position.y = Math.sin(t * 0.7) * 0.06; gemi.rotation.z = Math.sin(t * 0.5) * 0.008; }
-      isiklar.forEach((l) => { if (l.cizgi) l.cizgi.material.color.setHSL(0.55, 0.8, 0.72 + Math.sin(t * 3 + l.cizgi.position.y * 4) * 0.18); else if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
+      isiklar.forEach((l) => { if (l.okMat) l.okMat.color.set(Math.floor(t * 7.5) % 2 ? 0xe0602a : 0xf6b04a); else if (l.cizgi) l.cizgi.material.color.setHSL(0.55, 0.8, 0.72 + Math.sin(t * 3 + l.cizgi.position.y * 4) * 0.18); else if (l.isLight) l.intensity = 4.5 + Math.sin(t * 13) * 1 + Math.sin(t * 7.3) * 0.7; else l.scale.y = 1 + Math.sin(t * 17) * 0.15; });
     },
   };
 }
