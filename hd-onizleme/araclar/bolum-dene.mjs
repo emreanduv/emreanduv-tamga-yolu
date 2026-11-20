@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', 8: '#harita=kasgar,12,12', 9: '#harita=kurultayYolu,16,21', agac: '#harita=otuken,16,11' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', 8: '#harita=kasgar,12,12', 9: '#harita=kurultayYolu,16,21', 10: '#harita=otagIc,5,5', agac: '#harita=otuken,16,11' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -476,6 +476,47 @@ const SENARYO = {
     await kontrol('Şeref Defteri\'ne yazıldı', () => (window.__tamga.D().seref || []).length > 0);
     const d = await durum(); log('→', d.ad, d.x, d.y);
     if (d.ad !== 'yurtIc') hatalar.push('jenerikten sonra eve dönülmedi: ' + d.ad);
+    await resim('son');
+  },
+  async 10() {
+    // Korkut'un Yolu: 1923 basamak, 20 kat. İlk kat baştan sona (yiğitler, Otacı, Basat), sonra 6. kattaki Ak Geyik, sonra son kat ve Dede Korkut.
+    // ATLA=son ile yalnız son kat (Dede Korkut, 1923 ekranı, otağa dönüş).
+    await hazirla(9);
+    await page.evaluate(() => {
+      const T = window.__tamga, d = T.D();
+      Object.assign(d.bayrak, { rakip7Bitti: true, sampiyon: true }); d.seref = [{ sure: 3600, takim: [] }];
+      d.takim = []; for (const [t, l] of [['akboru', 100], ['tulpar', 100], ['idilejderi', 100], ['kirat', 100], ['tugrul', 100], ['ulucinar', 100]]) T.yoldasEkle(t, l);
+    });
+    await resim('otag');
+    // kata ışınla (öncekilerin bekçileri yenilmiş sayılır), alttan başla
+    const atla = async (k) => { await page.evaluate((k) => { const T = window.__tamga, d = T.D(); for (let i = 0; i < k; i++) d.yenilen['bboss' + i] = true; T.w.yukle('basamak' + k, 4, T.HARITA['basamak' + k].karo.length - 2, 'yukari'); }, k); await bekle(2500); await bosalt(); log('→', (await durum()).ad); };
+    if (process.env.ATLA !== 'son') {
+      await konus('korkut', 'korkut-yol');
+      const d = await durum(); log('→', d.ad, d.x, d.y);
+      if (d.ad !== 'basamak0') throw new Error('Dede Korkut yola göndermedi: ' + d.ad);
+      await resim('ilk-basamak');
+      await konus('otaci0'); // Otacı sahanlığın başında; yoldaki yiğitler bakış çizgisinde karşılar
+      await resim('sahanlik');
+      if (!await page.evaluate(() => window.__tamga.D().yenilen.bboss0)) await konus('bboss0', 'basat'); // Basat bakış çizgisinde kendisi de çağırabilir
+      else await konus('bboss0y', 'basat');
+      await kontrol('100. basamak: Basat yenildi', () => window.__tamga.D().yenilen.bboss0);
+      await gecis('basamak1'); await resim('ikinci-kat');
+      await kontrol('Kat kaydı (basKat ≥ 1)', () => window.__tamga.D().bayrak.basKat >= 1);
+      // 6. kat: 552. basamakta Ak Geyik (efsane)
+      await atla(5); await resim('alti-kat');
+      await git(['yan', 4, 104 - 52]); await resim('ak-geyik');
+      await konus('efs_akgeyik', 'ak-geyik-dovus');
+      await kontrol('Ak Geyik yolu açtı', () => !window.__tamga.w.kisiler.some((k) => k.tanim.id === 'efs_akgeyik'));
+    }
+    // son kat: 1923. basamakta Dede Korkut. Bakış çizgisinde (gorus 2) kendisi çağırır; dövüş ve 1923 ekranı yürürken biter.
+    await atla(19); await resim('son-kat');
+    if (process.env.ATLA === 'son') await page.evaluate(() => { const k = window.__tamga.w.kisiler.find((k) => k.tanim.id === 'korkut1923'); Object.defineProperty(k.tanim.egitici, 'takim', { get: () => [['kazcik', 5]] }); }); // yalnız akış denemesi: dövüş kısa
+    await git(['yan', 4, 1], { harita: 'basamak19' });
+    if ((await durum()).ad === 'basamak19') await konus('korkut1923', 'dede-korkut');
+    await kontrol('1923. basamak (yol1923)', () => window.__tamga.D().bayrak.yol1923);
+    if (!sonGoruldu) hatalar.push('1923 son ekranı görülmedi');
+    const d = await durum(); log('→', d.ad, d.x, d.y);
+    if (d.ad !== 'otagIc' || d.x !== 5 || d.y !== 7) hatalar.push('yoldan sonra otağın kapısına dönülmedi: ' + [d.ad, d.x, d.y]);
     await resim('son');
   },
   async agac() {

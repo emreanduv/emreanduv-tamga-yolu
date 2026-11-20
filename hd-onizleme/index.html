@@ -41,6 +41,7 @@
   #a{position:absolute;right:30px;bottom:calc(36px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:#a8322a;border:3px solid #e0a83a;color:#f6d37a;font:bold 30px Georgia;pointer-events:auto}
   #ipucu{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 146px);text-align:center;font-size:14px;opacity:.85;pointer-events:none;text-shadow:0 2px 4px #000;z-index:7}
   @media (orientation:landscape) and (max-height:560px){#menu,#diyalog{bottom:calc(env(safe-area-inset-bottom) + 10px);left:170px;right:130px}#menu{padding:8px}.mizgara{gap:6px}.mizgara button{padding:8px 6px}#ipucu{bottom:calc(env(safe-area-inset-bottom) + 8px)}}
+  #basamakSay{display:none;position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 40px);transform:translateX(-50%);background:rgba(18,13,8,.8);border:2px solid #c9a24a;border-radius:12px;padding:6px 12px;font:bold 13px Georgia,serif;letter-spacing:.08em;color:#f6d37a;white-space:nowrap;pointer-events:none;z-index:8}
   #bitigAc{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 36px);z-index:8;padding:8px 14px;border-radius:12px;border:2px solid #e0a83a;background:rgba(18,13,8,.8);color:#f6d37a;font:bold 14px Georgia,serif;letter-spacing:.15em}
   #menuDug{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 36px);z-index:8;padding:8px 14px;border-radius:12px;border:2px solid #e0a83a;background:rgba(18,13,8,.8);color:#f6d37a;font:bold 14px Georgia,serif;letter-spacing:.15em;display:none}
   #bitig{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,7,4,.78);padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
@@ -81,6 +82,7 @@
 <div id="karart"></div>
 <canvas id="klasikEkran" width="240" height="224"></canvas>
 <div id="bolge"></div>
+<div id="basamakSay"></div>
 <div id="diyalog"></div>
 <div id="savas">
   <div class="can" id="canD" style="top:calc(env(safe-area-inset-top) + 50px);left:14px"><span id="adD"></span><div class="bar"><i id="barD" style="width:100%"></i></div></div>

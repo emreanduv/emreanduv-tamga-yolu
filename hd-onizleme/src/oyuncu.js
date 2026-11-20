@@ -31,11 +31,32 @@ oyuncuKur('temur');
 
 export const bozboru = new THREE.Group(); bozboru.position.set(-1.6, 0, 7); scene.add(bozboru);
 let yoldasTur = null;
+const seffaf = { r: 0.5, h: 1, o: 1 }, _c = new THREE.Vector3(), _d = new THREE.Vector3(), _y = new THREE.Vector3();
 export function yoldasKur(id) {
   if (id === yoldasTur) return; yoldasTur = id;
   [...bozboru.children].forEach(birak); bozboru.userData = {};
   if (!id) { bozboru.visible = false; return; }
-  const m = yaratikModel(id); bozboru.add(m); bozboru.userData = m.userData; bozboru.visible = !oyun.savas;
+  const m = yaratikModel(id);
+  // yoldaşın kendi malzemeleri (önbellektekiler ortak; saydamlık yalnız yoldaşa): Ulu Çınar, Tulpar gibi iri yoldaşlar
+  // yokuşta/kuzeye yürürken oyuncuyla kamera arasında kalınca saydamlaşır (yoldasSeffaf)
+  m.traverse((o) => { if (o.isMesh && o.material) o.material = Array.isArray(o.material) ? o.material.map((x) => x.clone()) : o.material.clone(); });
+  bozboru.add(m); bozboru.userData = m.userData; bozboru.visible = !oyun.savas;
+  const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3());
+  seffaf.r = Math.max(sz.x, sz.z) / 2; seffaf.h = sz.y; seffaf.o = 1;
+}
+// Kamera → oyuncu çizgisinde yoldaş varsa (önde ve yanal uzaklığı gövdesinden azsa) yumuşakça saydamlaşır.
+export function yoldasSeffaf(kam, dt, acik) {
+  let hedef = 1;
+  if (acik && bozboru.visible) {
+    _d.copy(temur.position).y += 1.1; _d.sub(kam); const L = _d.length(); _d.divideScalar(L);
+    _y.copy(bozboru.position).y += seffaf.h * 0.5; _y.sub(kam);
+    const t = _y.dot(_d);
+    if (t > 0 && t < L - 0.4 && _c.copy(_y).addScaledVector(_d, -t).length() < seffaf.r + 0.45 + seffaf.h * 0.25) hedef = 0.32;
+  }
+  if (seffaf.o === hedef) return;
+  const o = seffaf.o + (hedef - seffaf.o) * Math.min(1, dt * 8);
+  seffaf.o = Math.abs(o - hedef) < 0.01 ? hedef : o;
+  bozboru.traverse((m) => { if (!m.isMesh) return; for (const x of Array.isArray(m.material) ? m.material : [m.material]) { const s = seffaf.o < 1; if (x.transparent !== s) { x.transparent = s; x.needsUpdate = true; } x.opacity = seffaf.o; x.depthWrite = !s; } });
 }
 yoldasKur('bozboru');
 

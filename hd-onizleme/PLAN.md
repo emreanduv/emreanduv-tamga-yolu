@@ -43,7 +43,8 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-2 6. bölüm (19 Kas, 3): Kurgan üç kat (Albastı ana ruhu, Ruh Ata ve Karabuğa Bey kurtulur) → ESKİ KOPUZ → KARA TAMGASI, bölüm sonu → Sürek Yolu (Tepegöz kopuzla uyanır) → Sürek Avı → Sal Ustası'ndan YÜZ. Harita kenarındaki ağaçlar oyuncunun önünü/yoldaşı örtüyordu, açıldı.
     - [x] b-2 7. bölüm (19 Kas, 4): susamış nöbetçi → Kaşgar → Kara Tümen Kalesi (Tarhan altıncı, DEMİR ANAHTAR) → KAR İYESİ → Yel otağının mor taşları → YEL TAMGASI; bina açıklığı kafes perdesiz.
     - [x] b-2 8. bölüm (19 Kas, 5): KARTAL TÜYÜ → Bilgi Evi (TAŞKANAT) → Yeşil Oba'ya uçuş → Od otağı (kaydıran oklar, Karaçor Han) → OD TAMGASI; Od otağının okları 3D'de eklendi.
-    - [ ] b-2: 9–10. bölümleri (Kurultay, Korkut'un Yolu) hikâye sırasıyla yürüyerek denemek.
+    - [x] b-2 9. bölüm (20 Kas): Kurultay Yolu → Mağara → dört bilge → Tarhan → şampiyon, Şeref Defteri, jenerik; olayla eklenen Dede Korkut 3D'de.
+    - [x] b-2 10. bölüm (20 Kas, 2): Korkut'un Yolu (ilk kat baştan sona, 552. basamakta Ak Geyik, 1923. basamakta Dede Korkut, 1923 ekranı, otağa dönüş). Klasik `BASAMAK s / 1923` sayacı HD'ye geldi; iri yoldaş (Ulu Çınar) kamerayla oyuncu arasında kalınca saydamlaşıyor. b-2 bitti.
   - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

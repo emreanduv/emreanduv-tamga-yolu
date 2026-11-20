@@ -151,11 +151,25 @@ export function akisGuncelle(dt, t) {
   // ünlem
   if (w.unlem && w.unlem.k) { const m = modeller.get(w.unlem.k.tanim); if (m) { unlemSprite.position.copy(m.position).y += 2.6; unlemSprite.visible = true; } }
   else unlemSprite.visible = false;
+  // klasik hud (Korkut'un Yolu: bolum10.js hud → "BASAMAK s / 1923")
+  basamakHud();
   // binek, sal, olta, yerdeki keseler, devrilen fidanlar (eylem3d.js)
   const yer2 = Math.hypot(temur.position.x - oncekiX, temur.position.z - oncekiZ) > dt * 0.5; oncekiX = temur.position.x; oncekiZ = temur.position.z;
   eylemGuncelle(dt, t, w, yer2 || !!p.hareket);
 }
 let oncekiX = 0, oncekiZ = 0;
+// Korkut'un Yolu sayacı: klasik bolum10.js hud ile aynı hesap (kattaki basamak = satır − 4; son = son katın sonu)
+let hudYazi = '';
+function basamakHud() {
+  const h = w.h, el = $('basamakSay'); if (!el) return;
+  let m = '';
+  if (h && h.basamak != null && h.hud && !oyun.savas) {
+    const n = h.karo.length - 4, son = Object.values(HARITA).reduce((a, x) => (x.basamak != null ? Math.max(a, x.basamak * 100 + x.karo.length - 4) : a), 0);
+    const s = Math.max(0, Math.min(n, h.karo.length - 2 - w.p.y)) + h.basamak * 100;
+    m = cevir('BASAMAK {0} / {1}').replace('{0}', s).replace('{1}', son);
+  }
+  if (m !== hudYazi) { hudYazi = m; el.textContent = m; el.style.display = m ? 'block' : 'none'; }
+}
 
 // ---------- HEYBE'den dünyada kullanılan klasik eylemler (BİNEK AT, ESKİ OLTA, KARTAL TÜYÜ) ----------
 // Klasik: menü kapanır, sonra eylem klasik Dunya yöntemiyle (binekDegis, balikTut, ucus) işler.

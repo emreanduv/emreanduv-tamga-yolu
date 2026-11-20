@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { camera, dolly } from './sahne.js';
 import { gunesKonum } from './gun.js';
 import { oyun } from './durum.js';
-import { temur } from './oyuncu.js';
+import { temur, yoldasSeffaf } from './oyuncu.js';
 import { vrde, vr } from './xr.js';
 import { aktifHarita, goruUni } from './harita3d.js';
 import { acilisOdak } from './akis.js';
@@ -30,6 +30,7 @@ export function kamera(dt) {
   // ağaç seyreltme: yalnız dünyada (dövüşte ve açılışta kamera başka yere bakar)
   goruUni.gAcik.value = !oyun.savas && oyun.durum === 'dunya' && aktifHarita() ? 1 : 0;
   goruUni.gKam.value.copy(camera.position); goruUni.gOyuncu.value.copy(temur.position).y += 1.1;
+  yoldasSeffaf(camera.position, dt, goruUni.gAcik.value > 0.5);
   gunesKonum(temur.position);
 }
 
