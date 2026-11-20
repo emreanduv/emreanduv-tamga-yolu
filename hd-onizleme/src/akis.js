@@ -126,7 +126,11 @@ export function akisGuncelle(dt, t) {
   // kişiler
   const gorunen = new Set();
   for (const k of w.kisiler) {
-    const m = modeller.get(k.tanim); if (!m) continue;
+    let m = modeller.get(k.tanim);
+    if (!m && k.tanim && k.tanim.kisi) { // olay sırasında klasik koda eklenen kişi (ör. kurultayın başında yürüyen Dede Korkut, bolum9.js korkutK)
+      m = kisiKur(k.tanim.kisi); H.grup.add(m); modeller.set(k.tanim, m);
+    }
+    if (!m) continue;
     gorunen.add(m); m.visible = !oyun.savas; // dövüşte eğitici kendi yerinde (savas.js) durur
     const [wx, wz, z] = dunyaKonum(H, k);
     m.position.set(wx, H.yer(wx, wz) + z, wz);

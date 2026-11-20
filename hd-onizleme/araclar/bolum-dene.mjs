@@ -27,7 +27,7 @@ let foto = 0, sonGoruldu = false, sonYazi = '';
 const resim = async (ad) => { await page.screenshot({ path: path.join(cikti, `${String(++foto).padStart(2, '0')}-${ad}.png`) }); console.log('  📷', ad); };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', 8: '#harita=kasgar,12,12', agac: '#harita=otuken,16,11' };
+const BASLA = { 2: '#harita=ergenekon1,10,16', 3: '#harita=demirciObasi,12,15', 4: '#harita=idilObasi,20,18', 5: '#harita=itilLimani,21,12', 6: '#harita=balballar,10,9', 7: '#harita=surekYolu,15,12', 8: '#harita=kasgar,12,12', 9: '#harita=kurultayYolu,16,21', agac: '#harita=otuken,16,11' };
 await page.goto('file://' + path.join(kok, 'dist/index.html') + (process.env.ATLA === 'agac' ? BASLA.agac : BASLA[BOLUM]));
 await page.click('[data-dil="tr"]'); await page.click('#basla'); await bekle(2500);
 
@@ -108,7 +108,7 @@ await page.evaluate(() => {
 
 const durum = () => page.evaluate(() => window.bot.durum());
 // Serbest kalana dek A (konuşma, menü, dövüş). Dövüşte A: SAVAŞ → ilk hamle.
-async function bosalt(sn = 240) {
+async function bosalt(sn = +(process.env.BOSALT || 240)) {
   const son = Date.now() + sn * 1000;
   let ser = 0;
   while (Date.now() < son) {
@@ -171,7 +171,7 @@ async function konus(id, foto) {
   throw new Error('konuşulamadı: ' + id);
 }
 const bayrak = (a) => page.evaluate((a) => window.__tamga.D().bayrak[a], a);
-const kontrol = async (ad, kosul) => { const v = await page.evaluate(kosul); log(v ? '✓' : '✗', ad); if (!v) hatalar.push('beklenmedi: ' + ad); };
+const kontrol = async (ad, kosul, arg) => { const v = await page.evaluate(kosul, arg); log(v ? '✓' : '✗', ad); if (!v) hatalar.push('beklenmedi: ' + ad); };
 
 // Önceki bölümlerin bitmiş hâli (klasik bayraklar)
 async function hazirla(n) {
@@ -205,6 +205,11 @@ async function hazirla(n) {
       Object.assign(b, { kasgarGecit: true, rakip6Bitti: true, karacor2: true, hanHediye: true, tamga7: true, ugr_yesilOba: true }); d.tamgalar[6] = 'yel';
       for (const i of ['kl1', 'kl2', 'kl3', 'tarhan6', 'kbasbug', 'yel1', 'yel2', 'sahin']) d.yenilen[i] = true;
       d.heybe.demiranahtar = 1;
+    }
+    if (n >= 9) {
+      Object.assign(b, { fosilBitti: true, karacor3: true, tamga8: true }); d.tamgalar[7] = 'od';
+      for (const i of ['od1', 'od2', 'od3', 'od4', 'karacor3', 'ykt']) d.yenilen[i] = true;
+      d.heybe.tuy = 1;
     }
   }, n);
 }
@@ -439,6 +444,38 @@ const SENARYO = {
     await konus('karacor3', 'karacor');
     await kontrol('OD TAMGASI', () => window.__tamga.D().bayrak.tamga8 && window.__tamga.D().tamgalar[7] === 'od');
     if (!sonGoruldu) hatalar.push('bölüm sonu ekranı görülmedi');
+    await resim('son');
+  },
+  async 9() {
+    await hazirla(9);
+    // Od otağından sonra yolda eğitilmiş takım (Sv ~60; dört bilge Sv 53–62, Tarhan Sv 59–65)
+    await page.evaluate(() => { const T = window.__tamga; T.D().takim = []; for (const [t, l] of [['odiyesi', 62], ['kayaiyesi', 62], ['suiyesi', 63], ['tulpar', 63], ['gokkarsagi', 64], ['akboru', 66]]) T.yoldasEkle(t, l); });
+    await page.evaluate(() => { const w = window.__tamga.w; w.gizle('kbekci'); w.goster('kbekci2'); }); // harita kayıttan önce kuruldu: sekiz tamgalı bekçi
+    await resim('kurultay-yolu');
+    await git(['karo', 8, 17], { harita: 'kurultayYolu' }); // y 17 tetiği: Tarhan (yedinci)
+    await kontrol('Tarhan (yedinci) yenildi', () => window.__tamga.D().bayrak.rakip7Bitti);
+    await konus('koroglu', 'koroglu');
+    for (const y of ['kyol1', 'kyol2']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y);
+    await konus('kbekci2', 'tamga-bekcisi');
+    await gecis('kurultayMagara'); await resim('kurultay-magarasi');
+    for (const y of ['kmg1', 'kmg2', 'kmg3']) if (!await page.evaluate((id) => window.__tamga.D().yenilen[id], y)) await konus(y, y === 'kmg2' ? 'genc-kam' : null);
+    await gecis('kurultayOnu'); await resim('kurultay');
+    await kapi('kurultayIc'); await resim('kurultay-otagi');
+    await konus('kotaci'); await konus('kbekci3');
+    // dört bilgenin odaları birbirine açılır; her oda yenilince kapı açılır
+    const ODA = [['ozanIc', 'ozan'], ['alpIc', 'alp'], ['kamIc', 'kam'], ['bilgeIcK', 'bilge'], ['sampiyonIc', 'tarhanSon']];
+    for (const [od, kim] of ODA) {
+      await gecis(od); await resim(kim + '-odasi');
+      if (kim === 'tarhanSon') break;
+      await konus(kim, kim);
+      await kontrol(kim.toUpperCase() + ' yenildi', (k) => window.__tamga.D().yenilen[k], kim);
+    }
+    // şampiyon: Tarhan → Dede Korkut → Şeref Odası → Şeref Defteri → jenerik → Ak Oba'da ana
+    await konus('tarhanSon', 'tarhan-son');
+    await kontrol('Kurultayın başı (şampiyon)', () => window.__tamga.D().bayrak.sampiyon);
+    await kontrol('Şeref Defteri\'ne yazıldı', () => (window.__tamga.D().seref || []).length > 0);
+    const d = await durum(); log('→', d.ad, d.x, d.y);
+    if (d.ad !== 'yurtIc') hatalar.push('jenerikten sonra eve dönülmedi: ' + d.ad);
     await resim('son');
   },
   async agac() {
