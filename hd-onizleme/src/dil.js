@@ -1,6 +1,5 @@
 // Dil: HD önizlemenin kendi metinleri + klasik oyunun sözlüğü (../../src/dil-en.json).
-import EN from '../../src/dil-en.json';
-import { dilAyarla as klasikDil } from '../../src/dil.js';
+import { dilAyarla as klasikDil, t as klasikT } from '../../src/dil.js';
 
 const SOZ = {
   tr: {
@@ -27,10 +26,17 @@ const SOZ = {
 
 export let dil = 'tr';
 try { dil = localStorage.getItem('mranduv.dil') || 'tr'; } catch (e) { /* */ }
-export function dilAyarla(d) { dil = d; klasikDil(d); try { localStorage.setItem('mranduv.dil', d); } catch (e) { /* */ } document.documentElement.lang = d; }
+export function dilAyarla(d) { dil = d; klasikDil(d); try { localStorage.setItem('mranduv.dil', d); } catch (e) { /* */ } document.documentElement.lang = d; sabitYazilar(); }
+// index.html'deki sabit yazılar (sekme adı, MENÜ ve BİTİG düğmeleri): dil seçilince ve oyunda dil değişince
+function sabitYazilar() {
+  const en = dil === 'en', y = (id, s) => { const e = document.getElementById(id); if (e) e.textContent = s; };
+  document.title = en ? 'Tamga Yolu · HD preview' : 'Tamga Yolu · HD önizleme';
+  y('menuDug', en ? 'MENU' : 'MENÜ'); y('bitigAc', en ? 'BITIG' : 'BİTİG');
+}
 export const T = () => SOZ[dil];
-// Klasik oyunun Türkçe metnini (yaratık/hamle adı) seçili dile çevirir.
-export const cevir = (s) => (dil === 'en' ? EN[s] ?? s : s);
+// Klasik oyunun Türkçe metnini (yaratık/hamle/yer adı) seçili dile çevirir: klasik çevirmenle aynı
+// (desenler, satır satır, İngilizcede İ → I: "İtil Limanı" → "Itil Harbor").
+export const cevir = (s) => (dil === 'en' ? klasikT(s) : s);
 
 // Dövüş metinleri (klasik oyunun dövüş cümleleri; İngilizcesi klasik sözlükle aynı).
 import { YARATIK, HAMLE, ESYA, TIP } from '../../src/veri.js';

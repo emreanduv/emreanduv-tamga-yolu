@@ -166,7 +166,7 @@ function basamakHud() {
   if (h && h.basamak != null && h.hud && !oyun.savas) {
     const n = h.karo.length - 4, son = Object.values(HARITA).reduce((a, x) => (x.basamak != null ? Math.max(a, x.basamak * 100 + x.karo.length - 4) : a), 0);
     const s = Math.max(0, Math.min(n, h.karo.length - 2 - w.p.y)) + h.basamak * 100;
-    m = cevir('BASAMAK {0} / {1}').replace('{0}', s).replace('{1}', son);
+    m = cevir(`BASAMAK ${s} / ${son}`);
   }
   if (m !== hudYazi) { hudYazi = m; el.textContent = m; el.style.display = m ? 'block' : 'none'; }
 }

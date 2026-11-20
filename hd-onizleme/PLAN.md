@@ -45,6 +45,7 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-2 8. bölüm (19 Kas, 5): KARTAL TÜYÜ → Bilgi Evi (TAŞKANAT) → Yeşil Oba'ya uçuş → Od otağı (kaydıran oklar, Karaçor Han) → OD TAMGASI; Od otağının okları 3D'de eklendi.
     - [x] b-2 9. bölüm (20 Kas): Kurultay Yolu → Mağara → dört bilge → Tarhan → şampiyon, Şeref Defteri, jenerik; olayla eklenen Dede Korkut 3D'de.
     - [x] b-2 10. bölüm (20 Kas, 2): Korkut'un Yolu (ilk kat baştan sona, 552. basamakta Ak Geyik, 1923. basamakta Dede Korkut, 1923 ekranı, otağa dönüş). Klasik `BASAMAK s / 1923` sayacı HD'ye geldi; iri yoldaş (Ulu Çınar) kamerayla oyuncu arasında kalınca saydamlaşıyor. b-2 bitti.
-  - [ ] (c) eksik İngilizce · [ ] (d) VR rahatlığı
+  - [x] (c) eksik İngilizce (20 Kas, 3): `araclar/dil-dene.mjs` İngilizcede başlık, dünya, başlat menüsünün bütün dalları, heybe, dövüş, Bitig'i gezer; sekme adı, MENÜ/BİTİG düğmeleri dile bağlandı, yer adları klasik çevirmenle (İtil → Itil). Türkçe kalan yalnız özel adlar (Temür, Bozbörü, akçe; klasikte de öyle).
+  - [ ] (d) VR rahatlığı
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.
