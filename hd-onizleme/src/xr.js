@@ -1,6 +1,7 @@
 // WebXR (Quest): VR düğmesi, kumandalar ve rahat hareket.
 // Sol çubuk yürür (bakış yönüne göre), sağ çubuk adım adım döner (30°), menüde iki çubuk da gezer.
 // Kumandadan çıkan ışın VR levhasındaki düğmeyi seçer; tetik / A-X basar, kavrama / B-Y geri (dünyada başlat menüsü).
+// Dönüşte kararma ve yürürken kenar gölgesi: vrrahat.js.
 import * as THREE from 'three';
 import { SES } from '../../src/ses.js';
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
@@ -10,9 +11,14 @@ import { aBas, bBas } from './giris.js';
 export const vrde = () => renderer.xr.isPresenting;
 
 // ---------- kumanda ışınları ----------
-// levhaIsin: vrpanel.js kaydeder (ışın → düğme sırası); levhaSec: o düğmeyi seçtirir
-let levhaIsin = () => -1, levhaSec = () => false;
-export function levhaBagla(isin, sec) { levhaIsin = isin; levhaSec = sec; }
+// levhaIsin: vrpanel.js kaydeder (ışın → düğme sırası); levhaSec: o düğmeyi seçtirir; levhaIsaretle: düğmeyi işaretler
+let levhaIsin = () => -1, levhaSec = () => false, levhaIsaretle = () => {};
+export function levhaBagla(isin, sec, isaretle) { levhaIsin = isin; levhaSec = sec; levhaIsaretle = isaretle || levhaIsaretle; }
+// kumandada kısa titreşim (Quest: hapticActuators / vibrationActuator; yoksa sessizce geçer)
+function titret(k, guc = 0.25, ms = 18) {
+  const g = k.userData.kaynak?.gamepad; if (!g) return;
+  try { const h = g.hapticActuators?.[0]; if (h?.pulse) h.pulse(guc, ms); else g.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: guc, weakMagnitude: guc }); } catch { /* yok */ }
+}
 
 const isinGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1)]);
 const kumandalar = [0, 1].map((i) => {
@@ -26,15 +32,19 @@ const kumandalar = [0, 1].map((i) => {
   k.addEventListener('disconnected', () => { k.userData.el = ''; k.userData.kaynak = null; });
   // tetik: ışın bir düğmedeyse onu seçer, değilse A (konuşma, ilerleme, dövüş)
   k.addEventListener('selectstart', () => SES.uyandir());
-  k.addEventListener('select', () => { if (!(k.userData.hedef >= 0 && levhaSec(k.userData.hedef))) aBas(); });
+  k.addEventListener('select', () => { sonEl = k; if (k.userData.hedef >= 0 && levhaSec(k.userData.hedef)) titret(k, 0.5, 30); else aBas(); });
   k.addEventListener('squeeze', () => bBas());
   dolly.add(k);
   return k;
 });
 
 const isinci = new THREE.Raycaster(), mat = new THREE.Matrix4();
-// Her karede: ışınları levhaya tut, düğmenin üstündeyse işaretle (levha yoksa ışın kısa ve soluk).
+let sonEl = null; // son tetik çeken el: iki ışın da levhadaysa işaretlemeyi o yapar
+// Her karede: ışınları levhaya tut; ışın yeni bir düğmeye geçince o düğme işaretlenir ve kumanda hafifçe titrer
+// (ışın düğmede dururken her karede işaretlenmez: çubukla gezmek de çalışır). Levha yoksa ışın kısa ve soluk.
 export function isinGuncelle() {
+  const isaretci = kumandalar.filter((k) => k.userData.el);
+  const oncelikli = isaretci.includes(sonEl) ? sonEl : isaretci.find((k) => k.userData.el === 'right') || isaretci[0];
   for (const k of kumandalar) {
     const u = k.userData;
     if (!u.el) { u.cizgi.visible = false; u.nokta.visible = false; u.hedef = -1; continue; }
@@ -42,8 +52,10 @@ export function isinGuncelle() {
     mat.identity().extractRotation(k.matrixWorld);
     isinci.ray.origin.setFromMatrixPosition(k.matrixWorld);
     isinci.ray.direction.set(0, 0, -1).applyMatrix4(mat);
-    const v = levhaIsin(isinci);
+    const v = levhaIsin(isinci), once = u.hedef;
     u.hedef = v ? v.i : -1;
+    const digerde = kumandalar.some((d) => d !== k && d.userData.hedef >= 0);
+    if (u.hedef >= 0 && u.hedef !== once && (k === oncelikli || !digerde)) { levhaIsaretle(u.hedef); titret(k); }
     if (v) {
       u.cizgi.scale.z = v.uzak; u.cizgi.material.opacity = 0.9;
       u.nokta.visible = true; u.nokta.position.copy(dolly.worldToLocal(v.nokta.clone()));

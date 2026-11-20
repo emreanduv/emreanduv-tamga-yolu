@@ -1,6 +1,6 @@
 // VR paneli: gözlükte HTML görünmez; diyalog, can kutuları ve dövüş menüsü bakışın önündeki
 // bir tuval levhasına yansıtılır. Levha açılınca başın önüne kurulur ve yerinde durur (başla dönmez; rahatlık);
-// baş çok dönerse önüne gelir. Kumanda ışınıyla düğme seçilir, ya da çubukla gezilir; tetikle seçilir, kavramayla geri.
+// baş çok dönerse önüne gelir. Kumanda ışınıyla düğme seçilir (yeni düğmeye geçince kumanda hafifçe titrer), ya da çubukla gezilir; tetikle seçilir, kavramayla geri.
 import * as THREE from 'three';
 import { camera, dolly } from './sahne.js';
 import { $, oyun } from './durum.js';
@@ -34,9 +34,8 @@ levhaBagla((isinci) => {
   const v = isinci.intersectObject(levha)[0]; if (!v) return null;
   const px = v.uv.x * 1024, py = (1 - v.uv.y) * 640;
   const i = alanlar.findIndex(([x, y, w, h]) => px >= x && px <= x + w && py >= y && py <= y + h);
-  if (i >= 0) menuIsaretle(i);
   return { i, uzak: v.distance, nokta: v.point };
-}, (i) => menuSecIndex(i));
+}, (i) => menuSecIndex(i), (i) => menuIsaretle(i));
 
 const gorunur = (id) => { const e = $(id); return e && e.style.display !== 'none' && e.style.display !== ''; };
 function satirlar(metin, en) {

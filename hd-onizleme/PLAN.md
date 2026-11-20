@@ -34,7 +34,7 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
   - [x] 7c-2 (17 Kas, 2): yürüyüş/saldırı/vuruş animasyonları (`src/yuruyus.js`, `src/savas.js`): dört ayaklılarda gerçek adım sırası (yavaşta dört vuruşlu yürüyüş, geride kalınca tırıs, binek atta dörtnal ve gövde yaylanması), insanda adımla gövde iner kalkar; dövüşte fiziksel saldırı çömel-sıçra-çarp-dön, özel tipler (od/su/ağaç/gök) şahlanıp tip renginde top fırlatır, vuruşta geri savrulma, bayılmada yana devrilme, kementten önce Temür ipi başının üstünde döndürüp savurur. Deneme: `node araclar/hareket-dene.mjs [klasör] [tur]`.
 - [x] 7. adım bitti (17 Kas). Sıradaki: cila listesi (a) kişileri tek çizime birleştirme, (b) sonraki bölümlerin uçtan uca denemesi, (c) eksik İngilizce, (d) VR rahatlığı.
   - [x] Cila (a) (17 Kas, 3): kişi modelleri eklem eklem tek geometride (renkler köşelerde, kişi başına bir malzeme); kişi başına ~40 → ~13 çizim. 90 haritada ortalama çizim 296 → 133, en kalabalık (İdil Köprüsü) 764 → 275. Saç yorum satırında kalıp hiç eklenmiyormuş, düzeltildi.
-  - [ ] Cila (b) sonraki bölümlerin uçtan uca denemesi
+  - [x] Cila (b) sonraki bölümlerin uçtan uca denemesi
     - [x] b-2 2. bölüm (18 Kas): Ergenekon → Demirci Obası → DEMİR TAMGASI, bölüm sonu ekranı; `araclar/bolum-dene.mjs 2`. Yenilen eğiticinin dar yolda kenara çekilmesi HD'de yoktu (Ergenekon'da kilitlenme), eklendi.
     - [x] b-1 (18 Kas): harita turu (`araclar/harita-turu.mjs`): 70 haritanın hepsi + Korkut'un Yolu'nun ilk iki katı açıldı, ~185 kişinin hepsiyle konuşuldu (eğitici dövüşleri dahil), sayfa hatası yok. Bulunan ve düzelen: dükkânda/seçimlerde B/Esc çalışmıyordu (klasikte son seçenek: VAZGEÇ/ÇIK), binaların ardında kamera keçenin içinde kalıyordu (binalar da ağaçlar gibi açılıyor), uzak haritaya geçişte kamera süzülüyordu.
     - [x] b-2 3. bölüm (18 Kas): İdil Kıyısı → SU TAMGASI → Bilge Kayra (GEMİ BELGESİ); `y:` kişiler yaratık modeliyle.
@@ -46,6 +46,6 @@ Emre Japonya'dayken (12–19 Kasım 2026) her gün kendiliğinden ilerleyen iş.
     - [x] b-2 9. bölüm (20 Kas): Kurultay Yolu → Mağara → dört bilge → Tarhan → şampiyon, Şeref Defteri, jenerik; olayla eklenen Dede Korkut 3D'de.
     - [x] b-2 10. bölüm (20 Kas, 2): Korkut'un Yolu (ilk kat baştan sona, 552. basamakta Ak Geyik, 1923. basamakta Dede Korkut, 1923 ekranı, otağa dönüş). Klasik `BASAMAK s / 1923` sayacı HD'ye geldi; iri yoldaş (Ulu Çınar) kamerayla oyuncu arasında kalınca saydamlaşıyor. b-2 bitti.
   - [x] (c) eksik İngilizce (20 Kas, 3): `araclar/dil-dene.mjs` İngilizcede başlık, dünya, başlat menüsünün bütün dalları, heybe, dövüş, Bitig'i gezer; sekme adı, MENÜ/BİTİG düğmeleri dile bağlandı, yer adları klasik çevirmenle (İtil → Itil). Türkçe kalan yalnız özel adlar (Temür, Bozbörü, akçe; klasikte de öyle).
-  - [ ] (d) VR rahatlığı
+  - [x] (d) VR rahatlığı (21 Kas): dönüşte, harita geçişinde, dövüşe giriş/çıkışta bir an kararma; yürürken kenar gölgesi; ışın yeni düğmeye geçince titreşim, ışın dururken çubukla gezmek çalışıyor (`src/vrrahat.js`, `src/xr.js`). Cila listesi bitti: **HD TAMAM**.
 
 Her çalışmanın sonunda `HD-GUNLUK.md`'ye tarihli kısa not yazılır, bu listede biten adım işaretlenir.

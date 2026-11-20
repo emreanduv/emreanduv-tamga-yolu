@@ -125,6 +125,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G80 | 1923 bölüm görev üreteci: sahne × görev türü (mesafe, akçe, takla, uçuş, bidonsuz) × süreye göre üç yıldız; her sahnenin son bölümü 1923 m menzili | YY 1.0.0 · 19 Kas 2026 | Emre: her oyun 1923 bölüm; uzun yol tek dosyada tutarlı üretilir |
 | G81 | Yol kenarında evrenin yerli simgeleri: Malaklı araç geçince eşlik eder (bir kez bonus), Van kedisi bitişte, gölde Van Gölü Canavarı gölgesi | YY 1.0.0 · 19 Kas 2026 | Evren kitabı seçim mantığı: bugünün simgeleri ve yaşayan efsaneler |
 | G82 | Piksel oyunlarda cila: keskin büyütme (tamsayı katına en yakın komşu, sonra cihaz ölçüsüne yumuşak küçültme) + 320×200'de titreşimli ışık halesi, sis, yağmur, satır satır su yansıması; yan çevrilmiş kısa ekranda sahne solda, metin sağda | KR 1.4.0 · 20 Kas 2026 | Çizim planı H1: piksel kimliği korunacaktı; yan ekranda sahne ekrandan taşıyordu |
+| G83 | VR rahatlığı: adım adım dönüşte, harita geçişinde ve dövüşe giriş/çıkışta göz bir kare kararıp ~0,2 sn'de açılır; sol çubukla yürürken hızla orantılı kenar gölgesi (tünel görüş); kumanda ışını yeni düğmeye geçince kısa titreşim, ışın dururken çubukla gezmek bozulmaz | TY HD · 21 Kas 2026 | Görüşün birden sıçraması ve kenarda akan yer mide bulandırır |
 
 ## Durum matrisi
 
@@ -216,6 +217,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G80 1923 bölüm görev üreteci | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 | G81 yol kenarı evren simgeleri | ⏳ | — | — | — | — | ? | ? | — | — | ? | — | — | — | ✓ |
 | G82 piksel cilası (keskin büyütme, ışık/sis/yağmur/yansıma) | ? | — | — | — | — | — | — | — | — | — | ✓ | — | — | — |
+| G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ |
 
 ## Notlar
 
@@ -242,6 +244,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G49** TY HD (16 Kas): `hd-onizleme/src/xr.js` (çubuklar, dönüş, ışın), `src/vrpanel.js` (dünyaya sabit levha, düğme alanları), `araclar/vr-dene.mjs` (IWER ile yürüme/dönüş/ışın/dövüş denemesi). KM VR ve NS Salon VR'da benzeri var mı taranmadı.
 - **G50–G53** CBM 4.12 (16 Kas, Emre'nin 13 saatlik uçak testi sonrası): `core/millitakim.js` + `ui/milliTakim.js` milliYeniEkran (issiz.neden 'milli'), `core/arsiv.js` + `ui/arsiv.js` (D.trArsiv dizi kayıt, D.sezonArsiv, D.kulupSezon), `core/sd.js` pencereAc/pencereGunu/pencereBitir + `core/pencere.js` (gelen kutusu ve haberler). KM'de lig modu için arşiv ve milli takım kariyeri uyar (⏳). Aynı testten diğer notlar: TY oda ekranında üst/alt siyah bant ve arkadaş seçiminde karışık çizim (G45/G42 işinde), TY savaşta hamle menüsü oyuncu kutusunu örtüyor; TO (Deli Dumrul) yatayda iki yanda siyah bant; CBM gelen kutusunda başlık saat alanına biniyor, gol tekrarında şerit düğmeleri örtüyor, izleme kamerası çok yakın (CBM'de sırada).
 
+- **G83** TY HD (21 Kas): `hd-onizleme/src/vrrahat.js` (kameraya bağlı iki tam ekran perde: kararma ve kenar gölgesi; dolly dönünce/sıçrayınca kararır), `src/xr.js` (ışın yeni düğmede işaretler + `titret`). KM VR ve NS Salon VR'da benzeri taranmadı.
 - **G62** TY HD (16 Kas): `hd-onizleme/src/bellek.js` (`birak`, `kalici`, ışık havuzu), `src/sahne.js` (telefon kalitesi, `cozunurlukIndir`), `main.js` (`kareOlc`, `#olcum` ekran ölçümü), `araclar/bellek-dene.mjs` (90 haritayı üç tur yükler, geometri sayısı büyümemeli). three.js kullanan her 3D üründe (NS Salon VR? KY modern görünümü gelirse) aynı kurallar; KM/CBM Godot'ta ayrıca taranacak.
 - **G42/G63** KY 1.5.0 (17 Kas): `cizim-hd` main'e alındı (A1–A8). Denemede Ergenekon telefon ölçeğinde (S=3) ve yan ekranda simsiyahtı: netlik.js'in GL sarmalı Phaser `renderTexture` çerçeve tamponuyla uyuşmuyor. Karanlık örtü yarım çözünürlüklü 2D tuval dokusuna çevrildi (`src/scenes/Ergenekon.js`). Topçular ve Hisar'a netlik taşınırken RenderTexture/DynamicTexture araması yapılmalı ve deneme `deviceScaleFactor: 3` ile yapılmalı.
 - **KM 1.7.5 / KM3 0.10.8** (18 Kas): G78 başkan ve teknik direktör adları CBM dünyasının `yonetim` alanından (gerçek veriden isim bozmayla; `araclar/cbm-veri/km-yaz.py` 5. adım, camia.json 5. alan TD, yılın teknik direktöründe TD adı). G77 KM3 web kabuğunda Godot AudioContext izlenir; gizlenince askıya alınır, dönünce ve ilk dokunuşta yeniden başlatılır (`km3/export_presets.cfg` head_include). G39 GitHub iş akışlarında bash varsayılan `-eo pipefail`, `modern-al.sh` `set -euo pipefail`.

@@ -34,11 +34,14 @@ if (savasta) {
 await page.screenshot({ path: path.join(cikti, '1-vr-dunya.png') });
 // sol çubuk ileri (bakış -z yönünde)
 await T(() => window.__xr.controllers.left.updateAxes('thumbstick', 0, -1)); await bekle(1200);
+sonuc.yururkenRahat = await T(() => window.__tamga.vrRahatDurum()); // kenar gölgesi > 0 olmalı
+await page.screenshot({ path: path.join(cikti, '1b-vr-yuruyus-golge.png') });
 await T(() => window.__xr.controllers.left.updateAxes('thumbstick', 0, 0)); await bekle(200);
 sonuc.yuru = await durum();
 // sağ çubuk: bir kez sağa it, tut (tek adım olmalı), bırak, yeniden it
-const it = async () => { await T(() => window.__xr.controllers.right.updateAxes('thumbstick', 1, 0)); await bekle(500); await T(() => window.__xr.controllers.right.updateAxes('thumbstick', 0, 0)); await bekle(200); };
-await it(); sonuc.donus1 = await durum(); await it(); sonuc.donus2 = await durum();
+sonuc.durunca = await T(() => window.__tamga.vrRahatDurum());
+const it = async () => { await T(() => window.__xr.controllers.right.updateAxes('thumbstick', 1, 0)); await bekle(30); sonuc.donerken = await T(() => window.__tamga.vrRahatDurum()); await bekle(470); await T(() => window.__xr.controllers.right.updateAxes('thumbstick', 0, 0)); await bekle(200); };
+await it(); sonuc.donus1 = { ...(await durum()), rahat: await T(() => window.__tamga.vrRahatDurum()) }; await it(); sonuc.donus2 = await durum();
 await page.screenshot({ path: path.join(cikti, '2-vr-donus.png') });
 // B (b-button) → başlat menüsü
 await bas('right', 'b-button'); await bekle(600);
