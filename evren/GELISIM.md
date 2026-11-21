@@ -127,6 +127,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G82 | Piksel oyunlarda cila: keskin büyütme (tamsayı katına en yakın komşu, sonra cihaz ölçüsüne yumuşak küçültme) + 320×200'de titreşimli ışık halesi, sis, yağmur, satır satır su yansıması; yan çevrilmiş kısa ekranda sahne solda, metin sağda | KR 1.4.0 · 20 Kas 2026 | Çizim planı H1: piksel kimliği korunacaktı; yan ekranda sahne ekrandan taşıyordu |
 | G83 | VR rahatlığı: adım adım dönüşte, harita geçişinde ve dövüşe giriş/çıkışta göz bir kare kararıp ~0,2 sn'de açılır; sol çubukla yürürken hızla orantılı kenar gölgesi (tünel görüş); kumanda ışını yeni düğmeye geçince kısa titreşim, ışın dururken çubukla gezmek bozulmaz | TY HD · 21 Kas 2026 | Görüşün birden sıçraması ve kenarda akan yer mide bulandırır |
 | G84 | Kayıt cihazlar arasında eşitlenir: iPhone/iPad/Mac'te iCloud anahtar-değer deposu (yerel "Esitle" eklentisi, `www/esitle.js`, en son yazan kazanır, başka cihazın ilerlemesi açılışta/uygulamaya dönüşte yüklenir; "Verilerimi sil" iCloud'dan da siler); Android'de telefonun Google yedeği (`allowBackup`); Steam'de Steam Cloud. Sunucu ve üyelik yok | MA 2.0.4 · 21 Kas 2026 | Emre: telefonu değiştirince oyunlar çöp olmasın, iki iPhone + Mac + iPad'de kaldığım yerden |
+| G82 | Açılış serbest modda: ilk sekme/varsayılan mod serbest (dostluk maçı, serbest sürüş), kariyer/bölümler ikinci sekme; ana düğme ilk açılışta serbest modu başlatır | YY 1.0.1 · 21 Kas 2026 | Emre: "FIFA'nın ilk açılışta friendly mode'da açması gibi"; insanlar önce tadını alsın, puan toplasın |
 
 ## Durum matrisi
 
@@ -220,6 +221,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G82 piksel cilası (keskin büyütme, ışık/sis/yağmur/yansıma) | ? | — | — | — | — | — | — | — | — | — | ✓ | — | — | — |
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ |
 | G84 cihazlar arası kayıt (iCloud) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G82 açılış serbest modda | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ |
 
 ## Notlar
 
@@ -256,3 +258,5 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 
 - **YY (19 Kas 2026):** Yokuş Yolu 1.0.0 deftere girdi: G01–G15, G24 (Keloğlan evren görünüşü), G43, G70 (ilk 10 bölüm ücretsiz — Emre, 19 Kas: "5-10 bölüm yeter"; Tam Sürüm 1,99 $), G75 uygulandı; G80 (1923 bölüm görev üreteci) ve G81 (yol kenarı evren simgeleri) burada doğdu. Bekleyenler: G20 titreşim, G42 görsel taban denetimi, G48 uçtan uca deneme, G49 VR, G71 netlik koruması, G77 ses dönüşü. Klasik kumanda (G21) bu oyuna konacaksa önce Emre sorulur.
 - **G42 (20 Kas, plan bitti):** bütün ürünlerde çizim işi yapıldı; KY, TY, TU main'de, ötekiler mağazada olduğu için ayrı dalda (dallar `evren/CIZIM-PLANI.md` sonundaki listede), birleştirme Emre'nin cihaz onayından sonra. **G82** KR dal `cizim-hd` a95c3b4 (`www/js/cila.js`): sahne `ek` (320×200) tuvalinde, `CILA.goster` ekrana basar; efektler `lighter` ile önbellekli titreşimli hale dokusu, sis 480 px dikişsiz doku kaydırma, yansıma arka plan önbelleğinden satır satır kopya. KM Klasik piksel oyuncularına uyar mı bakılmalı (?). Ek ders: mağaza görüntüsü aracı `localStorage.clear()` sonrası dil sorusu perdesini çekiyordu; araç dil ve rehber anahtarlarını yazmalı (KR `araclar/gorseller.py`) — dil sorusu olan her üründe bakılmalı.
+
+- **YY (21 Kas 2026):** 1.0.1: takla/uçuş bölümlerine atlama rampaları ve daha çevik havada denge (bölüm 9 önceden geçilemiyordu; Emre fark etti). Ders: görevli bölüm üreteçlerinde her görev türü, oyuncunun ilk sahip olduğu araçla bir botla denenir (G80'e ek). G82 burada doğdu.
