@@ -1,0 +1,7 @@
+OK satış ülkeleri zaten ayarlı
+OK Çin ana karası satıştan çıkarıldı
+OK Tam Sürüm durumu: READY_TO_SUBMIT
+OK sürüm 1.0.0 PREPARE_FOR_SUBMISSION
+OK taslak başvuru zaten var 4c6d622c-f94f-45e9-8d03-6c47162e386c
+OK başvuruya sürüm 1.0.0 eklendi
+OK başvuru durumu: READY_FOR_REVIEW, öğe: 1 (GÖNDERİLMEDİ: son düğme Emre'nin)
