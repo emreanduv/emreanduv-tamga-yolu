@@ -91,7 +91,7 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Deli Dumrul:** Dede Korkut'tan. Köprüsünden geçenden akçe alan kibirli yiğitken canın sahibinin Yaradan olduğunu öğrenir; artık köprüsünden geçene azık verir. (Tamga Yolu: Beş Yiğit Köprüsü.) Can alan melek tasvir edilmez, hikâyesi yalnız Dumrul'un ağzından anlatılır.
 - **Bamsı Beyrek:** Dede Korkut'tan. On altı yıl tutsak kalıp ozan kılığında düğününe dönen yiğit. (Sıradaki: kopuzlu garip ozan olarak.)
 - **Köroğlu ve Kırat:** Çamlıbel'in yiğidi ve denizden çıkan taydan doğan atı. Kırat Tamga Yolu'nda da bir tür. (Tamga Yolu: Kurultay Yolu.)
-- **Hacivat ile Karagöz:** Hayal perdesinin iki ustası; kelime oyunlarıyla güldürür, perde "Yıktın perdeyi, eyledin viran…" ile kapanır. (Tamga Yolu: Yeşil Oba.)
+- **Hacivat ile Karagöz:** Hayal perdesinin iki ustası; kelime oyunlarıyla güldürür, perde "Yıktın perdeyi, eyledin viran…" ile kapanır. (Tamga Yolu: Yeşil Oba. Tulpar 1.1: oynanan iki kahraman, Mario ile Luigi gibi; Karagöz kırmızı entari, yuvarlak kara sakal, iri kara göz, kırmızı işlik, hızlı koşar; Hacivat yeşil cübbe, sivri sakal, uzun krem kavuk ve yeşil sarık, yüksek zıplar. Renkler Tamga Yolu `src/grafik.js` ile aynı.)
 - **Battal Gazi:** Anadolu'nun sınır yiğidi. (Sıradaki: Malazgirt Akıncıları'nda akıncıların anlattığı destan.)
 - **Tarhan:** Tamga Yolu'nun rakibi. Kibirli ama sonunda dost olur.
 
