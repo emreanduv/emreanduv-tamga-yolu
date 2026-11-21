@@ -11,7 +11,7 @@ def api(m,p,b=None):
     r=urllib.request.Request(p if p.startswith('http') else 'https://api.appstoreconnect.apple.com/'+p,method=m,data=json.dumps(b).encode() if b else None,headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
     try:
         with urllib.request.urlopen(r) as f: x=f.read(); return json.loads(x) if x else {}
-    except urllib.error.HTTPError as e: out.append(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:900]}'); return None
+    except urllib.error.HTTPError as e: out.append(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:6000]}'); return None
 def ok(s): out.append('OK '+s)
 try:
     A=api('GET','v1/apps?filter[bundleId]=com.anduv.tamgayolu')['data'][0]['id']
@@ -44,14 +44,11 @@ try:
         RS=r['data']['id'] if r else None
         if RS: ok('taslak başvuru açıldı '+RS)
     if RS:
-        var=(api('GET',f'v1/reviewSubmissions/{RS}/items?include=appStoreVersion,inAppPurchaseV2') or {}).get('data',[])
+        var=(api('GET',f'v1/reviewSubmissions/{RS}/items?include=appStoreVersion') or {}).get('data',[])
         tur=[k for x in var for k,vv in x.get('relationships',{}).items() if (vv.get('data') or None)]
         if 'appStoreVersion' not in tur:
             r=api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
             if r is not None: ok('başvuruya sürüm 1.0.0 eklendi')
-        if I and 'inAppPurchaseV2' not in tur:
-            r=api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'inAppPurchaseV2':{'data':{'type':'inAppPurchases','id':I}}}}})
-            if r is not None: ok('başvuruya Tam Sürüm eklendi')
         s=api('GET',f'v1/reviewSubmissions/{RS}?include=items')
         ok('başvuru durumu: %s, öğe: %d (GÖNDERİLMEDİ: son düğme Emre\'nin)'%(s['data']['attributes'].get('state'),len(s.get('included',[]))) if s else 'başvuru okunamadı')
 finally:
