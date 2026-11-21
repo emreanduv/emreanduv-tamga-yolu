@@ -27,6 +27,20 @@ try:
             'app':{'data':{'type':'apps','id':A}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':x['id']} for x in inc]}}},'included':inc})
         if r is not None: ok('satış ülkeleri: %d (yeni ülkeler de açık)'%len(ter))
     else: ok('satış ülkeleri zaten ayarlı')
+    # Çin ana karası: oyunlar NPPA onay numarası olmadan satılamaz; uyum formları da yeni başvuruyu durdurur → kapalı
+    av=api('GET',f'v1/apps/{A}/appAvailabilityV2')
+    if av:
+        yol=f"v2/appAvailabilities/{av['data']['id']}/territoryAvailabilities?limit=200&include=territory"
+        while yol:
+            t=api('GET',yol)
+            if not t: break
+            for x in t['data']:
+                if x['relationships']['territory']['data']['id']=='CHN':
+                    if x['attributes'].get('available'):
+                        r=api('PATCH',f"v1/territoryAvailabilities/{x['id']}",{'data':{'type':'territoryAvailabilities','id':x['id'],'attributes':{'available':False}}})
+                        if r is not None: ok('Çin ana karası satıştan çıkarıldı')
+                    else: ok('Çin ana karası zaten kapalı')
+            nx=(t.get('links') or {}).get('next'); yol=nx if nx else None
     # Tam Sürüm
     iap=[x for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get('data',[]) if x['attributes']['productId']=='com.anduv.tamgayolu.tamsurum']
     I=iap[0]['id'] if iap else None
