@@ -52,7 +52,7 @@ for loc,m in [(k,v) for k,v in meta.items() if isinstance(v,dict)]:
 ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
 if ar:
     ARID=ar['data']['id']; cur=ar['data']['attributes']; new={}
-    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted'}
+    BOOL={'datingAndRelationships','sharedLocation','advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted'}
     ATLA={'ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl','gracRatingClassificationNumber'}
     for k in cur:
         if k in ATLA: continue
