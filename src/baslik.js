@@ -6,6 +6,7 @@ import { YARATIK } from './veri.js';
 import { SES, muzik } from './ses.js';
 import { Dunya } from './dunya.js';
 import { nasilOynanir } from './rehber.js';
+import { tamAlinabilir, tamSurumEkrani, sessizKontrol } from './tamsurum.js';
 import * as C from './cizimler.js';
 
 export class Baslik {
@@ -15,8 +16,14 @@ export class Baslik {
     this.yildiz = Array.from({ length: 40 }, () => [Math.random() * GW, Math.random() * 120, Math.random()]);
     this.mesgul = false;
     muzik('baslik');
+    sessizKontrol();
   }
-  secenekKur() { this.kayitli = kayitVar(); this.secenek = this.kayitli ? ['DEVAM', 'YENİ OYUN', 'NASIL OYNANIR'] : ['YENİ OYUN', 'NASIL OYNANIR']; this.i = 0; }
+  secenekKur() {
+    this.kayitli = kayitVar();
+    this.secenek = this.kayitli ? ['DEVAM', 'YENİ OYUN', 'NASIL OYNANIR'] : ['YENİ OYUN', 'NASIL OYNANIR'];
+    if (tamAlinabilir()) this.secenek.push('TAM SÜRÜM');
+    this.i = 0;
+  }
   guncelle() {
     if (!this.kayitli && !this.mesgul && (this.t & 31) === 0 && kayitVar()) this.secenekKur();
     this.t++;
@@ -28,6 +35,7 @@ export class Baslik {
       const s = this.secenek[this.i];
       (async () => {
         if (s === 'NASIL OYNANIR') { await nasilOynanir(); this.mesgul = false; return; }
+        if (s === 'TAM SÜRÜM') { await tamSurumEkrani(); this.secenekKur(); this.mesgul = false; return; }
         if (s === 'DEVAM') { yukle(); await G.karart(0.08); G.degistir(new Dunya()); await G.ac(0.08); return; }
         if (kayitVar()) {
           const c = await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR']);
@@ -66,8 +74,9 @@ export class Baslik {
     ctx.drawImage(at, 150, 136 - at.height * 2 - (1 - z), at.width * 2, at.height * 2);
     ctx.drawImage(ars, 80, 136 - ars.height * 2 - (1 - z), ars.width * 2, ars.height * 2);
     // menü
-    this.secenek.forEach((s, i) => yaz(ctx, s, GW / 2 - 50, 150 + i * 16, '#f3e6c8'));
-    if ((this.t >> 4) % 2 || this.mesgul) ok(ctx, GW / 2 - 62, 150 + this.i * 16, '#e0a83a');
+    const ara = this.secenek.length > 3 ? 13 : 16, y0 = this.secenek.length > 3 ? 147 : 150;
+    this.secenek.forEach((s, i) => yaz(ctx, s, GW / 2 - 50, y0 + i * ara, '#f3e6c8'));
+    if ((this.t >> 4) % 2 || this.mesgul) ok(ctx, GW / 2 - 62, y0 + this.i * ara, '#e0a83a');
     yaz(ctx, 'Bir Mr. Anduv! yapımıdır.', GW / 2, 206, '#e0a83a', 7, 'center');
   }
 }

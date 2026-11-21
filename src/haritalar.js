@@ -7,6 +7,7 @@ import { YARATIK, yeniYoldas } from './veri.js';
 import { SES, muzik } from './ses.js';
 import { kalip, yaz, kutu, GW, GH } from './grafik.js';
 import { bedesten, agil } from './menuler.js';
+import { tamAlinabilir, tamSurumEkrani } from './tamsurum.js';
 
 const b = () => D().bayrak;
 // Üçgen: GÖK yeli, YEL odu, OD göğü yener. Tarhan hep seninkini yenen yavruyu seçer.
@@ -503,6 +504,7 @@ export const HARITA = {
             await G.soyle('Bir an sana baktı, sonra sisin içinde kayboldu. Bu AK GEYİK\'ti! Yolunu kaybedene görünürmüş.');
             gor('akgeyik'); kaydet();
             await bolumSonu();
+            if (tamAlinabilir()) await tamSurumEkrani();
           } } },
     ],
     tetik: [

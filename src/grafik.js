@@ -271,7 +271,16 @@ function binaUret(tur) {
 // ---- YAZI VE KUTU ----
 export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') {
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
-  ctx.fillText(t(metin), x, y);
+  const s = t(metin);
+  if (typeof s !== 'string' || !s.includes('İ')) { ctx.fillText(s, x, y); return; }
+  // Piksel yazı dosyasında büyük İ küçük i gibi çiziliyor (DİL → "DiL"): I yazılır, noktası üstüne konur
+  const d = s.replace(/İ/g, 'I'); ctx.fillText(d, x, y);
+  const w = ctx.measureText(d).width, x0 = hiza === 'center' ? x - w / 2 : hiza === 'right' ? x - w : x;
+  const iw = ctx.measureText('I').width, n = Math.max(1, Math.round(boy / 8));
+  for (let i = 0; i < s.length; i++) if (s[i] === 'İ') {
+    const px = x0 + ctx.measureText(d.slice(0, i)).width + iw / 2;
+    ctx.fillRect(Math.round(px - n), Math.round(y - n * 2), n * 2, n);
+  }
 }
 // Uzun ad kutuya sığmazsa yazı küçülür (tuval gerçek pikselde; 5 px'e kadar okunur kalır). "VAN GÖLÜ CANAVARI" gibi.
 export function yazSig(ctx, metin, x, y, genislik, renk = '#1a120a', boy = 8, hiza = 'left') {

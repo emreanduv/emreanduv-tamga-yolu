@@ -10,6 +10,9 @@ for k in "nasilOynanir" "puanVer" "paylas" "bizeYaz" "verileriSil" "ipucu("; do
 done
 grep -q "Bir Mr. Anduv! yapımıdır." src/baslik.js || hata "Ana ekranda 'Bir Mr. Anduv! yapımıdır.' yok."
 grep -q "DilSecimi" src/main.js || hata "Açılışta dil seçimi yok."
+for k in satinAl geriYukle tamSurumEkrani; do grep -q "$k" src/tamsurum.js || hata "Tam Sürüm (G70) eksik: $k"; done
+grep -q "SATIN ALIMI GERİ YÜKLE" src/rehber.js || hata "Ayarlar'da 'Satın alımı geri yükle' yok (Apple 2.1(b))."
+grep -q "native-purchases" package.json || hata "Uygulama içi satın alma eklentisi yok."
 grep -q 'id="hac"' index.html || hata "Klasik kumanda yok."
 python3 araclar/turkce-yazi-kontrol.py src || hata "Türkçe yazı / iOS işaret denetimi tutmadı."
 SURUM=$(node -p "require('./package.json').version"); SON=$(cat store/SON-SURUM)

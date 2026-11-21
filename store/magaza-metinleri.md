@@ -4,10 +4,11 @@
 - Uygulama adı: **Tamga Yolu**
 - Paket / Bundle ID: `com.anduv.tamgayolu` (App Store, Google Play, Meta Horizon)
 - Geliştirici: **Mr. Anduv!**
-- **Fiyat: 1,99 USD — tek seferlik satın alma.** Reklam yok, uygulama içi satın alma yok.
+- **Fiyat: Ücretsiz indirme (mağaza fiyatı 0).** Birinci yol ücretsiz; destanın tamamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tamgayolu.tamsurum`). Reklam yok. (G70)
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
 - Yaş sınıflandırması: Kansız, çizgi film tarzı yaratık savaşları. Beklenen: PEGI 7, Apple 9+, ESRB E10+
-- Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
+- Veri toplama: Yok (ilerleme cihazda ve kullanıcının kendi iCloud'unda)
+- App Store metinleri: `store/asc-metadata.json` (ios-metadata iş akışı yükler); görseller: `araclar/ekran_goruntuleri.py`
 - Dil: Türkçe
 - Destek e-postası: emreanduvart@gmail.com
 - Platformlar: iPhone/iPad, Android telefon/tablet, Meta Quest (2D pencere), Steam (Windows, Mac, Linux; klavye ve oyun kolu)
@@ -35,7 +36,7 @@ Ak Oba'da bilge Dede Korkut sana üç yavru gösterir: gök gözlü kurt yavrusu
 • Ozanların boyları, Taş Yazıcı'nın yazıtı, Otacı Ana'nın şifası
 • Oyun kolu ve klavye desteği; telefonda dokunmatik tuşlar
 
-Reklam yok. Uygulama içi satın alma yok. İnternet gerekmez.
+Reklam yok. İnternet gerekmez. Birinci yol ücretsiz; destanın tamamı tek seferlik Tam Sürüm ile açılır.
 
 Bir Mr. Anduv! yapımıdır.
 
@@ -58,7 +59,7 @@ Wise Dede Korkut offers you three young companions: Bozbörü the wolf cub, Alta
 
 Classic turn-based battles, a type triangle (Sky beats Wind, Wind beats Fire, Fire beats Sky), evolution, lore stones, fishing, riding, rafting and flying.
 
-No ads. No in-app purchases. Play offline. Turkish and English.
+No ads. Play offline. The first road is free; the whole epic unlocks with a one-time Full Version purchase. Turkish and English.
 A Mr. Anduv! production.
 
 ## Yenilikler / What's New — 0.28.0

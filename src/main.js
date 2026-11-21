@@ -55,6 +55,14 @@ function hesapla_gh() {
   const g = guvenli(), bw = Math.min(innerWidth, 720) - 12 - 18, bh = innerHeight - Math.max(8, g.u + 6) - Math.max(8, g.a) - 18 - KG;
   return Math.round(Math.min(380, Math.max(224, 240 * bh / Math.max(1, bw))));
 }
+// Tablette (iPad dik) en çok 380 görüş yüksekliği bile ekranı taşırır: çerçeve, kumandanın üstündeki yüksekliğe sığacak kadar daraltılır
+function cerceveSigdir() {
+  const c = document.getElementById('cerceve'); if (!c) return;
+  if (!document.body.classList.contains('dik-telefon')) { c.style.maxWidth = ''; return; }
+  const g = guvenli(), h = innerHeight - Math.max(8, g.u + 6) - Math.max(8, g.a) - KG - 18;
+  const w = Math.floor(h * GW / GHR) + 14;
+  c.style.maxWidth = w < innerWidth - 12 ? w + 'px' : '';
+}
 // telefon döndürülünce: dikte uzun görüş, yatayda 224 (tuval yeniden boyutlanır, oyun kaldığı yerden sürer)
 let sonDik = null;
 function yonDegisti() {
@@ -63,7 +71,7 @@ function yonDegisti() {
   if (dik) { gh = hesapla_gh(); try { const k = +localStorage.getItem('tamga.GH'); if (k >= 224 && k <= 380) gh = k; } catch (e) { /* */ } }
   ekranAyarla(gh);
   document.body.classList.toggle('dik-telefon', dik);
-  const e = document.getElementById('ekran'); e.style.aspectRatio = GW + ' / ' + GHR; tuvaliYenile();
+  const e = document.getElementById('ekran'); e.style.aspectRatio = GW + ' / ' + GHR; cerceveSigdir(); tuvaliYenile();
 }
 addEventListener('resize', () => setTimeout(yonDegisti, 120));
 function ekranOlc() {
@@ -74,6 +82,7 @@ function ekranOlc() {
   ekranAyarla(gh);
   document.body.classList.add('dik-telefon');
   document.getElementById('ekran').style.aspectRatio = GW + ' / ' + GHR;
+  cerceveSigdir();
   // yerleşim oturunca gerçek ölçüyle karşılaştır; farklıysa sakla ve (ilk seferde) bir kez yeniden aç
   setTimeout(() => {
     const k = document.getElementById('kontrol'), e = document.getElementById('ekran');

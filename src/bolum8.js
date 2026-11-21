@@ -170,7 +170,7 @@ HARITA.sogut.kisiler.push({ id: 'oduncu', kisi: 'dervis', ad: 'ODUNCU DERVİŞ',
 } });
 
 // İdil Obası: ney üfleyen derviş (ayrılığın ve kavuşmanın sesi)
-HARITA.idilObasi.kisiler.push({ id: 'neyzen', kisi: 'dervis', ad: 'NEYZEN', x: 19, y: 4, yon: 'asagi', konus: async () => {
+HARITA.idilObasi.kisiler.push({ id: 'neyzen', kisi: 'dervis', ad: 'NEYZEN', x: 20, y: 4, yon: 'asagi', konus: async () => {
   SES.ney();
   await G.soyle('NEYZEN: Dinle bu neyi. Kamışlıktan koparıldığından beri ayrılığı anlatır, kavuşmayı özler.');
   if (!b().neyzen) {
@@ -206,7 +206,7 @@ const KEL = [
   { harita: 'sogut', x: 19, y: 7, gor: () => tsay() <= 2, sozler: [
     'KELOĞLAN: Anam bir tas çorba, bir dilim ekmekle yola saldı beni. Dünyayı gezmeden kel kafama akıl girmez!',
     'KELOĞLAN: Bak yiğit, yolda kimsesiz kalmış bir yavru görürsen sahip çık. Bir gün o da sana sahip çıkar.'] },
-  { harita: 'idilObasi', x: 6, y: 10, gor: () => tsay() >= 3 && tsay() <= 5, hediye: true, sozler: [
+  { harita: 'idilObasi', x: 8, y: 10, gor: () => tsay() >= 3 && tsay() <= 5, hediye: true, sozler: [
     'KELOĞLAN: Yine karşılaştık! Devin ağzından, cadının kazanından kurtuldum da geldim.',
     'KELOĞLAN: Obanın yetimlerine balık tuttum. Kimsesizin kimsesi olmak kelin işidir.'] },
   { harita: 'kasgar', x: 18, y: 15, gor: () => tsay() >= 6, sozler: [
@@ -225,7 +225,7 @@ KEL.forEach((k, i) => HARITA[k.harita].kisiler.push({ id: 'kel' + i, kisi: 'kelo
 
 // ---- Destan ve halk sahnesinin kahramanları (0.27) ----
 // Beş Yiğit Köprüsü: Deli Dumrul (Dede Korkut), artık köprüsünden geçenden akçe almıyor
-HARITA.idilKoprusu.kisiler.push({ id: 'dumrul', kisi: 'er', ad: 'DELİ DUMRUL', x: 13, y: 17, yon: 'yukari', konus: async () => {
+HARITA.idilKoprusu.kisiler.push({ id: 'dumrul', kisi: 'er', ad: 'DELİ DUMRUL', x: 12, y: 18, yon: 'sol', konus: async () => {
   if (b().dumrul) { await G.soyle('DELİ DUMRUL: Köprü herkesin, yol herkesin. Selametle geç, yiğit!'); return; }
   await G.soyle('DELİ DUMRUL: Bir zamanlar kuru çayın üstüne köprü kurdum. Geçenden otuz üç akçe, geçmeyenden döve döve kırk akçe alırdım.');
   await G.soyle('DELİ DUMRUL: Kendimi dünyanın en yiğidi sanırdım. Sonra öğrendim ki canı veren de alan da Yaradan\'dır.');

@@ -130,6 +130,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G85 | Menüler oyun kutusuna sığar: açık her katman (ana ekran, Ayarlar, mola, Tam Sürüm) taşarsa `zoom` ile orantılı küçülür (en az 0,7), hiçbir düğme kesilmez; uzun listeler (Nasıl Oynanır) kendi içinde kayar; ana menü düğmeleri eşit genişlikte; üst sıradaki küçük düğmeler tek satır. Klasik kumanda açıkken oyun kutusu küçüldüğü için gerçek telefon ölçüsünde (çentik dahil) test edilir. | Tulpar / Gök Yolu 1.1.0 · 21 Kas 2026 (`sigdir()` www/index.html) | Emre'nin TestFlight ekranında ana menünün alt düğmeleri kesik, üst düğmeler iki satıra bölünmüştü: "menülere daha çok özen". |
 | G86 | Klasik kumanda dik ekranda saatin/çentiğin altından başlar: iPhone açılışta güvenli alanı 0 bildirince saklanan gerçek değer (`mranduv-guvenli-ust`) ya da tahmin (Dynamic Island 60 px) kullanılır, yerleşim 3 sn'ye kadar yeniden ölçülür. Legend Heads'te dik ekranda kamera topla birlikte iki oyuncuyu da kadrajda tutar (en az 640 birim genişlik) | LH 1.4.6 (Emre'nin TestFlight ekran görüntüsü, 21 Kas) |
 | G82 | Açılış serbest modda: ilk sekme/varsayılan mod serbest (dostluk maçı, serbest sürüş), kariyer/bölümler ikinci sekme; ana düğme ilk açılışta serbest modu başlatır | YY 1.0.1 · 21 Kas 2026 | Emre: "FIFA'nın ilk açılışta friendly mode'da açması gibi"; insanlar önce tadını alsın, puan toplasın |
+| G87 | Piksel yazıda büyük İ: Press Start 2P gibi yazı dosyaları `İ`'yi küçük i gibi çizer (DİL → "DiL", GERİ → "GERi"). Yazı çizen tek işlevde `İ` yerine `I` yazılır, noktası üstüne bir piksel kare konur | TY 1.0.0 · 22 Kas 2026 (`src/grafik.js` yaz) | App Store görselleri hazırlanırken ilk ekrandaki DİL yazısında görüldü |
+| G88 | iPad dikte çerçeve sığar: en uzun görüş yüksekliği bile ekranı taşırıyorsa oyun çerçevesi kumandanın üstündeki yüksekliğe göre daraltılır (`max-width`), kumanda ve menü kesilmez. Tablet ölçüsünde (1024×1366) mutlaka denenir | TY 1.0.0 · 22 Kas 2026 (`src/main.js` cerceveSigdir) | iPad ekran görüntüsünde savaş menüsü ve kumanda ekranın altında kalıyordu |
 
 ## Durum matrisi
 
@@ -211,7 +213,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G74 gerçek veriye geçiş (yetişme, FIFA 2027) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 | G62 3D bellek/ışık havuzu/telefon kalitesi | ? | ? | — | ? | ✓ | ? | ? | — | ? | ? | ? | ? | — | ? |
 | G63 netlik: dpr 3 denemesi, RenderTexture yok | — | — | — | ✓ | ⏳ | ? | ? | ? | ⏳ | ⏳ | ⏳ | — | — | ⏳ |
-| G70 ücretsiz indir + Tam Sürüm 1,99 $ | ? | ? | ? | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ✓ |
+| G70 ücretsiz indir + Tam Sürüm 1,99 $ | ? | ? | ? | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ✓ |
 | G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — | ⏳ |
 | G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -226,6 +228,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G85 menüler kutuya sığar | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G82 açılış serbest modda | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ |
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — |
+| G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? |
+| G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? |
 
 ## Notlar
 

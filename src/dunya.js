@@ -8,6 +8,7 @@ import { savas } from './savas.js';
 import { startMenu } from './menuler.js';
 import { HARITA } from './haritalar.js';
 import { ipucu, bostaKontrol, bekleyenVar } from './rehber.js';
+import { kilitliMi, tamSurumEkrani } from './tamsurum.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
 const TERS = { yukari: 'asagi', asagi: 'yukari', sol: 'sag', sag: 'sol' };
@@ -450,6 +451,12 @@ export class Dunya {
   gizle(id) { this.kisiler = this.kisiler.filter((k) => k.tanim.id !== id); }
   goster(id) { const t = (this.h.kisiler || []).find((k) => k.id === id); if (t && !this.kisi(id)) this.kisiler.push({ ...t, tanim: t, hareket: null, bekle: 100 }); }
   async isinla(ad, x, y, yon) {
+    // Tam Sürüm (G70): birinci yolun dışı kilitliyse kibar ekran; vazgeçerse bir adım geri
+    if (kilitliMi(ad) && !(await tamSurumEkrani({ kapida: true }))) {
+      const geri = { yukari: 'asagi', asagi: 'yukari', sol: 'sag', sag: 'sol' }[this.p.yon] || 'asagi';
+      try { await this.oyuncuYuru([geri]); } catch { /* */ }
+      return false;
+    }
     await G.karart(0.15);
     this.yukle(ad, x, y, yon);
     kaydet();

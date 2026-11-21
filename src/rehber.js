@@ -11,6 +11,8 @@ import { D } from './durum.js';
 import { SES } from './ses.js';
 import { bulutSil } from './bulut.js';
 import pkg from '../package.json';
+import { tamAlinabilir, tamSurumEkrani, geriYukle } from './tamsurum.js';
+import { dilAl, dilAyarla } from './dil.js';
 
 export const SURUM = pkg.version;
 const ANAHTAR = 'tamga-yolu-rehber', PUAN = 'tamga-yolu-puan';
@@ -27,7 +29,7 @@ const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
 // [başlık, sayfalar]
 export const IPUCU = {
   yuru: ['YÜRÜMEK VE KONUŞMAK', ['Yön tuşlarıyla yürü. A ile konuş, tabelaya ve eşyaya bak. B basılıyken koşarsın.', 'MENÜ ile yoldaşlarını, heybeni ve Bitig\'i açarsın. Oyun her kapıda kendiliğinden kaydedilir; MENÜ → KAYDET ile de kaydedebilirsin.']],
-  yol: ['YOLUNU BUL', ['Nereye gideceğini bilemezsen MENÜ → YOL sıradaki hedefini söyler.', 'Kasabalarda insanlarla konuş: çoğu sana bir sonraki adımı fısıldar.']],
+  hedef: ['YOLUNU BUL', ['Nereye gideceğini bilemezsen MENÜ → YOL sıradaki hedefini söyler.', 'Kasabalarda insanlarla konuş: çoğu sana bir sonraki adımı fısıldar.']],
   savas: ['DÖVÜŞ', ['SALDIR ile hamle seç. Her hamlenin bir tipi var: GÖK yeli, YEL odu, OD göğü yener.', '"ÇOK ETKİLİ" yazısına dikkat et. Canı azalan yoldaşını DEĞİŞ ile geri çek, HEYBE\'den kımız ya da şifalı ot ver.']],
   kement: ['YOLDAŞ YAKALAMAK', ['Yabani bir yoldaşı önce biraz hırpala, sonra HEYBE → KEMENT at. Canı azaldıkça kement daha kolay tutar.', 'Uyuyan ya da zehirlenen yoldaş daha kolay gelir. Takımda en çok altı yoldaş olur; fazlası ağıla gider.']],
   otaci: ['OTACI YURDU VE AĞIL', ['Yeşil şeritli yurtta Otacı Ana yoldaşlarını karşılıksız iyileştirir. Bayılırsan son uğradığın Otacı yurdunda gözünü açarsın.', 'Yurdun iki yanındaki sandıklar ağıla açılır: yoldaş bırakır, yoldaş alırsın.']],
@@ -36,10 +38,11 @@ export const IPUCU = {
   yol: ['YOL BİLGİLERİ', ['KES: yolu kapatan fidanlara bakıp A\'ya bas. BİNEK AT: açık havada HEYBE\'den kullan, hızlanırsın.', 'YÜZ: suya bakıp A\'ya bas, sal kurarsın. KARTAL TÜYÜ: YEL ya da GÖK yoldaşınla uğradığın obalara uçarsın.']],
   basamak: ['KORKUT\'UN YOLU', ['Dede Korkut\'un otağından 1923 basamaklı yola çıkarsın. Her 25 basamakta bir yiğit, her 100 basamakta eski bir tanıdık bekler.', 'Her katın sahanlığında bir otacı var. Bazı basamaklarda efsaneler yolunu keser.']],
 };
-const SIRA = ['yuru', 'savas', 'kement', 'otaci', 'tamga', 'ogreti', 'yol', 'basamak'];
+const SIRA = ['yuru', 'hedef', 'savas', 'kement', 'otaci', 'tamga', 'ogreti', 'yol', 'basamak'];
 // Her ipucunun ne zaman çıkacağı (savaş ipucu dövüşün hemen önünde ayrıca çağrılır)
 const KOSUL = {
   yuru: () => true,
+  hedef: () => !!D().bayrak.bitig,
   kement: () => !!D().heybe.kement,
   otaci: () => !!D().bayrak.bitig,
   tamga: () => D().tamgalar.some(Boolean),
@@ -148,6 +151,8 @@ export async function verileriSil() {
 export async function ayarlar() {
   for (;;) {
     const l = [[SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI', async () => SES.degistir()], ['NASIL OYNANIR', nasilOynanir]];
+    l.push([dilAl() === 'tr' ? 'DİL: TÜRKÇE' : 'LANGUAGE: ENGLISH', async () => dilAyarla(dilAl() === 'tr' ? 'en' : 'tr')]);
+    if (tamAlinabilir()) l.push(['TAM SÜRÜM', async () => { await tamSurumEkrani(); }], ['SATIN ALIMI GERİ YÜKLE', async () => { await G.soyle((await geriYukle()) ? 'Tam Sürüm geri yüklendi.' : 'Bu hesapta bir satın alma bulunamadı.'); }]);
     if (mobil()) l.push(['PUAN VER', puanVer]);
     l.push(['ARKADAŞINA ÖNER', paylas], ['BİZE YAZ', async () => bizeYaz()], ['VERİLERİMİ SİL', verileriSil], [`GERİ  (${SURUM})`, null]);
     const i = await G.secim(l.map((x) => x[0]), 4, 0);
