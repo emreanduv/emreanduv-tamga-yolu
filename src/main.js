@@ -43,7 +43,12 @@ const KG = 236;
 function guvenli() {
   const p = document.createElement('div');
   p.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0';
-  document.body.appendChild(p); const c = getComputedStyle(p); const g = { u: parseFloat(c.paddingTop) || 0, a: parseFloat(c.paddingBottom) || 0 }; p.remove(); return g;
+  document.body.appendChild(p); const c = getComputedStyle(p); const g = { u: parseFloat(c.paddingTop) || 0, a: parseFloat(c.paddingBottom) || 0 }; p.remove();
+    // iPhone açılışta güvenli alanı 0 bildirebilir (Legend Heads TestFlight, 21 Kas 2026: çerçeve saatin altına kaydı): gerçek değer saklanır, 0 gelirse saklanan ya da tahmin
+    try { const dik = innerHeight > innerWidth, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || window.Capacitor?.getPlatform?.() === 'ios';
+      if (dik && g.u > 0) localStorage.setItem('mranduv-guvenli-ust', String(g.u));
+      if (dik && g.u === 0 && ios) { const k = parseFloat(localStorage.getItem('mranduv-guvenli-ust')); g.u = k > 0 ? k : (screen.height >= 812 ? 60 : 20); } } catch (e) { /* */ }
+  return g;
 }
 const telefonDik = () => matchMedia('(pointer: coarse)').matches && innerHeight > innerWidth;
 function hesapla_gh() {
