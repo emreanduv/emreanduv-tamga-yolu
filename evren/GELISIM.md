@@ -126,7 +126,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G81 | Yol kenarında evrenin yerli simgeleri: Malaklı araç geçince eşlik eder (bir kez bonus), Van kedisi bitişte, gölde Van Gölü Canavarı gölgesi | YY 1.0.0 · 19 Kas 2026 | Evren kitabı seçim mantığı: bugünün simgeleri ve yaşayan efsaneler |
 | G82 | Piksel oyunlarda cila: keskin büyütme (tamsayı katına en yakın komşu, sonra cihaz ölçüsüne yumuşak küçültme) + 320×200'de titreşimli ışık halesi, sis, yağmur, satır satır su yansıması; yan çevrilmiş kısa ekranda sahne solda, metin sağda | KR 1.4.0 · 20 Kas 2026 | Çizim planı H1: piksel kimliği korunacaktı; yan ekranda sahne ekrandan taşıyordu |
 | G83 | VR rahatlığı: adım adım dönüşte, harita geçişinde ve dövüşe giriş/çıkışta göz bir kare kararıp ~0,2 sn'de açılır; sol çubukla yürürken hızla orantılı kenar gölgesi (tünel görüş); kumanda ışını yeni düğmeye geçince kısa titreşim, ışın dururken çubukla gezmek bozulmaz | TY HD · 21 Kas 2026 | Görüşün birden sıçraması ve kenarda akan yer mide bulandırır |
-| G84 | Kayıt cihazlar arasında eşitlenir: iPhone/iPad/Mac'te iCloud anahtar-değer deposu (yerel "Esitle" eklentisi, `www/esitle.js`, en son yazan kazanır, başka cihazın ilerlemesi açılışta/uygulamaya dönüşte yüklenir; "Verilerimi sil" iCloud'dan da siler); Android'de telefonun Google yedeği (`allowBackup`); Steam'de Steam Cloud. Sunucu ve üyelik yok | MA 2.0.4 · 21 Kas 2026 | Emre: telefonu değiştirince oyunlar çöp olmasın, iki iPhone + Mac + iPad'de kaldığım yerden |
+| G84 | Kayıt cihazlar arasında eşitlenir: iPhone/iPad/Mac'te iCloud anahtar-değer deposu (yerel "Esitle" eklentisi, `www/esitle.js`, en son yazan kazanır, başka cihazın ilerlemesi açılışta/uygulamaya dönüşte yüklenir; "Verilerimi sil" iCloud'dan da siler); Android'de telefonun Google yedeği (`allowBackup`); Steam'de Steam Cloud. Sunucu ve üyelik yok | MA 2.0.4 · 21 Kas 2026; ortak sürüm (bütün kayıtlar, kancasız yazış özetle yakalanır, ilk çakışmada uzun kayıt kalır) ve kurulum aracı `malazgirt-akincilari/araclar/esitle_kur.py` ile bütün ürünlere (Fırsat, Gezi, Saat dahil); CBM kariyeri 1 MB'ı aşabileceği için iCloud Belgeler bekliyor | Emre: telefonu değiştirince oyunlar çöp olmasın, iki iPhone + Mac + iPad'de kaldığım yerden |
 | G82 | Açılış serbest modda: ilk sekme/varsayılan mod serbest (dostluk maçı, serbest sürüş), kariyer/bölümler ikinci sekme; ana düğme ilk açılışta serbest modu başlatır | YY 1.0.1 · 21 Kas 2026 | Emre: "FIFA'nın ilk açılışta friendly mode'da açması gibi"; insanlar önce tadını alsın, puan toplasın |
 
 ## Durum matrisi
@@ -220,7 +220,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G81 yol kenarı evren simgeleri | ⏳ | — | — | — | — | ? | ? | — | — | ? | — | — | — | ✓ |
 | G82 piksel cilası (keskin büyütme, ışık/sis/yağmur/yansıma) | ? | — | — | — | — | — | — | — | — | — | ✓ | — | — | — |
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ |
-| G84 cihazlar arası kayıt (iCloud) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G84 cihazlar arası kayıt (iCloud) | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
 | G82 açılış serbest modda | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ |
 
 ## Notlar
