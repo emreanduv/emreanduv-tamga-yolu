@@ -237,7 +237,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G89 App Store dilinde Türkçe | ? | ? | ⏳ | ? | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
 | G90 ses koruyucu v3 (JS + iOS + Android) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G91 uyarı ne yapılacağını söyler | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
-| G92 Mr. Anduv! FM (açılış teması + radyo) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ |
+| G92 Mr. Anduv! FM (açılış teması + radyo) | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ |
 
 ## Notlar
 
