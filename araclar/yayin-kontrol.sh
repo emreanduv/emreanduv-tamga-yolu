@@ -18,4 +18,7 @@ python3 araclar/turkce-yazi-kontrol.py src || hata "Türkçe yazı / iOS işaret
 SURUM=$(node -p "require('./package.json').version"); SON=$(cat store/SON-SURUM)
 node -e "const a='$SURUM'.split('.').map(Number),b='$SON'.split('.').map(Number);for(let i=0;i<3;i++){if(a[i]>b[i])process.exit(0);if(a[i]<b[i])process.exit(1)}process.exit(1)" \
   || hata "Sürüm ($SURUM) son yayınlanandan ($SON) büyük olmalı."
+# Ses koruyucu (CLAUDE.md "Ses koruyucu"): arka plandan dönünce ses geri gelsin
+grep -q 'ses-kurtarici.js' index.html && grep -q 'W.sesKurtar = later' public/ses-kurtarici.js && grep -q 'SesKoruyucu.shared.baslat' ios/App/App/AppDelegate.swift && grep -q 'window.sesKurtar' android/app/src/main/java/com/anduv/tamgayolu/MainActivity.java || hata "Ses koruyucu eksik (ses-kurtarici.js, AppDelegate SesKoruyucu, MainActivity onResume)"
+# ses koruyucu sonu
 echo "Yayın öncesi kontrol tamam: $SURUM (son yayınlanan $SON)"

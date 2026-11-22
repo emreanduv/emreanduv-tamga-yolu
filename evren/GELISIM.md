@@ -133,6 +133,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G87 | Piksel yazıda büyük İ: Press Start 2P gibi yazı dosyaları `İ`'yi küçük i gibi çizer (DİL → "DiL", GERİ → "GERi"). Yazı çizen tek işlevde `İ` yerine `I` yazılır, noktası üstüne bir piksel kare konur | TY 1.0.0 · 22 Kas 2026 (`src/grafik.js` yaz) | App Store görselleri hazırlanırken ilk ekrandaki DİL yazısında görüldü |
 | G88 | iPad dikte çerçeve sığar: en uzun görüş yüksekliği bile ekranı taşırıyorsa oyun çerçevesi kumandanın üstündeki yüksekliğe göre daraltılır (`max-width`), kumanda ve menü kesilmez. Tablet ölçüsünde (1024×1366) mutlaka denenir | TY 1.0.0 · 22 Kas 2026 (`src/main.js` cerceveSigdir) | iPad ekran görüntüsünde savaş menüsü ve kumanda ekranın altında kalıyordu |
 | G89 | App Store "Dil" alanında Türkçe: iOS Info.plist'e `CFBundleLocalizations` (tr, en), Xcode projesinin `knownRegions` listesine `tr`. Mağaza metni Türkçe olsa da derleme yalnız İngilizce bildirirse sayfada "Dil: İngilizce" yazar | TU 1.1.1 · 22 Kas 2026 (`ios/App/App/Info.plist`) | Karagöz ile Hacivat sayfasında dil yalnız İngilizce görünüyordu |
+| G90 | 🔊 Ses koruyucu v3: arka plandan (başka uygulama, bildirim, kilit, arama) dönünce ses kendiliğinden gelir. `ses-kurtarici.js` v3 (bütün AudioContext'ler, birkaç kez resume + dürtme, `window.sesKurtar()`); iOS `AppDelegate` sonundaki `SesKoruyucu` sınıfı bildirimle (didBecomeActive/willEnterForeground/kesinti bitişi) `AVAudioSession` `.playback`+`.mixWithOthers` `setActive(true)` yapıp web görünümünü uyandırır; Android `onResume` `webView.onResume()`+`window.sesKurtar()`. Yayın kontrolünde aranır | KV 1.0.0 · 22 Kas 2026 (`www/ses-kurtarici.js`, kaynak emreanduv/kervan-yolu) | Emre: "her oyunumuzda var yeter artık… kalıcı bir çözüm". v2 yalnız JS idi; SceneDelegate kullanan uygulamada `applicationDidBecomeActive` hiç çağrılmadığından yerel taraf uyanmıyordu |
 
 ## Durum matrisi
 
@@ -232,6 +233,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? |
 | G89 App Store dilinde Türkçe | ? | ? | ⏳ | ? | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
+| G90 ses koruyucu v3 (JS + iOS + Android) | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
 
@@ -270,3 +272,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G42 (20 Kas, plan bitti):** bütün ürünlerde çizim işi yapıldı; KY, TY, TU main'de, ötekiler mağazada olduğu için ayrı dalda (dallar `evren/CIZIM-PLANI.md` sonundaki listede), birleştirme Emre'nin cihaz onayından sonra. **G82** KR dal `cizim-hd` a95c3b4 (`www/js/cila.js`): sahne `ek` (320×200) tuvalinde, `CILA.goster` ekrana basar; efektler `lighter` ile önbellekli titreşimli hale dokusu, sis 480 px dikişsiz doku kaydırma, yansıma arka plan önbelleğinden satır satır kopya. KM Klasik piksel oyuncularına uyar mı bakılmalı (?). Ek ders: mağaza görüntüsü aracı `localStorage.clear()` sonrası dil sorusu perdesini çekiyordu; araç dil ve rehber anahtarlarını yazmalı (KR `araclar/gorseller.py`) — dil sorusu olan her üründe bakılmalı.
 
 - **YY (21 Kas 2026):** 1.0.1: takla/uçuş bölümlerine atlama rampaları ve daha çevik havada denge (bölüm 9 önceden geçilemiyordu; Emre fark etti). Ders: görevli bölüm üreteçlerinde her görev türü, oyuncunun ilk sahip olduğu araçla bir botla denenir (G80'e ek). G82 burada doğdu.
+- **G90** (22 Kas 2026): bütün main dallarına kondu (KM main + `www/klasik`, MA, KY `public/`, TY `public/`, TU, GÖ, LH, TO, HK, KR, NS, YR + saat-vitrini/fırsat-akışı/gezi-pasaportu, YY; ayrıca Kervan Yolu, Denge, Demir Kağnı). Her ürünün bir sonraki derlemesiyle cihaza gider. CBM (champion-4 dalı) ayrıca.
