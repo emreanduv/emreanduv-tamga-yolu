@@ -132,6 +132,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G82 | Açılış serbest modda: ilk sekme/varsayılan mod serbest (dostluk maçı, serbest sürüş), kariyer/bölümler ikinci sekme; ana düğme ilk açılışta serbest modu başlatır | YY 1.0.1 · 21 Kas 2026 | Emre: "FIFA'nın ilk açılışta friendly mode'da açması gibi"; insanlar önce tadını alsın, puan toplasın |
 | G87 | Piksel yazıda büyük İ: Press Start 2P gibi yazı dosyaları `İ`'yi küçük i gibi çizer (DİL → "DiL", GERİ → "GERi"). Yazı çizen tek işlevde `İ` yerine `I` yazılır, noktası üstüne bir piksel kare konur | TY 1.0.0 · 22 Kas 2026 (`src/grafik.js` yaz) | App Store görselleri hazırlanırken ilk ekrandaki DİL yazısında görüldü |
 | G88 | iPad dikte çerçeve sığar: en uzun görüş yüksekliği bile ekranı taşırıyorsa oyun çerçevesi kumandanın üstündeki yüksekliğe göre daraltılır (`max-width`), kumanda ve menü kesilmez. Tablet ölçüsünde (1024×1366) mutlaka denenir | TY 1.0.0 · 22 Kas 2026 (`src/main.js` cerceveSigdir) | iPad ekran görüntüsünde savaş menüsü ve kumanda ekranın altında kalıyordu |
+| G89 | App Store "Dil" alanında Türkçe: iOS Info.plist'e `CFBundleLocalizations` (tr, en), Xcode projesinin `knownRegions` listesine `tr`. Mağaza metni Türkçe olsa da derleme yalnız İngilizce bildirirse sayfada "Dil: İngilizce" yazar | TU 1.1.1 · 22 Kas 2026 (`ios/App/App/Info.plist`) | Karagöz ile Hacivat sayfasında dil yalnız İngilizce görünüyordu |
 
 ## Durum matrisi
 
@@ -230,6 +231,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — |
 | G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 | G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? |
+| G89 App Store dilinde Türkçe | ? | ? | ⏳ | ? | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Notlar
 
