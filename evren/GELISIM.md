@@ -134,6 +134,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G88 | iPad dikte çerçeve sığar: en uzun görüş yüksekliği bile ekranı taşırıyorsa oyun çerçevesi kumandanın üstündeki yüksekliğe göre daraltılır (`max-width`), kumanda ve menü kesilmez. Tablet ölçüsünde (1024×1366) mutlaka denenir | TY 1.0.0 · 22 Kas 2026 (`src/main.js` cerceveSigdir) | iPad ekran görüntüsünde savaş menüsü ve kumanda ekranın altında kalıyordu |
 | G89 | App Store "Dil" alanında Türkçe: iOS Info.plist'e `CFBundleLocalizations` (tr, en), Xcode projesinin `knownRegions` listesine `tr`. Mağaza metni Türkçe olsa da derleme yalnız İngilizce bildirirse sayfada "Dil: İngilizce" yazar | TU 1.1.1 · 22 Kas 2026 (`ios/App/App/Info.plist`) | Karagöz ile Hacivat sayfasında dil yalnız İngilizce görünüyordu |
 | G90 | 🔊 Ses koruyucu v3: arka plandan (başka uygulama, bildirim, kilit, arama) dönünce ses kendiliğinden gelir. `ses-kurtarici.js` v3 (bütün AudioContext'ler, birkaç kez resume + dürtme, `window.sesKurtar()`); iOS `AppDelegate` sonundaki `SesKoruyucu` sınıfı bildirimle (didBecomeActive/willEnterForeground/kesinti bitişi) `AVAudioSession` `.playback`+`.mixWithOthers` `setActive(true)` yapıp web görünümünü uyandırır; Android `onResume` `webView.onResume()`+`window.sesKurtar()`. Yayın kontrolünde aranır | KV 1.0.0 · 22 Kas 2026 (`www/ses-kurtarici.js`, kaynak emreanduv/kervan-yolu) | Emre: "her oyunumuzda var yeter artık… kalıcı bir çözüm". v2 yalnız JS idi; SceneDelegate kullanan uygulamada `applicationDidBecomeActive` hiç çağrılmadığından yerel taraf uyanmıyordu |
+| G91 | Uyarı ne yapılacağını söyler: oyuncuyu uyaran her mesaj sorunu ve çözümü birlikte verir ("Viraj çok hızlı, yük kayıyor! 40 km/sa altına yavaşla", "Önde kar ve buz! 150 m ileride mavi halkada dur, ZİNCİR TAK"); gidilecek yer haritada ve dünyada belirgin işaretlenir (halka, tabela, mini harita noktası) | KV 1.0.0 · 22 Kas 2026 (`www/index.html` driveLogic, chainLogic, bladeLogic) | Emre: "ne yapmam gerektiğini de söylesin", "zincir takma alanı var mı ki, göremedim" |
 
 ## Durum matrisi
 
@@ -234,6 +235,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? |
 | G89 App Store dilinde Türkçe | ? | ? | ⏳ | ? | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? |
 | G90 ses koruyucu v3 (JS + iOS + Android) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G91 uyarı ne yapılacağını söyler | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? |
 
 ## Notlar
 
