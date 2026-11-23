@@ -147,6 +147,7 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 - **Kırmızı Yalı / Hisar:** Gece korkularına karşı ninni ve dua sesiyle kaçan karabasan; Hıdrellez gecesi.
 - **Posta güvercini:** Bütün oyunlarda "bildirim/haber" dili: Ayarlar'daki "Bize yaz" ve oyun içi duyurular güvercinle gelen mektup olarak sunulabilir.
 - **Tamga Yolu'nun modern sürümü (VR öncelikli):** Bugünkü sürüm mağazaya çıktıktan sonra büyük proje. Veri, hikâye, dövüş kuralları ve çeviriler aynen taşınır; görünüm Godot + Blender ile (ücretsiz, açık kaynak) HD-2D ya da tam 3D yeniden kurulur. Meta Quest'te birinci şahıs oba/otağ gezintisi, Steam'de geniş ekran, telefonda aynı oyun. "Tek isim, tek gelişim" kuralı gereği adı her mağazada yine **Tamga Yolu** olur; sürüm notunda "yeni görünüm" diye duyurulur.
+- **Kervan Yolu:** ✔ 1.0.0 (24 Kas 2026): Kapadokya yolunda Malaklı, Sivas'ta Kangal, Karadeniz'de serender ve çay bahçeleri, köylerde çay masası. Sırada: Van Gölü bölgesi (Tatvan feribotuyla gemi bağlantısı, Ahlat Selçuklu mezar taşları yol kenarında, gölde Van Gölü Canavarı gölgesi), Kars yolunda Kars kazı, Erzurum'da kar ve Palandöken.
 - **Çizgi film / çıkartma:** Bozbörü, Tulpar, Keloğlan, Malaklı ve Van kedisiyle kısa bölümler; sesler Emre'den.
 
 ## 4d. Oyun oyun durum (denetim: 11 Kasım 2026)
@@ -168,6 +169,7 @@ Saygı kuralları: 11 oyunun hiçbirinde kutsal tasvir ya da başka milleti aşa
 | Nutuk Salonu | **1.2'de tam** (1929 İngilizce baskısı, Salon ve VR dahil) | var | Cumhuriyet ekseni | Meta'da yayına alma (Emre) |
 | Yaşam Rehberi | var | var | — | — |
 | Yokuş Yolu | var (ilk ekran) | **1923 bölüm** (10 sahne; her sahnenin sonu 1923 m menzili) | Keloğlan (kırmızı kaftan, yeşil kuşak), Malaklı (yol kenarında eşlik eder), Van kedisi (bitişte), Van Gölü Canavarı (gölde gölge), inci kefali | Steam/Quest paketleri; sıradaki sahneler (Salda, Sümela yolu, Erciyes, Hazar kıyısı) |
+| Kervan Yolu | var (Serbest Sürüş) | **1923 sefer** | Kangal (Sivas yolunda ağıl), Malaklı (Kapadokya yolunda sürüden çıkıp tıra eşlik eder), çay masasında el sallayan köylüler, Mr. Anduv! FM | sekiz gerçek bölge; Van Gölü ve Tatvan feribotu (gemi bağlantısı) sırada |
 
 Ortak dil paketi: emreanduv/legend-heads `www/dil.js` (cümle cümle çeviri ve kalıp sıralaması Hisar 1.3.0 ile eklendi; büyük oyunlarda sözlük `araclar/ceviri` altında Python sözlüklerinden üretilir, örnek hisar-kara-gece) (ilk açılışta Türkçe/English sorusu, sayfa ve tuval metinlerini sözlükle çevirir, `{0}` kalıpları). Yeni oyunlara ve İngilizcesi olmayanlara bu dosya kopyalanır, sözlük `www/dil-en.js`'e yazılır, Ayarlar'a "🌐 Dil" düğmesi konur, yayın kontrolüne dil denetimi eklenir.
 
