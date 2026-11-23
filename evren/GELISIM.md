@@ -228,7 +228,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G81 yol kenarı evren simgeleri | ⏳ | — | — | — | — | ? | ? | — | — | ? | — | — | — | ✓ |
 | G82 piksel cilası (keskin büyütme, ışık/sis/yağmur/yansıma) | ? | — | — | — | — | — | — | — | — | — | ✓ | — | — | — |
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ |
-| G84 cihazlar arası kayıt (iCloud) | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
+| G84 cihazlar arası kayıt (iCloud) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? |
 | G85 menüler kutuya sığar | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G82 açılış serbest modda | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ |
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — |
