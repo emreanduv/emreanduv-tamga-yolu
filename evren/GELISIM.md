@@ -143,6 +143,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G96 | Uyarı ve anons gerçek olaya bağlı: telsiz "karşıdan tır geliyor" ancak gerçekten gelen araç varken konuşur; dünyada olmayan şey için uyarı verilmez | KV 1.0.0 · 23 Kas 2026 (telsizLogic, `G.trSgn`, `c.tlz`) | Emre: "karşıdan tır geliyor diyor ama gelen bir şey yok" |
 | G97 | Köy hayatı (evren simgesi): köy evlerinin önünde çay masası, oturan iki yaşlı; araç yaklaşınca el sallarlar | KV 1.0.0 · 24 Kas 2026 (`www/js/genis.js` koyKur, insan) | Yol oyunlarında Anadolu köyünü hissettirmek; tema yazıyla değil sahneyle |
 | G98 | Her adımda gerçek süreç: liman tahliyesi, gümrük muayenesi, çıkış belgesi, özel yük izni, gece şartı, polis/jandarma refakati, kantar ve akaryakıt; serbest modda da süreç var (bedelsiz) | KV 1.0.0 · 22-23 Kas 2026 | Emre: gerçeklik ve gerçek veri her yerde önemli; belge her seferinde sorulmalı |
+| G99 | 🍂 Gerçek mevsim: dünya cihazın takvimine göre (eylül–kasım yapraklı ağaçlar sararır); oyuncunun penceresinden gördüğüyle aynı mevsim | KV 1.1 · 24 Kas 2026 (`www/index.html` crown2) | Gerçeklik her yerde: oyun dünyası bugünle aynı |
+| G100 | Uzun mini oyunlarda "operatöre bırak / atla" düğmesi: hemen biter, yalnız prim verilmez; zorunlu beceri anı oyuncuyu kilitlemez | KV 1.1 · 24 Kas 2026 (`www/js/santiye.js` montaj) | Montaj mini oyunu proje akışını tıkadı (test) |
 
 ## Durum matrisi
 
@@ -291,3 +293,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **YY (21 Kas 2026):** 1.0.1: takla/uçuş bölümlerine atlama rampaları ve daha çevik havada denge (bölüm 9 önceden geçilemiyordu; Emre fark etti). Ders: görevli bölüm üreteçlerinde her görev türü, oyuncunun ilk sahip olduğu araçla bir botla denenir (G80'e ek). G82 burada doğdu.
 - **G90** (22 Kas 2026): bütün main dallarına kondu (KM main + `www/klasik`, MA, KY `public/`, TY `public/`, TU, GÖ, LH, TO, HK, KR, NS, YR + saat-vitrini/fırsat-akışı/gezi-pasaportu, YY; ayrıca Kervan Yolu, Denge, Demir Kağnı). Her ürünün bir sonraki derlemesiyle cihaza gider. CBM: champion-4 dalına da kondu.
 - **KV sütunu** (24 Kas 2026): Kervan Yolu deftere eklendi. Evrenden derç: G84 iCloud eşitleme, G89 App Store dilinde Türkçe, G81 Malaklı (Kapadokya yolunda tıra eşlik eder; Sivas'ta Kangal zaten vardı), derleme 34. Kervan Yolu'ndan evrene: G93–G98.
+- **KV 1.1 "Şantiye"** (24 Kas 2026, derleme 36–40): güzergâh etüdü ve deneme sürüşü (gerçek etüt raporu yöntemi), 80 m kanat, alçak uç çerçevesi, hemzemin geçit, geri manevra, vinçle montaj, gerçek mevsim (G99), atlanabilir mini oyun (G100).
