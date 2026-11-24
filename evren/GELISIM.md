@@ -145,6 +145,11 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G98 | Her adımda gerçek süreç: liman tahliyesi, gümrük muayenesi, çıkış belgesi, özel yük izni, gece şartı, polis/jandarma refakati, kantar ve akaryakıt; serbest modda da süreç var (bedelsiz) | KV 1.0.0 · 22-23 Kas 2026 | Emre: gerçeklik ve gerçek veri her yerde önemli; belge her seferinde sorulmalı |
 | G99 | 🍂 Gerçek mevsim: dünya cihazın takvimine göre (eylül–kasım yapraklı ağaçlar sararır); oyuncunun penceresinden gördüğüyle aynı mevsim | KV 1.1 · 24 Kas 2026 (`www/index.html` crown2) | Gerçeklik her yerde: oyun dünyası bugünle aynı |
 | G100 | Uzun mini oyunlarda "operatöre bırak / atla" düğmesi: hemen biter, yalnız prim verilmez; zorunlu beceri anı oyuncuyu kilitlemez | KV 1.1 · 24 Kas 2026 (`www/js/santiye.js` montaj) | Montaj mini oyunu proje akışını tıkadı (test) |
+| G101 | 3B yol şeridi arazi ızgarasından değil kendi yükseklik profilinden çizilir; arazi yolun iki yanında ızgara hücresinden geniş düzlenir. Yol dalgalanmaz, araç asfalta gömülüp çıkmaz | KV 1.1 · 25 Kas 2026 (`www/index.html` yol şeridi `RY[i]`, düzleme `sstep(17,44,rd)`) | Emre: "tır karayolunun içine girip çıkıyor, sanki suda gidiyor" |
+| G102 | Araçlar birbirinin içinden geçmez: küçük araç (forklift) büyük aracın yerel kutusuna göre dışarı itilir, çarpınca durur ve titreşir | KV 1.1 · 25 Kas 2026 (`forkCarp`, `yerelKutu`) | Emre: "forklift tırın içinden geçebiliyordu" |
+| G103 | Gider ve ceza tavanı ödüle oranlı (ör. yol düzenlemesi navlunun en çok %12'si); oyuncunun elinde olmayan bekleme (engel, hemzemin, manevra) gecikme sayılmaz; tek hatada net kazanç sıfırlanmaz | KV 1.1 · 24 Kas 2026 (`www/js/etut.js` olcek/acilBedel) | Emre'nin sefer raporu: 47 bin navluna 40 bin acil düzenleme |
+| G104 | Yol kenarı işleri cepte: akaryakıt, kantar, zincir takma ana yolda değil sağdaki asfalt cepte; öncesinde mavi P levhası ve mesafe; uzun yük cebin hizasında yolun sağına çekip durur | KV 1.1 · 24-25 Kas 2026 (`www/js/cep.js`) | Test eden arkadaş: "ceplere girip halledip tekrar ana yola çıkmak" |
+| G105 | Her teslimattan sonra vinç işi: takılacak parça montajla takılır, takılamayan yük istif sahasına indirilir (GAZ'a basılı tut, rüzgâr sınırı); atla düğmesi primsiz | KV 1.1 · 24 Kas 2026 (`www/js/santiye.js`) | Emre: "her teslimattan sonra mı yapsak, baya eğlenceli oldu" |
 
 ## Durum matrisi
 
@@ -253,6 +258,13 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G96 uyarı gerçek olaya bağlı (sahte uyarı yok) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? | ✓ |
 | G97 köy hayatı: çay masasında el sallayan yaşlılar | — | — | — | — | ? | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G98 her adımda gerçek süreç (belge, izin, gümrük) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G99 gerçek mevsim (cihaz takvimi) | — | ? | ? | ? | ⏳ | ⏳ | ? | ? | ? | ? | ? | — | — | ⏳ | ✓ |
+| G100 uzun mini oyunda atla/operatöre bırak | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? | ✓ |
+| G101 yol şeridi kendi profilinden, arazi geniş düzlenir | — | — | ? | ? | ? | ? | ? | — | ? | ? | ? | — | — | ? | ✓ |
+| G102 araçlar birbirinin içinden geçmez | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? | ✓ |
+| G103 gider/ceza tavanı ödüle oranlı, elde olmayan bekleme gecikme sayılmaz | — | ? | ? | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
+| G104 yol kenarı işleri cepte, öncesinde P levhası | — | — | — | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
+| G105 teslimattan sonra vinç işi | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 
 ## Notlar
 
