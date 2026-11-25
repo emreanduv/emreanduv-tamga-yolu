@@ -150,6 +150,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G103 | Gider ve ceza tavanı ödüle oranlı (ör. yol düzenlemesi navlunun en çok %12'si); oyuncunun elinde olmayan bekleme (engel, hemzemin, manevra) gecikme sayılmaz; tek hatada net kazanç sıfırlanmaz | KV 1.1 · 24 Kas 2026 (`www/js/etut.js` olcek/acilBedel) | Emre'nin sefer raporu: 47 bin navluna 40 bin acil düzenleme |
 | G104 | Yol kenarı işleri cepte: akaryakıt, kantar, zincir takma ana yolda değil sağdaki asfalt cepte; öncesinde mavi P levhası ve mesafe; uzun yük cebin hizasında yolun sağına çekip durur | KV 1.1 · 24-25 Kas 2026 (`www/js/cep.js`) | Test eden arkadaş: "ceplere girip halledip tekrar ana yola çıkmak" |
 | G105 | Her teslimattan sonra vinç işi: takılacak parça montajla takılır, takılamayan yük istif sahasına indirilir (GAZ'a basılı tut, rüzgâr sınırı); atla düğmesi primsiz | KV 1.1 · 24 Kas 2026 (`www/js/santiye.js`) | Emre: "her teslimattan sonra mı yapsak, baya eğlenceli oldu" |
+| G106 | 🛡️ Donma koruması (VR/canvas): kare döngüsü try/catch, hata olursa kare yine çizilir ve maç/sahne yeniden kurulur (three.js `setAnimationLoop` hata sonrası bir daha kare istemez → gözlükte donma); büyük modül inmezse 3 sn arayla yeniden dene, "Bağlantı bekleniyor"; eski figürlerin GPU belleği bırakılır; 3B ses dinleyicisi `.value` ile (her kare `setValueAtTime` yok); satın alma penceresine 90 sn bekçi | CBM VR 1.0.1 · 26 Kas 2026 (emreanduv.github.io `cbm-vr/index.html`, `ses.js`) | Meta VRC.Quest.Functional.1 ("crash/unresponsive") reddi |
 
 ## Durum matrisi
 
@@ -265,6 +266,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G103 gider/ceza tavanı ödüle oranlı, elde olmayan bekleme gecikme sayılmaz | — | ? | ? | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
 | G104 yol kenarı işleri cepte, öncesinde P levhası | — | — | — | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
 | G105 teslimattan sonra vinç işi | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G106 VR/canvas donma koruması | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
 
 ## Notlar
 
