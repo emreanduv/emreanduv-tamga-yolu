@@ -1,0 +1,116 @@
+{
+ "tarih": "30 Kasım 2026",
+ "urunler": [
+  {
+   "ad": "Kervan Yolu",
+   "tur": "Simülasyon",
+   "rozet": "YENİ",
+   "ikon": "kervan",
+   "gorsel": "kaynak/kervan.jpg",
+   "poz": "50% 40%",
+   "bir": "Rüzgâr türbini lojistiği",
+   "metin": "72 metrelik kanadı limandan dağdaki rüzgâr sahasına taşı. Sekiz bölge, gece konvoyu, kar zinciri, kendi nakliye firman.",
+   "fiyat": "İlk 3 sefer ücretsiz",
+   "id": "6837800818"
+  },
+  {
+   "ad": "Tamga Yolu",
+   "tur": "Rol yapma",
+   "ikon": "tamga-yolu",
+   "gorsel": "kaynak/tamga-yolu.jpg",
+   "poz": "50% 62%",
+   "bir": "Destan RPG: yoldaşını topla",
+   "metin": "Dede Korkut'un yanından yola çık; Tulpar'dan Van Gölü Canavarı'na 114 yoldaş, sekiz tamga beyi ve 1923 basamaklı Korkut yolu.",
+   "fiyat": "Birinci yol ücretsiz",
+   "id": "6836187844"
+  },
+  {
+   "ad": "Karagöz ile Hacivat: Gök Yolu",
+   "tur": "Platform",
+   "ikon": "karagoz",
+   "gorsel": "kaynak/karagoz.jpg",
+   "poz": "50% 50%",
+   "bir": "Kanatlı atla platform macerası",
+   "metin": "Karagöz hızlı koşar, Hacivat yüksek zıplar, Tulpar uçurumların üstünden süzülür. Kapadokya'dan Isık Göl'e 1923 bölüm.",
+   "fiyat": "Dünya 1 ücretsiz",
+   "id": "6836176481"
+  },
+  {
+   "ad": "Kaptan Mecit",
+   "tur": "Futbol",
+   "ikon": "kaptan",
+   "gorsel": "kaynak/kaptan.jpg",
+   "poz": "50% 50%",
+   "bir": "3B ve retro futbol oyna",
+   "metin": "Maçı sen oynarsın: 3B stadyumda 11'e 11 ya da piksel retro Klasik. 28 lig, kupalar, her hafta güncellenen kadrolar.",
+   "fiyat": "Ücretsiz",
+   "id": "6824240380"
+  },
+  {
+   "ad": "Champion Battle Manager",
+   "tur": "Futbol menajerliği",
+   "ikon": "cbm",
+   "gorsel": "kaynak/cbm.jpg",
+   "poz": "50% 50%",
+   "bir": "Gerçek fikstürle menajerlik",
+   "metin": "28 lig, 497 kulüp, 14.000'den fazla oyuncu. Basın toplantısı, transfer, kongre, VAR ve milli takım kariyeri.",
+   "fiyat": "İlk sezonun ilk yarısı ücretsiz",
+   "id": "6757344306"
+  },
+  {
+   "ad": "Kurt Yolu",
+   "tur": "Rol yapma",
+   "ikon": "kurt",
+   "gorsel": "kaynak/kurt.jpg",
+   "poz": "50% 22%",
+   "bir": "Bir yiğit ile kurdunun destanı",
+   "metin": "Temür ile Bozbörü Altay'a yürür. Her dövüşte seçim senin: vur, bağışla ya da töreyle konuş.",
+   "fiyat": "İlk bölüm ücretsiz",
+   "id": "6824180601"
+  },
+  {
+   "ad": "Malazgirt Akıncıları",
+   "tur": "Strateji",
+   "ikon": "malazgirt",
+   "gorsel": "kaynak/malazgirt.jpg",
+   "poz": "50% 45%",
+   "bir": "1453 bölüm: ordunu büyüt",
+   "metin": "Bir avuç akıncıyla yola çık, kapılardan doğru tarafı seç. Malazgirt'ten Fetih Yolu'na 30 sefer.",
+   "fiyat": "İlk 100 bölüm ücretsiz",
+   "id": "6822718671"
+  },
+  {
+   "ad": "Yokuş Yolu",
+   "tur": "Yarış",
+   "ikon": "yokus",
+   "gorsel": "kaynak/yokus.jpg",
+   "poz": "50% 50%",
+   "bir": "Klasik araçlarla tepe tırmanma",
+   "metin": "Direksiyonda Keloğlan. Kapadokya'dan Altay Dağları'na 1923 bölüm, 10 sahne, 5 efsane araç.",
+   "fiyat": "İlk 10 bölüm ücretsiz",
+   "id": "6836515355"
+  },
+  {
+   "ad": "Nutuk Salonu",
+   "tur": "Tarih",
+   "ikon": "nutuk",
+   "gorsel": "kaynak/nutuk.jpg",
+   "poz": "50% 45%",
+   "bir": "Nutuk tam metin ve 1927 salonu",
+   "metin": "Nutuk'un 1927 baskısının tam metni, her cümlenin altında bugünün Türkçesi ve 1927'deki Meclis salonu.",
+   "fiyat": "Tamamen ücretsiz",
+   "id": "6828892980"
+  },
+  {
+   "ad": "Yaşam Rehberi",
+   "tur": "Yaşam",
+   "ikon": "yasam",
+   "gorsel": "kaynak/yasam.jpg",
+   "poz": "50% 62%",
+   "bir": "Kur'an, namaz vakti ve kıble",
+   "metin": "Ayetler üç Türkçe mealde yan yana, namaz vakitleri, kıble pusulası, tesbih, Sofra ve miras hesabı.",
+   "fiyat": "Tamamen ücretsiz",
+   "id": "6826874224"
+  }
+ ]
+}
