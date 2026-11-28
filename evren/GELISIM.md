@@ -151,6 +151,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G104 | Yol kenarı işleri cepte: akaryakıt, kantar, zincir takma ana yolda değil sağdaki asfalt cepte; öncesinde mavi P levhası ve mesafe; uzun yük cebin hizasında yolun sağına çekip durur | KV 1.1 · 24-25 Kas 2026 (`www/js/cep.js`) | Test eden arkadaş: "ceplere girip halledip tekrar ana yola çıkmak" |
 | G105 | Her teslimattan sonra vinç işi: takılacak parça montajla takılır, takılamayan yük istif sahasına indirilir (GAZ'a basılı tut, rüzgâr sınırı); atla düğmesi primsiz | KV 1.1 · 24 Kas 2026 (`www/js/santiye.js`) | Emre: "her teslimattan sonra mı yapsak, baya eğlenceli oldu" |
 | G106 | 🛡️ Donma koruması (VR/canvas): kare döngüsü try/catch, hata olursa kare yine çizilir ve maç/sahne yeniden kurulur (three.js `setAnimationLoop` hata sonrası bir daha kare istemez → gözlükte donma); büyük modül inmezse 3 sn arayla yeniden dene, "Bağlantı bekleniyor"; eski figürlerin GPU belleği bırakılır; 3B ses dinleyicisi `.value` ile (her kare `setValueAtTime` yok); satın alma penceresine 90 sn bekçi | CBM VR 1.0.1 · 26 Kas 2026 (emreanduv.github.io `cbm-vr/index.html`, `ses.js`) | Meta VRC.Quest.Functional.1 ("crash/unresponsive") reddi |
+| G109 | 🔔 Oyunun dünyasından yerel bildirim: oyun kapanınca 1, 3 ve 6 gün sonrası için oyunun kendi dünyasından gerçekçi haberler planlanır (Kervan Yolu: "İç Anadolu: temel betonu dökülecek. Ankraj kafesi gecikirse beton ekibi boşa bekler"). Sunucu yok, veri toplanmaz (`@capacitor/local-notifications`). İzin ilk başarıdan sonra kibarca sorulur (açılışta ya da oyunun ortasında asla); Ayarlar'da aç/kapa; "Verilerimi sil" planlananları iptal eder; uygulama öne gelince bekleyenler temizlenir. Bildirime dokununca o habere bağlı iş açılır (Kervan Yolu: acil sefer, +%25 prim). Metinler TR/EN, oyunun sesiyle; reklam ya da "geri dön" yalvarması değil. Gizlilik politikasında "Bildirimler" paragrafı (TR + EN). Ortak çekirdek: emreanduv/kervan-yolu `www/bildirim-ortak.js` | KV 1.1.6 · 28 Kas 2026 (`www/js/bildirim.js`) | Emre: "ilk bildirim geldi ve çok hoşuma gitti… tüm oyun ve uygulamalarımızda bu tarz bildirimler olsun mutlaka" |
 
 ## Durum matrisi
 
@@ -269,6 +270,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G106 VR/canvas donma koruması | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
 | G107 gerçek veri harita: OSM yol + Copernicus DEM arazi + OSM yerleşim/türbin, ölçek 1:1, akan karo dünyası (Kervan Yolu harita-2 `js/rota.js`, `js/dunya.js`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ⏳ |
 | G108 takılma yok: sürünme vitesi, kaçırılan zorunlu durakta düğme, aynı yerde ikinci kurtarmada çekici, rampa denetimi (Kervan Yolu 1.1.6 `araclar/testler/rampa-denetimi.py`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
+| G109 oyunun dünyasından yerel bildirim | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 
 ## Notlar
 
