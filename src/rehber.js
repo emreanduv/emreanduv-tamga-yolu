@@ -75,6 +75,10 @@ export async function ipucu(k) {
 export async function bostaKontrol() {
   const d = durum();
   if (!d.kapali) for (const k of SIRA) if (!d.gor[k] && KOSUL[k] && KOSUL[k]()) { await ipucu(k); return true; }
+  // her yeni tamga bir başarı anı: bildirim izni ikinci tamgadan sonra kibarca sorulur (G109)
+  const tn = (D().tamgalar || []).filter(Boolean).length;
+  if (window._bilTamga != null && tn > window._bilTamga && window.BildirimOrtak) window.BildirimOrtak.basari();
+  window._bilTamga = tn;
   return puanSor();
 }
 export function bekleyenVar() {
@@ -154,6 +158,8 @@ export async function ayarlar() {
     l.push([dilAl() === 'tr' ? 'DİL: TÜRKÇE' : 'LANGUAGE: ENGLISH', async () => dilAyarla(dilAl() === 'tr' ? 'en' : 'tr')]);
     if (tamAlinabilir()) l.push(['TAM SÜRÜM', async () => { await tamSurumEkrani(); }], ['SATIN ALIMI GERİ YÜKLE', async () => { await G.soyle((await geriYukle()) ? 'Tam Sürüm geri yüklendi.' : 'Bu hesapta bir satın alma bulunamadı.'); }]);
     if (mobil()) l.push(['PUAN VER', puanVer]);
+    const BO = window.BildirimOrtak;
+    if (BO && BO.var()) l.push([(dilAl() === 'en' ? 'NOTIFICATIONS: ' : 'BİLDİRİMLER: ') + (BO.acikMi() ? (dilAl() === 'en' ? 'ON' : 'AÇIK') : (dilAl() === 'en' ? 'OFF' : 'KAPALI')), async () => BO.degistir()]);
     l.push(['ARKADAŞINA ÖNER', paylas], ['BİZE YAZ', async () => bizeYaz()], ['VERİLERİMİ SİL', verileriSil], [`GERİ  (${SURUM})`, null]);
     const i = await G.secim(l.map((x) => x[0]), 4, 0);
     if (!l[i][1]) return;
