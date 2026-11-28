@@ -268,6 +268,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G105 teslimattan sonra vinç işi | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 | G106 VR/canvas donma koruması | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
 | G107 gerçek veri harita: OSM yol + Copernicus DEM arazi + OSM yerleşim/türbin, ölçek 1:1, akan karo dünyası (Kervan Yolu harita-2 `js/rota.js`, `js/dunya.js`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ⏳ |
+| G108 takılma yok: sürünme vitesi, kaçırılan zorunlu durakta düğme, aynı yerde ikinci kurtarmada çekici, rampa denetimi (Kervan Yolu 1.1.6 `araclar/testler/rampa-denetimi.py`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
 
 ## Notlar
 
