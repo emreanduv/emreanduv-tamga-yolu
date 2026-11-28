@@ -1,10 +1,11 @@
 # Türk yapımı oyunlar ve uygulamalar · 30 Kasım 2026
 
+Görseller 1080×1440 (3:4). Hikâye/TikTok/Shorts: hikaye/ klasörü (9:16).
 Sıra: LinkedIn → Instagram → TikTok → X → YouTube (@MrAnduv, @EmreAnduv)
 LinkedIn PDF başlığı: "Türk yapımı oyunlar ve uygulamalar · 30 Kasım"
 
 ## LinkedIn
-Türk yapımı oyunlar ve uygulamalar, bu haftanın listesi.
+Türk yapımı oyunlar, tek isimde. Bu haftanın listesi.
 
 App Store'daki 10 yapımımızı tek yerde topladım:
 • Kervan Yolu (yeni): rüzgâr türbini lojistiği
@@ -38,7 +39,7 @@ Başlık: Türk yapımı oyunlar ve uygulamalar
 Açıklama: App Store'daki 10 yapımımız; bu haftanın yenisi Kervan Yolu. Türkçe ve İngilizce, reklamsız. "Emre Anduv" diye arat. Bir Mr. Anduv! yapımı.
 Etiketler: #TürkYapımı #MobilOyun #IndieGame #MrAnduv
 
-## X (kapak + 3 görsel: tyo-01, tyo-02, tyo-03, tyo-12)
+## X (4 görsel: x/tyo-x-1…4 = kapak, Kervan Yolu, Tamga Yolu, kapanış)
 Türk yapımı oyunlar ve uygulamalar, bu haftanın listesi. 🇹🇷
 
 App Store'daki 10 yapımımız: Kervan Yolu, Tamga Yolu, Karagöz ile Hacivat, Kaptan Mecit, Champion Battle Manager ve dahası. Türkçe ve İngilizce, reklamsız.

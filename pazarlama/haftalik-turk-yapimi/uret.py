@@ -1,77 +1,131 @@
 #!/usr/bin/env python3
-# Haftalık "Türk yapımı oyunlar ve uygulamalar" seti. Kullanım: vitrin_haftalik.py urunler.json cikti/ [4x5|9x16]
-import asyncio,sys,json,base64,os,io
-from PIL import Image
-from playwright.async_api import async_playwright
-KOK=os.path.dirname(os.path.abspath(__file__))
-V=json.load(open(sys.argv[1])); OUT=sys.argv[2]; O=sys.argv[3] if len(sys.argv)>3 else '4x5'
-os.makedirs(OUT,exist_ok=True); W,H={'4x5':(540,675),'9x16':(540,960)}[O]; TALL=O=='9x16'
-IK=os.path.join(KOK,'ikon')+'/'; F=os.path.join(KOK,'fonts')+'/'
-b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
-def jpg(p,w=1400):
-    i=Image.open(p).convert('RGB')
-    if i.width>w: i=i.resize((w,int(i.height*w/i.width)),Image.LANCZOS)
-    b=io.BytesIO(); i.save(b,'JPEG',quality=90); return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
-def tr_ust(t): return t.replace('i','İ').replace('ı','I').upper()
-def ikon(k): return jpg(IK+k+'.png',300)
-LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
-EXT='U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
-def ff(fam,file,w): return ''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};src:url(data:font/woff2;base64,{b64(F+f'{file}-{s}-{w}-normal.woff2')}) format('woff2');unicode-range:{r}}}" for s,r in (('latin',LAT),('latin-ext',EXT)))
-CSS=ff('BC','barlow-condensed',700)+ff('BC','barlow-condensed',800)+ff('BC','barlow-condensed',500)+ff('DM','dm-sans',500)+ff('DM','dm-sans',700)+f"""
-*{{margin:0;box-sizing:border-box}}
-body{{width:{W}px;height:{H}px;overflow:hidden;position:relative;color:#f7efdc;font-family:'DM',sans-serif;
-background:radial-gradient(120% 80% at 50% 0%,#2a2350 0%,#121633 45%,#0a0d1f 100%)}}
-.yildiz{{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#fff7 50%,transparent 51%),radial-gradient(1.4px 1.4px at 61% 27%,#ffe9a8aa 50%,transparent 51%),radial-gradient(1px 1px at 33% 6%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 90% 32%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 6% 40%,#fff5 50%,transparent 51%)}}
-.cizgi{{position:absolute;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,#e9c46a99,transparent)}}
-.ust{{position:absolute;top:4.4%;left:7%;right:7%;display:flex;justify-content:space-between;font-family:'BC';font-weight:700;letter-spacing:4px;font-size:12px;color:#e9c46a}}
-.alt{{position:absolute;bottom:3.6%;left:7%;right:7%;display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px;color:#d8ccb0}}
-.alt b{{font-family:'BC';font-weight:800;font-size:15px;letter-spacing:1px;color:#e9c46a}}
+"""Haftalık "Türk yapımı oyunlar" sinematik seti (eski Canva tasarımının devamı).
+
+Kullanım: python3 uret.py urunler.json <çıktı klasörü> [3x4|9x16]
+3x4  -> 1080x1440 (LinkedIn, Instagram, X)
+9x16 -> 1080x1920 (hikâye, TikTok, Shorts kapağı)
 """
-UST=lambda s:f'<div class="yildiz"></div><div class="ust"><span>TÜRK YAPIMI OYUNLAR VE UYGULAMALAR</span><span>{s}</span></div><div class="cizgi" style="top:8.2%"></div>'
-ALT='<div class="cizgi" style="bottom:9%"></div><div class="alt"><span><b>App Store’da</b> · “Emre Anduv” diye arat</span><span>Bir Mr. Anduv! yapımıdır.</span></div>'
-U=V['urunler']; N=len(U); TOP=N+2
-def kapak():
-    hucre=''.join(f'<div style="text-align:center;width:88px"><img src="{ikon(u["ikon"])}" style="width:74px;height:74px;border-radius:17px;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)"><div style="margin-top:7px;font-size:10.5px;line-height:1.15;color:#efe4c8">{u["ad"].split(":")[0]}</div></div>' for u in U)
-    return f'''{UST(f"01 / {TOP:02d}")}
-<div style="position:absolute;top:{'15%' if TALL else '13%'};left:7%;right:7%">
- <div style="font-family:'BC';font-weight:700;letter-spacing:3px;font-size:14px;color:#e9c46a">{tr_ust(V['tarih'])} · BU HAFTA</div>
- <div style="margin-top:10px;font-family:'BC';font-weight:800;font-size:54px;line-height:.98">Türk yapımı<br>oyunlar ve<br>uygulamalar</div>
- <div style="margin-top:12px;font-size:15px;line-height:1.45;color:#d8ccb0">App Store’daki {N} yapımımız tek listede: destan, futbol, tarih, simülasyon ve gündelik hayat.</div>
-</div>
-<div style="position:absolute;top:{'52%' if TALL else '53%'};left:5%;right:5%;display:flex;flex-wrap:wrap;justify-content:center;gap:{'22px 8px' if TALL else '16px 6px'}">{hucre}</div>{ALT}'''
-def kart(k,u):
-    rozet=f'<span style="margin-left:8px;padding:2px 8px;border-radius:999px;background:#e9c46a;color:#1a1408;font-family:BC;font-weight:800;font-size:12px;letter-spacing:1px;vertical-align:4px">{u["rozet"]}</span>' if u.get('rozet') else ''
-    ih='46%' if TALL else '41%'
-    return f'''{UST(f"{k:02d} / {TOP:02d}")}
-<div style="position:absolute;top:11%;left:7%;right:7%;height:{ih};border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(233,196,106,.25)">
- <img src="{jpg(os.path.join(KOK,u["gorsel"]))}" style="width:100%;height:100%;object-fit:cover;object-position:{u.get("poz","50% 50%")}"></div>
-<div style="position:absolute;top:{'60%' if TALL else '55.5%'};left:7%;right:7%">
- <div style="display:flex;align-items:center;gap:14px">
-  <img src="{ikon(u["ikon"])}" style="width:68px;height:68px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.5)">
-  <div><div style="font-family:BC;font-weight:700;font-size:12.5px;letter-spacing:2.5px;color:#e9c46a">{tr_ust(u["tur"])}</div>
-   <div style="font-family:BC;font-weight:800;font-size:{30 if len(u["ad"])<20 else 25}px;line-height:1.02">{u["ad"]}{rozet}</div></div>
- </div>
- <div style="margin-top:12px;font-family:BC;font-weight:700;font-size:19px;color:#f2dfae">{u["bir"]}</div>
- <div style="margin-top:6px;font-size:14px;line-height:1.5;color:#e2d7bd">{u["metin"]}</div>
- <div style="margin-top:12px;display:inline-block;padding:5px 12px;border:1px solid #e9c46a88;border-radius:999px;font-size:12.5px;color:#f2dfae">{u["fiyat"]} · Türkçe ve English · Reklamsız</div>
-</div>{ALT}'''
-def son():
-    return f'''{UST(f"{TOP:02d} / {TOP:02d}")}
-<div style="position:absolute;top:{'26%' if TALL else '20%'};left:7%;right:7%;text-align:center">
- <div style="font-family:BC;font-weight:800;font-size:46px;line-height:1">Hepsi App Store’da.</div>
- <div style="margin-top:14px;font-size:16px;line-height:1.5;color:#d8ccb0">App Store’da “Emre Anduv” diye arat ya da vitrine bak:</div>
- <div style="margin-top:14px;display:inline-block;padding:12px 26px;border-radius:999px;background:#e9c46a;color:#1a1408;font-family:BC;font-weight:800;font-size:24px">emreanduv.github.io</div>
- <div style="margin-top:26px;font-size:14.5px;line-height:1.7;color:#e2d7bd">Her pazartesi yeni sürümler ve yeni yapımlarla<br>bu listeyi güncelliyoruz.</div>
- <div style="margin-top:22px;font-family:BC;font-weight:700;letter-spacing:3px;font-size:14px;color:#e9c46a">REKLAM YOK · TÜRKÇE · ENGLISH</div>
- <div style="margin-top:30px;font-family:BC;font-weight:800;font-size:30px;color:#f2dfae">1923</div>
-</div>{ALT}'''
-async def main():
-    async with async_playwright() as p:
-        b=await p.chromium.launch();pg=await b.new_page(viewport={'width':W,'height':H},device_scale_factor=2)
-        sl=[kapak()]+[kart(i+2,u) for i,u in enumerate(U)]+[son()]
-        for i,h in enumerate(sl,1):
-            await pg.set_content(f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{h}</body></html>')
-            await pg.evaluate("Promise.all([document.fonts.load('800 20px BC','ıİşŞğĞçÇöÖüÜ'),document.fonts.load('500 14px DM','ıİşŞğĞçÇöÖüÜ')])");await pg.wait_for_timeout(250)
-            await pg.screenshot(path=f'{OUT}/tyo-{i:02d}.png')
-        await b.close(); print(len(sl),'görsel')
-asyncio.run(main())
+import sys, os, json, html
+from playwright.sync_api import sync_playwright
+
+KOK = os.path.dirname(os.path.abspath(__file__))
+V = json.load(open(sys.argv[1]))
+OUT = os.path.abspath(sys.argv[2]); os.makedirs(OUT, exist_ok=True)
+BICIM = sys.argv[3] if len(sys.argv) > 3 else '3x4'
+W, H = 1080, 1440
+F = 'file://' + os.path.join(KOK, 'fonts') + '/'
+def yol(p): return 'file://' + os.path.join(KOK, p)
+def tr_ust(t): return t.replace('i', 'İ').replace('ı', 'I').upper()
+def e(t): return html.escape(t)
+
+LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
+def ff(ad, dosya, w):
+    return ''.join(f"@font-face{{font-family:'{ad}';font-weight:{w};src:url({F}{dosya}-{k}-{w}-normal.woff2) format('woff2');unicode-range:{r}}}"
+                   for k, r in (('latin', LATIN), ('latin-ext', EXT)))
+CSS = (ff('Kanit', 'kanit', 600) + ff('Kanit', 'kanit', 700) + ff('DM', 'dm-sans', 500) + ff('DM', 'dm-sans', 700)
+       + ff('Corm', 'cormorant-garamond', 600) + """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1440px;overflow:hidden;background:#05070f;font-family:DM,sans-serif;color:#fdf3d7}
+.s{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.ust{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(#05070fee 0%,#05070fb0 45%,#05070f00 100%)}
+.alt{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(#05070f00,#05070fd8 70%,#05070f)}
+.tur{position:absolute;top:70px;left:0;right:0;text-align:center;font:700 30px DM;letter-spacing:.32em;color:#e9b44c;opacity:.9}
+.yeni{position:absolute;top:58px;left:56px;padding:12px 22px 10px;border-radius:999px;background:#e9b44c;color:#1a1204;font:700 30px DM;letter-spacing:.08em;box-shadow:0 0 40px #e9b44c88}
+.bas{position:absolute;top:118px;left:84px;right:84px;text-align:center;font-family:Kanit;font-weight:700;line-height:.98;color:#fdf3d7;letter-spacing:-.01em;
+ text-shadow:0 0 30px #ffb34766,0 0 70px #ff9a2a44,0 4px 18px #000c}
+.bas div{white-space:nowrap}
+.bir{position:absolute;left:60px;right:60px;text-align:center;font:700 44px DM;color:#f4b23c;text-shadow:0 2px 12px #000}
+.fiyat{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);white-space:nowrap;padding:18px 34px 16px;border-radius:999px;border:2px solid #e9b44c;
+ background:#0b0d18cc;font:700 34px DM;color:#fdf3d7;box-shadow:0 0 34px #e9b44c44}
+.fiyat b{color:#f4b23c}
+.ayak{position:absolute;left:44px;right:44px;bottom:48px;height:60px;display:flex;align-items:center;gap:26px}
+.ayak i{flex:1;height:2px;background:linear-gradient(90deg,#e9b44c00,#e9b44c)}
+.ayak i+span+i{background:linear-gradient(90deg,#e9b44c,#e9b44c00)}
+.ayak span{font:600 50px Corm;color:#e9b44c;white-space:nowrap}
+.cer{position:absolute;inset:22px;border:2px solid #e9b44c66;border-radius:26px;pointer-events:none}
+.ekran{position:absolute;left:50%;transform:translateX(-50%);border:4px solid #e9b44c;background:#000;overflow:hidden;
+ box-shadow:0 0 0 10px #0b0d18,0 0 0 12px #e9b44c55,0 30px 90px #000,0 0 120px #ff9a2a55}
+.ekran img{width:100%;height:100%;object-fit:cover;display:block}
+""")
+
+def ayak(): return '<div class="ayak"><i></i><span>Mr. Anduv!</span><i></i></div>'
+
+def urun_html(u, n, top):
+    if u.get('sanat'):
+        k = u.get('kirp')
+        if k:  # ekran görüntüsü: üstü koyu göğe bağlanır
+            bg = (f'<div class="bg" style="background:linear-gradient(#05070f,#24375a 30%,#4480c6 22%)"></div><div class="bg" style="background-image:url({yol(u["sanat"])});'
+                  'background-size:100% auto;background-position:50% 100%;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#0000 18%,#000 30%)"></div>')
+        else:
+            bg = f'<div class="bg" style="background-image:url({yol(u["sanat"])})"></div>'
+        ek = ''
+    else:
+        bg = (f'<div class="bg" style="background-image:url({yol(u["ekran"])});filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.15)"></div>'
+              '<div class="bg" style="background:radial-gradient(ellipse at 50% 70%,#ff9a2a33,#05070f00 60%)"></div>')
+        if u['bicim'] == 'telefon':
+            ek = f'<div class="ekran" style="top:540px;width:410px;height:660px;border-radius:44px"><img src="{yol(u["ekran"])}" style="object-position:50% 0"></div>'
+        else:
+            ek = f'<div class="ekran" style="top:640px;width:900px;height:506px;border-radius:26px"><img src="{yol(u["ekran"])}"></div>'
+    satir = ''.join(f'<div>{e(s)}</div>' for s in u['baslik'].split('\n'))
+    yeni = '<div class="yeni">YENİ</div>' if u.get('rozet') else ''
+    fiyat = f'<div class="fiyat"><b>{e(u["fiyat"])}</b> · Reklamsız</div>'
+    return f'''<div class="s">{bg}<div class="ust"></div><div class="alt"></div>{ek}
+<div class="tur">{e(tr_ust(u["tur"]))}</div>{yeni}<div class="bas" id="bas">{satir}</div><div class="bir" id="bir">{e(u["bir"])}</div>
+{fiyat}{ayak()}<div class="cer"></div></div>'''
+
+def kapak_html():
+        return f'''<div class="s"><div class="bg" style="background-image:url({yol(V["kapak"])})"></div>
+<div class="tur" style="top:96px">{e(tr_ust(V["tarih"]))} · {len(V["urunler"])} YAPIM</div>
+<div class="bas" id="bas" style="top:200px;font-size:150px;color:#f6deb0"><div>Türk yapımı</div><div>oyunlar,</div><div>tek isimde.</div></div>
+<div class="bir" style="top:700px;color:#e9a43a;font-size:50px">Kaydır →</div>
+<div class="ayak" style="bottom:52px"><i></i><span>Mr. Anduv!</span><i></i></div></div>'''
+
+def kapanis_html():
+    adim = lambda y, n, t, op=1: (f'<div style="position:absolute;top:{y}px;left:100px;width:120px;text-align:right;font:700 92px/1 Kanit;color:#ffcd7b;opacity:{op}">{n}.</div>'
+                                  f'<div style="position:absolute;top:{y+26}px;left:245px;font:500 54px/1 DM;color:#f9f0d9">{t}</div>')
+    return f'''<div class="s"><div class="bg" style="background-image:url({yol(V["kapanis"])})"></div>
+<div class="bas" style="top:96px;font-size:165px;color:#f9f0d9;line-height:.95"><div>Hepsi</div><div>tek sayfada.</div></div>
+<div style="position:absolute;top:637px;left:187px;font:500 64px/1 DM;color:#f9f0d9">Emre Anduv</div>
+{adim(916,1,"App Store’u aç",.9)}{adim(1044,2,"Ara: Emre Anduv",.9)}{adim(1170,3,"Geliştiriciler’e dokun",.75)}
+<div style="position:absolute;top:1300px;left:0;right:0;text-align:center;font:700 32px DM;color:#ffcd7b">Reklamsız · Türkçe ve English · emreanduv.github.io</div>
+<div style="position:absolute;top:1352px;left:0;right:0;text-align:center;font:500 30px DM;color:#ffcd7bcc">Bir Mr. Anduv! yapımıdır. · 1923</div></div>'''
+
+SIGDIR = '''<script>
+window.HAZIR=false;
+(async()=>{await document.fonts.load('700 100px Kanit','ıİşŞğĞçÇöÖüÜ');await document.fonts.ready;
+const b=document.getElementById('bas'), r=document.getElementById('bir');
+if(b){let fs=parseFloat(b.style.fontSize)||({BAS});b.style.fontSize=fs+'px';
+ const sig=()=>[...b.children].every(d=>{const x=document.createRange();x.selectNodeContents(d);return x.getBoundingClientRect().width<=b.clientWidth});
+ while(!sig()&&fs>60){fs-=3;b.style.fontSize=fs+'px'}
+ if(r){r.style.top=(b.offsetTop+b.offsetHeight+18)+'px'}}
+window.HAZIR=true})();
+</script>'''
+
+def sayfa(govde, bas=170):
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{govde}{SIGDIR.replace("{BAS}", str(bas))}</body></html>'
+
+sayfalar = [('kapak', kapak_html(), 150)]
+for i, u in enumerate(V['urunler']):
+    tek = '\n' not in u['baslik']
+    sayfalar.append((u['ikon'], urun_html(u, i, 0), 170 if tek else 150))
+sayfalar.append(('kapanis', kapanis_html(), 165))
+
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    pg = br.new_page(viewport={'width': W, 'height': H})
+    tmp = os.path.join(OUT, '_s.html')
+    for k, (ad, g, bas) in enumerate(sayfalar, 1):
+        open(tmp, 'w').write(sayfa(g, bas)); pg.goto('file://' + tmp)
+        pg.wait_for_function('window.HAZIR===true'); pg.wait_for_timeout(250)
+        dosya = os.path.join(OUT, f'tyo-{k:02d}.png')
+        pg.screenshot(path=dosya)
+        if BICIM == '9x16':
+            from PIL import Image, ImageFilter
+            a = Image.open(dosya).convert('RGB')
+            t = a.resize((1440, 1920)).crop((180, 0, 1260, 1920)).filter(ImageFilter.GaussianBlur(40))
+            t = Image.blend(t, Image.new('RGB', t.size, (5, 7, 15)), .55)
+            t.paste(a, (0, 240)); t.save(dosya.replace('.png', '-hikaye.png')); os.remove(dosya)
+    os.remove(tmp); br.close()
+print(len(sayfalar), 'görsel')

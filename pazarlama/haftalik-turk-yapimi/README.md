@@ -1,13 +1,21 @@
 # Haftalık: Türk yapımı oyunlar ve uygulamalar
 
-Her pazartesi sabahı LinkedIn'den başlayarak (Instagram, TikTok, X, YouTube @MrAnduv ve @EmreAnduv) paylaşılan liste seti (Emre, 28 Kasım 2026).
+Her pazartesi sabahı LinkedIn'den başlayarak (Instagram, TikTok, X, YouTube @MrAnduv ve @EmreAnduv) paylaşılan sinematik liste seti (Emre, 28 Kasım 2026). Tasarım, çok beğenilen ilk Canva setinin devamıdır: Canva'da "Mr. Anduv! oyunları Instagram carousel" (DAHboPypYlk). Kapak "Türk yapımı oyunlar, tek isimde. Kaydır →", her yapıma bir sinematik görsel, kapanışta "Hepsi tek sayfada." ve App Store'da "Emre Anduv" arama adımları.
+
+## Görsel kütüphanesi (`sanat/`)
+- Yazısız sinematik görseller, 1080×1440. Canva yapay zekâsıyla üretildi; yazılar `uret.py` ile üstüne basılır (Türkçe harfler doğru, her hafta değiştirilebilir).
+- Canva'daki kaynak: "Türk yapımı oyunlar - 30 Kasım 2026 (görsel kaynakları)" (DAHcMFb8C38).
+- Görseli olmayan yapımlar (`ekran`) oyun içi çekimle gösterilir: arkada bulanık sahne, önde altın çerçeveli telefon ya da yatay ekran. Canva hakkı yenilenince bunlar için de sinematik görsel üretilip `sanat/`'a konur (sıra: Champion Battle Manager, Kurt Yolu, Nutuk Salonu; Malazgirt ve Yaşam Rehberi oyun sahnesiyle tam sayfa).
+- Canva görsel istemi kalıbı: "Cinematic epic poster background, no text, no letters: <sahne>, deep navy and warm gold palette, upper third dark open sky for a title", oran 3:4. Kutsal mekân/eşya yalnız uzaktan siluet ya da ışık; kişi tasviri saygı kurallarına uygun (evren/EVREN.md).
+- Canva'dan indirme: dışa aktarım bağlantısı (export-download.canva.com) yalnız Emre'nin Mac'indeki yerleşik tarayıcıdan açılır; indirilen dosyalar İndirilenler'den buraya taşınır.
 
 ## Her hafta
-1. App Store geliştirici sayfasına bak (https://apps.apple.com/tr/developer/emre-anduv/id1866241420?l=tr): yeni yapım var mı, adı ya da alt başlığı değişen var mı. Yeni yapımı `urunler.json`'a ekle (ikon: `ikon/<ad>.png` repo AppIcon'undan; görsel: `kaynak/<ad>.jpg`, en güncel sürümden çekim), "rozet": "YENİ" ver; bir önceki haftanın YENİ rozetini kaldır.
-2. Metinleri mağaza sayfasıyla karşılaştır (sayılar, ücretsiz kısım). Uydurma özellik yazma; mağazada olmayan sürümün özelliği gösterilmez.
-3. `tarih` alanını paylaşım gününe (pazartesi) çek. Sıra: yeni yapımlar başa, sonra dönüşümlü.
-4. `python3 uret.py urunler.json cikti-4x5` ve `python3 uret.py urunler.json cikti-9x16 9x16`; LinkedIn için 4x5'ten PDF; X için kapak + 2 kart + kapanış.
-5. Mac: `Belgeler/Sosyal-Tanitim/Haftalik-Turk-Yapimi/<tarih>/`. Metinler `PAYLASIM-METINLERI.md`.
-6. Instagram, TikTok ve YouTube görselleri ters sırayla alır; yükledikten sonra sürükleyerek düzelt. X seçim sırasını korur.
+1. App Store geliştirici sayfasına bak (https://apps.apple.com/tr/developer/emre-anduv/id1866241420?l=tr): yeni yapım var mı, adı ya da alt başlığı değişen var mı. Yeni yapımı `urunler.json`'a ekle (`baslik` satır kırılımıyla, `sanat` ya da `ekran`+`bicim`), "rozet": "YENİ" ver ve başa koy; önceki haftanın YENİ rozetini kaldır.
+2. Metinleri mağaza sayfasıyla karşılaştır (alt başlık `bir`, ücretsiz kısım `fiyat`). Mağazada olmayan sürümün özelliği gösterilmez; her yapım için doğru olmayan iddia yazılmaz.
+3. `tarih`'i paylaşım gününe (pazartesi) çek.
+4. `python3 uret.py urunler.json <çıktı>` (3:4, 1080×1440) ve `python3 uret.py urunler.json <çıktı>/hikaye 9x16`. LinkedIn için 3:4'ten PDF; X için kapak, iki kart ve kapanış.
+5. Her görseli gözle kontrol et: başlık kenara taşmıyor (otomatik küçülür), "ı" boş değil, görsel bozuk değil.
+6. Mac: `Belgeler/Sosyal-Tanitim/Haftalik-Turk-Yapimi/<tarih>/`. Metinler `PAYLASIM-METINLERI.md`.
+7. Instagram, TikTok ve YouTube görselleri ters sırayla alır; yükledikten sonra sürükleyerek düzelt. X seçim sırasını korur.
 
-Küçük büyük harfli yazılar `tr_ust()` ile (i → İ). Yazı tipleri `fonts/` içinde, latin aralığında U+0131 var.
+`uret-liste.py`: eski ikon ızgaralı liste tasarımı (yedek).

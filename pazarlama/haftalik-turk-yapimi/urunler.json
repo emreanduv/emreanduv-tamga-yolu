@@ -11,7 +11,9 @@
    "bir": "Rüzgâr türbini lojistiği",
    "metin": "72 metrelik kanadı limandan dağdaki rüzgâr sahasına taşı. Sekiz bölge, gece konvoyu, kar zinciri, kendi nakliye firman.",
    "fiyat": "İlk 3 sefer ücretsiz",
-   "id": "6837800818"
+   "id": "6837800818",
+   "baslik": "Kervan Yolu",
+   "sanat": "sanat/kervan.jpg"
   },
   {
    "ad": "Tamga Yolu",
@@ -22,7 +24,9 @@
    "bir": "Destan RPG: yoldaşını topla",
    "metin": "Dede Korkut'un yanından yola çık; Tulpar'dan Van Gölü Canavarı'na 114 yoldaş, sekiz tamga beyi ve 1923 basamaklı Korkut yolu.",
    "fiyat": "Birinci yol ücretsiz",
-   "id": "6836187844"
+   "id": "6836187844",
+   "baslik": "Tamga Yolu",
+   "sanat": "sanat/tamga-yolu.jpg"
   },
   {
    "ad": "Karagöz ile Hacivat: Gök Yolu",
@@ -33,7 +37,9 @@
    "bir": "Kanatlı atla platform macerası",
    "metin": "Karagöz hızlı koşar, Hacivat yüksek zıplar, Tulpar uçurumların üstünden süzülür. Kapadokya'dan Isık Göl'e 1923 bölüm.",
    "fiyat": "Dünya 1 ücretsiz",
-   "id": "6836176481"
+   "id": "6836176481",
+   "baslik": "Karagöz ile Hacivat:\nGök Yolu",
+   "sanat": "sanat/karagoz.jpg"
   },
   {
    "ad": "Kaptan Mecit",
@@ -44,7 +50,9 @@
    "bir": "3B ve retro futbol oyna",
    "metin": "Maçı sen oynarsın: 3B stadyumda 11'e 11 ya da piksel retro Klasik. 28 lig, kupalar, her hafta güncellenen kadrolar.",
    "fiyat": "Ücretsiz",
-   "id": "6824240380"
+   "id": "6824240380",
+   "baslik": "Kaptan\nMecit",
+   "sanat": "sanat/kaptan.jpg"
   },
   {
    "ad": "Champion Battle Manager",
@@ -55,7 +63,10 @@
    "bir": "Gerçek fikstürle menajerlik",
    "metin": "28 lig, 497 kulüp, 14.000'den fazla oyuncu. Basın toplantısı, transfer, kongre, VAR ve milli takım kariyeri.",
    "fiyat": "İlk sezonun ilk yarısı ücretsiz",
-   "id": "6757344306"
+   "id": "6757344306",
+   "baslik": "Champion\nBattle Manager",
+   "ekran": "kaynak/cbm-mac.jpg",
+   "bicim": "yatay"
   },
   {
    "ad": "Kurt Yolu",
@@ -66,7 +77,10 @@
    "bir": "Bir yiğit ile kurdunun destanı",
    "metin": "Temür ile Bozbörü Altay'a yürür. Her dövüşte seçim senin: vur, bağışla ya da töreyle konuş.",
    "fiyat": "İlk bölüm ücretsiz",
-   "id": "6824180601"
+   "id": "6824180601",
+   "baslik": "Kurt Yolu",
+   "ekran": "kaynak/kurt.jpg",
+   "bicim": "telefon"
   },
   {
    "ad": "Malazgirt Akıncıları",
@@ -77,7 +91,9 @@
    "bir": "1453 bölüm: ordunu büyüt",
    "metin": "Bir avuç akıncıyla yola çık, kapılardan doğru tarafı seç. Malazgirt'ten Fetih Yolu'na 30 sefer.",
    "fiyat": "İlk 100 bölüm ücretsiz",
-   "id": "6822718671"
+   "id": "6822718671",
+   "baslik": "Malazgirt\nAkıncıları",
+   "sanat": "kaynak/malazgirt-sahne.jpg"
   },
   {
    "ad": "Yokuş Yolu",
@@ -88,7 +104,9 @@
    "bir": "Klasik araçlarla tepe tırmanma",
    "metin": "Direksiyonda Keloğlan. Kapadokya'dan Altay Dağları'na 1923 bölüm, 10 sahne, 5 efsane araç.",
    "fiyat": "İlk 10 bölüm ücretsiz",
-   "id": "6836515355"
+   "id": "6836515355",
+   "baslik": "Yokuş Yolu",
+   "sanat": "sanat/yokus.jpg"
   },
   {
    "ad": "Nutuk Salonu",
@@ -99,7 +117,10 @@
    "bir": "Nutuk tam metin ve 1927 salonu",
    "metin": "Nutuk'un 1927 baskısının tam metni, her cümlenin altında bugünün Türkçesi ve 1927'deki Meclis salonu.",
    "fiyat": "Tamamen ücretsiz",
-   "id": "6828892980"
+   "id": "6828892980",
+   "baslik": "Nutuk Salonu",
+   "ekran": "kaynak/nutuk.jpg",
+   "bicim": "telefon"
   },
   {
    "ad": "Yaşam Rehberi",
@@ -110,7 +131,11 @@
    "bir": "Kur'an, namaz vakti ve kıble",
    "metin": "Ayetler üç Türkçe mealde yan yana, namaz vakitleri, kıble pusulası, tesbih, Sofra ve miras hesabı.",
    "fiyat": "Tamamen ücretsiz",
-   "id": "6826874224"
+   "id": "6826874224",
+   "baslik": "Yaşam Rehberi",
+   "sanat": "sanat/yasam.jpg"
   }
- ]
+ ],
+ "kapak": "sanat/kapak-eski.jpg",
+ "kapanis": "sanat/kapanis.jpg"
 }
