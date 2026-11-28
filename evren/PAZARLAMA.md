@@ -38,6 +38,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | YR | Yaşam Rehberi | yasam-rehberi | var (saat modülü) |
 | FV | Fırsat Vitrini | yasam-rehberi (firsat-akisi) | yok |
 | YY | Yokuş Yolu | yokus-yolu | var (yol kenarı tabela) |
+| KV | Kervan Yolu | kervan-yolu | var (yol kenarı tabela) |
 
 ## İşler
 
@@ -57,27 +58,28 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P12 | Uygulama içi puan, başarıdan sonra (= G03) | MA · Kas 2026 | Puan, mağazada sıralama |
 | P13 | Paylaş mesajı mağaza bağlantılı (= G04) | MA · Kas 2026 | Ağızdan ağıza |
 | P14 | Her sürümde sosyal medya paketi: yenilikler görseli + 15 sn video + iki dilde metin (hazırlanır, Emre paylaşır) | 14 Kas 2026 | Güncellemeyi duyurmak |
+| P16 | Lansman akışı: akşam ön lansman ("belki yarın" görseli + 15–20 sn oyun içi video), ertesi sabah lansman (açılışı ve kapanışı "App Store'da" olan video + görsel); sıra LinkedIn → Instagram (Reels, gönderi, hikâye + bağlantı çıkartması) → X → TikTok → YouTube Shorts (@EmreAnduv, @MrAnduv); mağaza bağlantısı her metinde | KV · 27–28 Kas 2026 | Video görselden çok daha fazla erişiyor |
 | P15 | Haftalık mağaza ölçümü: indirme, sayfa görüntüleme, dönüşüm, puan (App Store Connect ve Play raporlarından özet) | 14 Kas 2026 | Neyin işe yaradığını bilmek |
 
 ## Durum matrisi
 
-| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV | YY |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| P01 tek kaynak pano | ✓ | ✓ | — | — | — | ✓ | ? | ✓ | — | — | — | — | ✓ | — | ✓ |
-| P02 afiş pano | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ |
-| P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? |
-| P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? |
-| P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ |
-| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
-| P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
-| P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P10 İngilizce mağaza sayfası | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? | ? | ✓ |
-| P11 fiyat doğru | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
-| P12 uygulama içi puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
-| P13 paylaş + mağaza bağlantısı | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
-| P14 sürüm paylaşım paketi | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| P15 haftalık ölçüm | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV | YY | KV |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P01 tek kaynak pano | ✓ | ✓ | — | — | — | ✓ | ? | ✓ | — | — | — | — | ✓ | — | ✓ | ? |
+| P02 afiş pano | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ | ? |
+| P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
+| P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
+| P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ | ? |
+| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
+| P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? |
+| P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
+| P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| P10 İngilizce mağaza sayfası | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? | ? | ✓ | ? |
+| P11 fiyat doğru | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ✓ |
+| P12 uygulama içi puan | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ? |
+| P13 paylaş + mağaza bağlantısı | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ | ? |
+| P14 sürüm paylaşım paketi | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| P15 haftalık ölçüm | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 
 ## Notlar
 
@@ -94,3 +96,4 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 - **21 Kas 2026, ad değişikliği ve marka dersi:** Tulpar oyununun mağaza adı **Karagöz ile Hacivat: Gök Yolu** oldu (EN: Karagoz & Hacivat: Sky Road; ana ekran: Karagöz Hacivat), çünkü "tulpar" oyun yazılımı sınıfında (Nice 09) Fokus Bilgisayar'a tescilli. Ders: her yeni ürün adı mağazaya çıkmadan TÜRKPATENT marka araştırmasında 09, 28 ve 41. sınıflarda aranır. ⏳ Ortak pano/afiş listesindeki "TULPAR" kaydı (kaptan-mecit `km3/veri/takimlar.json` → `panolar`, `afisler`) "KARAGÖZ İLE HACİVAT" olarak güncellenip bütün repolara yayılacak; Tulpar reposunda yapıldı ✓.
 - **P14 (24 Kas 2026):** Kaptan Mecit 1.7.7 için görsel paketi (8 görsel 1080×1350, LinkedIn PDF, TR metinler) hazırlandı; Emre LinkedIn, Instagram, TikTok, X, YouTube @EmreAnduv ve @MrAnduv'da paylaştı. Video ve İngilizce metin yok, P14 hücresi bu yüzden ⏳ kaldı. Mac dosya seçicisi çoklu seçimde sırayı karıştırıyor: ilk görsele tıkla, gerisini Cmd ile sırayla seç. Üreteç: `tanitim/gen_km.py`; güncel ekranlar KM3 web derlemesinden Playwright ile (`?dil=tr`, SwiftShader).
 - **P14 (25 Kas 2026):** Nutuk Salonu 1.2.3 için görsel paketi hazırlandı (6 görsel, LinkedIn PDF, TR metinler; `tanitim/gen_ns.py`). Emre LinkedIn, Instagram, TikTok, X ve YouTube'da paylaştı; vitrin ve profil güncellendi. Kurt Yolu paketi (`tanitim/gen_ky.py`, Mac'te `Sosyal-Tanitim/Kurt-Yolu`) hazır, paylaşılmayı bekliyor. Görsel sırası: Instagram, TikTok ve YouTube Cmd ile tek tek seçimde de ters sırayla alıyor (ilk görsel yerinde kalıyor), sonradan sürükleyerek düzeltmek gerekiyor; X seçim sırasını koruyor.
+- **KV (27–28 Kas 2026), Kervan Yolu lansmanı:** 27 Kas akşamı ön lansman: "Belki yarın, belki yarından da yakın" görseli (4:5 + 9:16) ve 18 sn oyun içi video (oyun kare kare çekildi: köyde kanat, limanda vinç, hemzemin geçitte tren, karlı Sivas; müzik Bu Yollar Bizim) Instagram, LinkedIn, X, TikTok ve iki YouTube kanalında. Gece içinde Reels 1.000'i, @EmreAnduv Shorts'u 1,3 bini geçti (ortalama izlenme %53); görsel gönderiler çok geride kaldı. 28 Kas 09:00 lansman: aynı video, açılışı "Yola çıktık! Kervan Yolu App Store'da", kapanışı "Şimdi App Store'da · Ücretsiz indir"; mağaza bağlantısı her metinde. **Ders:** lansmanı videoyla aç; dünkü videoyu yeniden kullanırken ilk kareyi değiştir. Instagram'da bağlantı webden profil alanına girilemiyor, telefondan. Malzemeler: kervan-yolu `/tmp` değil, Emre'nin Mac'inde Müzik/Kervan Yolu Lansman; çekim yöntemi: requestAnimationFrame elle sürülür, kare oyun tuvalinden aynı adımda okunur (foto kamerası tırı izler).
