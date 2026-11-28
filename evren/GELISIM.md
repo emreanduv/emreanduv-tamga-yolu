@@ -270,7 +270,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G106 VR/canvas donma koruması | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
 | G107 gerçek veri harita: OSM yol + Copernicus DEM arazi + OSM yerleşim/türbin, ölçek 1:1, akan karo dünyası (Kervan Yolu harita-2 `js/rota.js`, `js/dunya.js`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ⏳ |
 | G108 takılma yok: sürünme vitesi, kaçırılan zorunlu durakta düğme, aynı yerde ikinci kurtarmada çekici, rampa denetimi (Kervan Yolu 1.1.6 `araclar/testler/rampa-denetimi.py`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
-| G109 oyunun dünyasından yerel bildirim | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| G109 oyunun dünyasından yerel bildirim (kodda; mağazaya her ürünün bir sonraki sürümüyle. Ayrıca Demir Kağnı ✓, Yel Kanadı ✓ ama Ayarlar satırı tuval Ayarlar ekranı gelince) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
 
