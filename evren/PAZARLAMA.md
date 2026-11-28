@@ -59,6 +59,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P13 | Paylaş mesajı mağaza bağlantılı (= G04) | MA · Kas 2026 | Ağızdan ağıza |
 | P14 | Her sürümde sosyal medya paketi: yenilikler görseli + 15 sn video + iki dilde metin (hazırlanır, Emre paylaşır) | 14 Kas 2026 | Güncellemeyi duyurmak |
 | P16 | Lansman akışı: akşam ön lansman ("belki yarın" görseli + 15–20 sn oyun içi video), ertesi sabah lansman (açılışı ve kapanışı "App Store'da" olan video + görsel); sıra LinkedIn → Instagram (Reels, gönderi, hikâye + bağlantı çıkartması) → X → TikTok → YouTube Shorts (@EmreAnduv, @MrAnduv); mağaza bağlantısı her metinde | KV · 27–28 Kas 2026 | Video görselden çok daha fazla erişiyor |
+| P17 | Haftalık "Türk yapımı oyunlar ve uygulamalar" liste seti: App Store'daki güncel bütün yapımlar (yeni olan başta, YENİ rozetiyle), 12 kart 4:5 + 9:16 hikâye + X dörtlüsü + LinkedIn PDF; her pazartesi sabahı LinkedIn'den başlayarak. Üretici ve liste: `pazarlama/haftalik-turk-yapimi/` | Emre · 28 Kas 2026 | Bütün yapımları birlikte gösteren, iyi beğeni alan seri |
 | P15 | Haftalık mağaza ölçümü: indirme, sayfa görüntüleme, dönüşüm, puan (App Store Connect ve Play raporlarından özet) | 14 Kas 2026 | Neyin işe yaradığını bilmek |
 
 ## Durum matrisi
