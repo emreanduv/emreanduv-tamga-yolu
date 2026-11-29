@@ -11,7 +11,7 @@ def tablo(baslik):
         out.append(c)
     return out
 urun = tablo('## Ürünler')[1:]
-iyi = {r[0]: r for r in tablo('## İyileştirmeler' if '## İyileştirmeler' in md else '## İşler')[1:]}
+iyi = {r[0]: (r + ['', '', '', ''])[:max(4, len(r))] for r in tablo('## İyileştirmeler' if '## İyileştirmeler' in md else '## İşler')[1:]}
 mat = tablo('## Durum matrisi')
 bas = mat[0][1:]; mat = mat[1:]
 notlar = md[md.index('## Notlar'):].split('\n')[1:]
