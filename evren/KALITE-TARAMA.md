@@ -22,7 +22,7 @@ Kısaltmalar: MA Malazgirt Akıncıları · KV Kervan Yolu · KM Kaptan Mecit (+
 | Paylaş / Arkadaşına öner | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓ | ✓ | ✓ |
 | Bize yaz | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓ | ✓ | ✓ |
 | Verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓ | ✓ | ✓ |
-| Tam Sürüm (fiyat 0 + IAP) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳² | ✓ | — | — |
+| 1,99 $ Tam Sürüm (ücretsiz indir, oyun içinde satın al) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳² | ✓ | — | — |
 | Ses koruyucu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓ | ✓ | ✓ |
 | Ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓ | ✓ | ✓ |
 | Kayıt eşitleme (esitle.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ |
@@ -36,7 +36,7 @@ Kısaltmalar: MA Malazgirt Akıncıları · KV Kervan Yolu · KM Kaptan Mecit (+
 | Gerçek ses dosyası / müzik (CC0) | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — | — |
 | Game Center / Play Games | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
 
-¹ Bu hafta yapıldı. ² Yel Kanadı README'sinde mağaza fiyatı 1,99 $ yazıyor; kural: fiyat 0, ilk bölüm ücretsiz, devamı uygulama içi Tam Sürüm.
+¹ Bu hafta yapıldı. ² Yel Kanadı mağazada doğrudan 1,99 $'a satılacak gibi kurulmuş (README); kural (G70, Emre 30 Kas 2026'da teyit etti): Yaşam Rehberi ve Nutuk Salonu dışında her oyun ve uygulama her mağazada 1,99 $'a satılır, ama satış şekli ücretsiz indirme + ilk bölümden sonra oyun içinde tek seferlik 1,99 $ Tam Sürüm. Repoların public olması fiyatı değiştirmez.
 
 Notlar: "Ses dosyası" sütunu oyunda mp3/ogg/wav olup olmadığına bakar; ⏳ olan oyunlar sesi WebAudio ile kendisi üretiyor (çalışıyor ama "gerçek ses efekti ve müzik" çıtasının altında). Oyun kolu ✓'leri (bu hafta dışındakiler) kodda `getGamepads` bulunduğu içindir, kapsamı ayrıca denenmedi. YR/NS bildirim satırı: ortak çekirdek yok, kendi hatırlatma kodları olabilir, ayrıca bakılacak.
 
@@ -51,7 +51,7 @@ Notlar: "Ses dosyası" sütunu oyunda mp3/ogg/wav olup olmadığına bakar; ⏳ 
 ### Kalanlar (önem sırasıyla)
 
 1. **Gerçek ses efektleri ve müzik** (11 oyun ⏳): CC0 kaynaklardan (Kenney, OpenGameArt CC0, Freesound CC0) seçilip `LISANSLAR` dosyasıyla eklenmeli. Bu oturumun ağı yalnız paket kayıtlarına ve GitHub'a açık; ses dosyaları indirilemedi. Önce Steam'e gidecekler (KV ✓ zaten), sonra mağazadakiler.
-2. **Tam Sürüm** LH, TO, HK, KR, GÖ, YK'de yok (G70). Kod tarafı KY/MA örneğinden kopyalanabilir ama her mağazada IAP ürünü açılması gerekiyor (Emre'nin kapısı); kod ondan sonra.
+2. **1,99 $ Tam Sürüm** LH, TO, HK, KR, GÖ, YK'de yok (G70). Kod tarafı KY/MA örneğinden kopyalanabilir ama her mağazada IAP ürünü açılması gerekiyor (Emre'nin kapısı); kod ondan sonra.
 3. **Game Center / Google Play Games** hiçbir üründe yok. Kod eklentisi hazırlanabilir; App Store Connect'te Game Center ve Play Console'da Play Games hizmeti Emre açmalı.
 4. **Kayıt eşitleme** DK, YY, YK, DE'de yok (G84): `esitle_kur.py` hazır, ama App ID'de iCloud yeteneği açılmadan kurulursa iOS dışa aktarımı durur; önce `legend-heads asc-icloud.yml` (Emre).
 5. Denge'de oyunun dünyasından bildirim (uygulama karşılığı: işe yarar hatırlatma) yok.
