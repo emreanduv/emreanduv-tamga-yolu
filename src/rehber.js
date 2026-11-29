@@ -77,7 +77,7 @@ export async function bostaKontrol() {
   if (!d.kapali) for (const k of SIRA) if (!d.gor[k] && KOSUL[k] && KOSUL[k]()) { await ipucu(k); return true; }
   // her yeni tamga bir başarı anı: bildirim izni ikinci tamgadan sonra kibarca sorulur (G109)
   const tn = (D().tamgalar || []).filter(Boolean).length;
-  if (window._bilTamga != null && tn > window._bilTamga && window.BildirimOrtak) window.BildirimOrtak.basari();
+  if (window._bilTamga != null && tn > window._bilTamga && window.BildirimOrtak) (window.BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   window._bilTamga = tn;
   return puanSor();
 }
