@@ -2,6 +2,8 @@
 
 Her pazar akşamı bütün oyun ve uygulamalar taranır: CLAUDE.md'deki zorunlu standartlar ve kalite eksikleri kodda aranır, en çok değer katacak 3-5 iş yapılır, kalanlar buraya yazılır. Gelişim Defteri (`GELISIM.md`) satır ve ürün durumlarını tutar; bu dosya haftanın fotoğrafıdır.
 
+**Fiyat kuralı (Emre, 30 Kasım 2026):** Yaşam Rehberi ve Nutuk Salonu dışındaki bütün oyun ve uygulamalar her mağazada 1,99 $'a satılır: ücretsiz indirme, ilk bölüm oynanır, devamı oyun içinde tek seferlik 1,99 $ Tam Sürüm. Yaşam Rehberi ve Nutuk Salonu tamamen ücretsiz. Repoların public olması fiyatı değiştirmez. Raporda "fiyat 0" denmez; bu sözlerle yazılır.
+
 İşaretler: `✓` var · `⏳` eksik (bu ürüne uyar) · `—` uymaz · `?` bakılmadı / emin değilim
 
 Kısaltmalar: MA Malazgirt Akıncıları · KV Kervan Yolu · KM Kaptan Mecit (+ CBM champion-4 dalı) · TY Tamga Yolu · TU Tulpar · KY Kurt Yolu · LH Legend Heads · TO Topçular · HK Hisar Kara Gece · KR Kırmızı Yalı · GÖ Gökalp · DK Demir Kağnı · YY Yokuş Yolu · YK Yel Kanadı · DE Denge · YR Yaşam Rehberi · NS Nutuk Salonu
