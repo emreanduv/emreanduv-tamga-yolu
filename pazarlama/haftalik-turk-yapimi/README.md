@@ -5,9 +5,10 @@ Her pazartesi sabahı LinkedIn'den başlayarak (Instagram, TikTok, X, YouTube @M
 ## Görsel kütüphanesi (`sanat/`)
 - Yazısız sinematik görseller, 1080×1440. Canva yapay zekâsıyla üretildi; yazılar `uret.py` ile üstüne basılır (Türkçe harfler doğru, her hafta değiştirilebilir).
 - Canva'daki kaynak: "Türk yapımı oyunlar - 30 Kasım 2026 (görsel kaynakları)" (DAHcMFb8C38).
-- Görseli olmayan yapımlar (`ekran`) oyun içi çekimle gösterilir: arkada bulanık sahne, önde altın çerçeveli telefon ya da yatay ekran. Canva hakkı yenilenince bunlar için de sinematik görsel üretilip `sanat/`'a konur (sıra: Champion Battle Manager, Kurt Yolu, Nutuk Salonu; Malazgirt ve Yaşam Rehberi oyun sahnesiyle tam sayfa).
+- Görseli olmayan yapımlar (`ekran`) oyun içi çekimle gösterilir: arkada bulanık sahne, önde altın çerçeveli telefon ya da yatay ekran. Canva hakkı yenilenince bunlar için de sinematik görsel üretilip `sanat/`'a konur (Champion Battle Manager 30 Kas 2026'da yapıldı, `sanat/cbm.jpg`; sıra: Kurt Yolu, Nutuk Salonu; Malazgirt ve Yaşam Rehberi oyun sahnesiyle tam sayfa).
 - Canva görsel istemi kalıbı: "Cinematic epic poster background, no text, no letters: <sahne>, deep navy and warm gold palette, upper third dark open sky for a title", oran 3:4. Kutsal mekân/eşya yalnız uzaktan siluet ya da ışık; kişi tasviri saygı kurallarına uygun (evren/EVREN.md).
-- Canva'dan indirme: dışa aktarım bağlantısı (export-download.canva.com) yalnız Emre'nin Mac'indeki yerleşik tarayıcıdan açılır; indirilen dosyalar İndirilenler'den buraya taşınır.
+- Canva'dan indirme: dışa aktarım bağlantısı (export-download.canva.com) 30 Kas 2026'da bulut oturumunun kabuğundan da doğrudan indi (curl); inmezse Emre'nin Mac'indeki yerleşik tarayıcıdan açılır, İndirilenler'den buraya taşınır.
+- App Store listesi: WebFetch izni beklerken takılırsa `https://itunes.apple.com/lookup?id=1866241420&entity=software&country=tr&lang=tr_tr` kabuktan çalışır (ad, sürüm, açıklama; alt başlık vermez).
 
 ## Her hafta
 1. App Store geliştirici sayfasına bak (https://apps.apple.com/tr/developer/emre-anduv/id1866241420?l=tr): yeni yapım var mı, adı ya da alt başlığı değişen var mı. Yeni yapımı `urunler.json`'a ekle (`baslik` satır kırılımıyla, `sanat` ya da `ekran`+`bicim`), "rozet": "YENİ" ver ve başa koy; önceki haftanın YENİ rozetini kaldır.

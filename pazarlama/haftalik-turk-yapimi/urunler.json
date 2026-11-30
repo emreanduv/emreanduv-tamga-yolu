@@ -49,7 +49,7 @@
    "poz": "50% 50%",
    "bir": "3B ve retro futbol oyna",
    "metin": "Maçı sen oynarsın: 3B stadyumda 11'e 11 ya da piksel retro Klasik. 28 lig, kupalar, her hafta güncellenen kadrolar.",
-   "fiyat": "Ücretsiz",
+   "fiyat": "Ücretsiz indir",
    "id": "6824240380",
    "baslik": "Kaptan\nMecit",
    "sanat": "sanat/kaptan.jpg"
@@ -61,12 +61,11 @@
    "gorsel": "kaynak/cbm.jpg",
    "poz": "50% 50%",
    "bir": "Gerçek fikstürle menajerlik",
-   "metin": "28 lig, 497 kulüp, 14.000'den fazla oyuncu. Basın toplantısı, transfer, kongre, VAR ve milli takım kariyeri.",
+   "metin": "28 lig, 497 kulüp, 13.000'den fazla oyuncu. Basın toplantısı, transfer, taktik ve VAR incelemeleriyle gün gün kariyer.",
    "fiyat": "İlk sezonun ilk yarısı ücretsiz",
    "id": "6757344306",
    "baslik": "Champion\nBattle Manager",
-   "ekran": "kaynak/cbm-mac.jpg",
-   "bicim": "yatay"
+   "sanat": "sanat/cbm.jpg"
   },
   {
    "ad": "Kurt Yolu",
@@ -102,7 +101,7 @@
    "gorsel": "kaynak/yokus.jpg",
    "poz": "50% 50%",
    "bir": "Klasik araçlarla tepe tırmanma",
-   "metin": "Direksiyonda Keloğlan. Kapadokya'dan Altay Dağları'na 1923 bölüm, 10 sahne, 5 efsane araç.",
+   "metin": "Direksiyonda Keloğlan. Kapadokya'dan Altay Dağları'na 1923 bölüm, 10 sahne, 11 efsane araç.",
    "fiyat": "İlk 10 bölüm ücretsiz",
    "id": "6836515355",
    "baslik": "Yokuş Yolu",

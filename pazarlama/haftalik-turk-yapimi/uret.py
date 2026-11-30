@@ -89,7 +89,7 @@ def kapanis_html():
 <div class="bas" style="top:96px;font-size:165px;color:#f9f0d9;line-height:.95"><div>Hepsi</div><div>tek sayfada.</div></div>
 <div style="position:absolute;top:637px;left:187px;font:500 64px/1 DM;color:#f9f0d9">Emre Anduv</div>
 {adim(916,1,"App Store’u aç",.9)}{adim(1044,2,"Ara: Emre Anduv",.9)}{adim(1170,3,"Geliştiriciler’e dokun",.75)}
-<div style="position:absolute;top:1300px;left:0;right:0;text-align:center;font:700 32px DM;color:#ffcd7b">Reklamsız · Türkçe ve English · emreanduv.github.io</div>
+<div style="position:absolute;top:1300px;left:0;right:0;text-align:center;font:700 32px DM;color:#ffcd7b"><span style="background:#05070fe6;padding:6px 22px;border-radius:30px;box-shadow:0 0 18px 10px #05070fe6">Reklamsız · Türkçe ve English · emreanduv.github.io</span></div>
 <div style="position:absolute;top:1352px;left:0;right:0;text-align:center;font:500 30px DM;color:#ffcd7bcc">Bir Mr. Anduv! yapımıdır. · 1923</div></div>'''
 
 SIGDIR = '''<script>
