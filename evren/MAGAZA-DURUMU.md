@@ -21,7 +21,7 @@ Son okuma: 29 Kasım 2026, 15:44 UTC
 | Hisar: Kara Gece | 1.1.0 | Reddedildi | Ret nedenini oku, düzelt, yeniden gönder |
 | Topçular | 1.0.0 | Reddedildi | Ret nedenini oku, düzelt, yeniden gönder |
 | Kırmızı Yalı | 1.0.0 | Reddedildi | Ret nedenini oku, düzelt, yeniden gönder |
-| Demir Kağnı | 1.0 | Gönderilmedi (TestFlight 0.4.0) | Emre cihazda dener → mağaza sayfası, görseller → gönderim |
+| Demir Kağnı | 1.0.0 | Sayfa hazır, gönderilmedi (TestFlight 1.0.0; 1 Ara 2026) | Emre: TestFlight'ta dene → Uygulama Gizliliği formu (veri toplanmıyor) → sürüm sayfasında Tam Sürüm'ü işaretle → İncelemeye Gönder |
 | Gökalp | 1.0 | Gönderilmedi | Mağaza sayfası, görseller → gönderim |
 | Denge: Kalori ve Su Takibi | 1.0 | Gönderilmedi | — |
 | Gezi Pasaportu | 1.0 | Gönderilmedi | — |
