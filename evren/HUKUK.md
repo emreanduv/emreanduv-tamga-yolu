@@ -29,7 +29,7 @@ Bu dosya Gelişim Defteri'nin ve Pazarlama Defteri'nin kardeşidir. Her yeni oyu
 | H2 | Kaptan Mecit, Legend Heads | "Kafa Topu" mod adı ve mağaza metninde (Masomo/Miniclip'in tanınmış oyun adı) | Yüksek (marka, haksız rekabet) | ✓ Emre'nin seçimi: **Efsane Kafalar**; tanımda "kafa futbolu"; anahtar kelimelerden çıkarıldı |
 | H3 | Champion Battle Manager | Oyun içi metinde "UEFA kadro listesi", "Şampiyonlar Ligi", "Avrupa Ligi", "Konferans Ligi", Champions/Europa/Conference League | Orta-yüksek (UEFA markaları) | ⏳ Emre'nin seçimi: **Yıldızlar Kupası / Kıta Kupası / Hilal Kupası**, UEFA yerine "kupa kurulu". Kaynak Mac'te (`ChampionChess-main/fm2010`); klasör bağlanınca yapılır |
 | H4 | Kaptan Mecit | "Şampiyonlar Ligi" kupa adı (öteki kupalar kurgu); Champion mağaza metninde UEFA | Orta | ✓ **Yıldızlar Kupası** (Stars Cup); mağaza metninden UEFA çıkarıldı |
-| H5 | Tamga Yolu, Kurt Yolu, Topçular | Lisanslar ve kaynaklar bölümü yok (OFL yazı tipi, MIT kütüphane bildirimi) | Düşük-orta | ⏳ |
+| H5 | Tamga Yolu, Kurt Yolu, Topçular | Lisanslar ve kaynaklar bölümü yok (OFL yazı tipi, MIT kütüphane bildirimi) | Düşük-orta | ✓ Yardım ekranına eklendi (4 Ara 2026); mağazaya bir sonraki sürümle |
 | H6 | Yaşam Rehberi | İngilizce Yusuf Ali meâli (1934): ABD'de telif durumu tartışmalı (bazı kaynaklar 2029/2033'e kadar telifli sayar; Project Gutenberg kamu malı der) | Düşük-orta | ⏳ QuranEnc'teki İngilizce meâlle değiştirmek önerilir |
 | H7 | Yaşam Rehberi | QuranEnc meâlleri sürümleriyle yazılı | — | ✓ şartlara uygun; "son sürüme güncelle" ayda bir kontrol |
 | H8 | Yaşam Rehberi | Çarşı bölümünde gerçek şirket adları ve siteleri (bilgi amaçlı) | Düşük | ✓ logo yok; logo eklenmez |
