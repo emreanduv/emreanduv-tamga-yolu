@@ -18,16 +18,17 @@ Bu dosya Gelişim Defteri'nin ve Pazarlama Defteri'nin kardeşidir. Her yeni oyu
 9. **Gerçek kişiler.** Yaşayan gerçek kişinin adı, yüzü, sesi kullanılmaz (isim bozma kuralı dışında); fotoğraf yok. Özel kişiler (köylü, şoför, esnaf) kurgu.
 10. **Haritalar ve sınırlar.** Türkiye haritası bütün ve doğru (Hatay dahil); tartışmalı bölgelerde Türkiye'nin resmî tutumu; başka ülkeyi aşağılayan içerik yok.
 11. **Mağaza ve kişisel veri.** Gizlilik politikası (TR + EN), KVKK'ya uygun: veri toplanmaz, iCloud/Google yedeği kullanıcının kendi hesabında, silme talebi 30 gün. Çocuklara yönelik izleme ve reklam yok. Kumar ve rastgele ödül kutusu yok. Yaş derecelendirmesi içerikle uyumlu.
-12. **Kural dışı bir ihtiyaç doğarsa** (gerçek marka, kurum logosu, telifli müzik) önce Emre'ye sorulur; izin yazılı alınmadan kullanılmaz.
+12. **Sektör dili (Emre, 4 Aralık 2026):** rüzgâr enerjisi sektöründe "rüzgâr gülü" denmez, her zaman **rüzgâr türbini** (İngilizce *wind turbine*, "windmill" değil). Kanada "pervane" denmez, **kanat**; nasel, kule, hub/göbek, ankraj kafesi gibi doğru terimler kullanılır. Oyun metni, mağaza sayfası, bildirim ve sosyal medya metinlerinde de geçerli; yayın öncesi kontrol "rüzgâr gülü/rüzgar gülü/windmill/pervane" görürse durur.
+13. **Kural dışı bir ihtiyaç doğarsa** (gerçek marka, kurum logosu, telifli müzik) önce Emre'ye sorulur; izin yazılı alınmadan kullanılmaz.
 
 ## 2. Tarama, 4 Aralık 2026 (17 repo)
 
 | # | Ürün | Bulgu | Risk | Durum |
 |---|------|-------|------|-------|
 | H1 | Kervan Yolu | Saha girişindeki bayrak ve taksi camındaki bayrak elle çizilmiş, oranlar kanuna uymuyor; gönder bayraklarında uçkurluk yok | Yüksek (oyuncu şikâyeti, kanun) | ✓ 1.2.2: tek fonksiyon `turkBayragi()`, `bayrak-denetimi.py` |
-| H2 | Kaptan Mecit, Legend Heads | "Kafa Topu" mod adı ve mağaza metninde (Masomo/Miniclip'in tanınmış oyun adı) | Yüksek (marka, haksız rekabet) | ⏳ yeni ad Emre'ye soruldu |
-| H3 | Champion Battle Manager | Oyun içi metinde "UEFA kadro listesi", "Şampiyonlar Ligi", "Avrupa Ligi", "Konferans Ligi", Champions/Europa/Conference League | Orta-yüksek (UEFA markaları) | ⏳ kurgusal kupa adları (Kaptan Mecit'teki gibi) |
-| H4 | Kaptan Mecit | "Şampiyonlar Ligi" kupa adı (öteki kupalar kurgu) | Orta | ⏳ kurgusal ada çevrilecek |
+| H2 | Kaptan Mecit, Legend Heads | "Kafa Topu" mod adı ve mağaza metninde (Masomo/Miniclip'in tanınmış oyun adı) | Yüksek (marka, haksız rekabet) | ✓ Emre'nin seçimi: **Efsane Kafalar**; tanımda "kafa futbolu"; anahtar kelimelerden çıkarıldı |
+| H3 | Champion Battle Manager | Oyun içi metinde "UEFA kadro listesi", "Şampiyonlar Ligi", "Avrupa Ligi", "Konferans Ligi", Champions/Europa/Conference League | Orta-yüksek (UEFA markaları) | ⏳ Emre'nin seçimi: **Yıldızlar Kupası / Kıta Kupası / Hilal Kupası**, UEFA yerine "kupa kurulu". Kaynak Mac'te (`ChampionChess-main/fm2010`); klasör bağlanınca yapılır |
+| H4 | Kaptan Mecit | "Şampiyonlar Ligi" kupa adı (öteki kupalar kurgu); Champion mağaza metninde UEFA | Orta | ✓ **Yıldızlar Kupası** (Stars Cup); mağaza metninden UEFA çıkarıldı |
 | H5 | Tamga Yolu, Kurt Yolu, Topçular | Lisanslar ve kaynaklar bölümü yok (OFL yazı tipi, MIT kütüphane bildirimi) | Düşük-orta | ⏳ |
 | H6 | Yaşam Rehberi | İngilizce Yusuf Ali meâli (1934): ABD'de telif durumu tartışmalı (bazı kaynaklar 2029/2033'e kadar telifli sayar; Project Gutenberg kamu malı der) | Düşük-orta | ⏳ QuranEnc'teki İngilizce meâlle değiştirmek önerilir |
 | H7 | Yaşam Rehberi | QuranEnc meâlleri sürümleriyle yazılı | — | ✓ şartlara uygun; "son sürüme güncelle" ayda bir kontrol |
@@ -41,3 +42,4 @@ Bu dosya Gelişim Defteri'nin ve Pazarlama Defteri'nin kardeşidir. Her yeni oyu
 - `bayrak-denetimi.py` deseni: elle bayrak çizimi yok (her repoya).
 - Yasak ad taraması: oyun içi metin ve mağaza metninde UEFA, FIFA, TFF, Süper Lig, Şampiyonlar Ligi, Kafa Topu, gerçek kulüp armaları, bilinen marka adları (liste bu dosyada tutulur) geçerse derleme durur.
 - "Lisanslar ve kaynaklar" bölümü var mı.
+| H13 | Bütün ürünler | "Rüzgâr gülü", "windmill", "pervane" taraması (17 repo + vitrin) | — | ✓ geçmiyor |
