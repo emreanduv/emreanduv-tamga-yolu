@@ -91,7 +91,10 @@ export async function nasilOynanir() {
   for (;;) {
     const d = durum();
     const l = SIRA.map((k) => (d.gor[k] ? '' : '•') + IPUCU[k][0]);
-    const i = await G.secim([...l, d.kapali ? 'REHBERİ AÇ' : 'GERİ', ...(d.kapali ? ['GERİ'] : [])], 4, 0);
+    const ek = [d.kapali ? 'REHBERİ AÇ' : 'GERİ', ...(d.kapali ? ['GERİ'] : [])];
+    const i = await G.secim([...l, 'LİSANSLAR', ...ek], 4, 0);
+    if (i === SIRA.length) { await G.soyle('LİSANSLAR VE KAYNAKLAR: Çizimler, müzik ve hikâye Mr. Anduv!. Yazı tipi Press Start 2P (CodeMan38, SIL Open Font License 1.1). Capacitor (MIT Lisansı). Bir Mr. Anduv! yapımıdır.'); continue; }
+    if (i > SIRA.length) { const j = i - 1; if (d.kapali && j === SIRA.length) { const d2 = durum(); d2.kapali = false; kaydetR(d2); await G.soyle('Rehber yeniden açıldı.'); continue; } return; }
     if (i < SIRA.length) { const k = SIRA[i]; const d2 = durum(); d2.gor[k] = 1; kaydetR(d2); await kartGoster(k); continue; }
     if (d.kapali && i === SIRA.length) { const d2 = durum(); d2.kapali = false; kaydetR(d2); await G.soyle('Rehber yeniden açıldı.'); continue; }
     return;
