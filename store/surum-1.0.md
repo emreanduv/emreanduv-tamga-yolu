@@ -5,7 +5,7 @@
 - Ad, alt başlık, açıklama, anahtar kelimeler (TR + EN), destek ve gizlilik adresleri
   (emreanduv.github.io/tamga-yolu/destek.html, gizlilik.html).
 - Kategori: Oyun / Rol Yapma, Macera. Yaş: hafif fantastik şiddet. İçerik hakları: üçüncü taraf içerik yok.
-- Fiyat 0 $, 175 ülke. Uygulama içi Tam Sürüm (com.anduv.tamgayolu.tamsurum) 1,99 $, READY_TO_SUBMIT.
+- İndirme ücretsiz, 175 ülke. Uygulama içi Tam Sürüm (com.anduv.tamgayolu.tamsurum) 1,99 $, READY_TO_SUBMIT.
 - Ekran görüntüleri: iPhone 6.7" ve iPad 12.9", TR ve EN (araclar/ekran_goruntuleri.py).
 - İnceleme notu ve iletişim bilgisi; boş taslak başvuru açık.
 

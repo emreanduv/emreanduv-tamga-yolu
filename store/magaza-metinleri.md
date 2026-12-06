@@ -4,7 +4,7 @@
 - Uygulama adı: **Tamga Yolu**
 - Paket / Bundle ID: `com.anduv.tamgayolu` (App Store, Google Play, Meta Horizon)
 - Geliştirici: **Mr. Anduv!**
-- **Fiyat: Ücretsiz indirme (mağaza fiyatı 0).** Birinci yol ücretsiz; destanın tamamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tamgayolu.tamsurum`). Reklam yok. (G70)
+- **Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm).** Birinci yol ücretsiz; destanın tamamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tamgayolu.tamsurum`). Reklam yok. (G70)
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
 - Yaş sınıflandırması: Kansız, çizgi film tarzı yaratık savaşları. Beklenen: PEGI 7, Apple 9+, ESRB E10+
 - Veri toplama: Yok (ilerleme cihazda ve kullanıcının kendi iCloud'unda)

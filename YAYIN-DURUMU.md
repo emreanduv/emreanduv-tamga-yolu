@@ -1,6 +1,6 @@
 # Tamga Yolu — Yayın durumu
 
-**Fiyat: her mağazada 1,99 USD, tek seferlik.** Reklam ve uygulama içi satın alma yok.
+**Fiyat: her mağazada 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm `com.anduv.tamgayolu.tamsurum`).** Reklam yok.
 
 | Mağaza | Paket | Derleme | Son adım (Emre) |
 |---|---|---|---|
