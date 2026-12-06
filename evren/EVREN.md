@@ -134,6 +134,8 @@ Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğind
 
 **Yapay zekâ yardımcıları (Emre, 6 Aralık 2026):** Çizim, karakter ve yer tasarımı, senaryo, diyalog ve tanıtım için ChatGPT ve Gemini'den de yararlanılır; çıktı evrenin süzgecinden geçer (kaynak doğrulama, saygı kuralları, markasız tasarım, kendi çizim çizgimiz). Ayrıntı ve şartlar: `HUKUK.md` 14. madde.
 
+**Öncelik sırası (Emre, 6 Aralık 2026):** önce evrenimiz ve kendi kurallarımız, sonra yardımcılar (ChatGPT, Gemini, gamedev tarifleri ve benzerleri). Yardımcı taslak verir, karar evrenindir; çelişkide bizim kuralımız geçer. Ayrıntı: `HUKUK.md` 15. madde.
+
 ## 4c. Fikir defteri (sıradaki işler)
 
 - **Legend Heads:** ✔ 1.4.0'da yurda dönüş yolu: Şahmeran (Tarsus), Köroğlu (Çamlıbel), Deli Dumrul (köprü), final Tepegöz; kupada 1923. Nasreddin Hoca yerine Deli Dumrul seçildi: Hoca tarihî bir din adamı, yüzünü kafa topu karikatürüne çevirmek saygı kuralına takılır; Dumrul da Tepegöz gibi Dede Korkut Kitabı'ndan. Sıradaki aday: Karakoncolos (kış gecesi maçı).
