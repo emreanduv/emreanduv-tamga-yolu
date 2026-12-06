@@ -190,7 +190,8 @@ export function baslat(tuvalEl) {
     }
     const S = NET.S;
     if (Math.abs(tuvalEl.height - GHR * S) > 1.5) tuvalBoyutla(tuvalEl, GW, GHR);   // görüş yüksekliği değiştiyse
-    ctx.setTransform(S, 0, 0, S, 0, 0);
+    const _his = window.His ? window.His.ofset(4) : { x: 0, y: 0 };   // ortak oyun hissi (G117): savaş vuruşunda yumuşak sarsıntı
+    ctx.setTransform(S, 0, 0, S, Math.round(_his.x * S), Math.round(_his.y * S));
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, GW, GHR);
     let bas = 0;

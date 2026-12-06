@@ -264,6 +264,7 @@ class Savas {
       z = Math.max(1, Math.floor(z * (0.85 + Math.random() * 0.15)));
       SES.carp(tc > 1);
       const g = sBiz ? this.dg : this.bg; g.yanip = 24; g.sars = 12;
+      if (window.His) window.His.olay(kritik ? 'buyuk' : tc > 1 ? 'orta' : 'kucuk');
       await this.canAnim(h, h.can - z);
       if (kritik) await this.yazB('Kritik vuruş!', 35);
       if (tc > 1) await this.yazB('Çok etkili!', 40);
