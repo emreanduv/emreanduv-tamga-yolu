@@ -157,6 +157,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G112 | 🏪 İlk App Store sayfası tek betikle: emreanduv/demir-kagni `araclar/asc_magaza.py` + `magaza.yml` (`store/MAGAZA` itilince): sürüm, derleme, TR/EN metin, alt başlık, gizlilik/destek (vitrin), iPhone 6.7" + iPad 13" görseller, inceleme notu, kategori, yaş derecelendirmesi (bütün alanlar tek istekte), içerik hakları, ücretsiz indirme, satış bölgeleri (Çin anakarası hariç) ve **Tam Sürüm IAP** (tek seferlik 1,99 $: metin, fiyat, bölgeler, inceleme görseli). İncelemeye göndermez. Gönderilmemiş her yeni ürün (Gökalp, Denge…) bunu kopyalayarak açılır | Demir Kağnı · 1 Ara 2026 | Her yeni üründe sayfa elle ve eksik dolduruluyordu; IAP hiç açılmamıştı |
 | G113 | 🤖 Android uyarlanır simge zemini `@color/ic_launcher_background` olmalı (`@mipmap/...` dosyası yoksa paket derlenmez). Tulpar şablonunda hata vardı; kopyalayan Demir Kağnı'da derleme durdu | Demir Kağnı · 1 Ara 2026 | Tulpar ve Gökalp Android paketi derlenmiyordu |
 | G114 | 🌙 Gerçekçilik turu (oyuncu yorumu "biraz daha gerçekçi"): gece evlerin pencerelerinin bir kısmı kendi kararıyla yanar (Lambert dokusuna gölgelendirici yaması, örnek başına karar), karşı trafikte far parıltısı + asfaltta ışık havuzu, yağmurda ıslak parlak asfalt ve tekerlek su sisi; iki yönlü yolda virajda ve tepe üstünde devamlı orta çizgi (geçme yasağı) + uyarı çizgisi; özel yük aracında tepe lambası, çıkıntı işareti, kontur şeridi; vinç gerçek yapısıyla (kafes bom, direk, halatlar, kanca bloğu). Örnek: emreanduv/kervan-yolu `js/tir.js`, `js/saha.js`, `js/yol.js`, `js/hava.js` | Kervan Yolu · 5 Ara 2026 | App Store yorumu (5★): "biraz daha gerçekçi ve oyun kalitesi düzeltilirse çok iyi oyun olur" |
+| G115 | 🎮 Unity + Unreal Engine iskeleti her repoda: `unity/` (Unity 6000.0.60f1; sahne koddan kurulur `Derle.cs`, dil sorusu + imza `Acilis.cs`) ve `unreal/` (UE 5.8 Blueprint/Python projesi); `.github/workflows/unity.yml` (game-ci; Unity sırları yoksa atlanır) ve `unreal.yml` (proje denetimi; paketleme `UNREAL_KOSUCU=var` + self-hosted koşucuyla). Motor dosyaları repoya girmez (lisans). Oyunlar zamanla taşınır; örnek tam projeler: kaptan-mecit `unity/`, ayaz-unreal | Bütün repolar · 6 Ara 2026 | Emre: "githubda tüm repolarımıza unity ve unreal engine eklememiz lazım" |
 
 ## Durum matrisi
 
@@ -279,6 +280,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G110 iPhone'da çalışan titreşim (`titresim.js` + `@capacitor/haptics`) | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G111 oyun kolu (Gamepad API; çekirdek `oyun-kolu.js`) | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G114 gerçekçilik turu (gece pencere, far, ıslak yol, geçme yasağı çizgisi) | — | — | — | — | ? | ? | ? | — | — | ? | ? | — | — | ⏳ | ✓ |
+| G115 Unity + Unreal iskeleti | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
 
