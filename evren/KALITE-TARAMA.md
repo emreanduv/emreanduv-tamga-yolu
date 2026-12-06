@@ -10,6 +10,56 @@ Kısaltmalar: MA Malazgirt Akıncıları · KV Kervan Yolu · KM Kaptan Mecit (+
 
 ---
 
+## 6 Aralık 2026
+
+**Yöntem:** 17 ürünün main dalı güncellenip kodda tarandı (`www/`, Vite ürünlerinde `src/` + `public/`). Değişen 6 ürün (MA, KY, TO, HK, DE, YK) başsız Chromium'da 390×844 ve 844×390'da açıldı: sayfa hatası yok; ses dosyalarının yüklendiği ve çaldığı `OrnekSes.durum()` ile denendi, Malazgirt'te menü → savaş müzik geçişi doğrulandı. Değişen ürünlerin hepsinde `yayin-kontrol.sh` (o ürünün sürümüyle) geçti. Kervan Yolu'na bu hafta dokunulmadı. Yeni repo yok (kapsamdaki 20 repo). **Yeni claude.ai yetenekleri:** geçen haftadan beri `gamedev` eklentisi (motor yönlendirici, game-feel, audio-design, game-ui-ux, create-game-assets, steam-publish, itch-publish, game-docs…), `godot`, `unity`, `unreal` ve `unreal-engine-skills` eklentileri, `frontend-design` geldi; G117–G119 bunlarla yapıldı, bu haftaki ses işi `audio-design` ilkeleriyle (perde ve kayıt çeşitlemesi, ses sınırı, müziğin ayrı kanalı).
+
+**Büyük gelişme:** bu oturumun ağı OpenGameArt.org'a açıldı (kenney.nl hâlâ kapalı). Geçen haftanın 1 numaralı eksiği "gerçek ses efektleri ve müzik" artık yapılabiliyor.
+
+### Bulgu tablosu (tarama sonrası, bu haftanın düzeltmeleri dahil)
+
+| | MA | KV | KM | TY | TU | KY | LH | TO | HK | KR | GÖ | DK | YY | YK | DE | YR | NS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Açılışta dil · Rehber · Puan · Paylaş · Bize yaz · Verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 1,99 $ Tam Sürüm (ücretsiz indir, oyun içinde satın al) | ✓ | ✓ | ✓³ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ✓⁴ | ✓ | — | — |
+| Ses koruyucu · Ekran uyanık · Türkçe yazı · yayin-kontrol.sh · imza | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kayıt eşitleme (esitle.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ✓ |
+| Oyunun dünyasından bildirim / işe yarar hatırlatma | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓⁵ | ✓⁵ | ? |
+| Gizlilik politikası (vitrinde, güncel) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓¹ | ✓ | ✓ |
+| WASD + oklar · oyun kolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| iPhone'da titreşim (titresim.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Vuruş/çarpışma anında titreşim | ✓ | ? | ? | ✓¹ | ✓¹ | ✓ | ✓ | ✓¹ | ✓¹ | — | ✓¹ | ✓ | ? | ? | — | — | — |
+| Gerçek ses efekti / müzik (CC0, G120) | ✓¹ | ✓ | ? | —² | ⏳ | ✓¹ | ⏳ | ✓¹ | ✓¹ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — | — |
+| Game Center / Play Games | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
+
+¹ Bu hafta yapıldı. ² Tamga Yolu bilerek çip sesli (piksel oyun, ezgiler oyun için yazıldı); müziği kimliğidir, dokunulmadı. İleride yalnız savaş vuruşuna gerçek kayıt düşünülebilir. ³ Kaptan Mecit 3 (Godot, Quest/VR) gizlilik politikası "uygulama içi satın alma yoktur" diyor; KM3/VR kolunda Tam Sürüm yok (G70 ⏳). ⁴ Yel Kanadı'nda Tam Sürüm iOS'ta yerel StoreKit 2 ile var; **Android'de satın alma eklentisi yok** (package.json'da `@capgo/native-purchases` yok): Play'e çıkarsa 11. bölümden sonrası açılamaz. ⁵ Denge ve Yaşam Rehberi'nde ortak çekirdek yerine kendi hatırlatıcıları var (su/motivasyon, saat/tesbih); kuralın uygulama karşılığı bu.
+
+### Bu hafta yapılanlar
+
+- **Ortak ses kitaplığı + `ornek-ses.js` (G120):** OpenGameArt'tan yalnız CC0 paketler (artisticdude "RPG Sound Pack", rubberduck "100 CC0 SFX", Dizzy Crow "Desert calmness and fighting" müziği), ses düzeyi eşitlenip iPhone'da çalan .m4a'ya çevrildi: 28 efekt + 2 müzik döngüsü, 1,2 MB. Çekirdek oyunun kendi AudioContext'iyle çalar, her çalışta perde ±%6 ve kayıt sırayla değişir (makineli tüfek etkisi yok), aynı anda en çok 14 ses; dosya yüklenmezse oyunun eski sentezi yedek çalar. Kaynak: `ortak/ornek-ses.js`, `ortak/sesler/LISANSLAR-SES.md`.
+- **Malazgirt Akıncıları:** menüde çöl havası, savaşta orkestral savaş havası (mehter davulu yedek olarak kaldı, fanfar ve hüzünlü boru sentezde), kılıç çarpışması, kalkan/tahta kırılması, çarpma, düşen kaya, akçe, silah kuşanma ve düğme gerçek kayıt. Yardım ekranına Lisanslar ve kaynaklar (TR + EN); mağaza form cevabı güncellendi.
+- **Kurt Yolu:** vuruş, tam vuruş, ıska, hasar ve düğme gerçek kayıt; kopuz/kös müziği oyunun kimliği olarak sentezde kaldı. Lisans satırı güncellendi.
+- **Topçular:** top atışı, patlama (gücüne göre perde ve şiddet, altta sentez gümbürtü), tüfek, ok, isabet, düğme gerçek kayıt. Lisans satırı TR + EN; Apple inceleme cevabındaki "bütün sesler kodla üretiliyor" cümlesi düzeltildi.
+- **Hisar: Kara Gece:** kılıç, zırh, gürz, ok, top, patlama, Hisar'a vuruş, kule yıkılışı, dev düşüşü, akçe, düğme gerçek kayıt; Hisar'a vuruş/patlama orta, kule yıkılışı/dev düşüşü/ateş yağmuru ağır titreşim. Yardım ekranında **Lisanslar ve kaynaklar yoktu** (HUKUK kuralı), eklendi (TR + EN).
+- **Ortak `his.js`:** `His.olay()` artık sarsıntıyla birlikte telefonu da titretir (büyük → ağır, orta → orta, küçük → hafif; Titreşim ayarına uyar). TY, TU, GÖ, LH, TO, DK, KY'ye kopyalandı: Tamga Yolu savaş vuruşu, Tulpar ve Gökalp çarpışmaları, Topçular'da birlik düşüşü artık iPhone'da hissediliyor.
+- **Denge:** **gizlilik politikası hiç yoktu** (mağaza için şart; sağlık verisi işleyen uygulama). TR + EN yazıldı (hangi veri, neden; yalnız cihazda; Tam Sürüm satın alması; Verilerimi sil + 30 gün; Hatırlatıcılar), vitrine kondu (`emreanduv.github.io/denge/gizlilik.html`), Ayarlar'a 🔒 Gizlilik bağlantısı. "Verilerimi sil" planlanmış hatırlatıcıları silmiyordu, artık siliyor.
+- **Yel Kanadı:** gizlilik politikası (repo + vitrin TR/EN) "oyun içi satın alma yoktur" diyordu, oysa 30 Kasım'dan beri Tam Sürüm var; düzeltildi.
+
+### Kalanlar (önem sırasıyla)
+
+1. **1,99 $ Tam Sürüm** LH, TO, HK, KR, GÖ'de yok; KM3/VR kolunda yok; Yel Kanadı Android'de eklenti yok (G70). Kod KY/MA/YK örneğinden kopyalanır, ama önce mağazada ürün kimliği açılmalı (Emre'nin kapısı).
+2. **Gerçek ses** TU, LH, KR, GÖ, DK, YK'de ⏳ (G120). Kitaplık ve çekirdek hazır; her oyunda olaylara bağlamak birer saatlik iş. Sırada: Demir Kağnı (savaş, top), Legend Heads (top vuruşu, tribün), Gökalp, Tulpar. Kırmızı Yalı için müzik/ortam sesi seçilmeli (gizem, kapı, tahta zaten kitaplıkta).
+3. **Game Center / Google Play Games** hiçbir üründe yok; App Store Connect'te Game Center ve Play Console'da Play Games hizmeti Emre açmalı, sonra kod.
+4. **Kayıt eşitleme** YY, YK, DE'de yok (G84): önce App ID'de iCloud yeteneği (`legend-heads asc-icloud.yml`).
+5. Nutuk Salonu'nda hatırlatıcı var mı bakılmadı (?).
+6. Yokuş Yolu ana menüsü dikey ekranda taşıyor (geçen haftadan; iPad dikeyde bakılmalı).
+
+### Emre'ye soru
+
+- Yok.
+
+---
+
 ## 29 Kasım 2026 (ilk tarama)
 
 **Yöntem:** 17 ürünün main dalı kodda tarandı (`www/`, Vite ürünlerinde `src/` + `public/`; ios/android/node_modules hariç). 11 HTML ürünü başsız Chromium'da 390×844 ve 844×390'da açıldı: sayfa hatası yok. Yeni repo: `emreanduv/ayaz` (Unity iskeleti, tek commit; oyun değil henüz, taranmadı). Yeni claude.ai yeteneği: grafik/ses/3B/oyun yapımıyla ilgili yetenek yok (video-making, artifact, docs, pptx/xlsx/pdf/docx var).

@@ -162,7 +162,9 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G117 | 💥 Ortak oyun hissi çekirdeği `his.js` (gamedev `game-feel`): sarsıntı (travma², gürültü, sönüm), vuruş duraklaması (hit-stop), ezilme-uzama yardımcısı, "Hareketi azalt" ayarına uyar. Aksiyon oyunlarına. |
 | G118 | 📄 Her oyuna tek sayfalık tasarım belgesi `docs/GDD.md` (gamedev `game-docs`): evren bağı, döngü, mekanikler, durum, sıradakiler; yeni oturum oyunu sıfırdan öğrenmez. |
 | G119 | 💬 Diyaloglar veri dosyasında (gamedev `dialogue-systems`): Ink biçimi, TR + EN aynı dosyada, küçük çalıştırıcı; taslak ChatGPT/Gemini, denetim Claude, evren kitabıyla tutarlı. İlk: Kırmızı Yalı. |
+| G120 | 🔊 Gerçek ses efektleri ve müzik (CC0): ortak kitaplık `ortak/sesler/` (OpenGameArt CC0: artisticdude RPG Sound Pack, rubberduck 100 CC0 SFX, Dizzy Crow çöl/savaş müziği; loudnorm ile eşitlenmiş .m4a, iPhone'da çalar) + çekirdek `ortak/ornek-ses.js`: oyunun kendi AudioContext'iyle çalar, perde ±%6, takımdaki kayıtlar sırayla değişir, aynı anda en çok 14 ses; dosya yüklenmezse oyunun sentez sesi yedek çalar. Kaynak tablosu `sesler/LISANSLAR-SES.md`, Yardım → Lisanslar ve kaynaklar. Çip/sentez sesi kimliği olan oyunlarda (Tamga Yolu çip müziği, Kurt Yolu kopuz) müzik sentezde kalır, yalnız vuruş/çarpışma gerçek kayıt olur | MA, KY, TO, HK · 6 Ara 2026 (haftalık kalite taraması) | Kalite taramasının 1 numaralı eksiği "gerçek ses efektleri ve müzik" |
 
+- **G120** (6 Aralık 2026, haftalık kalite taraması): MA'da menüde çöl havası, savaşta orkestral savaş havası (mehter davulu yedek), kılıç çarpışması, kırılma, çarpma, akçe, düğme gerçek kayıt. KY'de vuruş, tam vuruş, ıska, hasar, düğme. TO'da top, tüfek, patlama (gücüne göre perde), ok, isabet, düğme; Apple inceleme cevabı buna göre. HK'de kılıç, zırh, gürz, ok, top, patlama, Hisar'a vuruş, kule yıkılışı, akçe, düğme + Yardım'a Lisanslar ve kaynaklar. Aynı gün `his.js`: `His.olay()` telefonu da titretir (büyük → ağır, orta → orta), TY, TU, GÖ, LH, TO, DK, KY'ye kopyalandı.
 - **G116–G119** (6 Aralık 2026, Emre: "önce evrenimiz, sonra yardımcılar"): öncelik kuralı 19 reponun CLAUDE.md'sinde (HUKUK 15). **G117** ortak `his.js` (kaynak `ortak/his.js`, birebir kopyalanır): TU, TO, Demir Kağnı, LH, GÖ'de eski her kare rastgele titreşim yerine yumuşak travma² sarsıntı + vuruş duraklaması; KY'de Phaser kamera sarsıntısı ayara uyar (`His.kamera`); TY'de savaş vuruşunda sarsıntı. Telefon ölçüsünde duman denemesi hatasız. **G118** `docs/GDD.md` 14 oyunda (Demir Kağnı, Yel Kanadı dahil; check_docs 0 hata). **G119** KR'de `diyalog.js` + `diyaloglar.js`, ikinci gece Rüstem Efendi ipucu konuşması, `diyalog-denetim.js` yayın kontrolünde. Ayrıca KM3 web: ekran kartı yoklaması (Dell RX 580 + Claude paneli GL 36061 çökmesi → hafif çizim).
 
 ## Durum matrisi
@@ -291,6 +293,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ⏳ |
 | G118 tek sayfalık tasarım belgesi docs/GDD.md | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G119 konuşmalar veri dosyasında (diyalog.js) | ? | — | — | ⏳ | ⏳ | — | — | — | — | — | ✓ | — | — | — | — |
+| G120 gerçek ses efekti ve müzik (CC0, `ornek-ses.js`) | ? | ? | ✓ | ✓ | — | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | — | — | ✓ | ✓ |
 
 ## Notlar
 
