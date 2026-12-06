@@ -132,6 +132,8 @@ Evrene bir şey girecekse şu altı kapıdan birinden girer. Emre'nin örnekleri
 
 Her yeni oyunda, her büyük sürümde Claude bu kapılardan bakıp kendiliğinden yeni öneriler getirir: hangi hayvan, hangi efsane, hangi yer, hangi oyuna. Emre'nin sorması beklenmez. Öneri, evrene uyuyorsa ve saygı kurallarını geçiyorsa eklenir; tartışmalı ya da dinî hassasiyeti olan öneri önce Emre'ye sorulur.
 
+**Yapay zekâ yardımcıları (Emre, 6 Aralık 2026):** Çizim, karakter ve yer tasarımı, senaryo, diyalog ve tanıtım için ChatGPT ve Gemini'den de yararlanılır; çıktı evrenin süzgecinden geçer (kaynak doğrulama, saygı kuralları, markasız tasarım, kendi çizim çizgimiz). Ayrıntı ve şartlar: `HUKUK.md` 14. madde.
+
 ## 4c. Fikir defteri (sıradaki işler)
 
 - **Legend Heads:** ✔ 1.4.0'da yurda dönüş yolu: Şahmeran (Tarsus), Köroğlu (Çamlıbel), Deli Dumrul (köprü), final Tepegöz; kupada 1923. Nasreddin Hoca yerine Deli Dumrul seçildi: Hoca tarihî bir din adamı, yüzünü kafa topu karikatürüne çevirmek saygı kuralına takılır; Dumrul da Tepegöz gibi Dede Korkut Kitabı'ndan. Sıradaki aday: Karakoncolos (kış gecesi maçı).
