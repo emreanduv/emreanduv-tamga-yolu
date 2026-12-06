@@ -5,7 +5,7 @@
 | Mağaza | Paket | Derleme | Son adım (Emre) |
 |---|---|---|---|
 | App Store (iPhone/iPad) | `com.anduv.tamgayolu` | Actions → "iOS (App Store Connect / TestFlight)" (Kurt Yolu ile aynı Apple anahtarı: `ASC_KEY_P8` sırrı) | App Store Connect'te uygulama kaydı, fiyat 1,99 USD, incelemeye gönder |
-| Google Play | `com.anduv.tamgayolu` | Actions → "Android", hedef `play` (.aab) | Play Console'da uygulama, ücretli uygulama (1,99 USD), imzalı .aab yükle |
+| Google Play | `com.anduv.tamgayolu` | Actions → "Android", hedef `play` (.aab) | Play Console'da uygulama, ücretsiz indirme + uygulama içi Tam Sürüm 1,99 $ (`com.anduv.tamgayolu.tamsurum`), imzalı .aab yükle |
 | Meta Horizon Store (Quest) | `com.anduv.tamgayolu` | Actions → "Android", hedef `quest` (.apk, yatay pencere) | Meta geliştirici hesabında uygulama, fiyat 1,99 USD, .apk yükle |
 | Steam (Windows/Mac/Linux) | — | Actions → "Masaüstü (Steam ...)" | Steam Direct ücreti (oyun başına 100 USD, satış 1.000 USD'yi geçince geri ödenir), AppID, `steam/README.md` |
 | Apple Watch / Wear OS | — | — | Tam oyun saatte oynanmaz; ileride ayrı yerel bir saat eşlikçisi (Bitig ve adım sayarla yumurta) yapılabilir |
