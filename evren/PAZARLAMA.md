@@ -62,6 +62,8 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P17 | Haftalık "Türk yapımı oyunlar ve uygulamalar" liste seti: App Store'daki güncel bütün yapımlar (yeni olan başta, YENİ rozetiyle), 12 kart 4:5 + 9:16 hikâye + X dörtlüsü + LinkedIn PDF; her pazartesi sabahı LinkedIn'den başlayarak. Üretici ve liste: `pazarlama/haftalik-turk-yapimi/` | Emre · 28 Kas 2026 | Bütün yapımları birlikte gösteren, iyi beğeni alan seri |
 | P15 | Haftalık mağaza ölçümü: indirme, sayfa görüntüleme, dönüşüm, puan (App Store Connect ve Play raporlarından özet) | 14 Kas 2026 | Neyin işe yaradığını bilmek |
 
+- 6 Aralık 2026 (KV): **Steam sayfası hazırlığı** `kervan-yolu/steam/` (STEAM.md + 9 kapsül, Mac `Belgeler/Sosyal-Tanitim/Kervan-Yolu/Steam-Gorselleri/`). Arka plan ChatGPT (markasız istem, lisans kaydında), yazı ve kesim Claude. Steam Direct ücreti, App ID, içerik anketi ve Coming Soon Emre'nin.
+
 ## Durum matrisi
 
 | | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | FV | YY | KV |

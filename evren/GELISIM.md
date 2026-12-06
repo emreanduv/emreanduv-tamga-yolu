@@ -163,6 +163,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G118 | 📄 Her oyuna tek sayfalık tasarım belgesi `docs/GDD.md` (gamedev `game-docs`): evren bağı, döngü, mekanikler, durum, sıradakiler; yeni oturum oyunu sıfırdan öğrenmez. |
 | G119 | 💬 Diyaloglar veri dosyasında (gamedev `dialogue-systems`): Ink biçimi, TR + EN aynı dosyada, küçük çalıştırıcı; taslak ChatGPT/Gemini, denetim Claude, evren kitabıyla tutarlı. İlk: Kırmızı Yalı. |
 
+- **G116–G119** (6 Aralık 2026, Emre: "önce evrenimiz, sonra yardımcılar"): öncelik kuralı 19 reponun CLAUDE.md'sinde (HUKUK 15). **G117** ortak `his.js` (kaynak `ortak/his.js`, birebir kopyalanır): TU, TO, Demir Kağnı, LH, GÖ'de eski her kare rastgele titreşim yerine yumuşak travma² sarsıntı + vuruş duraklaması; KY'de Phaser kamera sarsıntısı ayara uyar (`His.kamera`); TY'de savaş vuruşunda sarsıntı. Telefon ölçüsünde duman denemesi hatasız. **G118** `docs/GDD.md` 14 oyunda (Demir Kağnı, Yel Kanadı dahil; check_docs 0 hata). **G119** KR'de `diyalog.js` + `diyaloglar.js`, ikinci gece Rüstem Efendi ipucu konuşması, `diyalog-denetim.js` yayın kontrolünde. Ayrıca KM3 web: ekran kartı yoklaması (Dell RX 580 + Claude paneli GL 36061 çökmesi → hafif çizim).
+
 ## Durum matrisi
 
 | | KM | CBM | MA | KY | TY | TU | GÖ | LH | TO | HK | KR | NS | YR | YY | KV |
@@ -285,6 +287,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G111 oyun kolu (Gamepad API; çekirdek `oyun-kolu.js`) | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G114 gerçekçilik turu (gece pencere, far, ıslak yol, geçme yasağı çizgisi) | — | — | — | — | ? | ? | ? | — | — | ? | ? | — | — | ⏳ | ✓ |
 | G115 Unity + Unreal iskeleti | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G116 önce evren, sonra yardımcılar (HUKUK 15) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ⏳ |
+| G118 tek sayfalık tasarım belgesi docs/GDD.md | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
+| G119 konuşmalar veri dosyasında (diyalog.js) | ? | — | — | ⏳ | ⏳ | — | — | — | — | — | ✓ | — | — | — | — |
 
 ## Notlar
 
