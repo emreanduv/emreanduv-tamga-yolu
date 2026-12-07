@@ -260,7 +260,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ | ? |
 | G84 cihazlar arası kayıt (iCloud) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
 | G85 menüler kutuya sığar | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
-| G82 açılış serbest modda | ⏳ | ⏳ | ⏳ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ | ✓ |
+| G82 açılış serbest modda | ⏳ | ⏳ | ✓ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ | ✓ |
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — | — |
 | G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — |
 | G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? | — |
@@ -269,7 +269,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G91 uyarı ne yapılacağını söyler | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
 | G92 Mr. Anduv! FM (açılış teması + radyo) | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ✓ | ✓ |
 | G93 fotoğraf modu | — | — | ? | ⏳ | ⏳ | ⏳ | ? | ⏳ | ? | ? | — | — | — | ⏳ | ✓ |
-| G94 yayın kontrolünde betik söz dizimi (node --check) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| G94 yayın kontrolünde betik söz dizimi (node --check) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G95 gerçekçi trafik araçları kiti (araclar.js) | — | — | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G96 uyarı gerçek olaya bağlı (sahte uyarı yok) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? | ✓ |
 | G97 köy hayatı: çay masasında el sallayan yaşlılar | — | — | — | — | ? | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
@@ -290,7 +290,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G114 gerçekçilik turu (gece pencere, far, ıslak yol, geçme yasağı çizgisi) | — | — | — | — | ? | ? | ? | — | — | ? | ? | — | — | ⏳ | ✓ |
 | G115 Unity + Unreal iskeleti | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G116 önce evren, sonra yardımcılar (HUKUK 15) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ⏳ |
+| G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ⏳ |
 | G118 tek sayfalık tasarım belgesi docs/GDD.md | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G119 konuşmalar veri dosyasında (diyalog.js) | ? | — | — | ⏳ | ⏳ | — | — | — | — | — | ✓ | — | — | — | — |
 | G120 gerçek ses efekti ve müzik (CC0, `ornek-ses.js`) | ? | ? | ✓ | ✓ | — | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | — | — | ✓ | ✓ |
