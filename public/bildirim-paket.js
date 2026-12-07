@@ -25,3 +25,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^tamga/,
   renk: { zemin: '#1a1612', yazi: '#f1e6cf', vurgu: '#d4a24c' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'tamgayolu', dil: () => { try { return localStorage.getItem('tamga-yolu-dil') === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }, renk: { zemin: '#1a1612', yazi: '#f1e6cf', vurgu: '#d4a24c' } });

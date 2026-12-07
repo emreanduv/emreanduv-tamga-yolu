@@ -163,6 +163,7 @@ export async function ayarlar() {
     if (mobil()) l.push(['PUAN VER', puanVer]);
     const BO = window.BildirimOrtak;
     if (BO && BO.var()) l.push([(dilAl() === 'en' ? 'NOTIFICATIONS: ' : 'BİLDİRİMLER: ') + (BO.acikMi() ? (dilAl() === 'en' ? 'ON' : 'AÇIK') : (dilAl() === 'en' ? 'OFF' : 'KAPALI')), async () => BO.degistir()]);
+    if (window.Vitrin && window.Vitrin.liste().length) l.push(['DİĞER OYUNLARIMIZ', () => window.Vitrin.ac()]);
     l.push(['ARKADAŞINA ÖNER', paylas], ['BİZE YAZ', async () => bizeYaz()], ['VERİLERİMİ SİL', verileriSil], [`GERİ  (${SURUM})`, null]);
     const i = await G.secim(l.map((x) => x[0]), 4, 0);
     if (!l[i][1]) return;

@@ -49,7 +49,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P03 | LED davranışı: geçişte ışık süpürmesi, simgede hafif kıpırtı (azaltılmış hareket ayarına saygı) | 14 Kas 2026 | Göz çeksin |
 | P04 | Dakikada bir "ortak an": bütün panolar 3 sn tek görüntü, "Bir Mr. Anduv! yapımıdır" | 14 Kas 2026 | İmza tekrarla değil, doğru anda |
 | P05 | Sosyal medya panoları davetli afiş ("YouTube'da yapım günlükleri" gibi), kendi renginde | 14 Kas 2026 | Hesaplar da vitrinde |
-| P06 | "Diğer oyunlarımız" vitrini (mola ve Ayarlar'da; afişe dokununca mağaza sayfası; maç/oyun sırasında hiçbir şey açılmaz) | 14 Kas 2026 | Her ürün ötekinin kapısı |
+| P06 | "Diğer oyunlarımız" vitrini (ana menü ve Ayarlar'da; karta dokununca mağaza sayfası, iPhone'da oyundan çıkmadan; maç/oyun sırasında hiçbir şey açılmaz). Tek dosya: `ortak/vitrin.js` (+ iOS "Vitrin" eklentisi, malazgirt `esitle_kur.py` bloğunda). Yeni ürün yayına girince `URUNLER`'e satır + `ortak/vitrin-ikon/` → `vitrin-yap.py` → `vitrin-yay.py` | 14 Kas 2026 · uygulandı 7 Ara 2026 | Her ürün ötekinin kapısı |
 | P07 | Mağaza sayfası ASO: kısa/uzun açıklamanın ilk satırları aranan kelimeler; her sürümde yenilikler (= G07) | MA · Kas 2026 | Bulunmak |
 | P08 | Mağaza görselleri tek dil: aynı çerçeve, afiş renkleri, ilk görselde oyunun sözü, son görselde imza | 14 Kas 2026 | Bir oyunu gören öbürünü tanısın |
 | P09 | Tanıtım videosu 15–30 sn (App Store önizleme, Play tanıtım, sosyal medya kesiti) | 14 Kas 2026 | Mağazada en çok dönüştüren öğe |
@@ -73,7 +73,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
 | P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
 | P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ | ? |
-| P06 diğer oyunlarımız | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
+| P06 diğer oyunlarımız | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ✓ | ✓ |
 | P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? |
 | P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
 | P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
