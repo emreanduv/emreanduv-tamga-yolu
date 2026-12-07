@@ -252,17 +252,29 @@ Evrenin işlerinde Claude'un yanında kullanılabilecek uygulamalar. Claude ne z
 - **ElevenLabs:** Emre'nin ses klonları (TR/EN anlatım, reels, oyun içi ses); ses efekti üretimi.
 - **NotebookLM** (Google'ın ürünü; "Gemini NotebookLM" de aynısı): destanlar, Nutuk, Divanü Lugati't-Türk gibi kaynak PDF'lerini yükleyip kaynaklı soru-cevap. Yalnız iç araştırma içindir; sesli özetleri yayınlanmaz (yayında ses Emre'nindir).
 
-**Claude'un eklediği (hepsi ücretsiz)**
-- **Blender:** 3B model, sahne ve ışık (Malazgirt, Tamga Yolu HD, VR sürümleri).
-- **Mixamo:** 3B karakterlere hazır iskelet ve yürüme/koşma/dövüş hareketleri.
-- **Poly Haven, ambientCG, Kenney:** CC0 doku, gökyüzü (HDRI), model ve ses; lisans derdi yok.
-- **Pixelorama / LibreSprite:** açık kaynak piksel çizim (Kırmızı Yalı, Tamga Yolu 2D).
-- **Krita:** açık kaynak boyama; kapak, afiş, karakter çizimi.
-- **Audacity:** Emre'nin kayıtlarında gürültü temizleme, ses seviyesi eşitleme.
-- **DaVinci Resolve (ücretsiz sürüm) / CapCut:** fragman ve reels kurgusu.
-- **Whisper:** anlatım videolarına otomatik TR/EN altyazı.
-- **DeepL:** İngilizce çevirilere ikinci göz (sözlük yine `dil-en.js`'te kalır).
-- **Freesound / OpenGameArt:** ses ve çizim; her dosyanın lisansı tek tek kontrol edilir.
-- **itch.io:** web önizlemelerini test ekibine ve ilk oyunculara açmak için ücretsiz vitrin.
-- **Metricool ya da Buffer (ücretsiz plan):** tanıtım gönderilerini sıraya koymak; sıra her zaman önce LinkedIn.
-- **Google Drive:** Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
+**Açık kaynak ve lisans derdi olmayanlar (ödeme yok; önce bunlar seçilir)**
+Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC BY: Yardım → "Lisanslar ve kaynaklar"da adı yazılır. Programın kendi lisansı (GPL gibi) onunla yaptığımız işi bağlamaz; çizim, harita, ses bizim olur.
+
+- *Oyun motoru ve kod:* Godot (MIT), Phaser (MIT), three.js (MIT), Capacitor (MIT). Hepsi zaten kullanılıyor.
+- *3B:* Blender (GPL), MakeHuman (çıkan karakter CC0), Material Maker (MIT, doku üretimi).
+- *Hazır malzeme:* Kenney, Quaternius (3B karakter ve modeller), Poly Haven, ambientCG: hepsi CC0. Game-icons.net (CC BY, 4000+ oyun simgesi).
+- *2B çizim:* Krita (GPL), Inkscape (GPL; simge, logo, vektör), GIMP (GPL; fotoğraf), Pixelorama (MIT) ve LibreSprite (GPL) piksel çizim için.
+- *Ekran tasarımı:* Penpot (MPL; Figma'nın açık karşılığı, tarayıcıda, her cihazdan).
+- *Harita ve bölüm:* Tiled (GPL) ve LDtk (MIT): Tamga Yolu, Kurt Yolu, Kırmızı Yalı haritaları.
+- *Ses:* Audacity (GPL), sfxr/jsfxr (açık kaynak; retro oyun efekti üretir, çıkan ses bizim).
+- *Video:* Kdenlive (GPL) ve Shotcut (GPL) kurgu, OBS Studio (GPL) oyun kaydı ve yayın, FFmpeg (LGPL) dönüştürme.
+- *Görsel yardımcıları:* Upscayl (AGPL; çizimi büyütüp netleştirir), rembg (MIT; arka plan siler).
+- *Metin ve çeviri:* Whisper (MIT; altyazı), LibreTranslate / Argos Translate (açık kaynak çeviri; İngilizceye ikinci göz).
+- *Yazı tipi ve simge:* Google Fonts'taki OFL yazı tipleri (Noto, Türkçe karakterlerin hepsi tam), Lucide (ISC) ve Tabler (MIT) arayüz simgeleri.
+- *Gerçek veri (gerçekçilik kuralı için):* OpenStreetMap (ODbL), Natural Earth (kamu malı; dünya haritası), SRTM yükseklik verisi (kamu malı), Wikidata (CC0), Vikikaynak ve Project Gutenberg (telifi bitmiş metinler). Wikimedia Commons'ta her dosyanın lisansına tek tek bakılır.
+
+**Ücretsiz ama açık kaynak değil (şartları okunarak, dikkatle)**
+- Mixamo: 3B karakterlere hazır hareketler; oyunda telifsiz kullanılır, Adobe hesabı ister.
+- DaVinci Resolve (ücretsiz sürüm), CapCut: kurgu. CapCut'ın hazır şablon, müzik ve efektleri kullanılmaz; yalnız kendi görüntümüz ve Emre'nin şarkıları.
+- DeepL (ücretsiz): çeviri kontrolü. İş belgesi ve kişisel veri yapıştırılmaz.
+- Freesound / OpenGameArt: yalnız CC0 ve CC BY olanlar; NC (ticari olmayan) lisanslılar satılan oyunlara giremez.
+- itch.io: web önizlemelerini test ekibine açmak için ücretsiz vitrin.
+- Metricool / Buffer (ücretsiz plan): tanıtım gönderilerini sıraya koymak; sıra her zaman önce LinkedIn.
+- Google Drive: Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
+
+**Kullanılmayanlar:** lisansı belirsiz "ücretsiz" görsel siteleri, NC lisanslı malzeme, kaynağı bilinmeyen yapay zekâ model dosyaları, korsan ve "crack" programlar.
