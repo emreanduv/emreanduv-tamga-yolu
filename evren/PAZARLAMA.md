@@ -73,7 +73,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 | P03 LED davranışı | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
 | P04 ortak an | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ? | ? |
 | P05 sosyal medya afişi | ⏳ | ⏳ | — | — | — | ⏳ | ? | ✓ | — | — | — | — | ⏳ | — | ⏳ | ? |
-| P06 diğer oyunlarımız | ✓ | ⏳ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ✓ | ✓ |
+| P06 diğer oyunlarımız | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ✓ | ✓ |
 | P07 ASO | ⏳ | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? |
 | P08 mağaza görselleri tek dil | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? |
 | P09 tanıtım videosu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |

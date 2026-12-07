@@ -41,6 +41,9 @@ HEDEF = [
    "urun: 'nutuk', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', menuDugmesi: '.rh-ana [data-rh=\"oner\"]', ayarSatiri: '.ay-sat[data-rh=\"oner\"]', renk: { zemin: '#101c33', yazi: '#fbf7ef', vurgu: '#e0b04a' }"),
   ('yasam-rehberi', 'www', 'www/index.html', None,
    "urun: 'yasamrehberi', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', ayarSatiri: '.rows [data-act=\"rh-oner\"]', renk: { zemin: '#1e2226', yazi: '#efe8d4', vurgu: '#c9a227' }"),
+  # CBM: kaptan-mecit reposunun champion-4 dalı (git worktree add ../cbm origin/champion-4); düğme ve Ayarlar satırı index.html şablonunda
+  ('cbm', 'www', 'www/index.html', 'www/bildirim-paket.js',
+   "urun: 'cbm', dil: () => document.documentElement.lang === 'en' ? 'en' : 'tr', renk: { zemin: '#10171f', yazi: '#eef2f6', vurgu: '#e8b84a' }"),
 ]
 ISARET = '/* Vitrin (P06): Diğer oyunlarımız */'
 
