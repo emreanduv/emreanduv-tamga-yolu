@@ -1,10 +1,23 @@
 {
- "tarih": "30 Kasım 2026",
+ "tarih": "7 Aralık 2026",
  "urunler": [
+  {
+   "ad": "Yel Kanadı",
+   "tur": "Aksiyon",
+   "rozet": "YENİ",
+   "ikon": "yel",
+   "gorsel": "kaynak/yel.jpg",
+   "poz": "50% 50%",
+   "bir": "Rüzgârla uç, gökyüzünü koru",
+   "metin": "Firuze türbinin rüzgârı Alp'i göğe kaldırır. Dünya Kalkanı'nı koru; Ege'den Van Gölü'ne, Altay'a 1923 bölüm.",
+   "fiyat": "İlk 10 bölüm ücretsiz",
+   "id": "6837797266",
+   "baslik": "Yel Kanadı",
+   "sanat": "sanat/yel.jpg"
+  },
   {
    "ad": "Kervan Yolu",
    "tur": "Simülasyon",
-   "rozet": "YENİ",
    "ikon": "kervan",
    "gorsel": "kaynak/kervan.jpg",
    "poz": "50% 40%",
@@ -78,8 +91,7 @@
    "fiyat": "İlk bölüm ücretsiz",
    "id": "6824180601",
    "baslik": "Kurt Yolu",
-   "ekran": "kaynak/kurt.jpg",
-   "bicim": "telefon"
+   "sanat": "sanat/kurt.jpg"
   },
   {
    "ad": "Malazgirt Akıncıları",
@@ -118,8 +130,7 @@
    "fiyat": "Tamamen ücretsiz",
    "id": "6828892980",
    "baslik": "Nutuk Salonu",
-   "ekran": "kaynak/nutuk.jpg",
-   "bicim": "telefon"
+   "sanat": "sanat/nutuk.jpg"
   },
   {
    "ad": "Yaşam Rehberi",
