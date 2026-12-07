@@ -255,7 +255,7 @@ Evrenin işlerinde Claude'un yanında kullanılabilecek uygulamalar. Claude ne z
 **Açık kaynak ve lisans derdi olmayanlar (ödeme yok; önce bunlar seçilir)**
 Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC BY: Yardım → "Lisanslar ve kaynaklar"da adı yazılır. Programın kendi lisansı (GPL gibi) onunla yaptığımız işi bağlamaz; çizim, harita, ses bizim olur.
 
-- *Oyun motoru ve kod:* Godot (MIT), Phaser (MIT), three.js (MIT), Capacitor (MIT). Hepsi zaten kullanılıyor.
+- *Oyun motoru ve kod:* Godot (MIT), Phaser (MIT), three.js (MIT), Capacitor (MIT). Hepsi zaten kullanılıyor. Godot ana açık kaynak motorumuz (KM3, büyük 3B işler); ücret, pay, hesap yok.
 - *3B:* Blender (GPL), MakeHuman (çıkan karakter CC0), Material Maker (MIT, doku üretimi).
 - *Hazır malzeme:* Kenney, Quaternius (3B karakter ve modeller), Poly Haven, ambientCG: hepsi CC0. Game-icons.net (CC BY, 4000+ oyun simgesi).
 - *2B çizim:* Krita (GPL), Inkscape (GPL; simge, logo, vektör), GIMP (GPL; fotoğraf), Pixelorama (MIT) ve LibreSprite (GPL) piksel çizim için.
@@ -269,6 +269,8 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - *Gerçek veri (gerçekçilik kuralı için):* OpenStreetMap (ODbL), Natural Earth (kamu malı; dünya haritası), SRTM yükseklik verisi (kamu malı), Wikidata (CC0), Vikikaynak ve Project Gutenberg (telifi bitmiş metinler). Wikimedia Commons'ta her dosyanın lisansına tek tek bakılır.
 
 **Ücretsiz ama açık kaynak değil (şartları okunarak, dikkatle)**
+- Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur. Repolarda `unity/` klasörü hazır.
+- Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur. Repolarda `unreal/` klasörü hazır.
 - Mixamo: 3B karakterlere hazır hareketler; oyunda telifsiz kullanılır, Adobe hesabı ister.
 - DaVinci Resolve (ücretsiz sürüm), CapCut: kurgu. CapCut'ın hazır şablon, müzik ve efektleri kullanılmaz; yalnız kendi görüntümüz ve Emre'nin şarkıları.
 - DeepL (ücretsiz): çeviri kontrolü. İş belgesi ve kişisel veri yapıştırılmaz.
