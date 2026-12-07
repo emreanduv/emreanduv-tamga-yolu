@@ -240,3 +240,29 @@ Her yeni içerik şuna bakılarak yapılır: "Bu karakter başka nerede yaşayab
 3. Bu dosyaya ekle (ad, görünüş, kişilik, hangi oyunlarda).
 4. Oyuna ekle; İngilizce adı ve yazısı da eklenir.
 5. Bütün repolardaki CLAUDE.md kuralı aynı kalır; liste burada büyür.
+
+## 9. Araç kutusu (Emre'nin yönü, 7 Aralık 2026)
+
+Evrenin işlerinde Claude'un yanında kullanılabilecek uygulamalar. Claude ne zaman hangisinin işe yarayacağına kendisi karar verir, sormadan kullanır ya da Emre'ye "şunu şurada yapalım" diye önerir. Önce ücretsiz ve açık olan seçilir. Hangi araçtan ne çıkarsa çıksın evrenin kuralları geçerli: yalnız Mr. Anduv! markası, gerçek isim yok, anlatımda Emre'nin sesi, Saygı kuralları (§6). Dışarıdan alınan her çizim, ses ve modelin lisansı `HUKUK.md`'ye yazılır.
+
+**Emre'nin listesi**
+- **ChatGPT:** ikinci görüş, mağaza metni ve slogan alternatifleri, hızlı görsel denemesi.
+- **Gemini:** şarkılar (Mr. Anduv! FM), görsel ve kısa video denemeleri, uzun belge özetleri.
+- **Canva:** tanıtım kartları, LinkedIn ve sosyal medya gönderileri, mağaza ekran görüntüsü çerçeveleri. Claude'a bağlı; Claude doğrudan tasarım açabilir.
+- **ElevenLabs:** Emre'nin ses klonları (TR/EN anlatım, reels, oyun içi ses); ses efekti üretimi.
+- **NotebookLM** (Google'ın ürünü; "Gemini NotebookLM" de aynısı): destanlar, Nutuk, Divanü Lugati't-Türk gibi kaynak PDF'lerini yükleyip kaynaklı soru-cevap. Yalnız iç araştırma içindir; sesli özetleri yayınlanmaz (yayında ses Emre'nindir).
+
+**Claude'un eklediği (hepsi ücretsiz)**
+- **Blender:** 3B model, sahne ve ışık (Malazgirt, Tamga Yolu HD, VR sürümleri).
+- **Mixamo:** 3B karakterlere hazır iskelet ve yürüme/koşma/dövüş hareketleri.
+- **Poly Haven, ambientCG, Kenney:** CC0 doku, gökyüzü (HDRI), model ve ses; lisans derdi yok.
+- **Pixelorama / LibreSprite:** açık kaynak piksel çizim (Kırmızı Yalı, Tamga Yolu 2D).
+- **Krita:** açık kaynak boyama; kapak, afiş, karakter çizimi.
+- **Audacity:** Emre'nin kayıtlarında gürültü temizleme, ses seviyesi eşitleme.
+- **DaVinci Resolve (ücretsiz sürüm) / CapCut:** fragman ve reels kurgusu.
+- **Whisper:** anlatım videolarına otomatik TR/EN altyazı.
+- **DeepL:** İngilizce çevirilere ikinci göz (sözlük yine `dil-en.js`'te kalır).
+- **Freesound / OpenGameArt:** ses ve çizim; her dosyanın lisansı tek tek kontrol edilir.
+- **itch.io:** web önizlemelerini test ekibine ve ilk oyunculara açmak için ücretsiz vitrin.
+- **Metricool ya da Buffer (ücretsiz plan):** tanıtım gönderilerini sıraya koymak; sıra her zaman önce LinkedIn.
+- **Google Drive:** Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
