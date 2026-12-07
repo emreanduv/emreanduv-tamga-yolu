@@ -50,3 +50,4 @@ Bu dosya Gelişim Defteri'nin ve Pazarlama Defteri'nin kardeşidir. Her yeni oyu
 - Yasak ad taraması: oyun içi metin ve mağaza metninde UEFA, FIFA, TFF, Süper Lig, Şampiyonlar Ligi, Kafa Topu, gerçek kulüp armaları, bilinen marka adları (liste bu dosyada tutulur) geçerse derleme durur.
 - "Lisanslar ve kaynaklar" bölümü var mı.
 | H13 | Bütün ürünler | "Rüzgâr gülü", "windmill", "pervane" taraması (17 repo + vitrin) | — | ✓ geçmiyor |
+| H14 | Nutuk Salonu | Mağaza simgesinde, açılış ekranında ve Meta kapaklarında bayrak (mikrofon/kalkan içinde ay-yıldız): bayrak logoya/simgeye girmez kuralına aykırı | orta | ✓ 7 Ara 2026: yeni simge (eski usul mikrofon + kürsü), iOS/Android/Play/Meta/vitrin yenilendi; mağazada bir sonraki sürümle görünür |
