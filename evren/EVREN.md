@@ -51,6 +51,15 @@ Evren bozkırdan Anadolu'ya, oradan 1923'e uzanan tek bir yoldur. Her oyun bu yo
 
 Kural: bir ürünün adı her mağazada, panoda ve belgede aynıdır. Ad, evrene oturmalı, yabancıya okunmalı, mağaza aramasında bulunmalı. Yayındaki bir ürünün adı yalnız Emre'nin kararıyla değişir (yorumlar ve arama sırası kaybolur).
 
+**İsim kuralı: ASO (Emre'nin yönü, 8 Aralık 2026).** Yeni ve mevcut her oyun ve uygulamanın adı, ASO çalışmamızdaki yöntemle belirlenir; ad önce aranan kelimeye göre kurulur, sonra evrene oturtulur.
+- **Kalıp:** `Marka: aranan kelime`. Ör. "Kervan Yolu: Truck Simulator", "Champion Battle Soccer Manager", "Kervansaray: Hotel Tycoon", "Kanunname: Hukuk Rehberi". Marka evrenden gelir (tarih, efsane, Türkçe ses); iki noktadan sonrası kullanıcının mağazada yazdığı kelimedir.
+- **30 karakter sınırı**, en önemli kelime başta (arama sonucunda "…" ile kesilmesin). Başlıktaki kelime alt başlıkta ve anahtar kelime alanında tekrarlanmaz (Apple bir kelimeyi bir kez sayar).
+- **Dört test:** (1) Apple Ads'te kelime popülerliği (1–5 ölçeği, 5 en popüler); (2) rakip yoğunluğu: ilk 10 sonucun puan sayıları, zor/orta/kolay; (3) başlığın arama sonucunda nerede kesildiği; (4) App Store Connect'te adın boşta olması ("Already in use" çıkarsa sıradaki aday).
+- **İki vitrin:** TR ve EN mağaza metni ayrı yazılır (Türkiye mağazası İngilizce metni de tarar, ama Türk kullanıcıyı Türkçe başlık bulur).
+- **Her mağazada aynı ad:** App Store, Google Play, Steam, Meta Horizon. Tek istisna VR/HD eki (ör. "Champion Battle Manager VR").
+- **Başka oyunların ve markaların adı** başlıkta, alt başlıkta ve anahtar kelimede kullanılmaz (HUKUK.md 6).
+- **Sonrası:** 4–6 hafta sonra Analytics → Sources'ta App Store Search payı düşükse başlık bir sonraki sürümle düzeltilir. Mağaza adı değişebilir, bundle kimliği değişmez.
+
 | Ürün | Puan (10) | Not |
 |---|---|---|
 | Tamga Yolu | 9 | Evrenin merkezi; Bitig ile tek başına marka |
@@ -68,6 +77,7 @@ Kural: bir ürünün adı her mağazada, panoda ve belgede aynıdır. Ad, evrene
 | Saat Vitrini | 6 | |
 | Yaşam Rehberi | 6 | Genel; alt başlık "Kur'an meali" demeli |
 | Fırsat Vitrini | 8 | Tek ad kesinleşti (eski: Fırsat Akışı); Vitrin ailesine katıldı |
+| Kanunname: Hukuk Rehberi | — | Yeni (8 Ara 2026): Türk mevzuatı soru-cevap; ASO kuralıyla kondu, ad boşluğu ve popülerlik testi bekliyor |
 | Champion Battle Manager | 5 | Evrenin sesine en uzak ad (İngilizce, futbolda "Battle"); yerleşik olduğu için şimdilik kalır, Emre'yle konuşulacak |
 
 Karar (11 Kasım 2026): yayındaki hiçbir ad değişmedi; yalnız tutarsızlıklar düzeltildi.
