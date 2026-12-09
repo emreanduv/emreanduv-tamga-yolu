@@ -8,6 +8,7 @@ import { canCubugu, esyaUygula, hamleOgret, donustur } from './savas.js';
 import * as C from './cizimler.js';
 import { W } from './dunya.js';
 import { ayarlar } from './rehber.js';
+import { Baslik } from './baslik.js';
 
 const yukariAsagi = (i, n) => {
   if (GIRIS.basildi.yukari) { SES.tik(); return (i + n - 1) % n; }
@@ -279,10 +280,18 @@ export async function startMenu() {
     sec.push([d.ad, kartAc]);
     sec.push(['KAYDET', async () => { const ok = kaydet(); SES.esya(); await G.soyle(ok ? `${d.ad} oyunu kaydetti.` : 'Kayıt yapılamadı.'); }]);
     sec.push(['AYARLAR', ayarlar]);
+    sec.push(['ANA MENÜ', 'ana']);
     sec.push(['KAPAT', null]);
     const i = await G.secim(sec.map((s) => s[0]), GW - 100, 0);
     const f = sec[i][1];
     if (!f) return;
+    if (f === 'ana') { /* G128: oyundan ana menüye dönüş; önce kaydedilir */
+      const e = await G.sor('Oyun kaydedilip ana menüye dönülsün mü?', ['EVET', 'HAYIR']);
+      if (e !== 0) continue;
+      kaydet(); SES.tik();
+      await G.karart(0.08); G.degistir(new Baslik()); await G.ac(0.08);
+      return;
+    }
     await f();
     if (W.aktif && (W.aktif.oltaBekle || W.aktif.ucusBekle || W.aktif.menuKapat)) { if (W.aktif.menuKapat) W.aktif.menuKapat = false; return; }
   }
