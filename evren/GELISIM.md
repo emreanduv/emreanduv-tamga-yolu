@@ -303,7 +303,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G121 ufuk dağları + yakın doğa + bulut katmanı (3B açık dünya) | — | — | ⏳ | — | ? | ? | ? | — | ? | ? | — | — | — | ⏳ | ✓ |
 | G122 KM ↔ CBM eşleme denetimi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G123 kenar serbestliği (asfalta taşan sabit nesne yok) | — | — | ⏳ | — | ? | ? | ? | — | ? | ? | — | — | — | ⏳ | ✓ |
-| G124 rehberi atla | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| G124 rehberi atla | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G125 tema: sistem/aydınlık/koyu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G126 test geri bildirimi işleme yolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
