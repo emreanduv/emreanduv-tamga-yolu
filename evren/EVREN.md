@@ -294,3 +294,7 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - Google Drive: Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
 
 **Kullanılmayanlar:** lisansı belirsiz "ücretsiz" görsel siteleri, NC lisanslı malzeme, kaynağı bilinmeyen yapay zekâ model dosyaları, korsan ve "crack" programlar.
+
+## 10. Onaydan sonra Emre'ye iş kalmaz (Emre'nin yönü, 9 Aralık 2026)
+
+Emre "tamam, onaylıyorum, uygundur" dedikten sonra yayına kadar her adımı Claude yürütür. Emre'yi bilgisayar başına geçirecek, dosya seçtirecek, sürükleyip bıraktıracak yol seçilmez; her işte önce zahmet vermeyen ve her cihazdan (telefon dahil) yürüyen yöntem aranır: GitHub Actions iş akışları, mağaza API'leri, yerleşik tarayıcıda sayfa içinden yükleme (Google Play'e AAB: `builds` dalından `fetch` + `DataTransfer`, ilk kez Malazgirt 2.3.0'da). Emre'nin kalan tek adımı gerçekten başkasının yapamayacağı kilittir (şifreyle giriş, kimlik doğrulama, iki adımlı kod); o da önce bir kez sorulur ve telefondan yapılabilecek biçimde hazırlanır. Emre'ye bir iş düşüyorsa Claude önce "bunu ben yapabilir miyim" diye bakar; yapabiliyorsa sormadan yapar. Bütün repoların CLAUDE.md'sinde aynı bölüm vardır.
