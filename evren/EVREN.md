@@ -293,6 +293,14 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - Metricool / Buffer (ücretsiz plan): tanıtım gönderilerini sıraya koymak; sıra her zaman önce LinkedIn.
 - Google Drive: Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
 
+**Emre'nin yer işaretlerinden eklenenler (10 Aralık 2026)**
+- *Yapay zekâ, ikinci görüş:* Google AI Studio (Gemini'yi ayarlı kullanmak, ücretsiz katman), Perplexity (kaynak gösteren araştırma; kaynağı yine biz açıp doğrularız), DeepSeek, Qwen, Kimi, Grok, Copilot, Meta AI (metin ve fikir taslağı). Bunlara yalnız oyun ve tanıtım içeriği verilir: kişisel veri, şifre, iş belgesi ve Nordex'le ilgili hiçbir şey yazılmaz (sunucuları farklı ülkelerde). Manus yalnız araştırma için, hiçbir hesaba bağlanmaz.
+- *Kod ve hesaplama:* Google Colab (ücretsiz GPU: Whisper, büyütme, TripoSR denemeleri), Bolt.new ve StackBlitz (tarayıcıda hızlı prototip, telefondan bile; tam uzaktan çalışma).
+- *Gerçek veri:* TÜİK veri portalı, TCMB EVDS, SBB (kaynak gösterilerek; Kervan Yolu, CBM gibi oyunlarda ekonomi ve ölçü verisi), Kaggle (her veri setinin lisansı ayrı okunur), archive.org (yalnız kamu malı ya da açık lisanslı olduğu yazan kayıtlar).
+- *Dil:* Tureng ve Google Çeviri, İngilizce metinlere ikinci göz.
+- *Tanıtım kanalı:* Reddit (r/IndieGaming gibi alt forumlar, kurallarına uyarak), Medium ve Substack (yapım günlüğü), NSosyal; sıra yine önce LinkedIn.
+- *Alınmayanlar:* Cursor (ücretli abonelik; Claude zaten var), Supabase ve Netlify (sunucusuz kuralımız var; vitrin GitHub Pages'te), VEED (ücretsizinde filigran; Kdenlive/Shotcut yeter), LEVEL dergisi arşivi (telifli; yalnız esin), abandonware ve oyun/PDF indirme siteleri (elamigos, oldgamesdownload, PDF kitap siteleri: lisansı belirsiz ya da korsan, hiçbir şey alınmaz). Nordex bağlantıları bu listenin dışında.
+
 **Kullanılmayanlar:** lisansı belirsiz "ücretsiz" görsel siteleri, NC lisanslı malzeme, kaynağı bilinmeyen yapay zekâ model dosyaları, korsan ve "crack" programlar.
 
 ## 10. Onaydan sonra Emre'ye iş kalmaz (Emre'nin yönü, 9 Aralık 2026)
