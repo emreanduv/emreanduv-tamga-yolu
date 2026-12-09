@@ -213,6 +213,9 @@ Bütün oyunlarda (Yokuş Yolu başta) araç seçerken kullanılan sınır. Adla
 **Dışarıda:** silahlı/zırhlı askerî araçlar (yol oyunu barış yolculuğudur), yalnız ithal satılan modeller, hiç yola çıkmamış hayalî "yerli" araçlar. Kurumsal renk ve işaretler (polis, jandarma) kullanılmaz.
 **Yokuş Yolu'nda:** ✔ Devran 61, Şahan 131, Taros 12, Anadal A1, Toprak 55, Tagg T10 (1.0.0–1.0.1); ✔ 1.0.2: Marat 124, Egga, Bücek 75, Kersan Jast, Anadal STK-16. Sıradakiler: Kartal SW, Serçe, Anadal P2 pikap, Tagg T10F, Dablo (Doblò), Transat (Transit), F-Maks çekici.
 
+## 4f. Sesin evreni (Emre'nin yönü, 9 Aralık 2026)
+Her dünya kendi malzemesiyle duyulur: sofra tahta, kaşık, tabak ve lokanta uğultusuyla; akın kılıç, ok, at nalı, altın ve destan havasıyla; yol hava freni, zincir ve telsizle. Müzik sahnenin ruhunu taşır (destan için kopuz ve mehter, lokanta için piyano, yol için Mr. Anduv! FM); önce Emre'nin kendi şarkıları. Karakterler Emre'nin sesiyle konuşur, kısa ve seyrek; marka adı söylenmez, tema yazıyla değil sesle hissettirilir. Uygulama ayrıntısı: her reponun CLAUDE.md'sinde "Ses ve his katmanı", Gelişim Defteri G127.
+
 ## 5. Kaynaklar
 
 Yazılı kaynağı olmayan şey "eski Türk inancı" diye sunulmaz.
