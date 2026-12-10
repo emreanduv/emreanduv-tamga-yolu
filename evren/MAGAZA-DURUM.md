@@ -1,0 +1,32 @@
+# Mağaza durumu: repo ↔ App Store ↔ Google Play (G135)
+
+Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur." Ayrıntı her reponun CLAUDE.md'sinde, evren kitabı 12. bölüm. Bu tablo her yayından sonra güncellenir; bir üründe işe başlarken önce bu satıra bakılır.
+
+App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
+
+## 10 Aralık 2026 akşam
+
+| Ürün | main | App Store | Google Play | Sıradaki adım |
+|---|---|---|---|---|
+| Malazgirt Akıncıları | 2.3.0 | 2.3.0 yayında | 2.3.0 üretimde | ✓ güncel |
+| Kaptan Mecit | 1.7.10 | 1.7.10 yayında | dahili 1.7.2 · kapalı 1.7.10 kaydedildi | Play: "tacirlik durumu beyanı" (Emre) → incelemeye gönder; Play'de Tam Sürüm ürünü (`com.anduv.kaptanmecit.tamsurum`, 1,99 $) açılmalı |
+| Nutuk Salonu | 1.2.5 | 1.2.4 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
+| Kervan Yolu | 1.3.5 | 1.3.4 yayında; 1.3.5 hazırlanıyor | kapalı 1.3.5 incelemede | App Store 1.3.5: TestFlight'ta cihaz denemesi → gönder |
+| Kurt Yolu | 1.6.3 | 1.6.2 yayında; 1.6.3 hazır (derleme 26) | dahili 1.6.3 (10 Ara) | TestFlight'ta cihaz denemesi → gönder |
+| Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.2 yayında; 1.1.3 hazır (derleme 12) | Play'de uygulama yok | TestFlight denemesi → gönder; Play uygulaması açılışı Emre'nin |
+| Yaşam Rehberi | 1.6.2 | 1.6.2 incelemede | dahili 1.6.2, kapalı taslak | onay bekleniyor |
+| Tamga Yolu | 1.0.2 | 1.0.2 incelemede | Play'de uygulama yok | onay bekleniyor |
+| Champion Battle Manager | 4.27.0 | 4.25.2 yayında; 4.27.0 TestFlight'ta | kapalı 4.11.1 | TestFlight'ta cihaz denemesi → 4.27.0 sürümü açılıp gönderilir; Play AAB `builds-champion` dalında, CBM yükleme anahtarıyla imza gerekir |
+| Yokuş Yolu | 1.0.4 | 1.0.3 yayında; 1.0.4 derleniyor | Play'de uygulama yok | TestFlight denemesi → gönder |
+| Yel Kanadı | 1.0.2 | 1.0.1 yayında; 1.0.2 derleniyor | Play'de uygulama yok | TestFlight denemesi → gönder |
+| Kırmızı Yalı | 1.3.3 | 1.0.0 reddedildi | kapalı 1.3.3 kaydedildi | Play: tacirlik beyanı (Emre) → gönder; App Store reddi ayrıca ele alınır |
+| Legend Heads | 1.5.0 | 1.4.5 reddedildi | kapalı 1.5.0 (10 Ara) | App Store: KM içinde yaşar, ret dikkatle |
+| Topçular | 1.4.3 | 1.0.0 reddedildi | kapalı 1.0.0 | Play AAB imzası yok (yükleme anahtarı sırrı); App Store reddi dikkatle |
+| Hisar: Kara Gece | 1.3.5 | 1.1.0 reddedildi | kapalı 1.1.0 | Play AAB imzası yok; App Store reddi dikkatle |
+| Dönen Sofra | 1.0.0 | 1.0.0 incelemede (ilk başvuru) | Play'de uygulama yok | onay bekleniyor |
+| Gökalp | 1.0.0 | 1.0 hazır, gönderilmedi | Play'de uygulama yok | Emre'nin "ver" demesi + App Privacy "Publish" |
+| Demir Kağnı, Denge, Şehir Turu, Ayaz, Gezi Pasaportu, Fırsat Vitrini, Saat Vitrini | — | hazırlanmış, ilk başvuru yok | — | yeni ürünler App Store'a tek tek (4.3) |
+
+Notlar:
+- App Store'a inceleme öncesi cihaz denemesi kuralı (Yayın güvenliği): TestFlight'ta açılıp yeni özellikler gözle görülür, sonra gönderilir.
+- Play'de yalnız Malazgirt üretimde; ötekiler kapalı/dahili testte. Üretime erişim formu (`store/play-uretim-erisimi.md`) ve tacirlik beyanı Emre'nin.
