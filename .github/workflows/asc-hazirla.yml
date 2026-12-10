@@ -1,5 +1,8 @@
-name: App Store son hazırlık (göndermez)
-on: { workflow_dispatch: {} }
+name: App Store son hazırlık (gonder=1 ise gönderir)
+on:
+  workflow_dispatch:
+    inputs:
+      gonder: { description: "1 = incelemeye gönder (yalnız Emre onay verdiyse)", default: "0" }
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
@@ -15,6 +18,7 @@ jobs:
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
       - run: python3 araclar/asc_hazirla.py
+        env: { GONDER: "${{ inputs.gonder }}" }
       - name: Raporu rapor dalına koy
         if: always()
         run: |

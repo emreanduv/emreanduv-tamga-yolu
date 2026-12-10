@@ -1,5 +1,5 @@
 /* Tamga Yolu — oyuncu rehberi ve test ekibinin önerileri (Kurt Yolu 1.1 ile aynı paket, oyunun kendi piksel arayüzüyle):
-   - yeni bir şeyle ilk karşılaşınca kısa ipucu kartı (ANLADIM / REHBERİ KAPAT),
+   - yeni bir şeyle ilk karşılaşınca kısa ipucu kartı (ANLADIM / REHBERİ ATLA),
    - Nasıl Oynanır (başlık ekranı ve MENÜ → AYARLAR): bütün ipuçları, görülmeyenler • ile işaretli,
    - AYARLAR: ses, puan ver (yalnız telefonda), arkadaşına öner, bize yaz, verilerimi sil.
    Hiçbir veri toplanmaz: puan ve paylaşım telefonun / mağazanın kendi ekranlarıyla yapılır. */
@@ -66,7 +66,7 @@ export async function ipucu(k) {
   if (d.kapali || d.gor[k]) return false;
   d.gor[k] = 1; kaydetR(d);
   await kartGoster(k);
-  const c = await G.sor('REHBER', ['ANLADIM', 'REHBERİ KAPAT']);
+  const c = await G.sor('REHBER', ['ANLADIM', 'REHBERİ ATLA']);
   if (c === 1) { const d2 = durum(); d2.kapali = true; kaydetR(d2); await G.soyle('Rehber kapandı. MENÜ → AYARLAR → NASIL OYNANIR ile istediğin an bakabilirsin.'); }
   return true;
 }

@@ -63,6 +63,9 @@ try:
         if 'appStoreVersion' not in tur:
             r=api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
             if r is not None: ok('başvuruya sürüm 1.0.0 eklendi')
+        if os.environ.get('GONDER')=='1':
+            r=api('PATCH',f'v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
+            if r is not None: ok('İNCELEMEYE GÖNDERİLDİ (Emre onayıyla)')
         s=api('GET',f'v1/reviewSubmissions/{RS}?include=items')
         ok('başvuru durumu: %s, öğe: %d (GÖNDERİLMEDİ: son düğme Emre\'nin)'%(s['data']['attributes'].get('state'),len(s.get('included',[]))) if s else 'başvuru okunamadı')
 finally:
