@@ -1,0 +1,8 @@
+OK satış ülkeleri zaten ayarlı
+OK Çin ana karası zaten kapalı
+OK Tam Sürüm durumu: APPROVED
+OK sürüm 1.0.2 PREPARE_FOR_SUBMISSION
+OK taslak başvuru açıldı c263980f-66df-4955-ad3f-d4cc0a3a188a
+OK başvuruya sürüm 1.0.0 eklendi
+OK İNCELEMEYE GÖNDERİLDİ (Emre onayıyla)
+OK başvuru durumu: WAITING_FOR_REVIEW, öğe: 1 (GÖNDERİLMEDİ: son düğme Emre'nin)
