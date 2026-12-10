@@ -62,7 +62,7 @@ try:
         tur=[k for x in var for k,vv in x.get('relationships',{}).items() if (vv.get('data') or None)]
         if 'appStoreVersion' not in tur:
             r=api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
-            if r is not None: ok('başvuruya sürüm 1.0.0 eklendi')
+            if r is not None: ok('başvuruya sürüm %s eklendi'%v['attributes']['versionString'])
         if os.environ.get('GONDER')=='1':
             r=api('PATCH',f'v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
             if r is not None: ok('İNCELEMEYE GÖNDERİLDİ (Emre onayıyla)')
