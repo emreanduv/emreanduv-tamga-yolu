@@ -21,4 +21,6 @@ node -e "const a='$SURUM'.split('.').map(Number),b='$SON'.split('.').map(Number)
 # Ses koruyucu (CLAUDE.md "Ses koruyucu"): arka plandan dönünce ses geri gelsin
 grep -q 'ses-kurtarici.js' index.html && grep -q 'W.sesKurtar = later' public/ses-kurtarici.js && grep -q 'SesKoruyucu.shared.baslat' ios/App/App/AppDelegate.swift && grep -q 'window.sesKurtar' android/app/src/main/java/com/anduv/tamgayolu/MainActivity.java || hata "Ses koruyucu eksik (ses-kurtarici.js, AppDelegate SesKoruyucu, MainActivity onResume)"
 # ses koruyucu sonu
+# Tanımsız isim (10 Aralık 2026; Malazgirt dersi: 8 Aralık'ta silinen bir tanım 696 bölümü açılmaz yapmıştı, node --check görmez)
+if bash araclar/tanimsiz-denetimi.sh src; then echo "✓ tanımsız isim yok"; else echo "::error::Tanımsız isim var (araclar/tanimsiz-denetimi.sh)"; exit 1; fi
 echo "Yayın öncesi kontrol tamam: $SURUM (son yayınlanan $SON)"
