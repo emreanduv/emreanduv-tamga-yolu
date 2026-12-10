@@ -177,6 +177,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G132 | 🎟️ Bilet fiyatı: maç günü geliri (doluluk ↔ fiyat ↔ taraftar memnuniyeti), gerçek stat kapasitesiyle | — | WLF karşılaştırması |
 | G133 | 🎬 Mr. Anduv! Studio: Dell (Blender, Cycles CPU) + Mac (Xcode/Unreal) GitHub Actions koşucuları, özel `mranduv-studio` deposu; oyun sahnelerinin sinema kalitesinde karşılığı (menü arka planı, açılış, mağaza görseli, tanıtım) uzaktan, her cihazdan tetiklenir | KM · 10 Ara 2026 | Full remote üretim; görsel kalite tabanı |
 | G134 | 🖼️ Başlıksız ortak açılış görseli: aynı web derlemesi iki üründe açılıyorsa açılışta ürün adı yazmaz (stadyum + imza); her ürünün kendi kabuğu kendi açılışını taşır | KM/CBM · 10 Ara 2026 | KM3 Modern görünümü CBM içinde de açılıyor |
+| G135 | 🏪 Mağazada her zaman en son güncel sürüm: `main`'e sürüm yükselten her birleştirme aynı gün App Store'a ve Google Play'e (ürünün en ileri kanalına) gönderilir; incelemedeki sürüme dokunulmaz, onay gelince birikmiş son sürüm gider; ret aynı gün düzeltilir; `store/SON-SURUM` ve `evren/MAGAZA-DURUM.md` güncellenir | Bütün ürünler · 10 Ara 2026 | Emre: "tüm oyun ve uygulamalarımızda en son güncel sürüm Apple store ve Google store mağazalarında yer alsın … mağazada her zaman en son güncel sürüm olur" |
 
 - **G120** (6 Aralık 2026, haftalık kalite taraması): MA'da menüde çöl havası, savaşta orkestral savaş havası (mehter davulu yedek), kılıç çarpışması, kırılma, çarpma, akçe, düğme gerçek kayıt. KY'de vuruş, tam vuruş, ıska, hasar, düğme. TO'da top, tüfek, patlama (gücüne göre perde), ok, isabet, düğme; Apple inceleme cevabı buna göre. HK'de kılıç, zırh, gürz, ok, top, patlama, Hisar'a vuruş, kule yıkılışı, akçe, düğme + Yardım'a Lisanslar ve kaynaklar. Aynı gün `his.js`: `His.olay()` telefonu da titretir (büyük → ağır, orta → orta), TY, TU, GÖ, LH, TO, DK, KY'ye kopyalandı.
 - **G116–G119** (6 Aralık 2026, Emre: "önce evrenimiz, sonra yardımcılar"): öncelik kuralı 19 reponun CLAUDE.md'sinde (HUKUK 15). **G117** ortak `his.js` (kaynak `ortak/his.js`, birebir kopyalanır): TU, TO, Demir Kağnı, LH, GÖ'de eski her kare rastgele titreşim yerine yumuşak travma² sarsıntı + vuruş duraklaması; KY'de Phaser kamera sarsıntısı ayara uyar (`His.kamera`); TY'de savaş vuruşunda sarsıntı. Telefon ölçüsünde duman denemesi hatasız. **G118** `docs/GDD.md` 14 oyunda (Demir Kağnı, Yel Kanadı dahil; check_docs 0 hata). **G119** KR'de `diyalog.js` + `diyaloglar.js`, ikinci gece Rüstem Efendi ipucu konuşması, `diyalog-denetim.js` yayın kontrolünde. Ayrıca KM3 web: ekran kartı yoklaması (Dell RX 580 + Claude paneli GL 36061 çökmesi → hafif çizim).
@@ -322,6 +323,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G132 Bilet fiyatı / maç günü geliri | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G133 Studio sinema görselleri | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ⏳ |
 | G134 Başlıksız ortak açılış | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G135 mağazada en son sürüm (App Store + Google Play) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 
 ## Notlar
 

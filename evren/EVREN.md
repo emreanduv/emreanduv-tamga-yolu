@@ -310,3 +310,7 @@ Emre "tamam, onaylıyorum, uygundur" dedikten sonra yayına kadar her adımı Cl
 ## 11. Oyuncu her an durabilir ve çıkabilir (Emre'nin yönü, 9 Aralık 2026)
 
 Mola düğmesi olmayan, oyundan ana menüye dönülemeyen hiçbir oyun ya da uygulama piyasaya çıkmaz. Oyuncu telefona gelen bir bildirime, kapıdaki misafire, yoldaki durağa göre oynar; oyun onun hayatına uyar, o oyuna değil. Oyun sırasında her zaman görünen bir mola düğmesi; molada her şey durur; molada "Devam et" ve "Ana menü" (önce kaydedilir) bulunur; telefon arka plana gidince oyun kendiliğinden molaya girer. Uygulamalarda karşılığı: her ekrandan tek dokunuşla ana sayfaya dönüş. Uygulama ayrıntısı her reponun CLAUDE.md'sinde "Mola ve ana menüye dönüş", Gelişim Defteri G128. Doğduğu yer: Dönen Sofra (9 Aralık 2026, oyunda duraklat düğmesi yoktu).
+
+## 12. Mağazada her zaman en son sürüm (Emre'nin yönü, 10 Aralık 2026)
+
+Oyuncunun elindeki ürün, bizim elimizdeki üründür. Bir iyileştirme yapıldıysa (yeni bölüm, düzeltilmiş hata, eklenen ses) o iş repoda beklemez: App Store'a da Google Play'e de aynı gün gider. İncelemedeki sürüme dokunulmaz, onay gelince birikmiş en son sürüm gönderilir; reddedilen sürüm düzeltilip yeniden gönderilir. Bütün ürünlerin repo ↔ App Store ↔ Google Play durumu `evren/MAGAZA-DURUM.md`'de tek tabloda. Uygulama ayrıntısı her reponun CLAUDE.md'sinde "Mağazada her zaman en son güncel sürüm", Gelişim Defteri G135.
