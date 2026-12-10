@@ -18,7 +18,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Tamga Yolu | 1.0.2 | 1.0.2 incelemede | Play'de uygulama yok | onay bekleniyor |
 | Champion Battle Manager | 4.27.0 | 4.25.2 yayında; 4.27.0 TestFlight'ta | kapalı 4.11.1 | TestFlight'ta cihaz denemesi → 4.27.0 sürümü açılıp gönderilir; Play AAB `builds-champion` dalında, CBM yükleme anahtarıyla imza gerekir |
 | Yokuş Yolu | 1.0.4 | 1.0.3 yayında; 1.0.4 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
-| Yel Kanadı | 1.0.2 | 1.0.1 yayında; 1.0.2 derleniyor (eksik In-App Review eklentisi ve anahtar kimliği düzeltildi) | Play'de uygulama yok | derleme → bağla → gönder |
+| Yel Kanadı | 1.0.2 | 1.0.1 yayında; 1.0.2 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Kırmızı Yalı | 1.3.3 | 1.0.0 reddedildi | kapalı 1.3.3 kaydedildi | Play: tacirlik beyanı (Emre) → gönder; App Store reddi ayrıca ele alınır |
 | Legend Heads | 1.5.0 | 1.4.5 reddedildi | kapalı 1.5.0 (10 Ara) | App Store: KM içinde yaşar, ret dikkatle |
 | Topçular | 1.4.3 | 1.0.0 reddedildi | kapalı 1.0.0 | Play AAB imzası yok (yükleme anahtarı sırrı); App Store reddi dikkatle |
