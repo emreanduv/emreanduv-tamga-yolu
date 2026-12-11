@@ -11,7 +11,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Malazgirt Akıncıları | 2.3.0 | 2.3.0 yayında | 2.3.0 üretimde | ✓ güncel |
 | Kaptan Mecit | 1.7.10 | 1.7.10 yayında | dahili 1.7.2 · kapalı 1.7.10 kaydedildi | Play: "tacirlik durumu beyanı" (Emre) → incelemeye gönder; Play'de Tam Sürüm ürünü (`com.anduv.kaptanmecit.tamsurum`, 1,99 $) açılmalı |
 | Nutuk Salonu | 1.2.5 | 1.2.4 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
-| Kervan Yolu | 1.3.5 | 1.3.4 yayında; 1.3.5 incelemede (10 Ara) | kapalı 1.3.5 incelemede | onaylar gelince SON-SURUM 1.3.5 |
+| Kervan Yolu | 1.3.6 | 1.3.5 onaylandı (11 Ara); 1.3.6 TestFlight'ta | kapalı 1.3.5 incelemede | Play onayı gelince 1.3.6; 1.3.6 iki mağazaya |
 | Kurt Yolu | 1.6.3 | 1.6.2 yayında; 1.6.3 incelemede (10 Ara) | dahili 1.6.3 (10 Ara) | onay gelince SON-SURUM 1.6.3 |
 | Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.2 yayında; 1.1.3 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Yaşam Rehberi | 1.6.2 | 1.6.2 incelemede | dahili 1.6.2, kapalı taslak | onay bekleniyor |
