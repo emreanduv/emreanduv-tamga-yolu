@@ -16,7 +16,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.2 yayında; 1.1.3 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Yaşam Rehberi | 1.6.2 | 1.6.2 incelemede | dahili 1.6.2, kapalı taslak | onay bekleniyor |
 | Tamga Yolu | 1.0.2 | 1.0.2 incelemede | Play'de uygulama yok | onay bekleniyor |
-| Champion Battle Manager | 4.27.1 | 4.25.2 yayında; 4.27.1 (129) TestFlight'ta, cihaz denemesi bekliyor | kapalı test: 4.27.1 (62) incelemede (11 Ara 2026; uygulama düzeyinde tacirlik beyanı kaydedildi) | Steam 4.27.1. Android AAB artık iş akışında CBM_PLAY anahtarıyla imzalanır (champion-android.yml) |
+| Champion Battle Manager | 4.27.4 | 4.25.2 yayında; 4.27.4 (132) TestFlight'ta, Emre'nin cihaz denemesi bekliyor (bildirim sonrası ses, Modern kamera, devre arası ekranı); sonra incelemeye | kapalı test (Alpha): 4.27.1 (62) yayında; 4.27.4 (65) 12 Ara 2026 incelemeye gönderildi | Steam 4.27.1. Android AAB artık iş akışında CBM_PLAY anahtarıyla imzalanır (champion-android.yml) |
 | Yokuş Yolu | 1.0.4 | 1.0.3 yayında; 1.0.4 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Yel Kanadı | 1.0.2 | 1.0.1 yayında; 1.0.2 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Kırmızı Yalı | 1.3.3 | 1.0.0 reddedildi | kapalı 1.3.3 kaydedildi | Play: tacirlik beyanı (Emre) → gönder; App Store reddi ayrıca ele alınır |
