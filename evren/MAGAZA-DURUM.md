@@ -8,7 +8,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 
 | Ürün | main | App Store | Google Play | Sıradaki adım |
 |---|---|---|---|---|
-| Malazgirt Akıncıları | 2.3.0 | 2.4.0 yayında | 2.3.0 üretimde | ✓ güncel |
+| Malazgirt Akıncıları | 2.4.0 | 2.4.0 yayında | 2.4.0 üretimde (11 Ara) | ✓ güncel |
 | Kaptan Mecit | 1.7.10 | 1.7.10 yayında | dahili 1.7.2 · kapalı 1.7.10 kaydedildi | Play: "tacirlik durumu beyanı" (Emre) → incelemeye gönder; Play'de Tam Sürüm ürünü (`com.anduv.kaptanmecit.tamsurum`, 1,99 $) açılmalı |
 | Nutuk Salonu | 1.2.5 | 1.2.5 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
 | Kervan Yolu | 1.3.7 | 1.3.5 yayında; 1.3.7 TestFlight'ta (12 Ara: gerçek fotoğraf dokusu, sinema menü arka planı) | kapalı 1.3.5 incelemede | Emre'nin cihaz denemesinden sonra 1.3.7 App Store incelemesine; Play onayı gelince 1.3.7 Play'e |
