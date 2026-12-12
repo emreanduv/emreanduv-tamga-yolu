@@ -26,3 +26,4 @@ Emre'nin onayıyla ("en son güncel sürümlerle çıkalım") gönderildi. Derle
 - Sürüm 7 (1.0.2) imzalı AAB (`builds` dalı) yüklendi, notlar `store/play/surum-notu-1.0.2.txt`; 18 değişiklik incelemeye gönderildi.
 - Tek seferlik ürün com.anduv.tamgayolu.tamsurum (seçenek tam-surum) 1,99 $ ile etkin (Türkiye 119,99 TL, Play dönüşümü).
 - Üretim için şart: en az 12 testçi, 14 gün kapalı test.
+- Testers Community (12 Ara 2026): 1 Starter kredisiyle başvuruldu (15 testçi, 16 gün); test bağlantısı https://play.google.com/apps/testing/com.anduv.tamgayolu. Gün 0, Google'ın kapalı test onayı bekleniyor. Kalan kredi: 1 Starter.
