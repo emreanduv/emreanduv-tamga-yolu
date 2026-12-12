@@ -4,21 +4,21 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
-## 10 Aralık 2026 akşam
+## 12 Aralık 2026 öğlen (App Store durumu asc_hepsi ile okundu: 12 ürün yayında)
 
 | Ürün | main | App Store | Google Play | Sıradaki adım |
 |---|---|---|---|---|
 | Malazgirt Akıncıları | 2.3.0 | 2.3.0 yayında | 2.3.0 üretimde | ✓ güncel |
 | Kaptan Mecit | 1.7.10 | 1.7.10 yayında | dahili 1.7.2 · kapalı 1.7.10 kaydedildi | Play: "tacirlik durumu beyanı" (Emre) → incelemeye gönder; Play'de Tam Sürüm ürünü (`com.anduv.kaptanmecit.tamsurum`, 1,99 $) açılmalı |
 | Nutuk Salonu | 1.2.5 | 1.2.4 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
-| Kervan Yolu | 1.3.6 | 1.3.5 onaylandı (11 Ara); 1.3.6 TestFlight'ta | kapalı 1.3.5 incelemede | Play onayı gelince 1.3.6; 1.3.6 iki mağazaya |
+| Kervan Yolu | 1.3.7 | 1.3.5 yayında; 1.3.7 TestFlight'ta (12 Ara: gerçek fotoğraf dokusu, sinema menü arka planı) | kapalı 1.3.5 incelemede | Emre'nin cihaz denemesinden sonra 1.3.7 App Store incelemesine; Play onayı gelince 1.3.7 Play'e |
 | Kurt Yolu | 1.6.3 | 1.6.2 yayında; 1.6.3 incelemede (10 Ara) | dahili 1.6.3 (10 Ara) | onay gelince SON-SURUM 1.6.3 |
 | Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.2 yayında; 1.1.3 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
 | Yaşam Rehberi | 1.6.2 | 1.6.2 incelemede | dahili 1.6.2, kapalı taslak | onay bekleniyor |
 | Tamga Yolu | 1.0.2 | 1.0.2 incelemede | Play'de uygulama yok | onay bekleniyor |
 | Champion Battle Manager | 4.27.4 | 4.25.2 yayında; 4.27.4 (132) TestFlight'ta, Emre'nin cihaz denemesi bekliyor (bildirim sonrası ses, Modern kamera, devre arası ekranı); sonra incelemeye | kapalı test (Alpha): 4.27.1 (62) yayında; 4.27.4 (65) 12 Ara 2026 incelemeye gönderildi | Steam 4.27.1. Android AAB artık iş akışında CBM_PLAY anahtarıyla imzalanır (champion-android.yml) |
-| Yokuş Yolu | 1.0.4 | 1.0.3 yayında; 1.0.4 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
-| Yel Kanadı | 1.0.2 | 1.0.1 yayında; 1.0.2 incelemede (10 Ara) | Play'de uygulama yok | onay gelince SON-SURUM; Play uygulaması açılışı Emre'nin |
+| Yokuş Yolu | 1.0.5 | 1.0.4 yayında; 1.0.5 TestFlight'a (12 Ara: gerçek motor sesi, akçe/çarpma kayıtları) | kapalı test (ilk Android derlemesi) | cihaz denemesinden sonra 1.0.5 incelemeye |
+| Yel Kanadı | 1.0.3 | 1.0.2 yayında; 1.0.3 TestFlight'a (12 Ara: gerçek ses efektleri, Yardım'da lisanslar) | Play Billing + imzalı AAB hazır | cihaz denemesinden sonra 1.0.3 incelemeye |
 | Kırmızı Yalı | 1.3.3 | 1.0.0 reddedildi | kapalı 1.3.3 kaydedildi | Play: tacirlik beyanı (Emre) → gönder; App Store reddi ayrıca ele alınır |
 | Legend Heads | 1.5.0 | 1.4.5 reddedildi | kapalı 1.5.0 (10 Ara) | App Store: KM içinde yaşar, ret dikkatle |
 | Topçular | 1.4.3 | 1.0.0 reddedildi | kapalı 1.0.0 | Play AAB imzası yok (yükleme anahtarı sırrı); App Store reddi dikkatle |
