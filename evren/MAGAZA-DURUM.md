@@ -23,7 +23,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Legend Heads | 1.5.0 | 1.4.5 reddedildi | kapalı 1.5.0 (10 Ara) | App Store: KM içinde yaşar, ret dikkatle |
 | Topçular | 1.4.3 | 1.0.0 reddedildi | kapalı 1.0.0 | Play AAB imzası yok (yükleme anahtarı sırrı); App Store reddi dikkatle |
 | Hisar: Kara Gece | 1.3.5 | 1.1.0 reddedildi | kapalı 1.1.0 | Play AAB imzası yok; App Store reddi dikkatle |
-| Dönen Sofra | 1.1.1 | 1.1.0 (44) yayında (12 Ara) | Kapalı test (Alpha) 1.1.1 (10) incelemede (12 Ara); testers-community@googlegroups.com, 178 ülke; dahili testte Mr. Anduv! Testçiler; Tam Sürüm (com.anduv.donensofra.tamsurum, 1,99 $) etkin | Onay gelince 12 kişi × 14 gün test; sonra üretim başvurusu |
+| Dönen Sofra | 1.1.1 | 1.1.0 (44) yayında (12 Ara) | Kapalı test (Alpha) 1.1.1 (10) incelemede (12 Ara); testers-community@googlegroups.com, 178 ülke; dahili testte Mr. Anduv! Testçiler; Tam Sürüm (com.anduv.donensofra.tamsurum, 1,99 $) etkin | Testers Community'ye gönderildi (12 Ara, Starter, 15 testçi, gün 0/16); Play onayı gelince sayaç başlar, sonra üretim başvurusu |
 | Gökalp | 1.0.0 | 1.0 hazır, gönderilmedi | Play'de uygulama yok | Emre'nin "ver" demesi + App Privacy "Publish" |
 | Demir Kağnı, Denge, Şehir Turu, Ayaz, Gezi Pasaportu, Fırsat Vitrini, Saat Vitrini | — | hazırlanmış, ilk başvuru yok | — | yeni ürünler App Store'a tek tek (4.3) |
 
