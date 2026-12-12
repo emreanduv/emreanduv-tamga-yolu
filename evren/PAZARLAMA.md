@@ -14,6 +14,7 @@ Hedef duygu: Tokyo caddesinde yürüyen biri vitrine bakıp durur, içeri girer.
 4. **Bilmiyorsan** `?` bırak; tahminle `✓` yazma.
 5. Mağazaya, sosyal medyaya ya da bir hesaba giden son adım (yayımla, gönder, onayla) Emre'nindir; oturum her şeyi o adıma kadar hazırlar.
 6. Gelişim Defteri ile ortak olan satırlar (ör. ASO = G07, puan = G03, paylaş = G04) iki defterde aynı tutulur.
+7. **Erişim etiketleri her paylaşımda (Emre, 12 Aralık 2026: "işin yüzde 90'ı satış, reklam, pazarlama"):** Her sosyal medya paylaşımında kendi etiketlerimizin (#ÜrünAdı #MrAnduv #MobilOyun #TürkYapımı) yanına erişimi büyüten uluslararası oyun etiketleri mutlaka konur: #indiegames #indiedev #gamedev #mobilegame, ayrıca türünün etiketleri (ör. #puzzlegame #cookinggame #strategygame #racinggame) ve mağaza (#iosgames, Play'deyse #androidgames). Kanala göre sayı: Instagram 8–12, TikTok 5–8, LinkedIn 4–6, X 2–3, YouTube açıklamada 3–5 (#Shorts dahil). Etiketler konuyla ilgili olur; alakasız popüler etiket ve başka marka/oyun adı konmaz.
 
 **Telefondan bakış:** Emre'nin takip sayfası https://claude.ai/artifact/UGAwxWNPNhAJTTM5iNZmSj bu dosyadan üretilir (`evren/defter-sayfa/uret.py PAZARLAMA.md cikti.html sablon.html`, başlık "Pazarlama Defteri"). Defteri değiştiren oturum sayfayı da aynı URL'ye yeniden yayımlar.
 
