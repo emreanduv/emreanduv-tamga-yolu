@@ -1,0 +1,6 @@
+<tr-TR>
+Tamga Yolu kapalı testte! Türk destanlarından doğan piksel sanatlı yaratık toplama RPG'si: Dede Korkut'tan yoldaşını al, 114 yoldaşı Bitig'e yaz, sekiz tamgayı topla. Sıra tabanlı savaş, klasik kumanda ve oyun kolu desteği, Türkçe ve İngilizce, internet gerekmez. Ayarlar → Bize yaz ile görüşlerini gönderebilirsin; her önerini okuyoruz.
+</tr-TR>
+<en-US>
+Tamga Yolu is in closed testing! A pixel-art creature-collecting RPG born from Turkic epics: take your companion from Dede Korkut, record 114 companions in the Bitig and collect eight tamgas. Turn-based battles, classic controller and gamepad support, Turkish and English, no internet needed. Send your thoughts from Settings → Write to us; we read every suggestion.
+</en-US>
