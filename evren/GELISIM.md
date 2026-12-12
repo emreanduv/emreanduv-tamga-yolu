@@ -313,8 +313,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G121 ufuk dağları + yakın doğa + bulut katmanı (3B açık dünya) | — | — | ⏳ | — | ? | ? | ? | — | ? | ? | — | — | — | ⏳ | ✓ |
 | G122 KM ↔ CBM eşleme denetimi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G123 kenar serbestliği (asfalta taşan sabit nesne yok) | — | — | ⏳ | — | ? | ? | ? | — | ? | ? | — | — | — | ⏳ | ✓ |
-| G124 rehberi atla | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ✓ | ✓ |
-| G125 tema: sistem/aydınlık/koyu | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G124 rehberi atla (Dönen Sofra ✓ 12 Ara; LH, TO, HK, KR'de kartta "Rehberi kapat" zaten vardı) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| G125 tema: sistem/aydınlık/koyu (Dönen Sofra ✓ 12 Ara, Ayarlar → Tema; menü ve kartlar koyu, sahne kendi ışığında) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G126 test geri bildirimi işleme yolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G127 ses ve his katmanı (foley, ortam, müzik, replik, sarsıntı; Dönen Sofra ✓, MA'de yalnız replik eksik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G128 mola + ana menü + arka planda kendiliğinden mola | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
