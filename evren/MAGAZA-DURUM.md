@@ -13,7 +13,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Nutuk Salonu | 1.2.5 | 1.2.5 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
 | Kervan Yolu | 1.3.7 | 1.3.5 yayında; 1.3.7 TestFlight'ta (12 Ara: gerçek fotoğraf dokusu, sinema menü arka planı) | kapalı 1.3.5 incelemede | Emre'nin cihaz denemesinden sonra 1.3.7 App Store incelemesine; Play onayı gelince 1.3.7 Play'e |
 | Kurt Yolu | 1.6.3 | 1.6.3 yayında | dahili 1.6.3 (10 Ara) | App Store güncel (12 Ara) |
-| Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.3 yayında | Play'de uygulama yok | App Store güncel (12 Ara) |
+| Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.3 | 1.1.3 yayında | kapalı test 1.1.3 incelemede (12 Ara; testers-community grubu, 178 ülke); Tam Sürüm `com.anduv.tulpar.tamsurum` 1,99 $ etkin | Play onayı → 14 gün / 12 testçi → üretim başvurusu; CI imzası için PLAY_KEYSTORE sırları (Emre) |
 | Yaşam Rehberi | 1.6.2 | 1.6.3 yayında | dahili 1.6.2, kapalı taslak | App Store güncel (12 Ara) |
 | Tamga Yolu | 1.0.2 | 1.0.2 yayında | Play'de uygulama yok | App Store güncel (12 Ara) |
 | Champion Battle Manager | 4.27.4 | 4.25.2 yayında; 4.27.4 (132) TestFlight'ta, Emre'nin cihaz denemesi bekliyor (bildirim sonrası ses, Modern kamera, devre arası ekranı); sonra incelemeye | kapalı test (Alpha): 4.27.1 (62) yayında; 4.27.4 (65) 12 Ara 2026 incelemeye gönderildi | Steam 4.27.1. Android AAB artık iş akışında CBM_PLAY anahtarıyla imzalanır (champion-android.yml) |
