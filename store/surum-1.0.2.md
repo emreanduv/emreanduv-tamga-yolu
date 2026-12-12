@@ -18,3 +18,11 @@ Emre'nin onayıyla ("en son güncel sürümlerle çıkalım") gönderildi. Derle
 - Sürüm 1.0.2 + derleme 8, yenilikler metni TR/EN, WAITING_FOR_REVIEW
 - Onay gelince store/SON-SURUM → 1.0.2
 - Bekleyen: Google Play'de Tamga Yolu kaydı yok (vitrin play: ''); G125 tema (Sistem/Aydınlık/Koyu) sonraki sürüme
+
+## Google Play (12 Aralık 2026)
+- Play Console'da uygulama açıldı (com.anduv.tamgayolu, kimlik 4973385745798957644); bütün uygulama içeriği beyanları tamamlandı: gizlilik politikası (vitrin), veri toplanmıyor/paylaşılmıyor, reklam yok, hedef kitle 13+, içerik derecelendirme (PEGI 3, ESRB Everyone; fantastik yaratık savaşı, kan yok, uygulama içi satın alma), tacir durumu.
+- Mağaza girişi TR + EN (`store/play/liste.json`; iCloud satırı Android yedeğiyle değiştirildi), simge, öne çıkan görsel, 6'şar telefon görüntüsü. Kategori: Rol Oyunu; iletişim emreanduvart@gmail.com, destek sayfası vitrinde.
+- Kapalı test (Alpha): testers-community@googlegroups.com grubu, 177 ülke, geri bildirim adresi emreanduvart@gmail.com. Dahili testte "Mr. Anduv! Testçiler" listesi işaretli.
+- Sürüm 7 (1.0.2) imzalı AAB (`builds` dalı) yüklendi, notlar `store/play/surum-notu-1.0.2.txt`; 18 değişiklik incelemeye gönderildi.
+- Tek seferlik ürün com.anduv.tamgayolu.tamsurum (seçenek tam-surum) 1,99 $ ile etkin (Türkiye 119,99 TL, Play dönüşümü).
+- Üretim için şart: en az 12 testçi, 14 gün kapalı test.

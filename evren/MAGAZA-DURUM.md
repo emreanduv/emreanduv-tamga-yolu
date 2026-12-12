@@ -15,7 +15,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Kurt Yolu | 1.6.3 | 1.6.3 yayında | dahili 1.6.3 (10 Ara) | App Store güncel (12 Ara) |
 | Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.4 | 1.1.3 yayında; 1.1.4 TestFlight'ta (12 Ara: Rehberi atla) | kapalı test 1.1.3 incelemede (12 Ara; testers-community grubu, 178 ülke); Tam Sürüm `com.anduv.tulpar.tamsurum` 1,99 $ etkin | cihaz denemesinden sonra 1.1.4 incelemeye |
 | Yaşam Rehberi | 1.6.2 | 1.6.3 yayında | dahili 1.6.2, kapalı taslak | App Store güncel (12 Ara) |
-| Tamga Yolu | 1.0.2 | 1.0.2 yayında | Play'de uygulama yok | App Store güncel (12 Ara) |
+| Tamga Yolu | 1.0.2 | 1.0.2 yayında | 1.0.2 (7) kapalı test incelemede (12 Ara; Testers Community grubu, 177 ülke) | App Store güncel; Play ilk inceleme bekleniyor |
 | Champion Battle Manager | 4.27.4 | 4.25.2 yayında; 4.27.4 (132) TestFlight'ta, Emre'nin cihaz denemesi bekliyor (bildirim sonrası ses, Modern kamera, devre arası ekranı); sonra incelemeye | kapalı test (Alpha): 4.27.1 (62) yayında; 4.27.4 (65) 12 Ara 2026 incelemeye gönderildi | Steam 4.27.1. Android AAB artık iş akışında CBM_PLAY anahtarıyla imzalanır (champion-android.yml) |
 | Yokuş Yolu | 1.0.5 | 1.0.4 yayında; 1.0.5 TestFlight'a (12 Ara: gerçek motor sesi, akçe/çarpma kayıtları, Rehberi atla) | kapalı test (Alpha): 1.0.4 (2) 12 Ara Google incelemesinde; Testers Community grubu, 178 ülke, içerik PEGI 3, Tam Sürüm ürünü etkin | cihaz denemesinden sonra 1.0.5 incelemeye |
 | Yel Kanadı | 1.0.4 | 1.0.2 yayında; 1.0.4 TestFlight'a (12 Ara: gerçek ses efektleri, Mr. Anduv! FM, Yardım'da lisanslar) | Play Billing + imzalı AAB hazır | cihaz denemesinden sonra 1.0.4 incelemeye |
