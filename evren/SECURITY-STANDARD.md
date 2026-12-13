@@ -10,4 +10,6 @@
 - [ ] Her düzeltme ayrı dal ve PR üzerinden; test kanıtı olmadan tamamlandı sayılmaz.
 
 ## Mevcut bulgu
-34/35 deponun ilk dosya ağacı taramasında beş depoda takip edilen .env bulundu: Game-1, Tahsilat-Takip-Sistemi, Tahsilat-Takibi, Muhasebe, ChampionChess. Bu tek başına sır ifşası kanıtı değildir. RLS ve geçmiş taraması henüz doğrulanmadı. Takip: #2.
+35/35 deponun ilk dosya ağacı taramasında beş depoda takip edilen .env bulundu: Game-1, Tahsilat-Takip-Sistemi, Tahsilat-Takibi, Muhasebe, ChampionChess. Bu tek başına sır ifşası kanıtı değildir. RLS ve geçmiş taraması henüz doğrulanmadı. Takip: #2.
+
+Topçular taraması da tamamlandı: takip edilen .env bulunmadı. Dosya adı ön taraması 35/35; içerik ve geçmiş taraması ayrı görevdir.
