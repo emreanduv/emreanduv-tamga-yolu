@@ -51,3 +51,7 @@ Bu dosya Gelişim Defteri'nin ve Pazarlama Defteri'nin kardeşidir. Her yeni oyu
 - "Lisanslar ve kaynaklar" bölümü var mı.
 | H13 | Bütün ürünler | "Rüzgâr gülü", "windmill", "pervane" taraması (17 repo + vitrin) | — | ✓ geçmiyor |
 | H14 | Nutuk Salonu | Mağaza simgesinde, açılış ekranında ve Meta kapaklarında bayrak (mikrofon/kalkan içinde ay-yıldız): bayrak logoya/simgeye girmez kuralına aykırı | orta | ✓ 7 Ara 2026: yeni simge (eski usul mikrofon + kürsü), iOS/Android/Play/Meta/vitrin yenilendi; mağazada bir sonraki sürümle görünür |
+
+
+## 16. Açık Kaynak Defteri (13 Aralık 2026)
+Hazır varlık kullanmadan önce `evren/KAYNAKLAR.md`'deki lisans süzgecine bakılır: CC0, CC BY (atıfla), OFL, MIT/BSD/ISC ve ODbL (atıfla) public repoya konabilir. "Yalnız ürün içinde" lisanslı varlıklar (Mixamo, Sonniss GDC, Pixabay) public repoya ham dosya olarak konmaz; özel depoda (`mranduv-studio/assets/...`) durur, oyuna derleme sırasında işlenmiş haliyle girer. NC (ticari olmayan) ve ND (türetilemez) lisanslar kullanılmaz (örnek: Bandai Namco Research hareket verisi CC BY-NC-ND). Lisansı belirsiz varlık girmez.
