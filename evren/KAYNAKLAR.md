@@ -24,7 +24,7 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 | Kaynak | Ne var | Lisans | Not |
 |---|---|---|---|
 | Quaternius — Universal Base Characters | 6 oyuna hazır temel karakter (kadın/erkek, farklı oranlar), insan iskeleti, 20 saç, ~13 bin üçgen | CC0 | Futbolcu, köylü, asker, yolcu gövdesi için temel. quaternius.itch.io/universal-base-characters |
-| Quaternius — Universal Animation Library 1 + 2 | 120+ ve 130+ hareket, tek iskelet; Godot/Unity/Unreal'a hazır; 2. paket Mixamo iskeletleriyle uyumlu | CC0 (Standard sürüm ücretsiz) | Yürüme, koşu, depar, dövüş, oturma… opengameart.org/content/universal-animation-library |
+| Quaternius — Universal Animation Library 1 + 2 | 120+ ve 130+ hareket, tek iskelet; Godot/Unity/Unreal'a hazır; 2. paket Mixamo iskeletleriyle uyumlu | CC0 (Standard sürüm ücretsiz) | Yürüme, koşu, depar, dövüş, oturma… opengameart.org/content/universal-animation-library · **Kullanıldı (13 Ara 2026):** KM3 futbolcu gövdesi = UAL1 mankeni, kaptan-mecit `araclar/futbolcu/govde.py` → `km3/veri/govde.json` |
 | Quaternius — diğer paketler (hayvan, araç, şehir, ortaçağ) | Düşük poligonlu, dokulu, hareketli modeller | CC0 | quaternius.com |
 | KayKit (Kay Lousberg) | Karakter, hareket, zindan, ortaçağ, mini oyun paketleri | CC0 | itch.io / opengameart |
 | Kenney | 40 bin+ varlık: 2B/3B modeller, arayüz, parçacık, ses | CC0 | kenney.nl (kabuktan erişim yok, tarayıcıdan indirilir) |
