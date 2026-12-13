@@ -104,3 +104,12 @@ Bir iş ancak kod/varlık değişikliği incelendiğinde, ilgili testler geçti�
 6. En yüksek riskli ve yayına en yakın ürünlerin ürün bazlı işleri.
 
 **Kapsam notu:** Bu ilk sürüm, GitHub'da görünen 35 depoya göre hazırlanmış portföy planıdır. Depoların tüm kodları henüz çalıştırılarak doğrulanmış değildir. Ürün durumları envanter ve test aşamalarında kanıtla güncellenecektir.
+
+
+## 7. İlk güvenlik taraması — 13 Aralık 2026
+
+İlk dosya ağacı kontrolünde `Game-1`, `Tahsilat-Takip-Sistemi`, `Tahsilat-Takibi`, `Muhasebe` ve `ChampionChess` depolarında varsayılan dalda izlenen `.env` dosyaları bulundu. Dosyalarda `VITE_SUPABASE_ANON_KEY` ve `VITE_SUPABASE_URL` değişkenleri görüldü; değerler bu belgeye veya issue'ya aktarılmadı.
+
+Bu değişken adları tek başına gizli service-role anahtarı sızıntısı kanıtı değildir. Ancak Supabase RLS ve tablo policy'leri kontrol edilmeden uygulama verisinin güvenli olduğu söylenemez. Takip kaydı: [Issue #2 — .env ve Supabase RLS denetimi](https://github.com/emreanduv/emreanduv-tamga-yolu/issues/2).
+
+**Durum:** ⏳ Açık. Diğer depoların tamamında gizli bilgi taraması henüz bitmedi. `.gitignore` eklemek mevcut Git tarafından izlenen dosyaları geçmişten kaldırmaz; geçmiş temizliği veya anahtar yenileme ancak gerçek gizli bilgi doğrulanırsa yapılır.
