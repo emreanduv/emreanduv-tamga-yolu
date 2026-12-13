@@ -83,3 +83,12 @@ three.js, Phaser, PixiJS (MIT) · Godot (MIT) · Capacitor (MIT) · Blender (GPL
 | Ayaz, Şehir Turu (Unreal) | Quaternius Base Characters + Animation Library (Unreal'a hazır) · Poly Haven / ambientCG · Mixamo (özel depoda) | 8 |
 
 Her satır uygulanınca `GELISIM.md`'de ilgili ürünün hücresi işlenir, kullanılan her varlık ürünün lisans dosyasına ve Yardım → "Lisanslar ve kaynaklar"a yazılır.
+
+## Harici üretim desteği ve lisans kapısı
+
+- ChatGPT/Codex, Gemini, Claude ve ElevenLabs gerektiğinde üretim ve inceleme desteği olarak kullanılabilir; bunlar açık kaynak kabul edilmez. Harici hizmete erişim, ücretli işlem ve veri aktarımı mevcut yetki ve kullanıcı onayı sınırındadır.
+- Dağıtılan kodda açık kaynak ve uyumlu lisans; varlıklarda CC0/kamu malı veya uygun açık lisans önceliklidir. Her dosyanın gerçek lisansı ve kaynak URL'si doğrulanır. Kapalı lisanslı motor veya varlık istisnaları ayrıca kayda alınır; mevcut Unreal/Unity projeleri otomatik dönüştürülmez.
+- AI çıktısı otomatik olarak telifsiz veya açık kaynak sayılmaz. Üretim planının ticari kullanım, yeniden dağıtım, ses/kişilik hakları ve varsa üçüncü taraf içerik koşulları kontrol edilir.
+- Lisans defteri: ürün, dosya, kaynak URL, üretici, lisans/sürüm, edinim tarihi, değişiklik, atıf ve ham dosya dağıtım izni. Belirsiz kayıt yayın kapısını geçemez.
+- Kısıtlı ham varlıklar public repoya konmaz; özel depo erişimi doğrulanmadan hiçbir özel depo varsayılmaz. İşlenmiş çıktı da yalnız lisans izin veriyorsa dağıtılır.
+- Yeni ücretli hizmet veya abonelik otomatik satın alınmaz. Kullanıcıya ait ses klonları yalnız yetkili kullanım kapsamında kullanılır.
