@@ -289,6 +289,7 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - DeepL (ücretsiz): çeviri kontrolü. İş belgesi ve kişisel veri yapıştırılmaz.
 - Freesound / OpenGameArt: yalnız CC0 ve CC BY olanlar; NC (ticari olmayan) lisanslılar satılan oyunlara giremez.
 - itch.io: web önizlemelerini test ekibine açmak için ücretsiz vitrin.
+- OpenArt (13 Aralık 2026 değerlendirmesi): birçok görsel modeli bir arada sunan site. Ücretsiz planda filigran olabiliyor; kendi yazılarında ticari hak "uygun ücretli planlarda" deniyor, yardım sayfası ise hak iddia etmediğini söylüyor: belirsiz. Kendi denemelerinde markasız istemlerin çoğu gerçek marka logosu getirmiş. Bu yüzden yalnız fikir ve kompozisyon denemesi için; çıktısı oyuna, mağaza görseline ya da tanıtıma girmez, ücretli plan açılmaz.
 - Pinterest (ücretsiz işletme hesabı): iki işe yarar. (1) Esin panosu: renk, kompozisyon, ışık fikri için bakılır; oradaki görsel asla kopyalanmaz, oyuna ya da tanıtıma girmez (sahibi belli değil, çoğu yapay zekâ üretimi; gerçek referans için gerçek fotoğraf kaynakları). (2) Vitrin: kendi tanıtım görsellerimiz mağaza bağlantısıyla iğnelenir; en çok Yaşam Rehberi, Gezi Pasaportu, Atölye gibi görsel ve yaşam tarzı ürünlerine uyar. Tanıtım sırasında LinkedIn'den sonra gelir.
 - Metricool / Buffer (ücretsiz plan): tanıtım gönderilerini sıraya koymak; sıra her zaman önce LinkedIn.
 - Google Drive: Claude'a bağlı; büyük dosyalar ve ses kayıtları her cihazdan erişilir (tam uzaktan çalışma).
