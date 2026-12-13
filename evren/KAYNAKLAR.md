@@ -28,7 +28,7 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 | Quaternius — diğer paketler (hayvan, araç, şehir, ortaçağ) | Düşük poligonlu, dokulu, hareketli modeller | CC0 | quaternius.com |
 | KayKit (Kay Lousberg) | Karakter, hareket, zindan, ortaçağ, mini oyun paketleri | CC0 | itch.io / opengameart |
 | Kenney | 40 bin+ varlık: 2B/3B modeller, arayüz, parçacık, ses | CC0 | kenney.nl (kabuktan erişim yok, tarayıcıdan indirilir) |
-| Mixamo (Adobe) | Çok geniş insan hareketi arşivi (futbol: şut, kafa, kaleci, sevinç) | Ücretsiz, ticari oyunda gömülü kullanım serbest; ham dosya dağıtılamaz | **Ham dosya yalnız `mranduv-studio/assets/mixamo`** |
+| Mixamo (Adobe) | Çok geniş insan hareketi arşivi (futbol: şut, kafa, kaleci, sevinç) | Ücretsiz, ticari oyunda gömülü kullanım serbest; ham dosya dağıtılamaz | **Ham dosya yalnız `mranduv-studio/assets/mixamo`** · **Kullanıldı (13 Ara 2026):** Futbol Oyun Paketi (54 hareket) + Cheering + Victory indirildi (`assets/mixamo/futbol`); KM3'te kaleci plonjonu, göğse alma, kayma, gol sevinci (kaptan-mecit `araclar/mocap/mixamo_al.py`). Kalan pakette: taç, kaleci atışları, düşme/kalkma, makas vuruş |
 | CMU Motion Capture Database | Gerçek hareket kayıtları (koşu, yürüme, spor) | Araştırma ve ticari kullanım serbest | KM3'te kullanılıyor (`araclar/mocap`) |
 | ~~Bandai Namco Research Motion Dataset~~ | Profesyonel aktörlerden 400 bin+ kare | **CC BY-NC-ND** | **Kullanılmaz** (ticari değil, türetilemez) |
 
@@ -44,7 +44,7 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 |---|---|---|---|
 | Emre'nin kendi şarkıları (Mr. Anduv! FM) | Müzik | Kendimizin | Her zaman önce |
 | ElevenLabs — Emre'nin ses klonu | Konuşma, anons, replik | Kendimizin | Marka adı seslendirilmez |
-| ElevenLabs — ses efekti üretici | İstenen her efekt (düdük, top vuruşu, tezahürat, kılıç…) | Hesabın plan şartlarına göre | Emre'nin girişi gerekir |
+| ElevenLabs — ses efekti üretici | İstenen her efekt (düdük, top vuruşu, tezahürat, kılıç…) | Hesabın plan şartlarına göre | Emre'nin girişi gerekir (Chrome'da açık) · **Kullanıldı (13 Ara 2026):** KM3 top vuruşu, file, direk, tribün "ooo"; ham dosyalar `mranduv-studio/assets/elevenlabs/km3` |
 | Kenney ses paketleri | Arayüz, darbe, oyun sesleri | CC0 | Yel Kanadı'nda kullanıldı |
 | OpenGameArt CC0 ses | Motor, kuş, martı, darbe, ortam | CC0 | Kervan, Yokuş Yolu'nda kullanıldı |
 | Freesound (yalnız CC0 süzgeci) | Gerçek saha kayıtları (hakem düdüğü, stadyum kalabalığı…) | Her kayıt ayrı; CC0 seçilir, CC BY atıfla | İndirmek için üyelik gerekir |
