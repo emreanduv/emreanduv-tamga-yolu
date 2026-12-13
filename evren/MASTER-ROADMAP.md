@@ -1,6 +1,6 @@
 # Mr. Anduv! Studio — Ana Yol Haritası
 
-**Durum:** İlk taslak · 13 Aralık 2026  
+**Durum:** Aktif kapsam revizyonu · 13 Aralık 2026  
 **Merkez depo:** `emreanduv/emreanduv-tamga-yolu`  
 **Amaç:** GitHub'daki oyun, uygulama, araştırma ve platform projelerini ortak marka, kalite, hukuk ve geliştirme düzeni altında yönetmek.
 
@@ -33,7 +33,7 @@ Bu gruplar nihai kanon veya ürün kararı değildir; her deponun kodu ve sahibi
 
 ## 3. Yol haritası
 
-### Aşama 0 — Güvenlik ve envanter (P0)
+### Aşama 0 — Aktif ürünlerin derleme, yayın ve güvenlik denetimi (P0)
 
 - [ ] P0-01 — 35 deponun tamamında varsayılan dal, görünür dallar, son commit, açık PR/issue, lisans ve arşiv durumunu kaydet.
 - [ ] P0-02 — Public depolarda gizli bilgi riski taraması yap: `.env`, token, API key, imzalama materyali, kişisel veri. Değerleri rapora kopyalama. Şüpheli bir sızıntıda ilgili anahtarı yenileme ve Git geçmişi temizliği için Emre'ye güvenli işlem planı sun.
@@ -113,3 +113,7 @@ Bir iş ancak kod/varlık değişikliği incelendiğinde, ilgili testler geçti�
 Bu değişken adları tek başına gizli service-role anahtarı sızıntısı kanıtı değildir. Ancak Supabase RLS ve tablo policy'leri kontrol edilmeden uygulama verisinin güvenli olduğu söylenemez. Takip kaydı: [Issue #2 — .env ve Supabase RLS denetimi](https://github.com/emreanduv/emreanduv-tamga-yolu/issues/2).
 
 **Durum:** ⏳ Açık. Diğer depoların tamamında gizli bilgi taraması henüz bitmedi. `.gitignore` eklemek mevcut Git tarafından izlenen dosyaları geçmişten kaldırmaz; geçmiş temizliği veya anahtar yenileme ancak gerçek gizli bilgi doğrulanırsa yapılır.
+
+## 8. Bağlayıcı kapsam revizyonu — 13 Aralık 2026
+
+Sahibinin talimatıyla Game-1, Muhasebe, Tahsilat-Takibi, Tahsilat-Takip-Sistemi ve ChampionChess eski Bolt.new projeleri olarak aktif kapsam dışındadır. Önceki bölümlerdeki bu projelere ilişkin görevler geçersizdir; Supabase çalışması durdurulmuştur. Depolar silinmez, mevcut taslak PR'lar birleştirilmez. 35/35 .env dosya adı ön taraması tamamlanmıştır; kapsamlı güvenlik denetimi değildir. Kalan 30 depo için öncelik derleme ve yayın zinciridir. İlk pilot: Kervan Yolu. Kaptan Mecit içindeki Champion Battle Manager kapsamda kalır.
