@@ -10,6 +10,52 @@ Kısaltmalar: MA Malazgirt Akıncıları · KV Kervan Yolu · KM Kaptan Mecit (+
 
 ---
 
+## 13 Aralık 2026
+
+**Yöntem:** 17 ürünün `main`'i güncellenip kodda tarandı (geçen haftadan beri her repoya 11–59 commit gelmiş; KV, KM, MA, TY en hareketlileri). Değişen 5 ürün (DK, LH, GÖ, TU, KR) ve Yokuş Yolu başsız Chromium'da 390×844 ve 844×390'da açıldı: sayfa hatası yok, yatay taşma yok, eklenen ses dosyalarının hepsi `OrnekSes.durum()` ile yüklendi (DK'de çalındığı da görüldü). `tanimsiz-denetimi.sh` hepsinde 0, Türkçe yazı denetimi GÖ/TU'da geçti. **Yeni kural uygulandı (ChatGPT + Claude ortak çalışma, G140):** kod `main`'e doğrudan gitmedi; her ürün `claude/haftalik-kalite-13-aralik` dalında, PR açık, birleştirme Emre'nin onayıyla. Bu yüzden `yayin-kontrol.sh` dallarda yalnız "main değil" maddesinde duruyor (beklenen). Kervan Yolu'na bu hafta dokunulmadı (başka oturumlar yoğun çalışıyor). Yeni repo yok. Yeni claude.ai yeteneği yok (geçen haftaki gamedev/godot/unity/unreal seti; bu haftaki ses işi `audio-design` ilkeleriyle: seri atış ve sık sekme sentezde bırakıldı, gerçek kayıt `ara` ile seyreltildi).
+
+### Bulgu tablosu (tarama sonrası; ᵖ = bu hafta PR'da, Emre birleştirince geçerli)
+
+| | MA | KV | KM | TY | TU | KY | LH | TO | HK | KR | GÖ | DK | YY | YK | DE | YR | NS |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Açılışta dil · Rehber · Puan · Paylaş · Bize yaz · Verilerimi sil | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 1,99 $ Tam Sürüm (ücretsiz indir, oyun içinde satın al) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓¹ | ✓¹ | ✓¹ | ✓¹ | ✓¹ | ✓ | ✓ | ✓² | ✓ | — | — |
+| Ses koruyucu · Ekran uyanık · Mola · Türkçe yazı · yayin-kontrol.sh · imza | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Kayıt eşitleme (esitle.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ✓ |
+| Oyunun dünyasından bildirim / hatırlatma | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓³ | ✓³ | ? |
+| WASD + oklar · oyun kolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — |
+| iPhone'da titreşim (titresim.js / haptics) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Yardım → Lisanslar ve kaynaklar (HUKUK) | ✓ | ✓ | ✓ | ✓ | ✓ᵖ | ✓ | ✓ᵖ | ✓ | ✓ | ✓ᵖ | ✓ᵖ | ✓ᵖ | ✓ | ✓ | ? | ? | ? |
+| Gerçek ses efekti / müzik (CC0, G120) | ✓ | ✓ | ? | — | ✓ᵖ | ✓ | ✓ᵖ | ✓ | ✓ | —⁴ | ✓ᵖ | ✓ᵖ | ✓ | ✓ | — | — | — |
+| Tema: Sistem / Aydınlık / Koyu (G125) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Game Center / Play Games | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — |
+
+¹ Geçen hafta eksikti, bu hafta başka oturumlarda `ortak/tam-surum.js` ile kurulmuş (kodda doğrulandı). ² Yel Kanadı'nda Android satın alma eklentisi hâlâ yok (`package.json`'da `@capgo/native-purchases` yok). ³ Ortak çekirdek yerine kendi hatırlatıcısı. ⁴ Kırmızı Yalı'nın bütün sesleri bilerek oyunun içinde üretiliyor (gizem havası, tek parça ses motoru); kayıt eklenmedi, lisans bölümü buna göre yazıldı. Tema satırı oyun kodunda `prefers-color-scheme` aranarak dolduruldu: hiçbir üründe yok (yalnız gizlilik sayfalarında var).
+
+### Bu hafta yapılanlar (hepsi `claude/haftalik-kalite-13-aralik` dalında, PR #1)
+
+- **HUKUK açığı kapandı: Yardım'da "Lisanslar ve kaynaklar" 5 oyunda yoktu** (DK, LH, GÖ, TU, KR). TR + EN eklendi: çizim/müzik/hikâye Mr. Anduv!, ses kayıtları OpenGameArt CC0 (artisticdude, rubberduck), yazı tipleri (Rubik, Bungee, Baloo 2, Pixelify Sans, VT323; OFL), Capacitor (MIT).
+- **Demir Kağnı (G120):** pompalı, kağnı topu, patlama (altta hafif bas), bıçak/fırlatma savuruşu, vuruş, düşman düşüşü, akçe, esir kurtarma, düğme gerçek CC0 kayıt (19 dosya, 148 KB). Tabanca ve makineli tüfek seri atış olduğu için çip sesinde kaldı (makineli tüfek etkisi olmasın).
+- **Legend Heads (G120):** şut (gerçek vuruş + hafif bas), kafa vuruşu (aynı kayıt, ince ve hafif), güçlendirme toplama, yıldırım çarpması, düğme. Düdük, gol fanfarı, sekme sentezde.
+- **Gökalp (G120):** kılıç savuruşu, vuruş, akçe gerçek kayıt; çip müziği ve zıplama kimlik olarak kaldı.
+- **Tulpar (G120):** akçe, düşmana basma, blok kırma (tahta), tın sesi gerçek kayıt; çip müziği ve zıplama kaldı.
+- Gelişim Defteri G120 satırına not düşüldü (birleşince hücreler ✓ olacak).
+
+### Kalanlar (önem sırasıyla)
+
+1. **Bu haftanın 5 PR'ı** Emre'nin onayıyla birleşmeli; birleşmeden derlemeye girmez.
+2. **Tema seçeneği (G125, test ekibi raporu)** 17 ürünün hiçbirinde yok; Dönen Sofra örneği var. Gelecek haftanın ortak işi.
+3. **Kayıt eşitleme** YY, YK, DE'de yok (G84); önce App ID'de iCloud yeteneği.
+4. **Game Center / Google Play Games** hiçbir üründe yok (Emre'nin kapısı açılınca kod).
+5. Yel Kanadı Android satın alma eklentisi; Nutuk Salonu hatırlatıcısı ve DE/YR/NS'de lisans bölümü bakılmadı (?).
+6. Yokuş Yolu: dil ekranı dikeyde ve yatayda taşmıyor; ana menüye bu hafta bakılmadı.
+
+### Emre'ye soru
+
+- Yok.
+
+---
+
 ## 6 Aralık 2026
 
 **Yöntem:** 17 ürünün main dalı güncellenip kodda tarandı (`www/`, Vite ürünlerinde `src/` + `public/`). Değişen 6 ürün (MA, KY, TO, HK, DE, YK) başsız Chromium'da 390×844 ve 844×390'da açıldı: sayfa hatası yok; ses dosyalarının yüklendiği ve çaldığı `OrnekSes.durum()` ile denendi, Malazgirt'te menü → savaş müzik geçişi doğrulandı. Değişen ürünlerin hepsinde `yayin-kontrol.sh` (o ürünün sürümüyle) geçti. Kervan Yolu'na bu hafta dokunulmadı. Yeni repo yok (kapsamdaki 20 repo). **Yeni claude.ai yetenekleri:** geçen haftadan beri `gamedev` eklentisi (motor yönlendirici, game-feel, audio-design, game-ui-ux, create-game-assets, steam-publish, itch-publish, game-docs…), `godot`, `unity`, `unreal` ve `unreal-engine-skills` eklentileri, `frontend-design` geldi; G117–G119 bunlarla yapıldı, bu haftaki ses işi `audio-design` ilkeleriyle (perde ve kayıt çeşitlemesi, ses sınırı, müziğin ayrı kanalı).
