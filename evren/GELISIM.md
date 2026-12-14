@@ -254,7 +254,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
 | G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? | — |
-| G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
+| G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
