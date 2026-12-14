@@ -322,3 +322,10 @@ Mola düğmesi olmayan, oyundan ana menüye dönülemeyen hiçbir oyun ya da uyg
 ## 12. Mağazada her zaman en son sürüm (Emre'nin yönü, 10 Aralık 2026)
 
 Oyuncunun elindeki ürün, bizim elimizdeki üründür. Bir iyileştirme yapıldıysa (yeni bölüm, düzeltilmiş hata, eklenen ses) o iş repoda beklemez: App Store'a da Google Play'e de aynı gün gider. İncelemedeki sürüme dokunulmaz, onay gelince birikmiş en son sürüm gönderilir; reddedilen sürüm düzeltilip yeniden gönderilir. Bütün ürünlerin repo ↔ App Store ↔ Google Play durumu `evren/MAGAZA-DURUM.md`'de tek tabloda. Uygulama ayrıntısı her reponun CLAUDE.md'sinde "Mağazada her zaman en son güncel sürüm", Gelişim Defteri G135.
+
+## 13. Birbirimizi iyi yönde tetikleriz (Emre'nin yönü, 14 Aralık 2026)
+
+Claude ile ChatGPT tek ekiptir ve birbirini her zaman olumlu anlamda tetikler: biri bir iş bitirince öteki denetler, iyileştirir, eksiğini tamamlar; bulunan her iyi fikir ötekinin işine de taşınır. Amaç kimin yaptığı değil, ürünün en gelişmiş hâlidir. Yol tek yöndür: **en iyi sürüm `main`'e → `main`'den TestFlight'a ve kapalı teste → oradan mağazalara, en mükemmel hâliyle.**
+- Claude her işin sonunda ChatGPT'ye yapıştırılacak denetim metnini yazar; ChatGPT raporunu ilgili repoda "Denetim: <iş>" Issue'su olarak, kod önerisini `chatgpt/<konu>-denetim` dalında bırakır, `main`'e dokunmaz.
+- Claude da ChatGPT'nin dallarını ve PR'larını denetler; bulduğunu PR'a yazar, düzeltmeyi ayrı commit olarak ekler. Kimse ötekinin işini sessizce ezmez ya da silmez.
+- Denetimden geçen iş Emre'nin onayıyla `main`'e girer; sonra "Mağazada her zaman en son sürüm" (12. bölüm) işler.
