@@ -241,7 +241,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G48 yürüyerek uçtan uca deneme | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | ✓ |
 | G49 VR rahat hareket + ışın | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ | ? |
 | G50 yalnız milli takım kariyeri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G51 kalıcı arşiv (tablolar, transferler, karşılaştırma) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | — |
 | G54 camia: başkan, kurul, tribünler, kongre | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -252,7 +252,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
-| G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? | — |
+| G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? | — |
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -322,7 +322,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G126 test geri bildirimi işleme yolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G127 ses ve his katmanı (foley, ortam, müzik, replik, sarsıntı; Dönen Sofra ✓, MA'de yalnız replik eksik) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G128 mola + ana menü + arka planda kendiliğinden mola | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G129 Maçın akışı (baskı + xG yarışı) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G129 Maçın akışı (baskı + xG yarışı) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G130 Duran top tahtası | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G131 Maç içinde değişen hava | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G132 Bilet fiyatı / maç günü geliri | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
