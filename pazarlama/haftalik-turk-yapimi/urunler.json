@@ -1,10 +1,23 @@
 {
- "tarih": "7 Aralık 2026",
+ "tarih": "14 Aralık 2026",
  "urunler": [
+  {
+   "ad": "Dönen Sofra",
+   "tur": "Bulmaca",
+   "rozet": "YENİ",
+   "ikon": "donen",
+   "gorsel": "kaynak/donen.jpg",
+   "poz": "50% 50%",
+   "bir": "Sushi bandında servis yarışı",
+   "metin": "Rafa dokun, sushi banda geçsin; misafirler istediğini kapar. Arka sokaktan Boğaz'daki yalıya 1923 bölüm.",
+   "fiyat": "Serbest mod ve ilk 3 bölüm ücretsiz",
+   "id": "6843790198",
+   "baslik": "Dönen Sofra",
+   "sanat": "sanat/donen.jpg"
+  },
   {
    "ad": "Yel Kanadı",
    "tur": "Aksiyon",
-   "rozet": "YENİ",
    "ikon": "yel",
    "gorsel": "kaynak/yel.jpg",
    "poz": "50% 50%",
