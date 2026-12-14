@@ -212,7 +212,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G19 hareket yumuşatma / eğim | ✓ | ✓ | — | ? | ? | ? | ? | ? | — | ? | — | — | — | — | ? |
 | G20 titreşim / vuruş ağırlığı | ✓ | — | ? | ? | ? | ? | ? | ? | ? | ? | — | — | — | ⏳ | ? |
 | G21 klasik kumanda | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | ? | — |
-| G22 gece/gündüz | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G22 gece/gündüz | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 | G23 yüz ve saç | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — | ✓ | — |
 | G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
