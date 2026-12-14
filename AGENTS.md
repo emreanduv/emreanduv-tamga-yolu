@@ -21,6 +21,12 @@ Bu depo **Mr. Anduv! Studio ortak çalışma protokolüne** bağlıdır: ChatGPT
 - Depo public: sır (anahtar, şifre, .env, service account), kişisel veri ve gerçek isimler girmez.
 - Oturum biterken Issue/PR'a durum yazılır: dal, son commit, test, kalan iş, sonraki adım.
 
+## Birbirimizi iyi yönde tetikleriz (Emre'nin kuralı, 14 Aralık 2026; evren kitabı 13. bölüm)
+- Her iş öbür ajana denetletilir. Amaç kimin yaptığı değil, ürünün en gelişmiş hâlidir: en iyi sürüm `main`'e → `main`'den TestFlight'a ve kapalı teste → mağazalara, en mükemmel hâliyle.
+- Claude bir işi bitirince Emre'nin ChatGPT'ye yapıştıracağı denetim/iyileştirme metnini yazar. Metnin sonu her zaman şu kalıptır: "Raporunu emreanduv/<repo> reposunda "Denetim: <iş>" başlıklı bir Issue olarak yaz; düzeltme önerdiğin kodu chatgpt/<konu>-denetim dalına koy, main'e dokunma."
+- ChatGPT raporunu sohbette değil GitHub'da bırakır (Issue + dal); böylece iki ajan da birbirinin işini görür.
+- Claude raporu okur: doğru bulduklarını düzeltir ve Emre'nin onayıyla `main`'e alır; katılmadıklarını kaynağıyla Issue'ya yazar. Claude da ChatGPT'nin dallarını ve PR'larını aynı gözle denetler, bulduğunu PR'a yazar.
+
 ## Bu depo
 `main`'e gönderim derleme başlatmaz; derlemeler (iOS, Android, mağaza) elle tetiklenir.
 
