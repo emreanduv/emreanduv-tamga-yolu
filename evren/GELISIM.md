@@ -256,7 +256,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? | — |
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G65 arama ve milli takım sayfaları | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
