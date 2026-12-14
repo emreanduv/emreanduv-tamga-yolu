@@ -246,10 +246,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G52 canlı transfer dönemi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G53 telefonda tablo yatay kaymaz | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | — |
 | G54 camia: başkan, kurul, tribünler, kongre | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G55 gelen teklifler (kabul/pazarlık/ret) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G55 gelen teklifler (kabul/pazarlık/ret) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G57 ülkeye göre derbi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G58 kurul toplantısı ve kulübün işleri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G58 kurul toplantısı ve kulübün işleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
@@ -271,7 +271,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G70 ücretsiz indir + Tam Sürüm 1,99 $ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G71 netlik koruması (kare süresine göre) | ? | — | — | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | — | — | ⏳ | — |
 | G75 ekran uyanık | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G76 UEFA finansal sürdürülebilirlik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G76 UEFA finansal sürdürülebilirlik | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G77 ses arka plandan dönüş, hız hatırlama | ✓ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | ? |
 | G78 gerçek isim, türetilmiş ad (bütün roller) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G79 ortak yüz çizicisi (addan portre) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -302,7 +302,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G103 gider/ceza tavanı ödüle oranlı, elde olmayan bekleme gecikme sayılmaz | — | ? | ? | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
 | G104 yol kenarı işleri cepte, öncesinde P levhası | — | — | — | — | — | — | — | — | — | — | — | — | — | ? | ✓ |
 | G105 teslimattan sonra vinç işi | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
-| G106 VR/canvas donma koruması | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
+| G106 VR/canvas donma koruması | — | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ⏳ | — | ? | ? |
 | G107 gerçek veri harita: OSM yol + Copernicus DEM arazi + OSM yerleşim/türbin, ölçek 1:1, akan karo dünyası (Kervan Yolu harita-2 `js/rota.js`, `js/dunya.js`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ⏳ |
 | G108 takılma yok: sürünme vitesi, kaçırılan zorunlu durakta düğme, aynı yerde ikinci kurtarmada çekici, rampa denetimi (Kervan Yolu 1.1.6 `araclar/testler/rampa-denetimi.py`) | — | — | ? | — | — | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G109 oyunun dünyasından yerel bildirim (kodda; mağazaya her ürünün bir sonraki sürümüyle. Ayrıca Demir Kağnı ✓, Yel Kanadı ✓ ama Ayarlar satırı tuval Ayarlar ekranı gelince) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
