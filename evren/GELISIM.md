@@ -250,7 +250,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G56 SD sezon içi sözleşme uzatma | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G57 ülkeye göre derbi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G58 kurul toplantısı ve kulübün işleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G59 federasyon, hakem/VAR, disiplin, medya | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G59 federasyon, hakem/VAR, disiplin, medya | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G60 taktik kamera | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G61 tekrar şeridi ve durum çubuğu (telefon) | ? | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — |
 | G62 kariyer yaz kampında başlar, değişiklik ilk ekranda görünür | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ? | — |
