@@ -329,3 +329,10 @@ Claude ile ChatGPT tek ekiptir ve birbirini her zaman olumlu anlamda tetikler: b
 - Claude her işin sonunda ChatGPT'ye yapıştırılacak denetim metnini yazar; ChatGPT raporunu ilgili repoda "Denetim: <iş>" Issue'su olarak, kod önerisini `chatgpt/<konu>-denetim` dalında bırakır, `main`'e dokunmaz.
 - Claude da ChatGPT'nin dallarını ve PR'larını denetler; bulduğunu PR'a yazar, düzeltmeyi ayrı commit olarak ekler. Kimse ötekinin işini sessizce ezmez ya da silmez.
 - Denetimden geçen iş Emre'nin onayıyla `main`'e girer; sonra "Mağazada her zaman en son sürüm" (12. bölüm) işler.
+
+## 14. Yüzde yüz otomasyon (Emre'nin yönü, 15 Aralık 2026)
+
+Emre: "mümkünse yüzde yüz otomasyon hedefliyoruz, mümkün değilse ufak tefek manuel işler, PC başı işler bende son çare olarak." Evrenin bütün ürünleri ve iş akışları insansız çalışacak biçimde kurulur; Emre'nin zamanı ürünü düşünmeye ve oynamaya kalır.
+- Sıra: (1) tam otomatik iş akışı (GitHub Actions, mağaza API'leri, komut satırı araçları); (2) Claude'un uzaktan yürüttüğü adım, telefondan da çalışan yol; (3) en son çare Emre'nin küçük elle işi. PC başına geçmeyi gerektiren yol en son seçilir.
+- Emre'ye kalan yalnız başkasının yapamayacağı kilittir (şifre, iki adımlı kod, bir kez girilen GitHub Secrets değeri, yasal beyan, ödeme) ve bir kez yapılacak biçimde kurulur.
+- Elle yapılan her adım bitince "bunu nasıl otomatikleştiririm" sorulur ve otomasyonu kurulur. Sırrı eksik otomasyon başarısız olmaz, uyarıp atlar; sır gelince kendiliğinden çalışır. Gelişim Defteri G141.
