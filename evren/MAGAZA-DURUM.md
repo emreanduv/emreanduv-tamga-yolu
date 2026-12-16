@@ -11,7 +11,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 | Malazgirt Akıncıları | 2.4.0 | 2.4.0 yayında | 2.4.0 üretimde (11 Ara) | ✓ güncel |
 | Kaptan Mecit | 1.7.10 | 1.7.10 yayında | dahili 1.7.2 · kapalı 1.7.10 kaydedildi | Play: "tacirlik durumu beyanı" (Emre) → incelemeye gönder; Play'de Tam Sürüm ürünü (`com.anduv.kaptanmecit.tamsurum`, 1,99 $) açılmalı |
 | Nutuk Salonu | 1.2.5 | 1.2.5 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
-| Kervan Yolu | 1.3.17 | 1.3.12 App Store incelemesinde (15 Ara); 1.3.17 TestFlight'ta (16 Ara) | üretim 1.3.12 yayında; **1.3.17 üretim incelemesine gönderildi** (16 Ara, Emre onayı) | App Store onayı gelince en son sürüm (1.3.17+) gönderilir; SON-SURUM güncellenir |
+| Kervan Yolu | 1.3.18 | 1.3.12 App Store incelemesinde (15 Ara); 1.3.18 TestFlight'ta (16 Ara) | üretim 1.3.12 yayında; **1.3.17 üretim incelemesine gönderildi** (16 Ara, Emre onayı) | App Store onayı gelince en son sürüm (1.3.17+) gönderilir; SON-SURUM güncellenir |
 | Kurt Yolu | 1.6.3 | 1.6.3 yayında | dahili 1.6.3 (10 Ara) | App Store güncel (12 Ara) |
 | Tulpar (Karagöz ile Hacivat: Gök Yolu) | 1.1.4 | 1.1.3 yayında; **1.1.4 (13) App Store incelemesinde** (12 Ara, Emre onayı: Rehberi atla) | kapalı test 1.1.3 incelemede (12 Ara; testers-community grubu, 178 ülke); Tam Sürüm `com.anduv.tulpar.tamsurum` 1,99 $ etkin | cihaz denemesinden sonra 1.1.4 incelemeye |
 | Yaşam Rehberi | 1.6.2 | 1.6.3 yayında | dahili 1.6.2, kapalı taslak | App Store güncel (12 Ara) |
