@@ -339,7 +339,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G140 kendi müziğinle oyna (Spotify/YouTube) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G142 ortak çalışma ChatGPT + Claude (AGENTS.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G141 yüzde yüz otomasyon (Quest yüklemesi, mağaza gönderimi, derleme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ⏳ |
+| G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 
 ## Notlar
 
