@@ -313,7 +313,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G114 gerçekçilik turu (gece pencere, far, ıslak yol, geçme yasağı çizgisi) | — | — | — | — | ? | ? | ? | — | — | ? | ? | — | — | ⏳ | ✓ |
 | G115 Unity + Unreal iskeleti | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G116 önce evren, sonra yardımcılar (HUKUK 15) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ⏳ |
+| G117 oyun hissi his.js (sarsıntı, vuruş duraklaması) | ⏳ | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ⏳ | — | — | — | ⏳ | ✓ |
 | G118 tek sayfalık tasarım belgesi docs/GDD.md | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ |
 | G119 konuşmalar veri dosyasında (diyalog.js) | ? | — | — | ⏳ | ⏳ | — | — | — | — | — | ✓ | — | — | — | — |
 | G120 gerçek ses efekti ve müzik (CC0, `ornek-ses.js`; TU, GÖ, LH, DK 13 Ara PR'da; KR sesleri bilerek oyunda üretiliyor) | ? | ? | ✓ | ✓ | — | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | — | — | ✓ | ✓ |
