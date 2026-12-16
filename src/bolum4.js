@@ -2,7 +2,7 @@
 // İdil Obası → Yeraltı Yolu → İtil Limanı → Kara Tümen'in gemisi (KES) → fidan kesilir → GÖK tamga otağı (çömlek bulmacası)
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { YARATIK } from './veri.js';
 import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { kalip } from './grafik.js';
@@ -233,7 +233,7 @@ Object.assign(HARITA, {
           once: ['TOYGAR BEY: Ben Toygar! Göğün gürültüsünü yoldaşlarımla taşırım.', 'TOYGAR BEY: Bu otağa kadar gelebildiysen kılıcın keskin demek. Bakalım yüreğin de öyle mi!'],
           yenilgi: 'TOYGAR BEY: Hah! Yıldırım bile seni durduramadı!',
           kazaninca: async () => {
-            D().tamgalar[3] = 'gok'; b().tamga4 = true;
+            D().tamgalar[3] = 'gok'; setTimeout(() => vox('tamga'), 1500); b().tamga4 = true;
             SES.yakalandi();
             await G.soyle('TOYGAR BEY: Al bu GÖK TAMGASI\'nı. Göğün altındaki her yol sana açık olsun.');
             await G.soyle(`${D().ad}, GÖK TAMGASI'nı aldı!`);

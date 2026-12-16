@@ -1,7 +1,7 @@
 // 6. bölüm: Balballar kurganı (Pokémon Tower), Eski Kopuz, KARA tamgası (Koga), uyuyan Tepegöz (Snorlax), Sürek Avı (Safari) ve YÜZ
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { YARATIK } from './veri.js';
 import { HARITA, bolumSonu } from './haritalar.js';
 import { savas } from './savas.js';
@@ -147,7 +147,7 @@ Object.assign(HARITA, {
           once: ['KARABUĞA BEY: Beni kurgandan kurtardın. Ama otağımda kimseye kolaylık yoktur!', 'KARABUĞA BEY: Kara ruhların gücünü tadına bak!'],
           yenilgi: 'KARABUĞA BEY: Hah! Gölgeler bile senden yana!',
           kazaninca: async () => {
-            D().tamgalar[5] = 'kara'; b().tamga6 = true; SES.yakalandi();
+            D().tamgalar[5] = 'kara'; setTimeout(() => vox('tamga'), 1500); b().tamga6 = true; SES.yakalandi();
             await G.soyle('KARABUĞA BEY: Al bu KARA TAMGASI\'nı. Karanlıkta yolunu kaybetmezsin.');
             await G.soyle(`${D().ad}, KARA TAMGASI'nı aldı!`);
             esyaEkle('og_zehir', 1); SES.esya();

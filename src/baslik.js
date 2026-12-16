@@ -3,7 +3,7 @@ import { G, GIRIS } from './motor.js';
 import { GW, GH, yaz, ok, kalip, kisiKalip } from './grafik.js';
 import { D, kayitVar, yukle, yeniOyun } from './durum.js';
 import { YARATIK } from './veri.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { Dunya } from './dunya.js';
 import { nasilOynanir } from './rehber.js';
 import { tamAlinabilir, tamSurumEkrani, sessizKontrol } from './tamsurum.js';
@@ -36,7 +36,7 @@ export class Baslik {
       (async () => {
         if (s === 'NASIL OYNANIR') { await nasilOynanir(); this.mesgul = false; return; }
         if (s === 'TAM SÜRÜM') { await tamSurumEkrani(); this.secenekKur(); this.mesgul = false; return; }
-        if (s === 'DEVAM') { yukle(); await G.karart(0.08); G.degistir(new Dunya()); await G.ac(0.08); return; }
+        if (s === 'DEVAM') { yukle(); await G.karart(0.08); G.degistir(new Dunya()); await G.ac(0.08); setTimeout(() => vox('basla'), 1200); return; }
         if (kayitVar()) {
           const c = await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR']);
           if (c !== 0) { this.mesgul = false; return; }
@@ -91,7 +91,7 @@ class Giris {
   gir() { this.akis(); }
   guncelle() { this.t++; }
   async akis() {
-    await G.bekle(30);
+    await G.bekle(30); vox('basla');
     await G.soyle('Selam olsun, yolcu! Ben Dede Korkut. Ozanların ozanı, obaların aksakalıyım.');
     await G.soyle('Bu diyarda yerde, suda, ormanda, gökte yaşayan bir sürü yaratık var.');
     this.goster = 'yoldas';

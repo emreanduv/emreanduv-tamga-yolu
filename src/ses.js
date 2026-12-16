@@ -1,3 +1,4 @@
+import { dilAl } from './dil.js';
 // Küçük çip sesi: kare dalga efektleri ve döngülü ezgiler (dosya yok, hepsi kodla)
 let ac = null, ana = null, muzikKazanc = null;
 let acik = true;
@@ -64,6 +65,39 @@ function coz(dizi) {
 }
 function dizi(notalar, aralik, opt) { if (!hazir()) return; const t = ac.currentTime; coz(notalar).forEach((f, i) => nota(f, t + i * aralik, aralik * 0.95, opt)); }
 
+// ---- Konuşmalar (G127): Dede Korkut'un kısa sözleri, geliştiricinin kendi ses klonuyla (ElevenLabs, TR + EN; araclar/replik/README.md).
+// Dosyalar ilk kullanımda indirilir; iki söz arası ≥6 sn, aynı söz ≥90 sn arayla; çalarken ezgi kısılır. Dosya yoksa sessiz geçer.
+const VOX_AD = ['basla', 'karsilasma', 'yoldas', 'seviye', 'zafer', 'tamga', 'yenik', 'esya'];
+let voxAcik = true, voxSon = -99, voxDilYuklu = '';
+const voxSonAd = {}, voxTampon = {};
+try { voxAcik = localStorage.getItem('tamga-konusma') !== '0'; } catch (e) { /* varsayılan açık */ }
+const voxDil = () => (dilAl() === 'en' ? 'en' : 'tr');
+function voxYukle() {
+  const d = voxDil(); if (!hazir() || voxDilYuklu === d) return; voxDilYuklu = d;
+  for (const a of VOX_AD) {
+    const k = d + '-' + a; if (voxTampon[k]) continue;
+    voxTampon[k] = 'yukleniyor';
+    fetch('sesler/vox-' + k + '.m4a').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => new Promise((ok, red) => ac.decodeAudioData(b, ok, red)))
+      .then((t) => { voxTampon[k] = t; }).catch(() => { delete voxTampon[k]; });
+  }
+}
+export const konusmaAcik = () => voxAcik;
+export function konusmaDegistir() { voxAcik = !voxAcik; try { localStorage.setItem('tamga-konusma', voxAcik ? '1' : '0'); } catch (e) { /* */ } return voxAcik; }
+export function vox(ad) {
+  if (!acik || !voxAcik || !hazir()) return false;
+  voxYukle();
+  const tam = voxTampon[voxDil() + '-' + ad]; if (!tam || typeof tam === 'string' || ac.state !== 'running') return false;
+  const t = ac.currentTime; if (t - voxSon < 6 || t - (voxSonAd[ad] ?? -999) < 90) return false;
+  const k = ac.createBufferSource(), g = ac.createGain(); k.buffer = tam; g.gain.value = 1.6; k.connect(g); g.connect(ana); k.start(t + 0.05);
+  voxSon = t; voxSonAd[ad] = t;
+  const m = muzikKazanc.gain; m.cancelScheduledValues(t); m.setValueAtTime(m.value, t); m.linearRampToValueAtTime(0.1, t + 0.15);
+  m.setValueAtTime(0.1, t + tam.duration); m.linearRampToValueAtTime(0.35, t + tam.duration + 0.6);
+  return true;
+}
+if (typeof window !== 'undefined') window.addEventListener('pointerdown', () => voxYukle(), { passive: true, once: true });
+window.__tamgaVox = { vox, voxTampon };
+
 export const SES = {
   uyandir() { if (hazir() && ac.state === 'suspended') ac.resume(); },
   acikMi: () => acik,
@@ -80,9 +114,9 @@ export const SES = {
   sallan() { if (hazir()) nota(220, ac.currentTime, 0.1, { kay: 120, ses: 0.1, tip: 'triangle' }); },
   firlat() { if (hazir()) nota(400, ac.currentTime, 0.3, { kay: 600, ses: 0.08 }); },
   yakalandi() { dizi('C5 E5 G5 C6 - G5 C6', 0.1, { ses: 0.1 }); },
-  seviye() { dizi('C5 E5 G5 E5 G5 C6', 0.08, { ses: 0.1 }); },
+  seviye() { setTimeout(() => vox('seviye'), 700); dizi('C5 E5 G5 E5 G5 C6', 0.08, { ses: 0.1 }); },
   sifa() { dizi('E5 G5 A5 - E5 G5 A5 C6 - A5 C6 E6', 0.1, { ses: 0.08, tip: 'triangle' }); },
-  esya() { dizi('G5 C6 E6 G6', 0.07, { ses: 0.08 }); },
+  esya() { setTimeout(() => vox('esya'), 600); dizi('G5 C6 E6 G6', 0.07, { ses: 0.08 }); },
   bayildi() { dizi('E4 D4 C4 A3', 0.12, { ses: 0.1, tip: 'triangle' }); },
   unlem() { dizi('E6 B6', 0.05, { ses: 0.08 }); },
   turku() { dizi('A4 C5 D5 E5 D5 C5 D5 - E5 G5 E5 D5 C5 A4 - - A4 C5 D5 E5 G5 A5 G5 E5 D5 C5 B4 A4 - -', 0.17, { ses: 0.09, tip: 'triangle' }); },

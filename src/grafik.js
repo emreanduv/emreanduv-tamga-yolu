@@ -269,7 +269,22 @@ function binaUret(tur) {
 }
 
 // ---- YAZI VE KUTU ----
+// Tema (G125): Sistem / Aydınlık / Koyu. Aydınlık parşömen kutular (varsayılan); Koyu'da kutular gece zeminine,
+// kutu içindeki mürekkep yazı açık renge döner. Oyun dünyası kendi renginde kalır.
+const TEMA_ANAHTAR = 'tamga-yolu-tema';
+let temaSecim = 'aydinlik';
+try { temaSecim = localStorage.getItem(TEMA_ANAHTAR) || 'aydinlik'; } catch (e) { /* */ }
+const temaMq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+export const temaAl = () => temaSecim;
+export const temaKoyu = () => temaSecim === 'koyu' || (temaSecim === 'sistem' && !!(temaMq && temaMq.matches));
+export function temaSirada() {
+  const sira = ['sistem', 'aydinlik', 'koyu']; temaSecim = sira[(sira.indexOf(temaSecim) + 1) % 3];
+  try { localStorage.setItem(TEMA_ANAHTAR, temaSecim); } catch (e) { /* */ }
+  return temaSecim;
+}
+const MUREKKEP = '#1a120a';
 export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') {
+  if (renk === MUREKKEP && temaKoyu()) renk = '#f1e7d0';
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
   const s = t(metin);
   if (typeof s !== 'string' || !s.includes('İ')) { ctx.fillText(s, x, y); return; }
@@ -292,6 +307,7 @@ export function yazSig(ctx, metin, x, y, genislik, renk = '#1a120a', boy = 8, hi
 // köşelerde baklava süs (Çizim planı B4). Ölçü ve iç boşluk eskisiyle aynı: yazılar yerinden oynamaz.
 const yuvarlak = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
 export function kutu(ctx, x, y, w, h, koyu = false) {
+  if (!koyu && temaKoyu()) koyu = true;
   ctx.save();
   yuvarlak(ctx, x, y, w, h, 2.2); ctx.fillStyle = '#1a120a'; ctx.fill();
   const d = ctx.createLinearGradient(0, y, 0, y + h);

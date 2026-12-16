@@ -1678,5 +1678,11 @@
 "KENDİ MÜZİĞİM: OTOMATİK": "MY OWN MUSIC: AUTO",
 "KENDİ MÜZİĞİM: HER ZAMAN": "MY OWN MUSIC: ALWAYS",
 "Spotify ya da YouTube'da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, efektler müziğinle birlikte çalar.": "Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet and the effects mix with your music.",
-"AYARLAR → KENDİ MÜZİĞİM → HER ZAMAN seçersen oyunun ezgisi hep kapalı kalır.": "Choose SETTINGS → MY OWN MUSIC → ALWAYS to keep the game tune off for good."
+"AYARLAR → KENDİ MÜZİĞİM → HER ZAMAN seçersen oyunun ezgisi hep kapalı kalır.": "Choose SETTINGS → MY OWN MUSIC → ALWAYS to keep the game tune off for good.",
+"KONUŞMALAR: AÇIK": "VOICE LINES: ON",
+"KONUŞMALAR: KAPALI": "VOICE LINES: OFF",
+"TEMA: SİSTEM": "THEME: SYSTEM",
+"TEMA: AYDINLIK": "THEME: LIGHT",
+"TEMA: KOYU": "THEME: DARK",
+"LİSANSLAR VE KAYNAKLAR: Çizimler, müzik ve hikâye Mr. Anduv!. Dede Korkut’un sözleri geliştiricinin kendi sesinden yapay zekâ seslendirmesi (ElevenLabs). Yazı tipi Press Start 2P (CodeMan38, SIL Open Font License 1.1). Capacitor (MIT Lisansı). Bir Mr. Anduv! yapımıdır.": "LICENSES AND SOURCES: Art, music and story by Mr. Anduv!. Dede Korkut’s lines are AI voice made from the developer’s own voice (ElevenLabs). Font Press Start 2P (CodeMan38, SIL Open Font License 1.1). Capacitor (MIT License). Bir Mr. Anduv! yapımıdır."
 }

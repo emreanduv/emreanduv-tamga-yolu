@@ -2,7 +2,7 @@
 // Kayıkçı → Beş Yiğit Köprüsü (Nugget Köprüsü) → İdil Obası (SU tamgası, Aysu Hatun) → Kıyı Yolu → Bilge Kayra'nın evi (Bill)
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { YARATIK, yeniYoldas } from './veri.js';
 import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { kalip } from './grafik.js';
@@ -200,7 +200,7 @@ Object.assign(HARITA, {
           once: ['AYSU HATUN: Ben Aysu. İdil\'in sularıyla büyüdüm.', 'AYSU HATUN: Atalar, her şeyin sudan doğduğunu anlatır. Bakalım sen dalgalara dayanabilecek misin?'],
           yenilgi: 'AYSU HATUN: Vay! Akıntıya karşı yüzmeyi biliyormuşsun!',
           kazaninca: async () => {
-            D().tamgalar[2] = 'su'; b().tamga3 = true;
+            D().tamgalar[2] = 'su'; setTimeout(() => vox('tamga'), 1500); b().tamga3 = true;
             SES.yakalandi();
             await G.soyle('AYSU HATUN: Al bu SU TAMGASI\'nı. İdil seni hep hatırlayacak.');
             await G.soyle(`${D().ad}, SU TAMGASI'nı aldı!`);

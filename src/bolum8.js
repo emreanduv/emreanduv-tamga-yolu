@@ -2,7 +2,7 @@
 // Kaşgar'ın Bilgi Evi Ergenekon taşlarını canlandırır → Kuşçu Baba'nın Kartal Tüyü → Yeşil Oba'daki OD otağı: Karaçor Han
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan, yakala } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { YARATIK, yeniYoldas } from './veri.js';
 import { HARITA, bolumSonu } from './haritalar.js';
 import { KARO } from './grafik.js';
@@ -135,7 +135,7 @@ Object.assign(HARITA, {
             'KARAÇOR HAN: Bakalım yoldaş mı güçlü, tümen mi!'],
           yenilgi: 'KARAÇOR HAN: Hıh... Üçüncü kez.',
           kazaninca: async (w) => {
-            D().tamgalar[7] = 'od'; b().tamga8 = true; b().karacor3 = true; SES.yakalandi();
+            D().tamgalar[7] = 'od'; setTimeout(() => vox('tamga'), 1500); b().tamga8 = true; b().karacor3 = true; SES.yakalandi();
             await G.soyle('KARAÇOR HAN: Kara kurdum bile seninkine yetmedi. Ben yoldaşlarımı hep emirle yürüttüm...');
             await G.soyle('KARAÇOR HAN: Sen ise onlarla birlikte yürüyorsun. Fark buymuş demek.');
             await G.soyle('KARAÇOR HAN: Al bu OD TAMGASI\'nı. Sekizinci tamga senin.');

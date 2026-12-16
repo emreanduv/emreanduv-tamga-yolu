@@ -5,7 +5,7 @@ import { HARITA } from './haritalar.js';
 import { savasZemini, savasBolgesi } from './cizim/savaszemin.js';
 import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
 import { D, gor, yakala, esyaKullan, ayakta } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { takimSec, heybeAc } from './menuler.js';
 
 const kademe = (k) => (k >= 0 ? (2 + k) / 2 : 2 / (2 - k));
@@ -76,7 +76,7 @@ class Savas {
   async surekAkis() {
     const d = D(), m = this.dusman, Y = YARATIK[m.id];
     muzik('savas'); gor(m.id);
-    SES.karsilasma(); this.dg.gor = 1; this.surekMod = true;
+    SES.karsilasma(); setTimeout(() => vox('karsilasma'), 900); this.dg.gor = 1; this.surekMod = true;
     await this.bekle(20);
     await this.yazB(`Yabani ${Y.ad} çıktı!`);
     let kizgin = 0, yiyor = 0;
@@ -333,7 +333,7 @@ class Savas {
       return false;
     }
     if (this.ayar.egitici) {
-      muzik('zafer');
+      muzik('zafer'); setTimeout(() => vox('zafer'), 1200);
       this.egiticiX = 0; this.dg.gor = 0; await this.bekle(10);
       await this.yazB(`${this.ayar.egitici.ad} yenildi!`, 60);
       if (this.ayar.egitici.yenilgi) await this.yazB(this.ayar.egitici.yenilgi, 90);
@@ -347,7 +347,7 @@ class Savas {
     this.bg.gor = 0;
     await this.yazB(`${this.bAd()} bayıldı!`, 50);
     this.katilan.delete(this.biz);
-    if (!ayakta().length) {
+    if (!ayakta().length) { setTimeout(() => vox('yenik'), 900);
       if (this.ayar.kaybedilebilir) { await this.yazB(`${this.ayar.egitici ? this.ayar.egitici.ad : ''} kazandı...`, 60); return this.bitir('kaybetti'); }
       await this.yazB('Savaşacak yoldaşın kalmadı...', 60);
       await this.yazB('Gözlerin karardı!', 60);
@@ -393,6 +393,7 @@ class Savas {
     if (sallanma >= 4) {
       SES.yakalandi(); muzik('zafer');
       await this.yazB(`Yakaladın! ${YARATIK[d.id].ad} artık yoldaşın!`, 80);
+      setTimeout(() => vox('yoldas'), 300);
       const yeni = !D().bitig.yakalanan[d.id];
       yakala(d.id);
       if (yeni) await this.yazB(`${YARATIK[d.id].ad} Bitig'e yazıldı.`, 50);
