@@ -323,7 +323,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G124 rehberi atla (Dönen Sofra ✓ 12 Ara; LH, TO, HK, KR'de kartta "Rehberi kapat" zaten vardı) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G125 tema: sistem/aydınlık/koyu (Dönen Sofra ✓ 12 Ara, MA ✓ 15 Ara, KY ✓ 15 Ara, TY ✓ 16 Ara 2.5.0, Ayarlar → Tema; menü ve kartlar koyu, sahne kendi ışığında) | ⏳ | ⏳ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G126 test geri bildirimi işleme yolu | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G127 ses ve his katmanı (foley, ortam, müzik, replik, sarsıntı; Dönen Sofra ✓, MA ✓ 15 Ara, KY ✓ 15 Ara, TY ✓ 16 Ara: replikler) | ⏳ | ⏳ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G127 ses ve his katmanı (foley, ortam, müzik, replik, sarsıntı; Dönen Sofra ✓, MA ✓ 15 Ara, KY ✓ 15 Ara, TY ✓ 16 Ara: replikler, KV ✓ 16 Ara: çarpma + teslim sesi) | ⏳ | ⏳ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G128 mola + ana menü + arka planda kendiliğinden mola | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G129 Maçın akışı (baskı + xG yarışı) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G130 Duran top tahtası | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
