@@ -1,5 +1,13 @@
 # Tamga Yolu
 
+<!-- mr-anduv:bas -->
+> **Yoldaşını seç, Bitig'i doldur, sekiz tamgayı topla. Mr. Anduv! evren kitabı da bu depoda. iOS ve Android.**
+>
+> [App Store](https://apps.apple.com/tr/app/id6836187844) · [Gizlilik](https://emreanduv.github.io/tamga-yolu/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Bir Mr. Anduv! yapımıdır.
 
 Kurt Yolu'nun dünyasında geçen, karo karo yürünen, yoldaş toplanan ve tamga kazanılan bir yol oyunu.
