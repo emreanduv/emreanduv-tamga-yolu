@@ -1673,5 +1673,10 @@
 "Tam Sürüm geri yüklendi.": "Full Version restored.",
 "Bu hesapta bir satın alma bulunamadı.": "No purchase was found on this account.",
 "SATIN ALIMI GERİ YÜKLE": "RESTORE PURCHASE",
-"REHBERİ ATLA": "SKIP GUIDE"
+"REHBERİ ATLA": "SKIP GUIDE",
+"KENDİ MÜZİĞİN": "YOUR OWN MUSIC",
+"KENDİ MÜZİĞİM: OTOMATİK": "MY OWN MUSIC: AUTO",
+"KENDİ MÜZİĞİM: HER ZAMAN": "MY OWN MUSIC: ALWAYS",
+"Spotify ya da YouTube'da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, efektler müziğinle birlikte çalar.": "Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet and the effects mix with your music.",
+"AYARLAR → KENDİ MÜZİĞİM → HER ZAMAN seçersen oyunun ezgisi hep kapalı kalır.": "Choose SETTINGS → MY OWN MUSIC → ALWAYS to keep the game tune off for good."
 }

@@ -29,6 +29,7 @@ const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
 // [başlık, sayfalar]
 export const IPUCU = {
   yuru: ['YÜRÜMEK VE KONUŞMAK', ['Yön tuşlarıyla yürü. A ile konuş, tabelaya ve eşyaya bak. B basılıyken koşarsın.', 'MENÜ ile yoldaşlarını, heybeni ve Bitig\'i açarsın. Oyun her kapıda kendiliğinden kaydedilir; MENÜ → KAYDET ile de kaydedebilirsin.']],
+  muzik: ['KENDİ MÜZİĞİN', ["Spotify ya da YouTube'da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, efektler müziğinle birlikte çalar.", "AYARLAR → KENDİ MÜZİĞİM → HER ZAMAN seçersen oyunun ezgisi hep kapalı kalır."]],
   hedef: ['YOLUNU BUL', ['Nereye gideceğini bilemezsen MENÜ → YOL sıradaki hedefini söyler.', 'Kasabalarda insanlarla konuş: çoğu sana bir sonraki adımı fısıldar.']],
   savas: ['DÖVÜŞ', ['SALDIR ile hamle seç. Her hamlenin bir tipi var: GÖK yeli, YEL odu, OD göğü yener.', '"ÇOK ETKİLİ" yazısına dikkat et. Canı azalan yoldaşını DEĞİŞ ile geri çek, HEYBE\'den kımız ya da şifalı ot ver.']],
   kement: ['YOLDAŞ YAKALAMAK', ['Yabani bir yoldaşı önce biraz hırpala, sonra HEYBE → KEMENT at. Canı azaldıkça kement daha kolay tutar.', 'Uyuyan ya da zehirlenen yoldaş daha kolay gelir. Takımda en çok altı yoldaş olur; fazlası ağıla gider.']],
@@ -38,7 +39,7 @@ export const IPUCU = {
   yol: ['YOL BİLGİLERİ', ['KES: yolu kapatan fidanlara bakıp A\'ya bas. BİNEK AT: açık havada HEYBE\'den kullan, hızlanırsın.', 'YÜZ: suya bakıp A\'ya bas, sal kurarsın. KARTAL TÜYÜ: YEL ya da GÖK yoldaşınla uğradığın obalara uçarsın.']],
   basamak: ['KORKUT\'UN YOLU', ['Dede Korkut\'un otağından 1923 basamaklı yola çıkarsın. Her 25 basamakta bir yiğit, her 100 basamakta eski bir tanıdık bekler.', 'Her katın sahanlığında bir otacı var. Bazı basamaklarda efsaneler yolunu keser.']],
 };
-const SIRA = ['yuru', 'hedef', 'savas', 'kement', 'otaci', 'tamga', 'ogreti', 'yol', 'basamak'];
+const SIRA = ['yuru', 'hedef', 'savas', 'kement', 'otaci', 'tamga', 'ogreti', 'yol', 'basamak', 'muzik'];
 // Her ipucunun ne zaman çıkacağı (savaş ipucu dövüşün hemen önünde ayrıca çağrılır)
 const KOSUL = {
   yuru: () => true,
@@ -49,6 +50,7 @@ const KOSUL = {
   ogreti: () => Object.keys(D().heybe).some((k) => k.startsWith('og_')),
   yol: () => ['kes', 'binek', 'yuz', 'tuy'].some((k) => D().heybe[k]),
   basamak: () => !!D().bayrak.yolAnlatti,
+  muzik: () => !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()),
 };
 
 export function durum() { return oku(ANAHTAR, null) || { gor: {}, kapali: false }; }
@@ -158,6 +160,9 @@ export async function verileriSil() {
 export async function ayarlar() {
   for (;;) {
     const l = [[SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI', async () => SES.degistir()], ['NASIL OYNANIR', nasilOynanir]];
+    // Kendi müziğinle oyna (G140): OTOMATİK = Spotify/YouTube çalıyorsa ezgi susar; HER ZAMAN = ezgi hiç çalmaz
+    const SK = window.SesKurtarici;
+    if (SK && SK.disMuzikAyar) l.splice(1, 0, [SK.disMuzikAyar() === 'acik' ? 'KENDİ MÜZİĞİM: HER ZAMAN' : 'KENDİ MÜZİĞİM: OTOMATİK', async () => { SK.disMuzikAyar(SK.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); }]);
     l.push([dilAl() === 'tr' ? 'DİL: TÜRKÇE' : 'LANGUAGE: ENGLISH', async () => dilAyarla(dilAl() === 'tr' ? 'en' : 'tr')]);
     if (tamAlinabilir()) l.push(['TAM SÜRÜM', async () => { await tamSurumEkrani(); }], ['SATIN ALIMI GERİ YÜKLE', async () => { await G.soyle((await geriYukle()) ? 'Tam Sürüm geri yüklendi.' : 'Bu hesapta bir satın alma bulunamadı.'); }]);
     if (mobil()) l.push(['PUAN VER', puanVer]);

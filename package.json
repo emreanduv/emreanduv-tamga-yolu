@@ -1,6 +1,6 @@
 {
   "name": "tamga-yolu",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Tamga Yolu. Bir Mr. Anduv! yapımıdır.",
   "scripts": {
     "dev": "vite --host",

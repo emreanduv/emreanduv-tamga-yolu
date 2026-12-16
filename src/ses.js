@@ -3,19 +3,26 @@ let ac = null, ana = null, muzikKazanc = null;
 let acik = true;
 try { acik = localStorage.getItem('tamga-ses') !== '0'; } catch (e) { /* */ }
 
+// Kendi müziğinle oyna (G140): Spotify/YouTube çalıyorsa (ya da Ayarlar'da "Her zaman") ezgiler susar, efektler sürer
+const disMz = () => { try { return !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()); } catch (e) { return false; } };
+function muzikSesi() { if (!ac || !muzikKazanc) return; const t = ac.currentTime; muzikKazanc.gain.cancelScheduledValues(t); muzikKazanc.gain.setTargetAtTime(disMz() ? 0 : 0.35, t, 0.25); }
+if (typeof window !== 'undefined') window.addEventListener('mranduv-dismuzik', muzikSesi);
+export const disMuzikAyar = (v) => (window.SesKurtarici && SesKurtarici.disMuzikAyar ? SesKurtarici.disMuzikAyar(v) : 'oto');
+
 function hazir() {
   if (ac) return true;
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     ana = ac.createGain(); ana.gain.value = acik ? 0.5 : 0; ana.connect(ac.destination);
-    muzikKazanc = ac.createGain(); muzikKazanc.gain.value = 0.35; muzikKazanc.connect(ana);
+    muzikKazanc = ac.createGain(); muzikKazanc.gain.value = disMz() ? 0 : 0.35; muzikKazanc.connect(ana);
     return true;
   } catch (e) { return false; }
 }
 
 // iPhone sessiz anahtarı açıkken Web Audio susar: oturumu "playback" yap (iOS 17+). Kilit her dokunuşta/tuşta açılır,
 // boş tampon çalınır; uygulamaya dönünce yeniden başlar (Çizim planı ses kuralı, Demir Kağnı v0.3.1 ensureAudio).
-try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* */ }
+// ses-kurtarici.js v4 varsa oturum türünü o yönetir (dış müzik çalıyorsa 'ambient' — Spotify durmasın, G140)
+try { if (navigator.audioSession && !(window.SesKurtarici && SesKurtarici.disMuzik)) navigator.audioSession.type = 'playback'; } catch (e) { /* */ }
 let kilitAcik = false;
 function kilidiAc() {
   if (!hazir()) return;
