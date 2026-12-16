@@ -8,7 +8,8 @@ import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
 import { G, GIRIS } from './motor.js';
 import { D } from './durum.js';
-import { SES } from './ses.js';
+import { SES, konusmaAcik, konusmaDegistir } from './ses.js';
+import { temaAl, temaSirada } from './grafik.js';
 import { bulutSil } from './bulut.js';
 import pkg from '../package.json';
 import { tamAlinabilir, tamSurumEkrani, geriYukle } from './tamsurum.js';
@@ -95,7 +96,7 @@ export async function nasilOynanir() {
     const l = SIRA.map((k) => (d.gor[k] ? '' : '•') + IPUCU[k][0]);
     const ek = [d.kapali ? 'REHBERİ AÇ' : 'GERİ', ...(d.kapali ? ['GERİ'] : [])];
     const i = await G.secim([...l, 'LİSANSLAR', ...ek], 4, 0);
-    if (i === SIRA.length) { await G.soyle('LİSANSLAR VE KAYNAKLAR: Çizimler, müzik ve hikâye Mr. Anduv!. Yazı tipi Press Start 2P (CodeMan38, SIL Open Font License 1.1). Capacitor (MIT Lisansı). Bir Mr. Anduv! yapımıdır.'); continue; }
+    if (i === SIRA.length) { await G.soyle('LİSANSLAR VE KAYNAKLAR: Çizimler, müzik ve hikâye Mr. Anduv!. Dede Korkut’un sözleri geliştiricinin kendi sesinden yapay zekâ seslendirmesi (ElevenLabs). Yazı tipi Press Start 2P (CodeMan38, SIL Open Font License 1.1). Capacitor (MIT Lisansı). Bir Mr. Anduv! yapımıdır.'); continue; }
     if (i > SIRA.length) { const j = i - 1; if (d.kapali && j === SIRA.length) { const d2 = durum(); d2.kapali = false; kaydetR(d2); await G.soyle('Rehber yeniden açıldı.'); continue; } return; }
     if (i < SIRA.length) { const k = SIRA[i]; const d2 = durum(); d2.gor[k] = 1; kaydetR(d2); await kartGoster(k); continue; }
     if (d.kapali && i === SIRA.length) { const d2 = durum(); d2.kapali = false; kaydetR(d2); await G.soyle('Rehber yeniden açıldı.'); continue; }
@@ -159,7 +160,10 @@ export async function verileriSil() {
 
 export async function ayarlar() {
   for (;;) {
-    const l = [[SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI', async () => SES.degistir()], ['NASIL OYNANIR', nasilOynanir]];
+    const TEMA_AD = { sistem: 'TEMA: SİSTEM', aydinlik: 'TEMA: AYDINLIK', koyu: 'TEMA: KOYU' };
+    const l = [[SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI', async () => SES.degistir()],
+      [konusmaAcik() ? 'KONUŞMALAR: AÇIK' : 'KONUŞMALAR: KAPALI', async () => konusmaDegistir()],
+      [TEMA_AD[temaAl()], async () => temaSirada()], ['NASIL OYNANIR', nasilOynanir]];
     // Kendi müziğinle oyna (G140): OTOMATİK = Spotify/YouTube çalıyorsa ezgi susar; HER ZAMAN = ezgi hiç çalmaz
     const SK = window.SesKurtarici;
     if (SK && SK.disMuzikAyar) l.splice(1, 0, [SK.disMuzikAyar() === 'acik' ? 'KENDİ MÜZİĞİM: HER ZAMAN' : 'KENDİ MÜZİĞİM: OTOMATİK', async () => { SK.disMuzikAyar(SK.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); }]);

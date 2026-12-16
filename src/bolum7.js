@@ -2,7 +2,7 @@
 // Susamış nöbetçi → Kaşgar (geçiş çağı: Darüşşifa, bedesten, kümbet; Hoca, Derviş, Ahi Usta) → Kara Tümen kalesi → YEL otağı
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { yeniYoldas } from './veri.js';
 import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 import { SONRAKI_KISILER } from './ileri.js';
@@ -209,7 +209,7 @@ Object.assign(HARITA, {
           once: ['ŞAHİN BEY: Kaşgar\'ı Karaçor\'dan sen mi kurtardın? Demek yelin önüne geçebiliyorsun.', 'ŞAHİN BEY: Bakalım fırtınaya da dayanabilecek misin!'],
           yenilgi: 'ŞAHİN BEY: Rüzgâr seni de taşıyamadı. Takdir ettim!',
           kazaninca: async () => {
-            D().tamgalar[6] = 'yel'; b().tamga7 = true; SES.yakalandi();
+            D().tamgalar[6] = 'yel'; setTimeout(() => vox('tamga'), 1500); b().tamga7 = true; SES.yakalandi();
             await G.soyle('ŞAHİN BEY: Al bu YEL TAMGASI\'nı. Artık yedi tamgan var.');
             await G.soyle(`${D().ad}, YEL TAMGASI'nı aldı!`);
             esyaEkle('og_yildirim', 1); SES.esya();

@@ -4,7 +4,7 @@
 import { G, GIRIS } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan, hepsiniIyilestir, yakala, gor } from './durum.js';
 import { YARATIK, yeniYoldas } from './veri.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { kalip, yaz, kutu, GW, GH } from './grafik.js';
 import { bedesten, agil } from './menuler.js';
 import { tamAlinabilir, tamSurumEkrani } from './tamsurum.js';
@@ -422,7 +422,7 @@ export const HARITA = {
           once: ['BASAT: Ben Basat! Tepegöz\'ü yenen yiğidin ta kendisi!', 'BASAT: Sonra onunla dost olduk. Şimdi o benim yoldaşım.', 'BASAT: Yer kadar sağlam olmayanı tamgaya layık görmem. Göster bakalım!'],
           yenilgi: 'BASAT: Hah! Kaya bile senin önünde eğildi!',
           kazaninca: async () => {
-            D().tamgalar[0] = 'yer'; b().tamga1 = true;
+            D().tamgalar[0] = 'yer'; setTimeout(() => vox('tamga'), 1500); b().tamga1 = true;
             SES.yakalandi();
             await G.soyle(`BASAT: Al bu YER TAMGASI\'nı. Artık ${D().ad}, Basat\'ın onayını taşıyor!`);
             await G.soyle(`${D().ad}, YER TAMGASI\'nı aldı!`);

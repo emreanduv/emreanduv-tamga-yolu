@@ -1,7 +1,7 @@
 // 2. bölüm: Ergenekon mağarası → Ergenekon Vadisi → Demirci Obası (DEMİR tamgası)
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { kalip } from './grafik.js';
 import { HARITA, bolumSonu, rakipTur } from './haritalar.js';
 
@@ -252,7 +252,7 @@ Object.assign(HARITA, {
           once: ['DEMİRCİ KAYAN: Ben Demirci Kayan. Atalarım Ergenekon\'un demir dağını eritenlerin soyundandır.', 'DEMİRCİ KAYAN: Demir sabırla dövülür. Bakalım sen ateşe dayanabilecek misin?'],
           yenilgi: 'DEMİRCİ KAYAN: Hah! Demiri eriten ateş senin yüreğindeymiş!',
           kazaninca: async () => {
-            D().tamgalar[1] = 'demir'; b().tamga2 = true;
+            D().tamgalar[1] = 'demir'; setTimeout(() => vox('tamga'), 1500); b().tamga2 = true;
             SES.yakalandi();
             await G.soyle('DEMİRCİ KAYAN: Al bu DEMİR TAMGASI\'nı. Ocağımda senin için dövdüm.');
             await G.soyle(`${D().ad}, DEMİR TAMGASI'nı aldı!`);

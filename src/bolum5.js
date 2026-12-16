@@ -1,7 +1,7 @@
 // 5. bölüm: Kaya Tüneli → Balballar Ovası → Sekizinci Yol → Ötüken (Yellow'daki Rock Tunnel, Lavender, Route 8 ve Celadon)
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
-import { SES, muzik } from './ses.js';
+import { SES, muzik, vox } from './ses.js';
 import { YARATIK, yeniYoldas } from './veri.js';
 import { HARITA, bolumSonu } from './haritalar.js';
 import { bedesten } from './menuler.js';
@@ -322,7 +322,7 @@ Object.assign(HARITA, {
           once: ['AYGÜL HATUN: Hoş geldin. Ben Aygül, Ötüken ormanının bekçisiyim.', 'AYGÜL HATUN: Kutlu orman kimseye kendini kolay açmaz. Bakalım sana açılacak mı?'],
           yenilgi: 'AYGÜL HATUN: Orman sana yol verdi. Ben de vereyim.',
           kazaninca: async () => {
-            D().tamgalar[4] = 'agac'; b().tamga5 = true;
+            D().tamgalar[4] = 'agac'; setTimeout(() => vox('tamga'), 1500); b().tamga5 = true;
             SES.yakalandi();
             await G.soyle('AYGÜL HATUN: Al bu AĞAÇ TAMGASI\'nı. Ormanın kökleri gibi sağlam ol.');
             await G.soyle(`${D().ad}, AĞAÇ TAMGASI'nı aldı!`);
