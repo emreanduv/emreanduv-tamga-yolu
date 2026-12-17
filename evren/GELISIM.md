@@ -186,6 +186,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G142 | 🤝 Ortak çalışma: ChatGPT + Claude: iki ajan Mr. Anduv! Studio'nun ortak geliştirme ekibidir, GitHub ortak hafızadır (protokol: mranduv-studio `AGENTS.md`). Her ürün deposunun kökünde `AGENTS.md` (özet, denetim komutları, main push tetikleri) ve `CLAUDE.md`'de "Ortak çalışma" bölümü bulunur. İşe başlamadan önce dallar, açık PR'lar, Issue'lar ve öbür ajanın son işleri okunur; görev Issue'da sahiplenilir; iş `claude/…`/`chatgpt/…` dalında yapılır; öbürünün kodu ezilmez, düzeltme ayrı commit olur; inceleme denetim çıktısıyla PR'a yazılır; main'e birleştirme, mağaza ve PR kapatma Emre onayıyla | Bütün ürünler · 13 Ara 2026 | Emre: "ChatGPT ve Claude Mr. Anduv! Studio'nun ortak geliştirme ekibidir; GitHub ortak hafızamız ve koordinasyon merkezimiz … sadece Dönen Sofra için değil, tüm proje oyun ve uygulamalarımız için" |
 | G141 | 🤖 Yüzde yüz otomasyon: her süreç (derleme, test, mağaza gönderimi, metin, görsel, veri) önce insansız kurulur (GitHub Actions, App Store Connect API, Google Play, Meta `ovr-platform-util`, `steamcmd`); olmazsa Claude'un uzaktan yürüttüğü adım (telefondan da çalışan yol); en son çare Emre'nin küçük elle işi. Emre'ye yalnız bir kez yapılacak kilit kalır (şifre, kod, bir kez girilen GitHub Secrets değeri, yasal beyan, ödeme). Sırrı eksik otomasyon başarısız olmaz, uyarıp atlar. Elle yapılan her adım bitince otomasyonu kurulur. İlk örnek: Kervan Yolu `quest-yukle.yml` (Quest APK → Meta LIVE) | Bütün ürünler · 15 Ara 2026 | Emre: "mümkünse yüzde yüz otomasyon hedefliyoruz, mümkün değilse ufak tefek manuel işler pc başı işler bende son çare olarak" |
 | G143 | 🏘️ Yapılar Blender modelinden, kutu değil: 3B oyunlarda bina, ev, apartman koddan kutu olarak değil Blender modelinden gelir (yerli tarza uygun: Türk taşra apartmanı zemin kat dükkân + tente, çıkma balkon, saçaklı kırma çatı, güneş enerjili su ısıtıcısı, baca, anten, klima). Çok sayıda bina örneklenir (InstancedMesh), bina başına az üçgen, malzeme az (çizim çağrısı); pencereler cephe dokusundan. Yalnız örnekli ağlardan oluşan grup bütün olarak ölçülüp taşınmaz (Box3.setFromObject örnekleri görmez). Örnek: emreanduv/kervan-yolu `araclar/bina/bina.py`, `www/js/bina-model.js` (16 Ara 2026). |
+| G144 | 👔 Menajerin iş hayatı kulüp kariyerinde de: güven dibe vurunca görevden alınma, istifa, işsizlik, başka kulüplerden iş teklifi (CBM `core/is.js`; KM'de yalnız milli takımda vardı) | KM/CBM çapraz kontrol · 17 Ara 2026 | Gerçekçilik: hedefin tutmaması sonuçsuz kalmasın |
+| G145 | 🏆 Challenge modu: gerçek sezonun ortasından devral, o güne kadarki gerçek sonuçlarla (aynı veri: emreanduv.github.io `veri/gercek-dunya/v1/maclar-<lig>.json`; KM bugün yalnız gerçek maç sırasını kullanıyor) | KM/CBM çapraz kontrol · 17 Ara 2026 | Gerçek veri |
 
 - **G120** (6 Aralık 2026, haftalık kalite taraması): MA'da menüde çöl havası, savaşta orkestral savaş havası (mehter davulu yedek), kılıç çarpışması, kırılma, çarpma, akçe, düğme gerçek kayıt. KY'de vuruş, tam vuruş, ıska, hasar, düğme. TO'da top, tüfek, patlama (gücüne göre perde), ok, isabet, düğme; Apple inceleme cevabı buna göre. HK'de kılıç, zırh, gürz, ok, top, patlama, Hisar'a vuruş, kule yıkılışı, akçe, düğme + Yardım'a Lisanslar ve kaynaklar. Aynı gün `his.js`: `His.olay()` telefonu da titretir (büyük → ağır, orta → orta), TY, TU, GÖ, LH, TO, DK, KY'ye kopyalandı.
 - **G116–G119** (6 Aralık 2026, Emre: "önce evrenimiz, sonra yardımcılar"): öncelik kuralı 19 reponun CLAUDE.md'sinde (HUKUK 15). **G117** ortak `his.js` (kaynak `ortak/his.js`, birebir kopyalanır): TU, TO, Demir Kağnı, LH, GÖ'de eski her kare rastgele titreşim yerine yumuşak travma² sarsıntı + vuruş duraklaması; KY'de Phaser kamera sarsıntısı ayara uyar (`His.kamera`); TY'de savaş vuruşunda sarsıntı. Telefon ölçüsünde duman denemesi hatasız. **G118** `docs/GDD.md` 14 oyunda (Demir Kağnı, Yel Kanadı dahil; check_docs 0 hata). **G119** KR'de `diyalog.js` + `diyaloglar.js`, ikinci gece Rüstem Efendi ipucu konuşması, `diyalog-denetim.js` yayın kontrolünde. Ayrıca KM3 web: ekran kartı yoklaması (Dell RX 580 + Claude paneli GL 36061 çökmesi → hafif çizim).
@@ -210,7 +212,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G14 telefon ölçüsünde deneme | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ |
 | G15 parmakla kaydırma / ana eylem görünür | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ | ? |
 | G16 Godot yedek yazı | ✓ | ✓ | — | — | — | ? | ? | — | ? | ? | ? | — | — | — | — |
-| G17 düzenleme + paket | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G17 düzenleme + paket | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G18 haftalık kadro | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G19 hareket yumuşatma / eğim | ✓ | ✓ | — | ? | ? | ? | ? | ? | — | ? | — | — | — | — | ? |
 | G20 titreşim / vuruş ağırlığı | ✓ | — | ? | ? | ? | ? | ? | ? | ? | ? | — | — | — | ⏳ | ? |
@@ -220,16 +222,16 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — | ✓ | — |
 | G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | ? | ? |
-| G27 transfer talebi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G27 transfer talebi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G30 tesisler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G31 söylentiler | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G30 tesisler | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G31 söylentiler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G35 scout + veri analisti | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G36 soyunma odası | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
@@ -259,10 +261,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G66 scout merkezi ve SD'ye otomatik | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G69 sürpriz transfer | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ✓ | — |
 | G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | — |
 | G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -340,6 +342,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G142 ortak çalışma ChatGPT + Claude (AGENTS.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G141 yüzde yüz otomasyon (Quest yüklemesi, mağaza gönderimi, derleme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
+| G144 iş hayatı (görevden alınma, iş teklifi) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G145 Challenge modu (gerçek sonuçlarla devral) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
 
@@ -397,3 +401,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - 12 Ara 2026 öğleden sonra: Kervan Yolu 1.3.7'ye bina cephesi (sıva fotoğrafı + PVC pencere), liman sahası beton döşeme ve gerçek motor kaydı (tırda dizel, otomobilde kendi perdesi, kabinde boğuk) girdi. Yel Kanadı 1.0.4'e Mr. Anduv! FM (G92). G124 Rehberi atla: Yokuş Yolu ve Tulpar'a eklendi; KM, CBM, MA, KY, NS, YR'de zaten vardı.
 
 - **G137** (12 Ara 2026): ilk adım Kervan Yolu trafiği: otomobil, hatchback, SUV ve taksi oyuncunun otomobil modelinden, trafik tırının çekicisi `tir.glb`'den, dolmuş yeni Blender modelinden (`araclar/dolmus/dolmus.py` → `www/model/dolmus.glb`); kutu gövdeler yalnız model yüklenmezse yedek. Aynı gün otobüs, pikap, servis aracı, ambulans, SUV/saha ekibi de kendi Blender modelleriyle (`araclar/<ad>/<ad>.py` → `www/model/<ad>.glb`, ortak `modelTak`); jandarma, polis ve refakat aracı yeni gövdelerde. Kutu kalan: arazöz kabini, traktör kaputu. Sonra ürün ürün tarama (bkz. proje belgesi `claude/kalite-taramasi.md`).
+- **KM ↔ CBM çapraz kontrol (17 Ara 2026):** G17 CBM'de 4.27.8'de (KMPAKET1) yapılmış, hücre ✓. G140 CBM'de yalnız champion-4'e [skip ci] ile gitmişti; champion-beta ve kaynakta (legend-heads cbm4-kaynak) yoktu, bir sonraki mağaza derlemesi kaybedecekti → CBM 4.27.10 (kaptan-mecit PR #33, legend-heads PR #3): ses-kurtarici v4, FM v2.2, iOS/Android dış ses bildirimi, Android nesil sayacı. G30 KM'de yönetim kurulu istekleriyle (tesis/akademi, 0.20) var. CBM'de olup KM lig modunda olmayan FM derinliği (G27, G31, G35/G66, G36, G69, yeni G144, G145) KM için ⏳ yapıldı (14 Kas'taki '—' kararı KM lig modu büyüdüğü için değişti).
