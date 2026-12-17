@@ -226,7 +226,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G30 tesisler | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G31 söylentiler | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G31 söylentiler | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -342,7 +342,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G142 ortak çalışma ChatGPT + Claude (AGENTS.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G141 yüzde yüz otomasyon (Quest yüklemesi, mağaza gönderimi, derleme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
-| G144 iş hayatı (görevden alınma, iş teklifi) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G144 iş hayatı (görevden alınma, iş teklifi) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 | G145 Challenge modu (gerçek sonuçlarla devral) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Notlar
@@ -402,3 +402,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 
 - **G137** (12 Ara 2026): ilk adım Kervan Yolu trafiği: otomobil, hatchback, SUV ve taksi oyuncunun otomobil modelinden, trafik tırının çekicisi `tir.glb`'den, dolmuş yeni Blender modelinden (`araclar/dolmus/dolmus.py` → `www/model/dolmus.glb`); kutu gövdeler yalnız model yüklenmezse yedek. Aynı gün otobüs, pikap, servis aracı, ambulans, SUV/saha ekibi de kendi Blender modelleriyle (`araclar/<ad>/<ad>.py` → `www/model/<ad>.glb`, ortak `modelTak`); jandarma, polis ve refakat aracı yeni gövdelerde. Kutu kalan: arazöz kabini, traktör kaputu. Sonra ürün ürün tarama (bkz. proje belgesi `claude/kalite-taramasi.md`).
 - **KM ↔ CBM çapraz kontrol (17 Ara 2026):** G17 CBM'de 4.27.8'de (KMPAKET1) yapılmış, hücre ✓. G140 CBM'de yalnız champion-4'e [skip ci] ile gitmişti; champion-beta ve kaynakta (legend-heads cbm4-kaynak) yoktu, bir sonraki mağaza derlemesi kaybedecekti → CBM 4.27.10 (kaptan-mecit PR #33, legend-heads PR #3): ses-kurtarici v4, FM v2.2, iOS/Android dış ses bildirimi, Android nesil sayacı. G30 KM'de yönetim kurulu istekleriyle (tesis/akademi, 0.20) var. CBM'de olup KM lig modunda olmayan FM derinliği (G27, G31, G35/G66, G36, G69, yeni G144, G145) KM için ⏳ yapıldı (14 Kas'taki '—' kararı KM lig modu büyüdüğü için değişti).
+- **G144 ve G31 KM (17 Ara 2026):** Kaptan Mecit 1.7.27 (beta, PR #36): görevden alınma/istifa/iş teklifleri/büyük kulüp teklifi ve kariyer geçmişi; transfer söylentileri + yalanlama kararı. Denemeler `km3/dene/is_hayati_dene.gd`, `soylenti_dene.gd`. Sıradaki KM ⏳: G27 transfer talebi, G69 sürpriz transfer, G36 soyunma odası, G35/G66 scout, G145 Challenge.
