@@ -4,6 +4,10 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 17 Aralık 2026 akşam: 10 güncelleme App Store incelemesinde (Emre'nin onayı: "TestFlight'takileri beğendim, mağazaya ver")
+
+Malazgirt 2.5.1 (40), Kervan Yolu 1.3.19 (140), Yokuş Yolu 1.0.6 (16), Yaşam Rehberi 1.6.10 (62), Dönen Sofra 1.1.2 (68), Tamga Yolu 1.0.4 (10), Nutuk Salonu 1.2.7 (19), Karagöz ile Hacivat 1.1.5 (14), Yel Kanadı 1.0.5 (13), Kurt Yolu 1.6.5 (28): hepsi WAITING_FOR_REVIEW (asc_hepsi ile doğrulandı). Kaptan Mecit 1.7.26 ve CBM 4.27.10 zaten incelemede (1.7.27 bekler). Onay gelince her ürünün store/SON-SURUM'u güncellenir.
+
 ## 12 Aralık 2026 öğlen (App Store durumu asc_hepsi ile okundu: 12 ürün yayında)
 
 | Ürün | main | App Store | Google Play | Sıradaki adım |
