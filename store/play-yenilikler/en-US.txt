@@ -1,3 +1,1 @@
-- Dede Korkut now speaks: short lines at key moments of the journey (Turkish and English).
-- Theme in Settings: System, Light or Dark.
-- Play with your own music: when music is playing from another app, the game no longer stops it; the game's music goes quiet and sound effects mix in. Settings > My own music: Automatic or Always.
+The first 23 maps are now free: the first road, Ergenekon and the IRON tamga, all the way to the Idil camp. Nothing changes if you already own the Full Version.

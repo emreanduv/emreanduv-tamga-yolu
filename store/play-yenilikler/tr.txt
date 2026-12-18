@@ -1,3 +1,1 @@
-- Dede Korkut artık konuşuyor: yolculuğun önemli anlarında kısa sözler (Türkçe ve İngilizce).
-- Ayarlar'da Tema: Sistem, Aydınlık ya da Koyu.
-- Kendi müziğinle oyna: telefonda başka bir uygulamadan müzik dinlerken oyun onu durdurmaz; oyunun müziği susar, efektler karışarak çalar. Ayarlar > Kendi müziğim: Otomatik ya da Her zaman.
+İlk 23 harita artık ücretsiz: birinci yol, Ergenekon ve DEMİR tamgası, İdil Obası'na kadar. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.
