@@ -336,3 +336,12 @@ Emre: "mümkünse yüzde yüz otomasyon hedefliyoruz, mümkün değilse ufak tef
 - Sıra: (1) tam otomatik iş akışı (GitHub Actions, mağaza API'leri, komut satırı araçları); (2) Claude'un uzaktan yürüttüğü adım, telefondan da çalışan yol; (3) en son çare Emre'nin küçük elle işi. PC başına geçmeyi gerektiren yol en son seçilir.
 - Emre'ye kalan yalnız başkasının yapamayacağı kilittir (şifre, iki adımlı kod, bir kez girilen GitHub Secrets değeri, yasal beyan, ödeme) ve bir kez yapılacak biçimde kurulur.
 - Elle yapılan her adım bitince "bunu nasıl otomatikleştiririm" sorulur ve otomasyonu kurulur. Sırrı eksik otomasyon başarısız olmaz, uyarıp atlar; sır gelince kendiliğinden çalışır. Gelişim Defteri G141.
+
+## 15. 23 kuralı: ilk 23 bölüm ücretsiz (Emre'nin yönü, 19 Aralık 2026)
+
+Emre: "her oyunumuz 1923 bölüm olduğu için ilk 23 bölüm ücretsiz olsun her oyun ve uygulamamızda." 1923 imzasının fiyattaki karşılığıdır; mevcut ve gelecekteki bütün oyun ve uygulamalar için geçerlidir.
+- **Yeni oyuncu:** ilk 23 bölüm ücretsiz. 23. bölümü bitirince bölüm sonunda kibar Tam Sürüm ekranı çıkar ("23 bölüm ücretsizdi, hepsini bitirdin"); ilerleme kayıtlıdır, satın alınca kaldığı yerden sürer.
+- **Eski oyuncu:** 23'ü çoktan geçmiş ve Tam Sürüm'ü almamış oyuncu bulunduğu yerin üstündeki ilk 23 katına kadar devam eder: 25. bölümdeki 23 × 2 = 46'da, 50'deki 23 × 3 = 69'da, 80'deki 23 × 4 = 92'de durur. Sınır bir kez hesaplanıp kayda yazılır, sonra büyümez.
+- **Bölüm birimi:** bölüm, sefer, maç, gece; oyun neyi sayıyorsa. Fiyat değişmez: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm). Yaşam Rehberi ve Nutuk Salonu tamamen ücretsiz kalır.
+- **Yeni oyun:** ilk derlemeden itibaren ortak çekirdekle kurulur: `ortak/tam-surum.js` → `TamSurum.kilitVar(n, h)` / `TamSurum.sinir(h)`. Mağaza ve oyun içi metinler "ilk 23 bölüm ücretsiz" der. Gelişim Defteri G146.
+
