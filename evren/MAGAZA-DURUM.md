@@ -4,6 +4,14 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 18 Aralık 2026 öğleden sonra: bayrak düzeltmesi bütün mağazalarda (Emre'nin onayı)
+Türk bayrağı 2893 cetveline birebir (HUKUK H15) giren ürünler yeni sürümle gönderildi:
+- Kervan Yolu 1.3.20: App Store (141) WAITING_FOR_REVIEW; Google Play üretim 1.3.20 (19) incelemede; Quest APK hazır, `META_APP_SECRET` eklenmediği için Meta'ya yüklenmedi.
+- Nutuk Salonu 1.2.8: App Store (20) WAITING_FOR_REVIEW; Google Play kapalı test 1.2.8 (12) incelemede.
+- Yaşam Rehberi 1.7.1: App Store (64) WAITING_FOR_REVIEW (başka oturum gönderdi); Google Play'de önceki sürüm incelemede, onay gelince play-yukle yeniden çalıştırılır.
+- Denge: mağazada değil, düzeltme main'de.
+Onay gelince her ürünün store/SON-SURUM'u güncellenir.
+
 ## 17 Aralık 2026 akşam: Google Play otomatik (G141, bütün ürünler)
 
 Play'e yükleme artık anahtarsız ve insansız: her repoda `.github/workflows/play-yukle.yml` + `araclar/play-yukle.py` (kaynak `ortak/play/`). Android derlemesi main'de bitince builds dalındaki imzalı AAB ürünün en ileri kanalına gider (üretim varsa üretim, yoksa kapalı test). `mranduv-play-yayin` hizmet hesabına Play Console'da hesap düzeyinde yayın izni verildi (finans ve sipariş yok).
