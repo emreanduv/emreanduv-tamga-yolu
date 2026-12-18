@@ -346,7 +346,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 | G144 iş hayatı (görevden alınma, iş teklifi) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 | G145 Challenge modu (gerçek sonuçlarla devral) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
-| G146 23 kuralı: ilk 23 bölüm ücretsiz, sonra 23'ün katında kilit | ✓ beta | ✓ beta | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | ✓ | ✓ |
+| G146 23 kuralı: ilk 23 bölüm ücretsiz, sonra 23'ün katında kilit | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | ✓ | ✓ |
 | G147 dokunmatik direksiyon (sürüş oyunları) | — | — | — | — | — | — | — | — | — | — | — | — | — | ? | ⏳ |
 
 ## Notlar

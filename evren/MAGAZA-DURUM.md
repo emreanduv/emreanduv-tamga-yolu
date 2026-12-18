@@ -4,6 +4,11 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 19 Aralık 2026: 23 kuralı (G146) sürümleri derlendi (Emre'nin onayı)
+TestFlight'a yüklendi (App Store incelemesine gönderim Emre'nin cihaz denetiminden sonra): Malazgirt 2.5.2, Tulpar 1.1.6, Legend Heads 1.5.2, Hisar 1.3.7, Yokuş Yolu 1.0.7, Yel Kanadı 1.0.6, Kurt Yolu 1.6.6, Tamga Yolu 1.0.5, Dönen Sofra 1.1.3, Demir Kağnı 1.0.0, Kaptan Mecit 1.7.28, CBM 4.27.12 (154), Kervan Yolu 1.3.23 (yalnız TestFlight; 1.3.22 App Store incelemesinde).
+Google Play'e kendiliğinden yüklendi (play-yukle, en ileri kanal): Malazgirt, Tulpar, Legend Heads, Hisar, Kurt Yolu, Tamga Yolu, Dönen Sofra, Demir Kağnı, Kervan Yolu 1.3.23.
+Play'e gitmeyenler: Yokuş Yolu ve Yel Kanadı (yükleme anahtarı yok, Emre'nin Mac'indeki anahtar bekleniyor); KM 1.7.28 ve CBM 4.27.12 AAB'leri `builds` dalında, Play Console'a sayfa içinden yüklenecek.
+
 ## 18 Aralık 2026 öğleden sonra: bayrak düzeltmesi bütün mağazalarda (Emre'nin onayı)
 Türk bayrağı 2893 cetveline birebir (HUKUK H15) giren ürünler yeni sürümle gönderildi:
 - Kervan Yolu 1.3.20: App Store (141) WAITING_FOR_REVIEW; Google Play üretim 1.3.20 (19) incelemede; Quest APK hazır, `META_APP_SECRET` eklenmediği için Meta'ya yüklenmedi.
