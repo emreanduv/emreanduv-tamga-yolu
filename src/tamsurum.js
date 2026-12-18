@@ -1,7 +1,9 @@
-/* Tamga Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, Kurt Yolu 1.6 ile aynı düzen)
-   Oyun ücretsiz indirilir. Birinci yol (Ak Oba, Söğüt, Kayın Ormanı, Kızılkaya; ilk tamga ve Kara Tümen'in ilk yenilgisi)
-   sonuna kadar oynanır. Ergenekon ve sonrası (yedi tamga, Kurultay, 1923 basamak) uygulama içi tek seferlik Tam Sürüm ile açılır.
-   - Kilit oyunun ortasında değil: Birinci Yol Sonu ekranından sonra, Ergenekon'un kapısında çıkar.
+/* Tamga Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, Kurt Yolu 1.6 ile aynı düzen; 23 kuralı G146, 19 Aralık 2026)
+   Oyun ücretsiz indirilir. 23 kuralı haritalarla sayılır: hikâye sırasındaki ilk 23 harita ücretsiz (birinci yol, Ergenekon ve
+   DEMİR tamgası, İdil Köprüsü ve İdil Obası). Sonrası (diğer tamgalar, Kurultay, 1923 basamak) tek seferlik Tam Sürüm ile açılır.
+   23'ü geçmiş, satın almamış eski oyuncu bulunduğu haritanın üstündeki ilk 23 katında durur (sinir = 23 * max(1, ceil(h / 23)),
+   h = haritanın sıra numarası); sınır bir kez hesaplanıp kayda yazılır, sonra büyümez.
+   - Kilit oyunun ortasında değil: yeni bir haritanın kapısında çıkar.
    - Her zaman bulunur: başlık ekranında TAM SÜRÜM, Ayarlar'da TAM SÜRÜM ve SATIN ALIMI GERİ YÜKLE (Apple 2.1(b) dersi).
    - Bu sürümden önce birinci yolu bitirmiş test oyuncuları kilitle karşılaşmaz: hediye.
    - Telefon dışında (web önizleme, PWA) kilit yok: satış yalnız mağaza uygulamasında.
@@ -9,6 +11,7 @@
 import { NativePurchases } from '@capgo/native-purchases';
 import { G } from './motor.js';
 import { platform } from './rehber.js';
+import { HARITA } from './haritalar.js';
 
 export const URUN = 'com.anduv.tamgayolu.tamsurum';
 const ANAHTAR = 'mranduv.tamga-yolu.tam';
@@ -33,7 +36,20 @@ const satisVar = () => ['ios', 'android'].includes(platform()) || (typeof window
 }());
 
 export const tamMi = () => !satisVar() || !!oku().tam;
-export const kilitliMi = (harita) => !tamMi() && !!harita && !SERBEST.has(harita);
+// 23 kuralı: haritanın hikâye sıra numarası (1'den), HARITA'ya eklenme sırası = bölüm sırası
+const ADIM = 23;
+export const haritaNo = (harita) => Object.keys(HARITA).indexOf(harita) + 1;
+export function sinir() {
+  const t = oku();
+  if (!t.sinir23) {
+    let h = 1;
+    try { const k = JSON.parse(localStorage.getItem('tamga-yolu-kayit-v1') || 'null'); h = Math.max(1, haritaNo(k?.harita)); } catch { /* */ }
+    t.sinir23 = ADIM * Math.max(1, Math.ceil(h / ADIM));
+    yaz(t);
+  }
+  return t.sinir23;
+}
+export const kilitliMi = (harita) => !tamMi() && !!harita && !SERBEST.has(harita) && haritaNo(harita) > sinir();
 export const tamAlinabilir = () => satisVar() && !oku().tam;
 export function tamAc(neden = 'satin') { const t = oku(); t.tam = true; t.neden = t.neden || neden; yaz(t); }
 
@@ -70,8 +86,8 @@ export function sessizKontrol() { if (tamAlinabilir()) setTimeout(() => { geriYu
 export async function tamSurumEkrani({ kapida = false } = {}) {
   if (tamMi()) return true;
   const f = await fiyat();
-  if (kapida) await G.soyle('Ergenekon\'un kapısı Tam Sürüm ile açılır.');
-  await G.soyle('TAM SÜRÜM\nDestanın tamamı: yedi tamga daha, Kurultay ve Korkut\'un 1923 basamaklı yolu. Tek seferlik ödeme, reklam yok.');
+  if (kapida) await G.soyle(`İlk ${sinir()} harita ücretsizdi, hepsini gezdin! Yolun devamı Tam Sürüm ile açılır.`);
+  await G.soyle('TAM SÜRÜM\nDestanın tamamı: kalan tamgalar, Kurultay ve Korkut\'un 1923 basamaklı yolu. Tek seferlik ödeme, reklam yok.');
   for (;;) {
     const c = await G.sor(f ? `Fiyat: ${f}` : 'Tam Sürüm', ['SATIN AL', 'GERİ YÜKLE', 'SONRA']);
     if (c === 0) {
@@ -84,4 +100,4 @@ export async function tamSurumEkrani({ kapida = false } = {}) {
   }
 }
 
-if (typeof window !== 'undefined') window.__tam = { tamMi, kilitliMi, tamAc, oku, sifirla: () => yaz({ goc: 1 }) };
+if (typeof window !== 'undefined') window.__tam = { tamMi, kilitliMi, sinir, haritaNo, tamAc, oku, sifirla: () => yaz({ goc: 1 }) };
