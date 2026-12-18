@@ -2,7 +2,7 @@
 
 App Store'un Türkiye'deki "Yeni ve Yerli" bölümü ve editör seçkileri için resmî yol, App Store Connect'teki **Featuring → Nominations** ekranıdır (Apple Developer, "Getting featured on the App Store"). Apple en az iki hafta, mümkünse üç aya kadar önceden bildirim istiyor. Adaylık taslak olarak kaydedilip sonra gönderilir; toplu yükleme CSV ile de yapılabilir (CSV ile yüklenen taslak kalmaz, doğrudan gönderilir).
 
-Durum (18 Aralık 2026 gece): Kervan Yolu adaylığı App Store Connect'te **taslak** olarak kaydedildi (App Enhancements, yayın tarihi 12 Ocak 2027, iPhone + iPad, bütün ülkeler, TR + EN; ek bağlantı vitrin sayfası). İddialar koddan doğrulandı (nasel/kanat/kule/hub yükleri, gece sürüşü, refakatli konvoy, Rehberi atla, ses koruyucu); kodda olmayan Aydınlık/Koyu tema metinden çıkarıldı. "Submit Nomination" Emre'nin onayıyla. Nutuk Salonu (29 Ekim) ve Malazgirt (26 Ağustos) taslakları tarihine üç ay kala açılır.
+Durum (18 Aralık 2026 gece): Kervan Yolu adaylığı App Store Connect'te **gönderildi** (Submitted, 18 Ara 2026 22:10, Emre'nin onayıyla) (App Enhancements, yayın tarihi 12 Ocak 2027, iPhone + iPad, bütün ülkeler, TR + EN; ek bağlantı vitrin sayfası). İddialar koddan doğrulandı (nasel/kanat/kule/hub yükleri, gece sürüşü, refakatli konvoy, Rehberi atla, ses koruyucu); kodda olmayan Aydınlık/Koyu tema metinden çıkarıldı. Nutuk Salonu (29 Ekim) ve Malazgirt (26 Ağustos) taslakları tarihine üç ay kala açılır.
 
 ## Taslak 1: Kervan Yolu (App Enhancements)
 - Ad: Kervan Yolu, Ocak 2027 güncellemesi
