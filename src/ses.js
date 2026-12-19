@@ -5,7 +5,14 @@ let acik = true;
 try { acik = localStorage.getItem('tamga-ses') !== '0'; } catch (e) { /* */ }
 
 // Kendi müziğinle oyna (G140): Spotify/YouTube çalıyorsa (ya da Ayarlar'da "Her zaman") ezgiler susar, efektler sürer
-const disMz = () => { try { return !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()); } catch (e) { return false; } };
+// Ayarlar › Müzik / Ses efektleri / Konuşmalar ayrı ayrı kapanır (ortak ses-ayar.js, G150)
+const SA = () => (typeof window !== 'undefined' ? window.SesAyar : null);
+const disMz = () => { try { return !!((window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()) || (SA() && !SA().muzik())); } catch (e) { return false; } };
+const efektKapali = () => !!(SA() && !SA().efekt());
+export const muzikAcik = () => (SA() ? SA().muzik() : true);
+export function muzikDegistir() { if (SA()) SA().ayarla('muzik', !SA().muzik()); return muzikAcik(); }
+export const efektAcik = () => !efektKapali();
+export function efektDegistir() { if (SA()) SA().ayarla('efekt', !SA().efekt()); return efektAcik(); }
 function muzikSesi() { if (!ac || !muzikKazanc) return; const t = ac.currentTime; muzikKazanc.gain.cancelScheduledValues(t); muzikKazanc.gain.setTargetAtTime(disMz() ? 0 : 0.35, t, 0.25); }
 if (typeof window !== 'undefined') window.addEventListener('mranduv-dismuzik', muzikSesi);
 export const disMuzikAyar = (v) => (window.SesKurtarici && SesKurtarici.disMuzikAyar ? SesKurtarici.disMuzikAyar(v) : 'oto');
@@ -39,6 +46,7 @@ if (typeof window !== 'undefined') {
 
 function nota(frek, bas, sure, { tip = 'square', ses = 0.15, hedef = ana, kay = 0 } = {}) {
   if (!ac || !frek) return;
+  if (hedef !== muzikKazanc && efektKapali()) return;
   const o = ac.createOscillator(), g = ac.createGain();
   o.type = tip; o.frequency.setValueAtTime(frek, bas);
   if (kay) o.frequency.exponentialRampToValueAtTime(Math.max(30, frek + kay), bas + sure);
@@ -46,7 +54,7 @@ function nota(frek, bas, sure, { tip = 'square', ses = 0.15, hedef = ana, kay = 
   o.connect(g); g.connect(hedef); o.start(bas); o.stop(bas + sure + 0.02);
 }
 function gurultu(bas, sure, ses = 0.2) {
-  if (!ac) return;
+  if (!ac || efektKapali()) return;
   const n = ac.createBuffer(1, ac.sampleRate * sure, ac.sampleRate), d = n.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = n;
@@ -82,10 +90,11 @@ function voxYukle() {
       .then((t) => { voxTampon[k] = t; }).catch(() => { delete voxTampon[k]; });
   }
 }
-export const konusmaAcik = () => voxAcik;
-export function konusmaDegistir() { voxAcik = !voxAcik; try { localStorage.setItem('tamga-konusma', voxAcik ? '1' : '0'); } catch (e) { /* */ } return voxAcik; }
+if (!voxAcik && SA()) { SA().ayarla('konusma', false); voxAcik = true; try { localStorage.removeItem('tamga-konusma'); } catch (e) { /* */ } }   // eski kayıt bir kez taşınır
+export const konusmaAcik = () => (SA() ? SA().konusma() : voxAcik);
+export function konusmaDegistir() { if (SA()) { SA().ayarla('konusma', !SA().konusma()); return SA().konusma(); } voxAcik = !voxAcik; try { localStorage.setItem('tamga-konusma', voxAcik ? '1' : '0'); } catch (e) { /* */ } return voxAcik; }
 export function vox(ad) {
-  if (!acik || !voxAcik || !hazir()) return false;
+  if (!acik || !konusmaAcik() || !hazir()) return false;
   voxYukle();
   const tam = voxTampon[voxDil() + '-' + ad]; if (!tam || typeof tam === 'string' || ac.state !== 'running') return false;
   const t = ac.currentTime; if (t - voxSon < 6 || t - (voxSonAd[ad] ?? -999) < 90) return false;

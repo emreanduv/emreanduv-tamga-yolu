@@ -8,7 +8,7 @@ import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
 import { G, GIRIS } from './motor.js';
 import { D } from './durum.js';
-import { SES, konusmaAcik, konusmaDegistir } from './ses.js';
+import { SES, konusmaAcik, konusmaDegistir, muzikAcik, muzikDegistir, efektAcik, efektDegistir } from './ses.js';
 import { temaAl, temaSirada } from './grafik.js';
 import { bulutSil } from './bulut.js';
 import pkg from '../package.json';
@@ -30,7 +30,7 @@ const magaza = () => (platform() === 'ios' ? APPSTORE : PLAY);
 // [başlık, sayfalar]
 export const IPUCU = {
   yuru: ['YÜRÜMEK VE KONUŞMAK', ['Yön tuşlarıyla yürü. A ile konuş, tabelaya ve eşyaya bak. B basılıyken koşarsın.', 'MENÜ ile yoldaşlarını, heybeni ve Bitig\'i açarsın. Oyun her kapıda kendiliğinden kaydedilir; MENÜ → KAYDET ile de kaydedebilirsin.']],
-  muzik: ['KENDİ MÜZİĞİN', ["Spotify ya da YouTube'da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, efektler müziğinle birlikte çalar.", "AYARLAR → KENDİ MÜZİĞİM → HER ZAMAN seçersen oyunun ezgisi hep kapalı kalır."]],
+  muzik: ['KENDİ MÜZİĞİN', ["Spotify ya da YouTube dinlerken oynamak mı istiyorsun? Oyunun ezgisi susar, efektler müziğinle birlikte çalar.", "AYARLAR → MÜZİK: KAPALI seç; efektler ve konuşmalar sürer."]],
   hedef: ['YOLUNU BUL', ['Nereye gideceğini bilemezsen MENÜ → YOL sıradaki hedefini söyler.', 'Kasabalarda insanlarla konuş: çoğu sana bir sonraki adımı fısıldar.']],
   savas: ['DÖVÜŞ', ['SALDIR ile hamle seç. Her hamlenin bir tipi var: GÖK yeli, YEL odu, OD göğü yener.', '"ÇOK ETKİLİ" yazısına dikkat et. Canı azalan yoldaşını DEĞİŞ ile geri çek, HEYBE\'den kımız ya da şifalı ot ver.']],
   kement: ['YOLDAŞ YAKALAMAK', ['Yabani bir yoldaşı önce biraz hırpala, sonra HEYBE → KEMENT at. Canı azaldıkça kement daha kolay tutar.', 'Uyuyan ya da zehirlenen yoldaş daha kolay gelir. Takımda en çok altı yoldaş olur; fazlası ağıla gider.']],
@@ -164,9 +164,9 @@ export async function ayarlar() {
     const l = [[SES.acikMi() ? 'SES: AÇIK' : 'SES: KAPALI', async () => SES.degistir()],
       [konusmaAcik() ? 'KONUŞMALAR: AÇIK' : 'KONUŞMALAR: KAPALI', async () => konusmaDegistir()],
       [TEMA_AD[temaAl()], async () => temaSirada()], ['NASIL OYNANIR', nasilOynanir]];
-    // Kendi müziğinle oyna (G140): OTOMATİK = Spotify/YouTube çalıyorsa ezgi susar; HER ZAMAN = ezgi hiç çalmaz
-    const SK = window.SesKurtarici;
-    if (SK && SK.disMuzikAyar) l.splice(1, 0, [SK.disMuzikAyar() === 'acik' ? 'KENDİ MÜZİĞİM: HER ZAMAN' : 'KENDİ MÜZİĞİM: OTOMATİK', async () => { SK.disMuzikAyar(SK.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); }]);
+    // Müzik / Ses efektleri / Konuşmalar ayrı ayrı (G150): Spotify dinleyen MÜZİK: KAPALI der, efektler sürer
+    if (window.SesAyar) l.splice(1, 0, [muzikAcik() ? 'MÜZİK: AÇIK' : 'MÜZİK: KAPALI', async () => muzikDegistir()],
+      [efektAcik() ? 'SES EFEKTLERİ: AÇIK' : 'SES EFEKTLERİ: KAPALI', async () => efektDegistir()]);
     l.push([dilAl() === 'tr' ? 'DİL: TÜRKÇE' : 'LANGUAGE: ENGLISH', async () => dilAyarla(dilAl() === 'tr' ? 'en' : 'tr')]);
     if (tamAlinabilir()) l.push(['TAM SÜRÜM', async () => { await tamSurumEkrani(); }], ['SATIN ALIMI GERİ YÜKLE', async () => { await G.soyle((await geriYukle()) ? 'Tam Sürüm geri yüklendi.' : 'Bu hesapta bir satın alma bulunamadı.'); }]);
     if (mobil()) l.push(['PUAN VER', puanVer]);
