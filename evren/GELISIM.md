@@ -225,7 +225,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G24 ortak karakter görünüşü | ? | ? | — | ? | ? | ✓ | ⏳ | ✓ | — | ✓ | ? | — | — | ✓ | — |
 | G25 İngilizce içerik | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ? | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G26 Apple yeni uç noktalar | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | ? | ? |
-| G27 transfer talebi | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G27 transfer talebi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G28 talimat + roller | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G29 oyun anlayışı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G30 tesisler | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -233,8 +233,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G35 scout + veri analisti | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G36 soyunma odası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
@@ -264,10 +264,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G66 scout merkezi ve SD'ye otomatik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G69 sürpriz transfer | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ✓ | — |
 | G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | — |
 | G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -346,7 +346,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G141 yüzde yüz otomasyon (Quest yüklemesi, mağaza gönderimi, derleme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G143 yapılar Blender modelinden (bina seti) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | ✓ |
 | G144 iş hayatı (görevden alınma, iş teklifi) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
-| G145 Challenge modu (gerçek sonuçlarla devral) | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
+| G145 Challenge modu (gerçek sonuçlarla devral) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — |
 | G146 23 kuralı: ilk 23 bölüm ücretsiz, sonra 23'ün katında kilit | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | ✓ | ✓ |
 | G147 dokunmatik direksiyon (sürüş oyunları) | — | — | — | — | — | — | — | — | — | — | — | — | — | ? | ⏳ |
 | G148 kariyer yuvaları (yeni oyun / kayıtlı oyunu yükle) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | ? |
