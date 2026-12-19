@@ -49,6 +49,7 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 | OpenGameArt CC0 ses | Motor, kuş, martı, darbe, ortam | CC0 | Kervan, Yokuş Yolu'nda kullanıldı |
 | Freesound (yalnız CC0 süzgeci) | Gerçek saha kayıtları (hakem düdüğü, stadyum kalabalığı…) | Her kayıt ayrı; CC0 seçilir, CC BY atıfla | İndirmek için üyelik gerekir |
 | Sonniss GDC Game Audio Bundle | Her yıl binlerce profesyonel ses (GB'larca) | Royalty-free, ticari serbest, atıf yok; ham ses ayrı dağıtılamaz | **Ham dosya özel depoda**; oyuna işlenmiş hali girer |
+| The Free Firearm Sound Library (Ben Jaszczak ve ekibi, OpenGameArt) | Gerçek silah atışları: 1911, Walther PPQ, Bersa, S&W 642 revolver, tüfekler, pompalılar; yakın/orta mesafe, 96 kHz | CC0 | Ayaz Pusu'da (20 Ara 2026). opengameart.org/content/the-free-firearm-sound-library; 7z ~194 MB, yavaş iner (curl -C - ile sürdür). Şarjör: zer0_sol "Handgun Reload" CC0; cam: Till Behrend "Glass Break" CC0 |
 
 ### Yazı tipi, ikon, arayüz
 | Kaynak | Lisans | Not |
