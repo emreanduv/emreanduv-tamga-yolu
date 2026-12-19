@@ -1,7 +1,7 @@
 # Sesim ElevenLabs'te · Reels (19 Aralık 2026)
 
 Video: Emre-Anduv-ElevenLabs-Reels.mp4 (44,5 sn, 1080×1920).
-Bütün seslendirme Emre'nin kendi ElevenLabs sesleriyle üretildi:
+Bütün seslendirme Emre'nin kendi ElevenLabs sesleriyle üretildi (açılış 19 Aralık'ta Emre'nin notuyla değişti: "Bir ses düşün… sıcak, derin, net" yerine "Tanıtımların için aradığın ses… acaba bu olabilir mi?"):
 - Türkçe: "Turkish Standard" profesyonel klon, Eleven v4.
 - İngilizce: kütüphanedeki "English" profesyonel klon.
 - Oyun bölümü: Dönen Sofra'nın şef replikleri (aynı klon).
@@ -12,44 +12,44 @@ Videodaki ve metinlerdeki sayılar 19 Aralık 2026'da ElevenLabs panelinden okun
 Erişim etiketleri Pazarlama Defteri 7. kurala göre seçildi.
 
 ## LinkedIn
-Sesim ElevenLabs ses kütüphanesinde: Türkçe ve İngilizce.
+Tanıtımların için aradığın ses bu olabilir mi?
 
-Radyo tiyatrosu ve seslendirmeden gelen bas-bariton sesimin profesyonel klonları bir süredir ElevenLabs'in Voice Library'sinde duruyor. Bugün İngilizce sesim 1.235, Türkçe sesim 477 kişinin kütüphanesinde.
+Bir süredir Türkçe ve İngilizce sesim ElevenLabs'in ses kütüphanesinde duruyor. Bu videodaki her cümle o seslerle üretildi: bir reklam, bir belgesel, bir masal ve kısa bir İngilizce selam. Oyunlarımızdaki şefin sesi de aynı ses.
 
-Videodaki her cümle bu seslerle üretildi: reklam, belgesel, masal ve İngilizce. Oyunlarımızdaki şefin sesi de aynı ses.
+Bugüne kadar 1.700'den fazla kişi bu sesleri kütüphanesine ekledi; her birine teşekkür ederim.
 
-Reklamınızda, belgeselinizde, e-öğrenme içeriğinizde ya da oyununuzda kullanmak isterseniz ElevenLabs'te Voice Library'ye "Emre Anduv" yazmanız yeterli. Kullanırsanız bizi çok mutlu edersiniz.
+Reklamında, belgeselinde, eğitim içeriğinde ya da oyununda işine yarayabilir diye düşünürsen ElevenLabs'te Voice Library'ye "Emre Anduv" yazman yeterli. Kullanırsan bizi çok mutlu edersin.
 
 #Seslendirme #VoiceOver #ElevenLabs #TextToSpeech #MrAnduv
 
 ## Instagram (Reels)
-Bir ses düşün: sıcak, derin ve net 🎙️
+Tanıtımların için aradığın ses bu olabilir mi? 🎙️
 
-Türkçe ve İngilizce iki sesim ElevenLabs ses kütüphanesinde. Reklam, belgesel, masal, oyun… Videodaki her cümle bu seslerle üretildi. 1.700'den fazla kişinin kütüphanesinde 🙏
+Türkçe ve İngilizce sesim ElevenLabs ses kütüphanesinde. Videodaki reklam, belgesel, masal ve oyun sesleri hep onunla üretildi. Şimdiye kadar kütüphanesine ekleyen 1.700'den fazla kişiye teşekkürler 🙏
 
 Videolarında, reklamlarında, oyunlarında kullanırsan bizi çok mutlu edersin. ElevenLabs › Voice Library › "Emre Anduv"
 
 #MrAnduv #ElevenLabs #Seslendirme #TürkçeSeslendirme #VoiceOver #VoiceActor #TextToSpeech #AIVoice #ContentCreator #Podcast
 
 ## TikTok
-Bir ses düşün: sıcak, derin ve net 🎙️ Türkçe ve İngilizce iki sesim ElevenLabs ses kütüphanesinde. Videolarında, reklamlarında, oyunlarında kullanırsan bizi çok mutlu edersin. Voice Library'de "Emre Anduv" yaz.
+Tanıtımların için aradığın ses bu olabilir mi? 🎙️ Türkçe ve İngilizce sesim ElevenLabs ses kütüphanesinde. Videolarında, reklamlarında, oyunlarında kullanırsan bizi çok mutlu edersin. Voice Library'de "Emre Anduv" yazman yeterli.
 #MrAnduv #ElevenLabs #Seslendirme #VoiceOver #TextToSpeech #AIVoice #ContentCreator
 
 ## X
-Sesim ElevenLabs ses kütüphanesinde: Türkçe ve İngilizce 🎙️
+Tanıtımların için aradığın ses bu olabilir mi? 🎙️
 
-Reklam, belgesel, masal, oyun… Videodaki her cümle bu seslerle üretildi. Kullanırsan bizi çok mutlu edersin.
+Türkçe ve İngilizce sesim ElevenLabs ses kütüphanesinde. Videodaki her cümle onunla üretildi; kullanırsan bizi çok mutlu edersin.
 
 Voice Library › "Emre Anduv"
 
 #ElevenLabs #VoiceOver #Seslendirme
 
 ## YouTube Shorts (iki kanal)
-Başlık: Sesim ElevenLabs'te: Türkçe ve İngilizce
+Başlık: Tanıtımların için aradığın ses bu olabilir mi?
 Açıklama:
-Bir ses düşün: sıcak, derin ve net. Radyo tiyatrosu ve seslendirmeden gelen bas-bariton sesimin Türkçe ve İngilizce profesyonel klonları ElevenLabs ses kütüphanesinde. Videodaki her cümle bu seslerle üretildi: reklam, belgesel, masal ve İngilizce; oyunlarımızdaki şefin sesi de aynı ses.
+Türkçe ve İngilizce sesim ElevenLabs ses kütüphanesinde. Bu videodaki her cümle o seslerle üretildi: bir reklam, bir belgesel, bir masal ve kısa bir İngilizce selam; oyunlarımızdaki şefin sesi de aynı ses. Şimdiye kadar kütüphanesine ekleyen 1.700'den fazla kişiye teşekkürler.
 
-Reklamında, belgeselinde, e-öğrenme içeriğinde ya da oyununda kullanmak istersen ElevenLabs'te Voice Library'ye "Emre Anduv" yazman yeterli. Kullanırsan bizi çok mutlu edersin.
+Reklamında, belgeselinde, eğitim içeriğinde ya da oyununda işine yarayabilir diye düşünürsen ElevenLabs'te Voice Library'ye "Emre Anduv" yazman yeterli. Kullanırsan bizi çok mutlu edersin.
 
 #Seslendirme #VoiceOver #ElevenLabs #TextToSpeech #Shorts
 

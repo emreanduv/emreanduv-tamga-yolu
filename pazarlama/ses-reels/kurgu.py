@@ -10,7 +10,7 @@ def oku(p):
     return np.frombuffer(r.stdout, np.float32).copy()
 TR = json.load(open(K + '/transkript.json'))   # generation_id -> words
 # sahne: (ad, etiket, başlangıç sn, dosya, transkript kimliği)
-SAH = [('kanca', '', 0.4, 'ham/r1.audio', 'Xf8tVj5DYp9dXeQgL2M6'),
+SAH = [('kanca', '', 0.4, 'ham/r1b.audio', 'YENI_ACILIS'),
        ('reklam', 'REKLAM', 4.8, 'ham/r2.audio', '5VgJSiHrazTWQOO7lS5t'),
        ('belgesel', 'BELGESEL', 9.0, 'ham/r3.audio', 'z4tvB3QvuAlalxlX9003'),
        ('oyun', 'OYUN', 14.4, None, None),
