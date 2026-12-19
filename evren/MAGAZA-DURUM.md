@@ -32,7 +32,7 @@ Malazgirt 2.5.1 (40), Kervan Yolu 1.3.19 (140), Yokuş Yolu 1.0.6 (16), Yaşam R
 | Ürün | main | App Store | Google Play | Sıradaki adım |
 |---|---|---|---|---|
 | Malazgirt Akıncıları | 2.4.0 | 2.4.0 yayında | 2.4.0 üretimde (11 Ara) | ✓ güncel |
-| Kaptan Mecit | 1.7.27 | 1.7.26 yayında; **1.7.27 (75) incelemede** (18 Ara, Emre onayı) | kapalı test (Alpha): 1.7.26 (40) yayında; **1.7.27 (41) 18 Ara incelemeye gönderildi** | Onay gelince store/SON-SURUM → 1.7.27. Türk bayrağı yalnız sistem emojisi (H15 kapsamı dışı) |
+| Kaptan Mecit | 1.7.29 | 1.7.27 yayında; **1.7.28 (76) incelemede** (WAITING_FOR_REVIEW, 19 Ara 14:53'te doğrulandı); 1.7.29 (78) TestFlight'ta, 1.7.28 onaylanınca incelemeye gider | kapalı test (Alpha): **1.7.29 (45) etkin** (19 Ara, Play Console'da doğrulandı) | 1.7.30 beta'da (G149 maç ekranı paketi). Türk bayrağı yalnız sistem emojisi (H15 kapsamı dışı) |
 | Nutuk Salonu | 1.2.5 | 1.2.5 yayında | dahili 1.2.5 (10 Ara) | App Store 1.2.5 (yeni simge) sıradaki derlemede |
 | Kervan Yolu | 1.3.19 | 1.3.12 App Store incelemesinde (15 Ara); 1.3.19 TestFlight'ta (17 Ara, derleme 140, test ekibine açık); Quest 1.3.19 Meta LIVE'a yüklendi | 1.3.17 (kod 18) üretim kanalında, durum completed (17 Ara API okuması); Play yüklemesi artık otomatik (play-yukle.yml) | Emre TestFlight'ta 1.3.19'u deneyince Android 1.3.19 → Play otomatik; App Store onayı gelince 1.3.19 gönderilir; SON-SURUM güncellenir |
 | Kurt Yolu | 1.6.3 | 1.6.3 yayında | dahili 1.6.3 (10 Ara) | App Store güncel (12 Ara) |
