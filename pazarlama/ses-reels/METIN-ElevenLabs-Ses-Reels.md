@@ -52,3 +52,13 @@ Bir ses düşün: sıcak, derin ve net. Radyo tiyatrosu ve seslendirmeden gelen 
 Reklamında, belgeselinde, e-öğrenme içeriğinde ya da oyununda kullanmak istersen ElevenLabs'te Voice Library'ye "Emre Anduv" yazman yeterli. Kullanırsan bizi çok mutlu edersin.
 
 #Seslendirme #VoiceOver #ElevenLabs #TextToSpeech #Shorts
+
+## Görsel kaynakları (lisans kaydı)
+19 Aralık 2026, ilk sürümdeki çizimler Emre'nin isteğiyle ("daha gerçekçi") fotoğraf gerçekliğinde görsellerle değiştirildi. Görseller ElevenLabs Image & Video'da (Emre'nin hesabı) bytedance-seedream-5-pro ile, 9:16 / 2K üretildi; her biri 483 kredi.
+Bütün istemlerde şu şartlar vardı: insan yok, yazı yok, logo yok, ekipmanda marka yok.
+- mikrofon.jpg: Gece ses stüdyosu, pop filtreli kondansatör mikrofon, lacivert zemin, altın kenar ışığı.
+- cay.jpg: İstanbul'da gün doğumu, Boğaz kıyısında masada ince belli bardakta çay, karşıda kubbe ve minareler flu.
+- van.jpg: Van Gölü'nde alacakaranlık, karşı kıyıda karlı Süphan, martılar.
+- agac.jpg: Dolunay altında Anadolu tepesinde yalnız yaşlı ağaç, ateş böcekleri.
+- kabin.jpg: Gece ses kabini, asılı kulaklık, mikrofon, ses kartı.
+Oyun bölümündeki görüntü Dönen Sofra'nın kendi çekimidir.
