@@ -110,6 +110,8 @@ def main():
     kopyala(kok, 'ornek-ses.js', os.path.join(BU, 'ortak/ornek-ses.js'), rapor)
     kopyala(kok, 'mranduv-fm.js', os.path.join(kervan, 'www/muzik/mranduv-fm.js'), rapor)
     ios(kok, rapor); android(kok, rapor)
+    # v5.1 (19 Ara 2026): iOS yalnız secondaryAudioShouldBeSilencedHint, Android dış müzik bitince geri dönüş
+    rapor.append(subprocess.run([sys.executable, os.path.join(BU, 'ortak/dis-muzik-duzelt.py'), kok], capture_output=True, text=True).stdout.strip())
     print('\n'.join(rapor) or 'Değişiklik yok (zaten kurulu).')
 
 
