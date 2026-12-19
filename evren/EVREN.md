@@ -337,11 +337,11 @@ Emre: "mümkünse yüzde yüz otomasyon hedefliyoruz, mümkün değilse ufak tef
 - Emre'ye kalan yalnız başkasının yapamayacağı kilittir (şifre, iki adımlı kod, bir kez girilen GitHub Secrets değeri, yasal beyan, ödeme) ve bir kez yapılacak biçimde kurulur.
 - Elle yapılan her adım bitince "bunu nasıl otomatikleştiririm" sorulur ve otomasyonu kurulur. Sırrı eksik otomasyon başarısız olmaz, uyarıp atlar; sır gelince kendiliğinden çalışır. Gelişim Defteri G141.
 
-## 15. 23 kuralı: ilk 23 bölüm ücretsiz (Emre'nin yönü, 19 Aralık 2026)
+## 15. 38 kuralı: ilk 38 bölüm ücretsiz (Emre'nin yönü, 19 Aralık 2026)
 
-Emre: "her oyunumuz 1923 bölüm olduğu için ilk 23 bölüm ücretsiz olsun her oyun ve uygulamamızda." 1923 imzasının fiyattaki karşılığıdır; mevcut ve gelecekteki bütün oyun ve uygulamalar için geçerlidir.
-- **Yeni oyuncu:** ilk 23 bölüm ücretsiz. 23. bölümü bitirince bölüm sonunda kibar Tam Sürüm ekranı çıkar ("23 bölüm ücretsizdi, hepsini bitirdin"); ilerleme kayıtlıdır, satın alınca kaldığı yerden sürer.
-- **Eski oyuncu:** 23'ü çoktan geçmiş ve Tam Sürüm'ü almamış oyuncu bulunduğu yerin üstündeki ilk 23 katına kadar devam eder: 25. bölümdeki 23 × 2 = 46'da, 50'deki 23 × 3 = 69'da, 80'deki 23 × 4 = 92'de durur. Sınır bir kez hesaplanıp kayda yazılır, sonra büyümez.
+Emre, 19 Aralık 2026: aynı gün önce 23 olarak konan sınır 38'e çevrildi. 1923 imzasının fiyattaki karşılığıdır; mevcut ve gelecekteki bütün oyun ve uygulamalar için geçerlidir.
+- **Yeni oyuncu:** ilk 38 bölüm ücretsiz. 38. bölümü bitirince bölüm sonunda kibar Tam Sürüm ekranı çıkar ("38 bölüm ücretsizdi, hepsini bitirdin"); ilerleme kayıtlıdır, satın alınca kaldığı yerden sürer.
+- **Eski oyuncu:** 38'i çoktan geçmiş ve Tam Sürüm'ü almamış oyuncu bulunduğu yerin üstündeki ilk 38 katına kadar devam eder: 40. bölümdeki 38 × 2 = 76'da, 80'deki 38 × 3 = 114'te, 120'deki 38 × 4 = 152'de durur. Sınır bir kez hesaplanıp kayda yazılır (`sinir38`), sonra büyümez; kısa süre yazılmış eski `sinir23` kaydı kullanılmaz.
 - **Bölüm birimi:** bölüm, sefer, maç, gece; oyun neyi sayıyorsa. Fiyat değişmez: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm). Yaşam Rehberi ve Nutuk Salonu tamamen ücretsiz kalır.
-- **Yeni oyun:** ilk derlemeden itibaren ortak çekirdekle kurulur: `ortak/tam-surum.js` → `TamSurum.kilitVar(n, h)` / `TamSurum.sinir(h)`. Mağaza ve oyun içi metinler "ilk 23 bölüm ücretsiz" der. Gelişim Defteri G146.
+- **Yeni oyun:** ilk derlemeden itibaren ortak çekirdekle kurulur: `ortak/tam-surum.js` → `TamSurum.kilitVar(n, h)` / `TamSurum.sinir(h)`. Mağaza ve oyun içi metinler "ilk 38 bölüm ücretsiz" der. Gelişim Defteri G146.
 

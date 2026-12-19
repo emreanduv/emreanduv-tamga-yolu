@@ -4,7 +4,7 @@
 - Uygulama adı: **Tamga Yolu**
 - Paket / Bundle ID: `com.anduv.tamgayolu` (App Store, Google Play, Meta Horizon)
 - Geliştirici: **Mr. Anduv!**
-- **Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm).** İlk 23 harita ücretsiz; destanın tamamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tamgayolu.tamsurum`). Reklam yok. (G70)
+- **Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm).** İlk 38 harita ücretsiz; destanın tamamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tamgayolu.tamsurum`). Reklam yok. (G70)
 - Kategori: Oyun → Rol Yapma (ikincil: Macera)
 - Yaş sınıflandırması: Kansız, çizgi film tarzı yaratık savaşları. Beklenen: PEGI 7, Apple 9+, ESRB E10+
 - Veri toplama: Yok (ilerleme cihazda ve kullanıcının kendi iCloud'unda)
@@ -36,7 +36,7 @@ Ak Oba'da bilge Dede Korkut sana üç yavru gösterir: gök gözlü kurt yavrusu
 • Ozanların boyları, Taş Yazıcı'nın yazıtı, Otacı Ana'nın şifası
 • Oyun kolu ve klavye desteği; telefonda dokunmatik tuşlar
 
-Reklam yok. İnternet gerekmez. İlk 23 harita ücretsiz; destanın tamamı tek seferlik Tam Sürüm ile açılır.
+Reklam yok. İnternet gerekmez. İlk 38 harita ücretsiz; destanın tamamı tek seferlik Tam Sürüm ile açılır.
 
 Bir Mr. Anduv! yapımıdır.
 

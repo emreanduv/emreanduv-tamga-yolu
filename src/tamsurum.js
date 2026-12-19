@@ -1,7 +1,7 @@
-/* Tamga Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, Kurt Yolu 1.6 ile aynı düzen; 23 kuralı G146, 19 Aralık 2026)
-   Oyun ücretsiz indirilir. 23 kuralı haritalarla sayılır: hikâye sırasındaki ilk 23 harita ücretsiz (birinci yol, Ergenekon ve
-   DEMİR tamgası, İdil Köprüsü ve İdil Obası). Sonrası (diğer tamgalar, Kurultay, 1923 basamak) tek seferlik Tam Sürüm ile açılır.
-   23'ü geçmiş, satın almamış eski oyuncu bulunduğu haritanın üstündeki ilk 23 katında durur (sinir = 23 * max(1, ceil(h / 23)),
+/* Tamga Yolu — Tam Sürüm (Mr. Anduv! kuralı G70, Kurt Yolu 1.6 ile aynı düzen; 38 kuralı G146, 19 Aralık 2026)
+   Oyun ücretsiz indirilir. 38 kuralı haritalarla sayılır: hikâye sırasındaki ilk 38 harita ücretsiz (birinci yol, Ergenekon,
+   DEMİR, SU ve GÖK tamgaları, İdil ve Kara Tümen'in gemisi, Ötüken'e kadar). Sonrası (diğer tamgalar, Kurultay, 1923 basamak) tek seferlik Tam Sürüm ile açılır.
+   38'i geçmiş, satın almamış eski oyuncu bulunduğu haritanın üstündeki ilk 38 katında durur (sinir = 38 * max(1, ceil(h / 38)),
    h = haritanın sıra numarası); sınır bir kez hesaplanıp kayda yazılır, sonra büyümez.
    - Kilit oyunun ortasında değil: yeni bir haritanın kapısında çıkar.
    - Her zaman bulunur: başlık ekranında TAM SÜRÜM, Ayarlar'da TAM SÜRÜM ve SATIN ALIMI GERİ YÜKLE (Apple 2.1(b) dersi).
@@ -36,20 +36,20 @@ const satisVar = () => ['ios', 'android'].includes(platform()) || (typeof window
 }());
 
 export const tamMi = () => !satisVar() || !!oku().tam;
-// 23 kuralı: haritanın hikâye sıra numarası (1'den), HARITA'ya eklenme sırası = bölüm sırası
-const ADIM = 23;
+// 38 kuralı: haritanın hikâye sıra numarası (1'den), HARITA'ya eklenme sırası = bölüm sırası
+const ADIM = 38;
 export const haritaNo = (harita) => Object.keys(HARITA).indexOf(harita) + 1;
 export function sinir() {
   const t = oku();
-  if (!t.sinir23) {
+  if (!t.sinir38) {
     let h = 1;
     try { const k = JSON.parse(localStorage.getItem('tamga-yolu-kayit-v1') || 'null'); h = Math.max(1, haritaNo(k?.harita)); } catch { /* */ }
-    t.sinir23 = ADIM * Math.max(1, Math.ceil(h / ADIM));
+    t.sinir38 = ADIM * Math.max(1, Math.ceil(h / ADIM));
     yaz(t);
   }
-  return t.sinir23;
+  return t.sinir38;
 }
-// Web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı web'de de geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS
+// Web (başka bilgisayar, Emre 19 Aralık 2026): 38 kuralı web'de de geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS
 // bağlantılı (public/web-kilit.js). MrAnduvOS, masaüstü ve Quest'te kilit yok.
 export const webKilit = () => typeof window !== 'undefined' && !!(window.WebKilit && window.WebKilit.var()) && !oku().tam;
 export const kilitliMi = (harita) => (!tamMi() || webKilit()) && !!harita && !SERBEST.has(harita) && haritaNo(harita) > sinir();
