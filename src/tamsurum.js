@@ -49,7 +49,10 @@ export function sinir() {
   }
   return t.sinir23;
 }
-export const kilitliMi = (harita) => !tamMi() && !!harita && !SERBEST.has(harita) && haritaNo(harita) > sinir();
+// Web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı web'de de geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS
+// bağlantılı (public/web-kilit.js). MrAnduvOS, masaüstü ve Quest'te kilit yok.
+export const webKilit = () => typeof window !== 'undefined' && !!(window.WebKilit && window.WebKilit.var()) && !oku().tam;
+export const kilitliMi = (harita) => (!tamMi() || webKilit()) && !!harita && !SERBEST.has(harita) && haritaNo(harita) > sinir();
 export const tamAlinabilir = () => satisVar() && !oku().tam;
 export function tamAc(neden = 'satin') { const t = oku(); t.tam = true; t.neden = t.neden || neden; yaz(t); }
 
@@ -84,6 +87,7 @@ export function sessizKontrol() { if (tamAlinabilir()) setTimeout(() => { geriYu
 
 // Tam Sürüm ekranı (oyunun kendi diyalog kutusuyla). Açıldıysa true döner.
 export async function tamSurumEkrani({ kapida = false } = {}) {
+  if (webKilit()) return new Promise((r) => window.WebKilit.ac({ n: sinir(), dil: window.DIL ? window.DIL.kod : 'tr', ios: '6836187844', sonra: () => r(false) }));
   if (tamMi()) return true;
   const f = await fiyat();
   if (kapida) await G.soyle(`İlk ${sinir()} harita ücretsizdi, hepsini gezdin! Yolun devamı Tam Sürüm ile açılır.`);
