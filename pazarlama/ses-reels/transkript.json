@@ -1,0 +1,428 @@
+{
+  "Xf8tVj5DYp9dXeQgL2M6": [
+    {
+      "text": "[calm,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.044
+    },
+    {
+      "text": "warm]",
+      "type": "word",
+      "start": 0.053,
+      "end": 0.071
+    },
+    {
+      "text": "Bir",
+      "type": "word",
+      "start": 0.08,
+      "end": 0.24
+    },
+    {
+      "text": "ses",
+      "type": "word",
+      "start": 0.36,
+      "end": 0.48
+    },
+    {
+      "text": "düşün...",
+      "type": "word",
+      "start": 0.56,
+      "end": 1.36
+    },
+    {
+      "text": "Sıcak,",
+      "type": "word",
+      "start": 1.52,
+      "end": 2.16
+    },
+    {
+      "text": "derin",
+      "type": "word",
+      "start": 2.32,
+      "end": 2.72
+    },
+    {
+      "text": "ve",
+      "type": "word",
+      "start": 2.96,
+      "end": 3.04
+    },
+    {
+      "text": "net.",
+      "type": "word",
+      "start": 3.2,
+      "end": 3.84
+    }
+  ],
+  "5VgJSiHrazTWQOO7lS5t": [
+    {
+      "text": "[confident,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.08
+    },
+    {
+      "text": "upbeat]",
+      "type": "word",
+      "start": 0.096,
+      "end": 0.144
+    },
+    {
+      "text": "Günün",
+      "type": "word",
+      "start": 0.16,
+      "end": 0.48
+    },
+    {
+      "text": "en",
+      "type": "word",
+      "start": 0.56,
+      "end": 0.72
+    },
+    {
+      "text": "güzel",
+      "type": "word",
+      "start": 0.8,
+      "end": 1.04
+    },
+    {
+      "text": "başlangıcı...",
+      "type": "word",
+      "start": 1.12,
+      "end": 2.16
+    },
+    {
+      "text": "şimdi",
+      "type": "word",
+      "start": 2.24,
+      "end": 2.56
+    },
+    {
+      "text": "senin",
+      "type": "word",
+      "start": 2.64,
+      "end": 2.88
+    },
+    {
+      "text": "sofranda!",
+      "type": "word",
+      "start": 2.96,
+      "end": 3.68
+    }
+  ],
+  "z4tvB3QvuAlalxlX9003": [
+    {
+      "text": "[slow,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.126
+    },
+    {
+      "text": "documentary]",
+      "type": "word",
+      "start": 0.149,
+      "end": 0.217
+    },
+    {
+      "text": "Van",
+      "type": "word",
+      "start": 0.24,
+      "end": 0.48
+    },
+    {
+      "text": "Gölü'nün",
+      "type": "word",
+      "start": 0.52,
+      "end": 0.88
+    },
+    {
+      "text": "kıyısında...",
+      "type": "word",
+      "start": 0.96,
+      "end": 2.16
+    },
+    {
+      "text": "binlerce",
+      "type": "word",
+      "start": 2.4,
+      "end": 2.88
+    },
+    {
+      "text": "yıllık",
+      "type": "word",
+      "start": 2.96,
+      "end": 3.28
+    },
+    {
+      "text": "bir",
+      "type": "word",
+      "start": 3.36,
+      "end": 3.44
+    },
+    {
+      "text": "sessizlik",
+      "type": "word",
+      "start": 3.52,
+      "end": 4.08
+    },
+    {
+      "text": "uzanır.",
+      "type": "word",
+      "start": 4.16,
+      "end": 4.88
+    }
+  ],
+  "oYh4C2RYtD9ZdCBA4n4J": [
+    {
+      "text": "[softly,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.036
+    },
+    {
+      "text": "storytelling]",
+      "type": "word",
+      "start": 0.044,
+      "end": 0.073
+    },
+    {
+      "text": "Bir",
+      "type": "word",
+      "start": 0.08,
+      "end": 0.24
+    },
+    {
+      "text": "varmış,",
+      "type": "word",
+      "start": 0.32,
+      "end": 1.24
+    },
+    {
+      "text": "bir",
+      "type": "word",
+      "start": 1.36,
+      "end": 1.44
+    },
+    {
+      "text": "yokmuş...",
+      "type": "word",
+      "start": 1.52,
+      "end": 2.44
+    },
+    {
+      "text": "Evvel",
+      "type": "word",
+      "start": 2.72,
+      "end": 3.04
+    },
+    {
+      "text": "zaman",
+      "type": "word",
+      "start": 3.12,
+      "end": 3.44
+    },
+    {
+      "text": "içinde,",
+      "type": "word",
+      "start": 3.52,
+      "end": 4.2
+    },
+    {
+      "text": "kalbur",
+      "type": "word",
+      "start": 4.4,
+      "end": 4.8
+    },
+    {
+      "text": "saman",
+      "type": "word",
+      "start": 4.88,
+      "end": 5.2
+    },
+    {
+      "text": "içinde...",
+      "type": "word",
+      "start": 5.28,
+      "end": 6.0
+    }
+  ],
+  "CvVsLSeHE3soLSjyNgwB": [
+    {
+      "text": "[warm,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.176
+    },
+    {
+      "text": "slight",
+      "type": "word",
+      "start": 0.184,
+      "end": 0.2
+    },
+    {
+      "text": "smile]",
+      "type": "word",
+      "start": 0.208,
+      "end": 0.232
+    },
+    {
+      "text": "And",
+      "type": "word",
+      "start": 0.24,
+      "end": 0.48
+    },
+    {
+      "text": "yes...",
+      "type": "word",
+      "start": 0.64,
+      "end": 1.4
+    },
+    {
+      "text": "I",
+      "type": "word",
+      "start": 1.68,
+      "end": 1.76
+    },
+    {
+      "text": "speak",
+      "type": "word",
+      "start": 1.84,
+      "end": 2.08
+    },
+    {
+      "text": "English,",
+      "type": "word",
+      "start": 2.16,
+      "end": 2.52
+    },
+    {
+      "text": "too.",
+      "type": "word",
+      "start": 2.56,
+      "end": 3.2
+    }
+  ],
+  "XtdkLGVSbmDLm001HXAy": [
+    {
+      "text": "[warm,",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.116
+    },
+    {
+      "text": "sincere]",
+      "type": "word",
+      "start": 0.133,
+      "end": 0.204
+    },
+    {
+      "text": "Türkçe",
+      "type": "word",
+      "start": 0.222,
+      "end": 0.4
+    },
+    {
+      "text": "ve",
+      "type": "word",
+      "start": 0.44,
+      "end": 0.48
+    },
+    {
+      "text": "İngilizce",
+      "type": "word",
+      "start": 0.56,
+      "end": 1.12
+    },
+    {
+      "text": "iki",
+      "type": "word",
+      "start": 1.2,
+      "end": 1.28
+    },
+    {
+      "text": "sesim,",
+      "type": "word",
+      "start": 1.36,
+      "end": 1.84
+    },
+    {
+      "text": "ElevenLabs",
+      "type": "word",
+      "start": 2.0,
+      "end": 2.56
+    },
+    {
+      "text": "ses",
+      "type": "word",
+      "start": 2.64,
+      "end": 2.8
+    },
+    {
+      "text": "kütüphanesinde",
+      "type": "word",
+      "start": 2.84,
+      "end": 3.6
+    },
+    {
+      "text": "seni",
+      "type": "word",
+      "start": 3.68,
+      "end": 3.84
+    },
+    {
+      "text": "bekliyor.",
+      "type": "word",
+      "start": 3.96,
+      "end": 4.72
+    },
+    {
+      "text": "Videolarında,",
+      "type": "word",
+      "start": 4.8,
+      "end": 5.56
+    },
+    {
+      "text": "reklamlarında,",
+      "type": "word",
+      "start": 5.6,
+      "end": 6.52
+    },
+    {
+      "text": "oyunlarında",
+      "type": "word",
+      "start": 6.56,
+      "end": 7.12
+    },
+    {
+      "text": "kullanırsan...",
+      "type": "word",
+      "start": 7.16,
+      "end": 8.027
+    },
+    {
+      "text": "bizi",
+      "type": "word",
+      "start": 8.053,
+      "end": 8.24
+    },
+    {
+      "text": "çok",
+      "type": "word",
+      "start": 8.32,
+      "end": 8.48
+    },
+    {
+      "text": "mutlu",
+      "type": "word",
+      "start": 8.56,
+      "end": 8.8
+    },
+    {
+      "text": "edersin.",
+      "type": "word",
+      "start": 8.88,
+      "end": 9.44
+    }
+  ]
+}
