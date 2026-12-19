@@ -39,7 +39,9 @@ Evren bozkırdan Anadolu'ya, oradan 1923'e uzanan tek bir yoldur. Her oyun bu yo
 | Osmanlı | Topçular | Rumeli'den Viyana'ya seferler |
 | İstanbul, Boğaz | Kırmızı Yalı | Yalıda üç gece |
 | Cumhuriyet (1919–1923 ve sonrası) | Nutuk Salonu | Özgün metinler (mağaza adı Nutuk Salonu; canlı yayın terminali de aynı ürünün yayın yüzü) |
+| İşgal İstanbul'u (1919–1923) | Ayaz (Gölge Birliği bölümleri) | İstanbul'un gizli gruplarından dört kişilik ekip; Anadolu'ya cephane ve subay geçirir |
 | Bugün | Kaptan Mecit, Champion Battle Manager, Legend Heads | Futbol; Keloğlan |
+| Bugün, İstanbul karında | Ayaz | Narkotik komiseri Ayaz; 1923 bölümlük Gece Yolu (Devriye, Operasyon, Gölge Birliği) |
 | Bugün, yol (Türkiye'den Türk yurtlarına) | Yokuş Yolu | Keloğlan direksiyonda; Kapadokya'dan Altaylar'a 10 sahne, yerli klasik araçlar (türetilmiş adlarla) |
 | Zamansız (halk inançları) | Hisar: Kara Gece | Anadolu gecesinin yaratıkları |
 | Gök katları (Altay gök inancı, Türkçe yıldız adları) | Gökalp | Kılıcı göktaşı demirinden alp ile mekanik posta güvercini; Temir Kazık, Ay Dede, Ülker, Yedigen |
@@ -104,6 +106,12 @@ Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da de
 - **Hacivat ile Karagöz:** Hayal perdesinin iki ustası; kelime oyunlarıyla güldürür, perde "Yıktın perdeyi, eyledin viran…" ile kapanır. (Tamga Yolu: Yeşil Oba. Tulpar oyunu 1.1'den beri "Karagöz ile Hacivat: Gök Yolu" adıyla ("Tulpar" adı oyun yazılımı sınıfında Fokus Bilgisayar'a tescilli, TÜRKPATENT 2022/105250; kanatlı at Tulpar oyunun içinde aynı adla kalır): oynanan iki kahraman, Mario ile Luigi gibi; Karagöz kırmızı entari, yuvarlak kara sakal, iri kara göz, kırmızı işlik, hızlı koşar; Hacivat yeşil cübbe, sivri sakal, uzun krem kavuk ve yeşil sarık, yüksek zıplar. Renkler Tamga Yolu `src/grafik.js` ile aynı.)
 - **Battal Gazi:** Anadolu'nun sınır yiğidi. (Sıradaki: Malazgirt Akıncıları'nda akıncıların anlattığı destan.)
 - **Esnaf Dede (Emre onayı, 5 Ara 2026):** Asırlık esnafın ustası, mahallenin hafızası; Dede Korkut'un şehirdeki karşılığı. Beyaz gömlek, koyu kahve yelek, beyaz önlük, ak saç, ak bıyık; elinde ince belli çay bardaklı tepsi. Hükmetmez, ikram eder; konuşursa yalnız gerçek atasözü söyler (TDK; uydurma söz yok). Marka taşımaz, dükkânının tabelası genel addır. Kervan Yolu'nda bölgenin lokantasının önünde (1.3.x; kapıda "Şehit aileleri ve gazilere çay bizden" tahtası, tır önünden geçerken bir kez atasözü). Sıradaki: Kırmızı Yalı'nın sokağında bozacı, Tamga Yolu'nun çarşısında satıcı usta.
+- **Gölge Birliği (Emre onayı, 19 Ara 2026; Ayaz):** İşgal yıllarında (1919–1923) İstanbul'un gizli gruplarında çalışan dört kurgu kişi; gerçek kişiler canlandırılmaz, tarih zemini Karakol Cemiyeti (16 Mart 1920'de dağıldı), Felah Grubu ve Mim Mim Grubu'dur (Ekim 1923'te kapandılar). Kan dökmeden çalışırlar: bayıltma, bağlama, dikkat dağıtma; işgal askeri aşağılanmaz.
+  - **Hamal Bekir:** Sırtında semer, başında fes. Cephane sandığını taşır, çürük kapıyı kırar.
+  - **Sandalcı Recep:** Lacivert ceket, kasket, kırmızı kuşak. Kayığı o kürekler; borulara, kenarlara tırmanan tek kişi.
+  - **Telgrafçı Hilmi:** Koyu takım, fes, gözlük. Hat dinler, kilit açar.
+  - **Hemşire Saadet:** Beyaz başörtüsü, Hilal-i Ahmer kol bandı. Nöbetçiler onu ancak çok yakından fark eder; dikkat dağıtır.
+  - Başka hangi oyunda yaşar: Nutuk Salonu'nda dönemin tanıkları olarak, Kırmızı Yalı'da Boğaz'dan geçen bir kayıkta.
 - **Tarhan:** Tamga Yolu'nun rakibi. Kibirli ama sonunda dost olur.
 
 ## 4. Yaratık ve hayvan listesi
