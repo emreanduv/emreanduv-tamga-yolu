@@ -234,8 +234,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G35 scout + veri analisti | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G36 soyunma odası | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
@@ -265,10 +265,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G66 scout merkezi ve SD'ye otomatik | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G69 sürpriz transfer | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ✓ | — |
 | G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | — |
 | G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -412,3 +412,4 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 - **G146 38 kuralı (19 Aralık 2026; aynı gün önce 23 olarak kondu, akşam Emre'nin kararıyla 38'e çevrildi):** `ortak/tam-surum.js` 38 kuralını taşır (kilitVar(n, h), sinir(h)). Uygulandı (main, [skip ci], bir sonraki derlemeyle mağazaya): MA (eski 100/250/500/1000 eşiklerinin yerine; Steam demosu 100'de kaldı), TU (eski sınır 4), LH (eski 5 maç), HK (eski ilk bölge 100 gece), YY (eski 10), KV (eski 3 sefer), Dönen Sofra (eski 3), Demir Kağnı (eski 4), Yel Kanadı (eski 10); mağaza açıklamaları da "ilk 38". Emre'nin kararıyla (19 Aralık 2026) bölümü 38'den az ya da bölümsüz olanlar: KY'de Bozkır Sınavı baştan açık, ilk 38 dalga ücretsiz (main, [skip ci]); KM ve CBM'de kariyerin ilk 38 lig haftası ücretsiz, sezonlar arası sayılır (KM beta PR #45, CBM 4.27.12 champion-beta PR #46, kaynak legend-heads cbm4-kaynak PR #6; kupalar ve Challenge Modu Tam Sürüm'de). KR (3 gece), GÖ (7 dünya), TO (20 kale) şimdilik ilk bölüm kilidinde kalır (—); 38 bölüme ulaşınca kural kendiliğinden uygulanır. TY'de 38 kuralı haritalarla sayılır: hikâye sırasındaki ilk 38 harita ücretsiz (birinci yol, Ergenekon, DEMİR, SU ve GÖK tamgaları, Ötüken'e kadar; 38. harita Ötüken), kilit yeni haritanın kapısında (Emre onayı, 19 Aralık 2026).
 - **KM ↔ CBM çapraz kontrol (17 Ara 2026):** G17 CBM'de 4.27.8'de (KMPAKET1) yapılmış, hücre ✓. G140 CBM'de yalnız champion-4'e [skip ci] ile gitmişti; champion-beta ve kaynakta (legend-heads cbm4-kaynak) yoktu, bir sonraki mağaza derlemesi kaybedecekti → CBM 4.27.10 (kaptan-mecit PR #33, legend-heads PR #3): ses-kurtarici v4, FM v2.2, iOS/Android dış ses bildirimi, Android nesil sayacı. G30 KM'de yönetim kurulu istekleriyle (tesis/akademi, 0.20) var. CBM'de olup KM lig modunda olmayan FM derinliği (G27, G31, G35/G66, G36, G69, yeni G144, G145) KM için ⏳ yapıldı (14 Kas'taki '—' kararı KM lig modu büyüdüğü için değişti).
 - **G144 ve G31 KM (17 Ara 2026):** Kaptan Mecit 1.7.27 (beta, PR #36): görevden alınma/istifa/iş teklifleri/büyük kulüp teklifi ve kariyer geçmişi; transfer söylentileri + yalanlama kararı. Denemeler `km3/dene/is_hayati_dene.gd`, `soylenti_dene.gd`. Sıradaki KM ⏳: G27 transfer talebi, G69 sürpriz transfer, G36 soyunma odası, G35/G66 scout, G145 Challenge.
+- **KM 1.7.30 derçleri (19 Ara 2026, kaptan-mecit PR #73/#74, `beta`; ChatGPT incelemesi tamga-yolu #15):** hepsi `km3/motor/lig.gd`. G27 `_talep_isle` (talep, ikna/kabul) ve G145 `challenge_basla` tam. Ötekiler KM'de kısmi, hücre ⏳ (kalan derinlik bekliyor; eşleme raporunda yalnız sarı uyarı, derlemeyi durdurmaz): G35 `scout_raporu` odak mevki + Al/İzle/Pahalı tavsiyesi + veri analisti xG yorumu var, **bilgi yüzdesi yok**; G36 `soyunma_raporu` uyum, kaptan/lider, huzursuzlar, yeni gelenler var, **sosyal gruplar ve takım toplantısı yok**; G66 `_sd_isle` "transferi SD'ye bırak" ile dönemde bir kez otomatik alım var, **kalıcı scout arşivi ve ülke/lig/genç/sözleşmesi biten görevleri yok**; G69 `_surpriz_isle` başkanın tarzına göre başkan ya da SD, koşullar sağlanırsa dönemde en çok bir kez alır (ikisi aynı hakkı paylaşır, ayrı inisiyatif değil); G66 `_sd_isle` de koşullar sağlanırsa dönemde en çok bir kez. Eksikler KM'ye gelince hücre ✓ olur; `kaptan-mecit/araclar/ortak-ozellikler.json` satırları yalnız fonksiyonun varlığını denetler, kapsamı değil.
