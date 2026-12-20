@@ -153,6 +153,7 @@ export async function verileriSil() {
   if (c2 !== 1) return;
   await bulutSil();
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('tamga')) localStorage.removeItem(k); } catch { /* */ }
+  try { window.GrafikAyar && window.GrafikAyar.ayarla('oto'); } catch { /* */ }
   try { sessionStorage.clear(); } catch { /* */ }
   await G.soyle('Bütün veriler silindi. Oyun baştan açılıyor.');
   location.reload();
@@ -168,6 +169,8 @@ export async function ayarlar() {
     if (window.SesAyar) l.splice(1, 0, [muzikAcik() ? 'MÜZİK: AÇIK' : 'MÜZİK: KAPALI', async () => muzikDegistir()],
       [efektAcik() ? 'SES EFEKTLERİ: AÇIK' : 'SES EFEKTLERİ: KAPALI', async () => efektDegistir()]);
     l.push([dilAl() === 'tr' ? 'DİL: TÜRKÇE' : 'LANGUAGE: ENGLISH', async () => dilAyarla(dilAl() === 'tr' ? 'en' : 'tr')]);
+    const GA = window.GrafikAyar;   // G152: GRAFİK: OTOMATİK (ORTA) / DÜŞÜK / ORTA / YÜKSEK
+    if (GA) { GA.kur({ dil: dilAl, kendiliginden: false }); l.push([GA.etiket().toLocaleUpperCase(dilAl() === 'en' ? 'en-US' : 'tr-TR'), async () => { GA.dongu(); }]); }
     if (tamAlinabilir()) l.push(['TAM SÜRÜM', async () => { await tamSurumEkrani(); }], ['SATIN ALIMI GERİ YÜKLE', async () => { await G.soyle((await geriYukle()) ? 'Tam Sürüm geri yüklendi.' : 'Bu hesapta bir satın alma bulunamadı.'); }]);
     if (mobil()) l.push(['PUAN VER', puanVer]);
     const BO = window.BildirimOrtak;
