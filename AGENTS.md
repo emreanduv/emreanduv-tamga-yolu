@@ -23,7 +23,7 @@ Bu depo **Mr. Anduv! Studio ortak çalışma protokolüne** bağlıdır: ChatGPT
 
 ## Birbirimizi iyi yönde tetikleriz (Emre'nin kuralı, 14 Aralık 2026; evren kitabı 13. bölüm)
 - Her iş öbür ajana denetletilir. Amaç kimin yaptığı değil, ürünün en gelişmiş hâlidir: en iyi sürüm `main`'e → `main`'den TestFlight'a ve kapalı teste → mağazalara, en mükemmel hâliyle.
-- Claude bir işi bitirince Emre'nin ChatGPT'ye yapıştıracağı denetim/iyileştirme metnini yazar. Metnin sonu her zaman şu kalıptır: "Raporunu emreanduv/<repo> reposunda "Denetim: <iş>" başlıklı bir Issue olarak yaz; düzeltme önerdiğin kodu chatgpt/<konu>-denetim dalına koy, main'e dokunma."
+- Claude bir işi bitirince Emre'nin ChatGPT'ye yapıştıracağı denetim/iyileştirme metnini yazar. Metnin sonu her zaman şu kalıptır: "Raporunu emreanduv/<repo> reposunda "Denetim: <iş>" başlıklı bir Issue olarak yaz; düzeltme önerdiğin kodu chatgpt/<konu>-denetim dalına koy, main'e dokunma." **Metni ChatGPT'ye Claude kendisi gönderir (Emre, 20 Aralık 2026: "sen yapıştıracaksın artık, ben değil"):** Mac'teki ChatGPT uygulamasında (bilgisayar kullanımı, arka planda) yeni sohbet açılır, metin yapıştırılıp gönderilir; Emre'ye kopyala-yapıştır işi bırakılmaz. Mac'e ulaşılamazsa metin Emre'ye verilir ve nedeni söylenir.
 - ChatGPT raporunu sohbette değil GitHub'da bırakır (Issue + dal); böylece iki ajan da birbirinin işini görür.
 - Claude raporu okur: doğru bulduklarını düzeltir ve Emre'nin onayıyla `main`'e alır; katılmadıklarını kaynağıyla Issue'ya yazar. Claude da ChatGPT'nin dallarını ve PR'larını aynı gözle denetler, bulduğunu PR'a yazar.
 

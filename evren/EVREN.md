@@ -342,7 +342,7 @@ Oyuncunun elindeki ürün, bizim elimizdeki üründür. Bir iyileştirme yapıld
 ## 13. Birbirimizi iyi yönde tetikleriz (Emre'nin yönü, 14 Aralık 2026)
 
 Claude ile ChatGPT tek ekiptir ve birbirini her zaman olumlu anlamda tetikler: biri bir iş bitirince öteki denetler, iyileştirir, eksiğini tamamlar; bulunan her iyi fikir ötekinin işine de taşınır. Amaç kimin yaptığı değil, ürünün en gelişmiş hâlidir. Yol tek yöndür: **en iyi sürüm `main`'e → `main`'den TestFlight'a ve kapalı teste → oradan mağazalara, en mükemmel hâliyle.**
-- Claude her işin sonunda ChatGPT'ye yapıştırılacak denetim metnini yazar; ChatGPT raporunu ilgili repoda "Denetim: <iş>" Issue'su olarak, kod önerisini `chatgpt/<konu>-denetim` dalında bırakır, `main`'e dokunmaz.
+- Claude her işin sonunda ChatGPT'ye yapıştırılacak denetim metnini yazar; ChatGPT raporunu ilgili repoda "Denetim: <iş>" Issue'su olarak, kod önerisini `chatgpt/<konu>-denetim` dalında bırakır, `main`'e dokunmaz. **Metni ChatGPT'ye Claude kendisi gönderir (Emre, 20 Aralık 2026: "sen yapıştıracaksın artık, ben değil"):** Mac'teki ChatGPT uygulamasında (bilgisayar kullanımı, arka planda) yeni sohbet açılır, metin yapıştırılıp gönderilir; Emre'ye kopyala-yapıştır işi bırakılmaz. Mac'e ulaşılamazsa metin Emre'ye verilir ve nedeni söylenir.
 - Claude da ChatGPT'nin dallarını ve PR'larını denetler; bulduğunu PR'a yazar, düzeltmeyi ayrı commit olarak ekler. Kimse ötekinin işini sessizce ezmez ya da silmez.
 - Denetimden geçen iş Emre'nin onayıyla `main`'e girer; sonra "Mağazada her zaman en son sürüm" (12. bölüm) işler.
 
