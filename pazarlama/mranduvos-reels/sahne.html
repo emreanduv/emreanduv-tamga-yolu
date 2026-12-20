@@ -1,0 +1,83 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const RED='#E30A17',GOLD='#FFCC00',CREAM='#F4F6FB',NAVY='#0B1430';
+let V=null;const IM={},DUV=[];
+// slayt sırası: Gece Ufku başta, sonra fotoğraf ve görseller karışık
+const SIRA=[4,22,5,3,28,14,0,25,9,27,17,2,21,8,24,13,1,26,6,20,16,23,11,29,19,7,12,10,15,18];
+const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+// sahneler: gerçek ekranlar (açılış testi kareleri ve karşılama uygulamasının kendi sekmeleri) + sistemin duvar kâğıtları
+const S=[
+ {t:0,   tip:'tam', im:'acilis', z0:1.0,z1:1.12},
+ {t:2.75,tip:'ekran',im:'masaustu',kirp:[.2,.08,.8,.78],not:'canlı oturum, ilk açılış'},
+ {t:4.6, tip:'ekran',im:'ui_basla0',kirp:[0,0,.72,.66],cip:['Debian 13 tabanlı','açık kaynak','ücretsiz']},
+ {t:8.4, tip:'ekran',im:'masaustu2',kirp:[0,.5,.7,1],not:'altta görev çubuğu'},
+ {t:12.3,tip:'ekran',im:'ui_oyun0',kirp:[0,.3,.72,.96],cip:['Steam','Wine','Lutris']},
+ {t:14.2,tip:'ekran',im:'ui_oyun2',kirp:[0,.40,.78,.99],cip:['RetroArch','DOSBox','ScummVM']},
+ {t:16.35,tip:'ekran',im:'ui_uygulamalar0',kirp:[0,.3,.72,.96],cip:['Blender','Godot','Krita','Kdenlive']},
+ {t:20.38,tip:'ekran',im:'ui_uygulamalar8',kirp:[0,.47,.74,.97],cip:['Chrome','Spotify','Telegram','Zoom'],not:'popüler uygulamalar ilk açılışta kurulur'},
+ {t:22.38,tip:'ekran',im:'ui_uygulamalar3',kirp:[0,.3,.74,.9],cip:['e-Devlet','e-Nabız','MHRS','Mevzuat']},
+ {t:25.0,tip:'ekran',im:'ui_uygulamalar5',kirp:[0,.3,.74,.84],cip:['tabii','TRT Dinle','TRT Haber']},
+ {t:27.73,tip:'kurgu',im:'d_erciyes',foto:1},
+ {t:30.23,tip:'ekran',im:'ventoy',kirp:[.12,.06,.88,.94],not:'Ventoy menüsünden açılış'},
+ {t:32.59,tip:'kapanis',im:'d_erciyes'},
+ {t:36.88,tip:'son',im:'d_erciyes'}];
+function at(t){let i=0;for(let k=0;k<S.length;k++)if(t>=S[k].t)i=k;return i}
+function env(t){return V.env[Math.min(V.env.length-1,Math.max(0,Math.round(t*30)))]||0}
+function kapla(im,z,ox,oy,blur,kara){const sc=Math.max(W/im.width,H/im.height)*z,w=im.width*sc,h=im.height*sc;x.save();if(blur)x.filter='blur('+blur+'px)';x.drawImage(im,W/2-w/2+(ox||0),H/2-h/2+(oy||0),w,h);x.restore();if(kara){x.fillStyle='rgba(5,9,24,'+kara+')';x.fillRect(0,0,W,H)}}
+function golgeler(){const g=x.createLinearGradient(0,1250,0,H);g.addColorStop(0,'rgba(5,9,24,0)');g.addColorStop(.5,'rgba(5,9,24,.7)');g.addColorStop(1,'rgba(5,9,24,.92)');x.fillStyle=g;x.fillRect(0,1250,W,H-1250);
+ const u=x.createLinearGradient(0,0,0,460);u.addColorStop(0,'rgba(5,9,24,.75)');u.addColorStop(1,'rgba(5,9,24,0)');x.fillStyle=u;x.fillRect(0,0,W,460)}
+function yazi(s,X,Y,px,w,renk,al,golge){x.font=w+' '+px+'px Inter';x.textAlign=al||'center';x.textBaseline='alphabetic';if(golge){x.fillStyle='rgba(0,0,0,.5)';x.fillText(s,X+2,Y+4)}x.fillStyle=renk;x.fillText(s,X,Y)}
+function gosteri(t){const P=1.25,n=Math.floor(t/P),f=sm(0,.35,(t%P));const a=DUV[SIRA[n%30]],b=DUV[SIRA[(n+1)%30]];
+ kapla(a,1.12,0,0,6,0);if(f<1){}x.save();x.globalAlpha=sm(P-.35,P,t%P);kapla(b,1.12,0,0,6,0);x.restore();x.fillStyle='rgba(5,9,24,.55)';x.fillRect(0,0,W,H)}
+let TT=0;
+function ekran(s,lt,dur){const im=IM[s.im];gosteri(TT);
+ const k=Math.min(1,lt/dur);const kp=s.kirp||[0,0,1,1],sx=kp[0]*im.width,sy=kp[1]*im.height,sw=(kp[2]-kp[0])*im.width,sh=(kp[3]-kp[1])*im.height;let cw=1000,ch=cw*sh/sw;if(ch>800){ch=800;cw=ch*sw/sh}const cx=(W-cw)/2,cy=760-ch/2;
+ const giris=sm(0,.35,lt);x.save();x.globalAlpha=giris;x.translate(0,(1-giris)*40);
+ x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=50;x.shadowOffsetY=20;x.fillStyle='#000';x.beginPath();x.roundRect(cx,cy,cw,ch,26);x.fill();x.shadowColor='transparent';
+ x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,26);x.clip();
+ const z=1+.05*k,dw=sw/z,dh=sh/z;x.drawImage(im,sx+(sw-dw)/2,sy+(sh-dh)/2,dw,dh,cx,cy,cw,ch);x.restore();
+ x.strokeStyle='rgba(255,255,255,.14)';x.lineWidth=2;x.beginPath();x.roundRect(cx,cy,cw,ch,26);x.stroke();
+ yazi('gerçek ekran'+(s.not?' · '+s.not:''),W/2,cy+ch+50,30,500,'rgba(244,246,251,.6)');
+ if(s.cip){const y=cy+ch+122;x.font='700 40px Inter';const ws=s.cip.map(q=>x.measureText(q).width+56);const tot=ws.reduce((a,b)=>a+b,0)+18*(ws.length-1);let X=W/2-tot/2;
+  s.cip.forEach((q,i)=>{const a=sm(.25+i*.18,.55+i*.18,lt);x.globalAlpha=giris*a;x.fillStyle='rgba(227,10,23,.16)';x.strokeStyle=RED;x.lineWidth=3;x.beginPath();x.roundRect(X,y-50,ws[i],72,36);x.fill();x.stroke();yazi(q,X+ws[i]/2,y,40,700,CREAM);X+=ws[i]+18})}
+ x.restore()}
+function cubuk(t,cy,gen){const e=env(t),n=44,bw=gen/n;for(let i=0;i<n;i++){const u=i/(n-1),pen=Math.sin(u*Math.PI),h=5+e*pen*(70*(.55+.45*Math.sin(i*1.9+t*11)*Math.sin(i*.41+t*3.7)));
+ x.fillStyle=i%2?'rgba(227,10,23,.85)':'rgba(255,204,0,.8)';x.beginPath();x.roundRect(W/2-gen/2+i*bw+bw*.22,cy-h/2,bw*.56,h,bw*.28);x.fill()}}
+function altyazi(t){const K=V.kelime;let a=-1;for(let i=0;i<K.length;i++)if(K[i].s<=t+.03)a=i;if(a<0)return;const ci=K[a].c;const ws=K.filter(w=>w.c===ci);const son=ws[ws.length-1].e+.6;if(t>son)return;
+ x.font='800 60px Inter';const sp=16;const sat=[];let cur=[],cw=0;for(const w of ws){const ww=x.measureText(w.w).width;if(cur.length&&cw+sp+ww>940){sat.push(cur);cur=[];cw=0}cur.push([w,ww]);cw+=(cur.length>1?sp:0)+ww}if(cur.length)sat.push(cur);
+ const al=Math.min(1,(son-t)/.25);x.save();x.globalAlpha=Math.max(0,al);const y0=1560-(sat.length-1)*40;
+ sat.forEach((r,ri)=>{const tw=r.reduce((p,q)=>p+q[1],0)+sp*(r.length-1);let X=W/2-tw/2;for(const [w,ww] of r){const on=w.s<=t+.03;x.textAlign='left';x.font='800 60px Inter';x.fillStyle='rgba(0,0,0,.55)';x.fillText(w.w,X+2,y0+ri*82+4);x.fillStyle=on?GOLD:'rgba(244,246,251,.6)';x.fillText(w.w,X,y0+ri*82);X+=ww+sp}});x.restore()}
+function kanca(t){// ilk karedeki soru: hemen görünür
+ const a=1-sm(2.4,2.75,t);if(a<=0)return;x.save();x.globalAlpha=a;yazi('Eski bilgisayarın',W/2,330,86,800,CREAM,'center',1);yazi('çekmecede mi?',W/2,430,86,800,GOLD,'center',1);x.restore()}
+function duvarMozaik(lt,kara){x.fillStyle='#050918';x.fillRect(0,0,W,H);const cw=344,ch=194,gp=14,y0=-lt*38;
+ for(let k=0;k<30;k++){const cx=gp+(k%3)*(cw+gp),cy=y0+gp+Math.floor(k/3)*(ch+gp);const im=DUV[SIRA[k]],sc=Math.max(cw/im.width,ch/im.height);x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,14);x.clip();x.drawImage(im,cx+cw/2-im.width*sc/2,cy+ch/2-im.height*sc/2,im.width*sc,im.height*sc);x.restore()}
+ x.fillStyle='rgba(5,9,24,'+kara+')';x.fillRect(0,0,W,H)}
+function kapanis(lt){duvarMozaik(lt,.55);const r=x.createRadialGradient(W/2,880,60,W/2,880,620);r.addColorStop(0,'rgba(5,9,24,.88)');r.addColorStop(1,'rgba(5,9,24,0)');x.fillStyle=r;x.fillRect(0,250,W,1300);const a=sm(0,.6,lt);x.save();x.globalAlpha=a;
+ const m=IM.muhur;x.drawImage(m,W/2-150,520,300,300);yazi('MrAnduvOS',W/2,930,96,800,CREAM,'center',1);yazi('Debian 13 tabanlı',W/2,1010,44,700,'rgba(244,246,251,.92)');yazi('Linux Mint (LMDE) araçları ve Pardus uygulamalarıyla',W/2,1068,36,600,'rgba(244,246,251,.82)');yazi('XFCE ve Cinnamon · ücretsiz',W/2,1122,36,600,'rgba(244,246,251,.7)');x.restore()}
+function sonKart(lt){duvarMozaik(lt+4.3,.72);const r=x.createRadialGradient(W/2,850,60,W/2,850,700);r.addColorStop(0,'rgba(5,9,24,.85)');r.addColorStop(1,'rgba(5,9,24,0)');x.fillStyle=r;x.fillRect(0,200,W,1400);const a=sm(0,.6,lt);x.save();x.globalAlpha=a;
+ const m=IM.muhur;x.drawImage(m,W/2-130,430,260,260);yazi('MrAnduvOS',W/2,800,100,800,CREAM,'center',1);
+ yazi('Linux tabanlı · Windows kolaylığı',W/2,900,44,600,'rgba(244,246,251,.9)');yazi('macOS rahatlığı',W/2,960,44,600,'rgba(244,246,251,.9)');
+ x.fillStyle='rgba(227,10,23,.18)';x.strokeStyle=RED;x.lineWidth=3;x.beginPath();x.roundRect(110,1060,860,96,48);x.fill();x.stroke();yazi('github.com/emreanduv/mranduvos',W/2,1124,44,700,CREAM);
+ yazi('İndirme bağlantısı açıklamada',W/2,1220,38,500,'rgba(244,246,251,.7)');
+ yazi('Bir Mr. Anduv! yapımıdır.  ·  ',W/2-60,1640,40,600,'rgba(244,246,251,.8)');yazi('1923',W/2+250,1640,40,800,GOLD,'left');x.restore()}
+function draw(t){TT=t;const i=at(t),s=S[i],lt=t-s.t,nx=S[i+1],dur=(nx?nx.t:V.L)-s.t;
+ if(s.tip==='tam'){const k=Math.min(1,lt/dur);kapla(IM[s.im],s.z0+(s.z1-s.z0)*k);golgeler()}
+ else if(s.tip==='ekran'){ekran(s,lt,dur);golgeler()}
+ else if(s.tip==='kurgu'){const L8=[22,5,28,14,25,3,27,8],d=dur/L8.length,j=Math.min(L8.length-1,Math.floor(lt/d));kapla(DUV[L8[j]],1.0+.06*((lt%d)/d));golgeler()}
+ else if(s.tip==='kapanis'){kapanis(lt);golgeler()}
+ else sonKart(lt);
+ if(i===0)kanca(t);
+ if(s.tip!=='son'){cubuk(t,1420,520);if(i>0)altyazi(t)}
+ if(s.foto||s.tip==='kapanis'){yazi('sistemin 30 duvar kâğıdı: Gece Ufku çizimleri,',W/2,1830,26,500,'rgba(244,246,251,.6)');yazi('Pardus 25 fotoğrafları (CC BY-SA 3.0) ve yapay zekâyla üretilmiş görseller',W/2,1866,26,500,'rgba(244,246,251,.6)')}
+ // kısa geçiş
+ const g=nx?sm(nx.t-.12,nx.t,t):0,g0=1-sm(s.t,s.t+.12,t);const kr=Math.max(g,i?g0:0)*.85;if(kr>0){x.fillStyle='rgba(3,6,18,'+kr+')';x.fillRect(0,0,W,H)}
+ const fo=sm(V.L-.7,V.L,t);if(fo>0){x.fillStyle='rgba(0,0,0,'+fo+')';x.fillRect(0,0,W,H)}}
+async function hazirla(){V=await (await fetch('veri.json')).json();const ls=[];
+ for(const s of S){if(!IM[s.im]){const im=new Image();im.src='g/'+s.im+'.jpg';IM[s.im]=im;ls.push(im.decode())}}
+ for(let k=0;k<30;k++){const im=new Image();im.src='g/duvar/'+String(k).padStart(2,'0')+'.jpg';DUV.push(im);ls.push(im.decode())}
+ const m=new Image();m.src='g/muhur.png';IM.muhur=m;ls.push(m.decode());
+ await Promise.all(ls);await document.fonts.load('800 40px Inter','ıİşŞğĞçÇöÖüÜ');return Math.round(V.L*30)}
+</script></html>
