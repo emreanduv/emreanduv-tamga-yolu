@@ -357,7 +357,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G149 FM2010 maç ekranı paketi (anlatım, canlı tablo, önemli anlar, oyuncu tabloları, zaman çizgisi) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G150 ses ayarları: Müzik / Ses efektleri / Konuşmalar aç-kapa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G151 1923 Yolu (1923 maçlık meydan okuma) | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G152 grafik ayarı: Otomatik / Düşük / Orta / Yüksek | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G152 grafik ayarı: Otomatik / Düşük / Orta / Yüksek | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
 
