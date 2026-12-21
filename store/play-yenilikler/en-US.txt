@@ -1,1 +1,3 @@
+Fixed stutter while music is playing; smooth again.
+
 The first 38 maps are now free: the first road, Ergenekon and three tamgas, all the way to Ötüken. Nothing changes if you already own the Full Version.
