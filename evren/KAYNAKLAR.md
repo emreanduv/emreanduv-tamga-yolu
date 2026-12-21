@@ -36,6 +36,9 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 | Kaynak | Ne var | Lisans | Not |
 |---|---|---|---|
 | Poly Haven | Fotoğraf taramalı dokular, HDRI gökyüzü, ağaç/kaya/eşya modelleri | CC0 | Kervan Yolu'nda asfalt, zemin, cephe, beton, ağaçlar. API: api.polyhaven.com |
+| Wikimedia Commons | Gerçek fotoğraf: Türkiye ve Türk yurtlarının yerleri, doğa, mimari (G153 ana/arka plan görselleri) | CC0 / kamu malı / CC BY (dosya dosya bakılır; CC BY-SA ve NC alınmaz) | commons.wikimedia.org; lisans her dosyanın sayfasından okunur, atıf Yardım'a |
+| NASA görsel arşivi | Gökyüzü, uzay, Dünya görüntüleri (gece ufku, yıldızlar) | Kamu malı (NASA logosu ve kişi hariç) | images.nasa.gov |
+| Unsplash / Pexels | Gerçek fotoğraf (manzara, doku, ışık) | Kendi lisansları: ticari kullanım serbest, yeniden satış ve "fotoğraf paketi" yasak | Yalnız ürün içinde; ham dosya public repoya girmez (`mranduv-studio/assets/foto/`), atıf yazılır |
 | ambientCG | 2000+ PBR malzeme, HDRI, model; dosya olarak yeniden dağıtım bile serbest | CC0 | Çim, toprak, kumaş, metal, ahşap |
 | OpenGameArt (yalnız CC0 süzgeci) | Karışık: model, doku, ses, müzik | Her dosya ayrı (CC0 seçilir) | Arama: `field_art_licenses_tid[]=4` |
 
