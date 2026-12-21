@@ -40,6 +40,8 @@ def and_temizle(s):
     if 'isMusicActive' not in s and 'disDenetim' not in s: return s
     s = re.sub(r'\n    private boolean disSes = false;\n    private final Runnable disDenetim = new Runnable\(\) \{.*?\n    \};\n', '\n', s, flags=re.S)
     s = re.sub(r'\n    @Override\n    public void onPause\(\) \{\n[^\n]*disDenetim[^\n]*\n        super\.onPause\(\);\n    \}\n', '\n', s)
+    # Kervan/KM/CBM türü: kurtarma çağrısı dış ses bildirimiyle tek satırda → yalnız kurtarma kalır
+    s = re.sub(r'final String js = "window\.sesKurtarDisSes[^;]*;(window\.sesKurtar&&window\.sesKurtar\(\))";', r'final String js = "\1";', s)
     keep = []
     for l in s.split('\n'):
         if any(k in l for k in ('isMusicActive', 'sesKurtarDisSes', 'disDenetim', 'Dışarıda müzik (Spotify', 'Dış müzik durunca', "2 sn'de bir bakılır", 'AUDIO_SERVICE')): continue
