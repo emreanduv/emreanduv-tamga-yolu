@@ -36,6 +36,7 @@ Bütün repolarımız public. Bir dosyayı repoya koymak onu dağıtmak demektir
 | Kaynak | Ne var | Lisans | Not |
 |---|---|---|---|
 | Poly Haven | Fotoğraf taramalı dokular, HDRI gökyüzü, ağaç/kaya/eşya modelleri | CC0 | Kervan Yolu'nda asfalt, zemin, cephe, beton, ağaçlar. API: api.polyhaven.com |
+| Mr. Anduv! ortak görsel kütüphanesi (`ortak/gorsel/`) | Ürünlerde üretilen gerçek/gerçeğe yakın ana ve arka plan görselleri; ilk set "Kıyı şehri, dört vakit" (Yaşam Rehberi, 21 Ara 2026) | Kendi üretimimiz (ElevenLabs yapay zekâ, kayıtlı istemle) | Önce buraya bak; yeni görsel üretince buraya koy, MrAnduvOS ve Gece Ufku'na da gider |
 | Wikimedia Commons | Gerçek fotoğraf: Türkiye ve Türk yurtlarının yerleri, doğa, mimari (G153 ana/arka plan görselleri) | CC0 / kamu malı / CC BY (dosya dosya bakılır; CC BY-SA ve NC alınmaz) | commons.wikimedia.org; lisans her dosyanın sayfasından okunur, atıf Yardım'a |
 | NASA görsel arşivi | Gökyüzü, uzay, Dünya görüntüleri (gece ufku, yıldızlar) | Kamu malı (NASA logosu ve kişi hariç) | images.nasa.gov |
 | Unsplash / Pexels | Gerçek fotoğraf (manzara, doku, ışık) | Kendi lisansları: ticari kullanım serbest, yeniden satış ve "fotoğraf paketi" yasak | Yalnız ürün içinde; ham dosya public repoya girmez (`mranduv-studio/assets/foto/`), atıf yazılır |
