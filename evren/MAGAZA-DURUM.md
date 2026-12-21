@@ -4,6 +4,13 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 22 Aralık 2026 gece: G156 akıcılık düzeltmesi bütün mağazalarda (Emre: "derhal tüm oyun ve uygulamalarımıza yapalım… derhal mağazalara")
+G140 ses katmanı geri alındı (ses-kurtarici v8, iOS/Android dış ses denetimi yok). Malazgirt 2.5.10'da Emre doğruladı ("oldu").
+- **App Store incelemesinde (WAITING_FOR_REVIEW):** Malazgirt 2.5.10, Kaptan Mecit 1.8.2, Champion Battle Manager 4.28.8 (170), Yaşam Rehberi 1.7.10, Nutuk Salonu 1.2.12, Karagöz ile Hacivat (Tulpar) 1.1.11, Yokuş Yolu 1.0.12, Kurt Yolu 1.6.11, Tamga Yolu 1.0.10, Yel Kanadı 1.0.12, Dönen Sofra 1.1.9, Kervan Yolu 1.3.28.
+- **TestFlight'ta (App Store'da henüz yok ya da ret dosyası açık; tek tek ele alınır):** Ayaz 1.2.2, Demir Kağnı 1.0.4, Denge 1.0.4, Gökalp 1.1.3, Hisar 1.3.12, Kırmızı Yalı 1.4.2, Legend Heads 1.6.3, Topçular 1.5.3.
+- **Google Play'e kendiliğinden yüklendi:** hepsi; Yokuş Yolu ve Yel Kanadı hariç (ANDROID_KEYSTORE_B64 sırrı yok, Emre'nin anahtarı bekleniyor).
+- Onay gelince her ürünün store/SON-SURUM'u güncellenir.
+
 ## 19 Aralık 2026 akşam: 38 kuralı (G146, 23'ün yerine) derlemeleri (Emre'nin kararı)
 Gün içinde 23 kuralıyla gönderilen sürümler App Store incelemesinde (WAITING_FOR_REVIEW): Malazgirt 2.5.2, Tulpar 1.1.6, Kurt Yolu 1.6.6, Tamga Yolu 1.0.5, Yel Kanadı 1.0.6, Yokuş Yolu 1.0.7, Dönen Sofra 1.1.3, KM 1.7.29. İncelemedeki sürüme dokunulmadı.
 38'li sürümler TestFlight'ta (onay gelince ya da incelemeden çekilince gönderilir): Malazgirt 2.5.3, Tulpar 1.1.7, Legend Heads 1.5.3, Hisar 1.3.8, Yokuş Yolu 1.0.8, Yel Kanadı 1.0.7, Kurt Yolu 1.6.7, Tamga Yolu 1.0.6, Dönen Sofra 1.1.4, Demir Kağnı, Kervan Yolu 1.3.24 (1.3.22 yayında; incelemede sürüm yok), CBM 4.28.6 (champion-beta).
