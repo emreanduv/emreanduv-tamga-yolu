@@ -241,8 +241,8 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G32 sezon ödülleri | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G33 istatistik ekranı | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G34 xG / maç analizi | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G35 scout + veri analisti | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G36 soyunma odası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G35 scout + veri analisti | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G36 soyunma odası | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G37 sözleşme maddeleri | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G38 vuruş yönü (izleme) | ? | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G39 pipefail dersi | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
@@ -272,10 +272,10 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G63 gerçek veriyle kalibrasyon (kaynaklı rakamlar) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G64 gerçek ölçekte ekonomi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G65 arama ve milli takım sayfaları | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G66 scout merkezi ve SD'ye otomatik | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G66 scout merkezi ve SD'ye otomatik | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G67 taksitli bonservis | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G68 kararda oyun durur, mesaj gezintisi | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G69 sürpriz transfer | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G69 sürpriz transfer | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G70 kurala uyum (SD) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ✓ | — |
 | G71 kadro bildirimi (federasyon + UEFA) | — | ✓ | — | — | — | — | — | — | — | — | — | — | — | ⏳ | — |
 | G72 kulüp ekosistemi (aylık rapor, birimler arası bağ) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -360,7 +360,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G148 kariyer yuvaları (yeni oyun / kayıtlı oyunu yükle) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | ? |
 | G149 FM2010 maç ekranı paketi (anlatım, canlı tablo, önemli anlar, oyuncu tabloları, zaman çizgisi) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G150 ses ayarları: Müzik / Ses efektleri / Konuşmalar aç-kapa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| G151 1923 Yolu (1923 maçlık meydan okuma) | ✓ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G151 1923 Yolu (1923 maçlık meydan okuma) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G152 grafik ayarı: Otomatik / Düşük / Orta / Yüksek | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G153 gerçek görsel (ana ve arka plan) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 | G154 okunurluk (zemin/yazı kontrastı) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
