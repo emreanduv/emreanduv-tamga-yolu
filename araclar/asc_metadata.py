@@ -42,7 +42,7 @@ r=api('PATCH',f'v1/appInfos/{IID}',{'data':{'type':'appInfos','id':IID,'relation
 if r is not None: ok('kategori: Oyun / Rol Yapma, Macera')
 locs={l['attributes']['locale']:l['id'] for l in api('GET',f'v1/appInfos/{IID}/appInfoLocalizations')['data']}
 for loc,m in [(k,v) for k,v in meta.items() if isinstance(v,dict)]:
-    attrs={'name':'Tamga Yolu','subtitle':m['subtitle']}
+    attrs={'name':m.get('name','Tamga Yolu'),'subtitle':m['subtitle']}
     if GIZLILIK: attrs['privacyPolicyUrl']=GIZLILIK
     if loc in locs: r=api('PATCH',f'v1/appInfoLocalizations/{locs[loc]}',{'data':{'type':'appInfoLocalizations','id':locs[loc],'attributes':attrs}})
     else: r=api('POST','v1/appInfoLocalizations',{'data':{'type':'appInfoLocalizations','attributes':{'locale':loc,**attrs},'relationships':{'appInfo':{'data':{'type':'appInfos','id':IID}}}}})
