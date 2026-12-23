@@ -269,6 +269,13 @@ export function siradakiHedef() {
   return 'Yolun sonuna vardın. Bitig\'i tamamlamak için yabanilerin peşine düş!';
 }
 
+// İlk adımlar şeridi (G158, Testers Community Ara 2026): ilk tamgaya kadar dünyada kısa hedef
+export function kisaHedef() {
+  const d = D(), n = d.tamgalar.filter(Boolean).length;
+  if (n > 0) return null;
+  return !d.bayrak.yoldas ? "HEDEF: DEDE KORKUT'UN OTAĞI" : "HEDEF: ORHUN OBASI, BASAT'I YEN";
+}
+
 export async function startMenu() {
   const d = D();
   for (;;) {

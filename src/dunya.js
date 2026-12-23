@@ -1,13 +1,13 @@
 // Harita sahnesi: karo karo yürüme, peşinden gelen yoldaş, kişiler, eğiticiler, uzun otta karşılaşma
 import { G, GIRIS } from './motor.js';
-import { GW, GH, KARO, karoCiz, otOrtu, binaCiz, BINA_OLCU, kisiKalip, kalip, KAROLAR, yaz, kutu } from './grafik.js';
+import { GW, GH, KARO, karoCiz, otOrtu, binaCiz, BINA_OLCU, kisiKalip, kalip, KAROLAR, yaz, yazSig, kutu } from './grafik.js';
 import { YARATIK, ESYA } from './veri.js';
 import { D, kaydet, ayakta, hepsiniIyilestir, esyaEkle, yakala } from './durum.js';
 import { SES, muzik } from './ses.js';
 import { savas } from './savas.js';
-import { startMenu } from './menuler.js';
+import { startMenu, kisaHedef } from './menuler.js';
 import { HARITA } from './haritalar.js';
-import { ipucu, bostaKontrol, bekleyenVar } from './rehber.js';
+import { ipucu, bostaKontrol, bekleyenVar, rehberAcik } from './rehber.js';
 import { kilitliMi, tamSurumEkrani } from './tamsurum.js';
 
 const YON = { yukari: [0, -1], asagi: [0, 1], sol: [-1, 0], sag: [1, 0] };
@@ -299,6 +299,22 @@ export class Dunya {
   }
 
   // ---- etkileşim ----
+  // Baktığın yerde A ile ne yapılır (G158): etkilesim() ile aynı sıra, yan etkisiz
+  eylemIpucu() {
+    const p = this.p, [dx, dy] = YON[p.yon];
+    let x = p.x + dx, y = p.y + dy;
+    const anah0 = `${x},${y}`;
+    if (this.h.etkilesim && this.h.etkilesim[anah0]) return 'A: BAK';
+    const t = this.karo(x, y);
+    if (t === 'c' || t === 'm') { x += dx; y += dy; }
+    if (this.kisiOrada(x, y)) return 'A: KONUŞ';
+    if (this.f.x === x && this.f.y === y && D().takim.length) return 'A: KONUŞ';
+    const anah = `${x},${y}`;
+    if (this.h.etkilesim && this.h.etkilesim[anah]) return 'A: BAK';
+    if ((t === 'T' || t === 'Y') && this.h.tabela && this.h.tabela[anah]) return 'A: BAK';
+    if (this.esyaOrada(x, y)) return 'A: AL';
+    return null;
+  }
   async etkilesim() {
     const p = this.p, [dx, dy] = YON[p.yon];
     let x = p.x + dx, y = p.y + dy;
@@ -486,11 +502,27 @@ export class Dunya {
       ctx.fillStyle = g; ctx.fillRect(0, 0, GW, GH);
     }
     if (this.h.hud) this.h.hud(ctx, this);
+    this.rehberCiz(ctx);
     if (this.bolgeYazi > 0) {
       const y = this.bolgeYazi > 100 ? -(this.bolgeYazi - 100) * 1.4 : this.bolgeYazi < 20 ? -(20 - this.bolgeYazi) * 1.4 : 0;
       kutu(ctx, 4, 4 + y, this.h.ad.length * 8 + 20, 24);
       yaz(ctx, this.h.ad, 14, 12 + y);
     }
+  }
+  // İlk adımlar (G158): ilk tamgaya kadar altta hedef şeridi, baktığın şeyde "A: KONUŞ / BAK / AL" (ilk iki tamgaya kadar)
+  rehberCiz(ctx) {
+    if (this.kilit || this.p.hareket || G.karanlik || !rehberAcik()) return;
+    const n = D().tamgalar.filter(Boolean).length;
+    const hedef = kisaHedef();
+    const eylem = n < 2 ? this.eylemIpucu() : null;
+    let alt = GH - 4;
+    if (hedef) {
+      const yan = (G.kare >> 5) % 2 ? 1 : 0.85;
+      ctx.save(); ctx.globalAlpha = yan;
+      kutu(ctx, 6, alt - 18, GW - 12, 18); yazSig(ctx, hedef, GW / 2, alt - 13, GW - 28, undefined, 8, 'center');
+      ctx.restore(); alt -= 22;
+    }
+    if (eylem) { const w = eylem.length * 8 + 16; kutu(ctx, GW / 2 - w / 2, alt - 18, w, 18); yaz(ctx, eylem, GW / 2, alt - 13, undefined, 8, 'center'); }
   }
   dunyaCiz(ctx, GW, GH) {
     const [ppx, ppy] = this.pikselKonum(this.p);

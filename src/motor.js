@@ -18,6 +18,8 @@ const KLAVYE = {
   KeyZ: 'a', Space: 'a', KeyJ: 'a', KeyX: 'b', Backspace: 'b', KeyK: 'b', Escape: 'b', Enter: 'start', ShiftRight: 'start',
 };
 const klavye = {}, tik = {};
+// Android geri tuşu gibi yerel kaynaklardan gelen tek seferlik basış (G158)
+export function sanalBas(t) { tik[t] = true; }
 // Çok kısa basışlar iki kare arasında kaybolmasın diye en az bir kare boyunca basılı sayılır
 addEventListener('keydown', (e) => { const t = KLAVYE[e.code]; if (t) { klavye[t] = true; if (!e.repeat) tik[t] = true; e.preventDefault(); } });
 addEventListener('keyup', (e) => { const t = KLAVYE[e.code]; if (t) { klavye[t] = false; e.preventDefault(); } });

@@ -54,6 +54,8 @@ const KOSUL = {
   muzik: () => !!(window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()),
 };
 
+// Rehber açık mı (ipucu kartları, hedef şeridi ve A ipucu buna bağlı)
+export function rehberAcik() { return !durum().kapali; }
 export function durum() { return oku(ANAHTAR, null) || { gor: {}, kapali: false }; }
 const kaydetR = (d) => yaz(ANAHTAR, d);
 
