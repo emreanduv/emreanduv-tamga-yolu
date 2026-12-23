@@ -28,3 +28,6 @@ _GK="$(git rev-parse --show-toplevel 2>/dev/null || echo .)"; if grep -rqs "graf
 # Tanımsız isim (10 Aralık 2026; Malazgirt dersi: 8 Aralık'ta silinen bir tanım 696 bölümü açılmaz yapmıştı, node --check görmez)
 if bash araclar/tanimsiz-denetimi.sh src; then echo "✓ tanımsız isim yok"; else echo "::error::Tanımsız isim var (araclar/tanimsiz-denetimi.sh)"; exit 1; fi
 echo "Yayın öncesi kontrol tamam: $SURUM (son yayınlanan $SON)"
+
+# Marka denetimi (HUKUK 6, G162; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok
+if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >/tmp/marka-denetimi.txt 2>&1; then echo "✓ marka denetimi (G162)"; else tail -25 /tmp/marka-denetimi.txt; echo "::error::Başka oyun/marka adı var (araclar/marka-denetimi.py)"; hata=1; HATA=1; fi
