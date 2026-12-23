@@ -7,10 +7,12 @@
 #                  "kareler": [{"ad": "01-sefer", "ham": {"iphone-6.9": {"tr": "yol.png", "en": ...}, "ipad-13": {...}},
 #                               "tr": ["Başlık", "Açıklama"], "en": ["Title", "Caption"]}]}
 #   tema: arka (CSS background), baslik, metin, imza (renkler), cerceve (kenar rengi), golge, baslikYazi, metinYazi
-# Çıktı: <cikti>/<cihaz>/<dil>/<ad>.png  (iphone-6.9 1320x2868, ipad-13 2064x2752, play 1080x1920)
+# Çıktı: <cikti>/<cihaz>/<dil>/<ad>.png  (iphone-6.9 1320x2868, ipad-13 2064x2752, play 1080x1920; -yatay sürümleri de var)
 import asyncio, base64, json, pathlib, sys
 from playwright.async_api import async_playwright
-CIHAZ = {"iphone-6.9": (1320, 2868), "ipad-13": (2064, 2752), "play": (1080, 1920)}
+CIHAZ = {"iphone-6.9": (1320, 2868), "ipad-13": (2064, 2752), "play": (1080, 1920),
+         # yatay oynanan oyunlar için (Yel Kanadı gibi): mağazalar yatay görseli de kabul eder
+         "iphone-6.9-yatay": (2868, 1320), "ipad-13-yatay": (2752, 2064), "play-yatay": (1920, 1080)}
 IMZA = {"tr": "Bir Mr. Anduv! yapımıdır.", "en": "A Mr. Anduv! production"}
 def ust(s, dil):
     return (s.replace('i', 'İ').replace('ı', 'I') if dil == 'tr' else s).upper()
@@ -28,7 +30,7 @@ async def main(spec):
         b = await p.chromium.launch()
         for k in S['kareler']:
             for cihaz, diller in k['ham'].items():
-                W, H = CIHAZ[cihaz]; o = W / 1320
+                W, H = CIHAZ[cihaz]; o = min(W, H) / 1320
                 for dil, ham in diller.items():
                     im = (kok / ham); from PIL import Image; iw, ih = Image.open(im).size
                     UH = int(H * .19); AH = int(H * .055)  # başlık ve açıklama + imza bandı
@@ -50,6 +52,8 @@ p{{color:{T['metin']};font-weight:600;font-size:{int(50*o)}px;line-height:1.22;m
                     t = pathlib.Path('/tmp/_cerceve.html'); t.write_text(html, encoding='utf-8'); await pg.goto(t.as_uri())
                     await pg.evaluate(f"document.fonts.load(\"800 80px '{T['baslikYazi']}'\",'ıİşŞğĞçÇöÖüÜ').then(()=>document.fonts.load(\"600 40px '{T['metinYazi']}'\",'ıİşŞğĞçÇöÖüÜ')).catch(()=>0)")
                     await pg.wait_for_timeout(300)
+                    # başlık bandına sığmazsa yazı küçülür (yatay iPad gibi geniş ama alçak ölçüler)
+                    await pg.evaluate("()=>{const u=document.querySelector('.u'),h=u.querySelector('h1'),p=u.querySelector('p');for(let i=0;i<40&&(h.offsetHeight+p.offsetHeight+p.offsetTop-h.offsetTop>u.clientHeight*.92||h.scrollWidth>h.clientWidth);i++){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*.95)+'px'}}")
                     out = kok / S['cikti'] / cihaz / dil; out.mkdir(parents=True, exist_ok=True)
                     await pg.screenshot(path=str(out / f"{k['ad']}.png")); await c.close()
                     print('✓', cihaz, dil, k['ad'])
