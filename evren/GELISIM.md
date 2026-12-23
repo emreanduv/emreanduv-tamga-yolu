@@ -373,6 +373,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G158 Android geri tuşu: çıkış onayı | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G159 dinamik rehber (hedef şeridi, "A: KONUŞ") | ⏳ | ? | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ? |
 | G160 Ayarlar'da Arkadaşına öner | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G162 marka denetimi (başka oyun/marka adı yok, "X hissi" yok; marka-denetimi.py yayın öncesi) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G161 10 kayıt yuvası | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? |
 | G155 akıcılık (gözcü döngüsü, uçan yazı, ağır sahne ölçümü; gözcü düzeltmesi 21 Ara'da hepsinde) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G156 ses katmanı G140 öncesine (ses-kurtarici v8, dış ses denetimi yok), müzik açıkken akıcılık ölçümü | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
