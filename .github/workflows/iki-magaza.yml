@@ -1,0 +1,21 @@
+name: İki mağaza denetimi (App Store ↔ Google Play)
+# G135 "Mağazada her zaman en son güncel sürüm" (Emre, 24 Aralık 2026: "iki mağazaya da gitsin").
+# Her ürünün main'deki son iOS derlemesi, son Android derlemesinden yeniyse KIRMIZI biter: Android paketi derlenmeli.
+on:
+  schedule:
+    - cron: "17 5,17 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Denetim
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 ortak/iki-magaza-denetimi.py --rapor "$RUNNER_TEMP/rapor.md"; rc=$?
+          cat "$RUNNER_TEMP/rapor.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

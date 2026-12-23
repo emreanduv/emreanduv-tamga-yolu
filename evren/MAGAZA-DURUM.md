@@ -4,6 +4,14 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 24 Aralık 2026 gece: Android eksikleri kapatıldı (Emre: "iki mağazaya da gitsin, tüm oyun ve uygulamalarımız")
+23 Aralık gecesi App Store'a giden sürümlerin Android paketleri derlenmemişti; Emre Android'de CBM 4.28.5 ve KM 1.8.3'ü oynadı ("hiçbir düzeltmemiz yansımamış").
+- Google Play'e gönderildi: Kaptan Mecit 1.8.4 (54) kapalı test, Champion Battle Soccer Manager 4.29.10 (81) kapalı test (ikisi Play Console'a sayfa içinden), Kervan Yolu 1.3.31 (31) üretim, Yaşam Rehberi 1.8.3 (54) kapalı test (play-yukle).
+- Play'de zaten aynı sürüm: Malazgirt 2.5.10, Kurt Yolu 1.6.11, Nutuk Salonu 1.2.12, Dönen Sofra 1.1.9, Yel Kanadı 1.0.13, Gök Yolu 1.1.12 (9), Tamga Yolu 1.0.11 (17), Kırmızı Yalı 1.4.2, Legend Heads 1.6.3, Topçular 1.5.3, Hisar 1.3.12, Demir Kağnı 1.0.4.
+- Tamga Yolu ve Gök Yolu'nun yeni simgeli derlemeleri imzasız çıkıyor (depoda yükleme anahtarı sırrı yok); Play'deki 1.0.11 ve 1.1.12 aynı sürüm, yalnız simge eski. Sırların GitHub'a girmesi Emre'nin adımı.
+- Yokuş Yolu: Play yükleme anahtarı sıfırlaması 25 Ara 22:32'de geçerli; 1.0.12 o akşam.
+- Yeni denetim: `ortak/iki-magaza-denetimi.py` + `.github/workflows/iki-magaza.yml` (günde iki kez): main'deki son iOS derlemesi son Android derlemesinden yeniyse KIRMIZI. App Store'a gönderimden sonra Android paketi unutulamaz.
+
 ## 23 Aralık 2026 gece: 6 sürüm App Store incelemesinde (Emre'nin onayı: "gönderebilirsin")
 - WAITING_FOR_REVIEW: Kervan Yolu 1.3.31 (154), Tamga Yolu 1.0.11 (18), Yaşam Rehberi 1.8.3 (77), Kaptan Mecit 1.8.4 (87, ad "Kaptan Mecit: 3D Futbol", açıklamalı yatay kareler), Champion Battle Soccer Manager 4.29.10 (182, 6 farklı ekranla TR + EN set), Karagöz ile Hacivat: Gök Yolu 1.1.12 (21). Yel Kanadı 1.0.13 zaten incelemede.
 - Kervan, Tamga, YR, KM, CBM yeni gerçekçi simgeyle (G153) yeniden derlendi; Gök Yolu 1.1.12 eski simgeyle (yeni simge sonraki sürümde).
