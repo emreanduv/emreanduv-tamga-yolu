@@ -4,6 +4,11 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 23 Aralık 2026: Tamga Yolu 1.0.11 (Testers Community raporu: G158 geri tuşu, G159 dinamik rehber, Play ASO)
+- Google Play kapalı test (alpha): 1.0.11 (17) incelemede; mağaza girişi "Tamga Yolu: Monster RPG" + yeni TR/EN açıklamalar aynı gönderimde. Kapalı test 10/14. gün; üretime başvuru ~27 Aralık (cevaplar `store/play-uretim-erisimi.md`).
+- App Store: 1.0.10 incelemede (dokunulmadı); 1.0.11 TestFlight'ta, onaydan sonra gönderilir.
+- Not: depoda ANDROID_KEYSTORE sırları yok; 1.0.11 AAB yükleme anahtarıyla oturumda imzalanıp `builds` dalına kondu (1.0.2 ile aynı sertifika). Sırların GitHub'a girmesi Emre'nin adımı.
+
 ## 22 Aralık 2026 gece: G156 akıcılık düzeltmesi bütün mağazalarda (Emre: "derhal tüm oyun ve uygulamalarımıza yapalım… derhal mağazalara")
 G140 ses katmanı geri alındı (ses-kurtarici v8, iOS/Android dış ses denetimi yok). Malazgirt 2.5.10'da Emre doğruladı ("oldu").
 - **App Store incelemesinde (WAITING_FOR_REVIEW):** Malazgirt 2.5.10, Kaptan Mecit 1.8.2, Champion Battle Manager 4.28.8 (170), Yaşam Rehberi 1.7.10, Nutuk Salonu 1.2.12, Karagöz ile Hacivat (Tulpar) 1.1.11, Yokuş Yolu 1.0.12, Kurt Yolu 1.6.11, Tamga Yolu 1.0.10, Yel Kanadı 1.0.12, Dönen Sofra 1.1.9, Kervan Yolu 1.3.28.
