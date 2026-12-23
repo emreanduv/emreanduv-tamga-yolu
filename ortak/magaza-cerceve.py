@@ -16,7 +16,14 @@ def ust(s, dil):
     return (s.replace('i', 'İ').replace('ı', 'I') if dil == 'tr' else s).upper()
 async def main(spec):
     S = json.load(open(spec, encoding='utf-8')); kok = (pathlib.Path(spec).parent / S.get('kok', '.')).resolve()
-    T = S['tema']; ff = ''.join(f"@font-face{{font-family:'{a}';font-weight:{w};src:url('{(kok/f).as_uri()}')}}" for a, w, f in S['yazi'])
+    T = S['tema']
+    # fontsource dosyaları: latin-ext ve latin ayrı alt kümeler; aralık verilmezse sonuncusu ötekini ezer (Türkçe ı latin'dedir)
+    ARALIK = {'latin-ext': 'U+0100-0130,U+0132-024F,U+1E00-1EFF,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF',
+              'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'}
+    def yuz(a, w, f):
+        r = next((v for k, v in ARALIK.items() if f'-{k}-' in pathlib.Path(f).name), None)
+        return f"@font-face{{font-family:'{a}';font-weight:{w};src:url('{(kok/f).as_uri()}')" + (f";unicode-range:{r}" if r else "") + "}"
+    ff = ''.join(yuz(*y) for y in S['yazi'])
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for k in S['kareler']:
