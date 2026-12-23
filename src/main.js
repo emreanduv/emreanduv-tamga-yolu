@@ -1,7 +1,8 @@
 import '@fontsource/press-start-2p';
 import { hazirla, ekranAyarla, GHR, GW } from './grafik.js';
-import { baslat, dokunmaBagla, G, tuvaliYenile } from './motor.js';
+import { baslat, dokunmaBagla, G, tuvaliYenile, sanalBas } from './motor.js';
 import { DilSecimi } from './dilsecim.js';
+import { Baslik } from './baslik.js';
 import { bulutBaslat } from './bulut.js';
 import { ANAHTAR } from './durum.js';
 import { dilDegisince, dilAl } from './dil.js';
@@ -113,6 +114,24 @@ async function ac() {
   bulutBaslat(ANAHTAR);
   // Uygulama arka plana atılınca kaydet (telefonda oyun kapanabilir)
   document.addEventListener('visibilitychange', () => { if (document.hidden && D().takim.length) kaydet(); });
+  // Android geri tuşu (G158, Testers Community Ara 2026): ana ekranda çıkış onayı, oyunda MENÜ, menüde GERİ.
+  // MainActivity geri tuşunda window.mrGeri() çağırır; 'cik' dönerse uygulama kapanır.
+  let cikisSoruluyor = false;
+  window.mrGeri = () => {
+    const u = G.ust();
+    if (u instanceof Baslik || u instanceof DilSecimi) {
+      if (cikisSoruluyor || (u && u.mesgul)) return 'tamam';
+      cikisSoruluyor = true; if (u) u.mesgul = true;
+      G.sor('Oyundan çıkılsın mı?', ['HAYIR', 'EVET']).then((c) => {
+        cikisSoruluyor = false; if (u) u.mesgul = false;
+        if (c === 1) { try { if (D().takim.length) kaydet(); } catch (e) { /* */ } if (window.MrAndroid) window.MrAndroid.cik(); }
+      });
+      return 'tamam';
+    }
+    if (u instanceof Dunya) { if (!u.kilit) sanalBas('start'); return 'tamam'; }
+    sanalBas('b');
+    return 'tamam';
+  };
   window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla, kaydet };
 }
 ac();

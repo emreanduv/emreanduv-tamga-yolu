@@ -1,3 +1,3 @@
-Fixed stutter while music is playing; smooth again.
+Help for new players: your next goal on screen until the first tamga, and "A: TALK / LOOK / TAKE" when you face a person or sign. Turning the guide off hides both.
 
-The first 38 maps are now free: the first road, Ergenekon and three tamgas, all the way to Ötüken. Nothing changes if you already own the Full Version.
+The Back button no longer closes the game at once: it goes back in menus, opens the menu during play and asks "Exit the game?" on the home screen.
