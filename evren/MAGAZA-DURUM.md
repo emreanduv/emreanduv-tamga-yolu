@@ -4,6 +4,14 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 23 Aralık 2026 gece: 6 sürüm App Store incelemesinde (Emre'nin onayı: "gönderebilirsin")
+- WAITING_FOR_REVIEW: Kervan Yolu 1.3.31 (154), Tamga Yolu 1.0.11 (18), Yaşam Rehberi 1.8.3 (77), Kaptan Mecit 1.8.4 (87, ad "Kaptan Mecit: 3D Futbol", açıklamalı yatay kareler), Champion Battle Soccer Manager 4.29.10 (182, 6 farklı ekranla TR + EN set), Karagöz ile Hacivat: Gök Yolu 1.1.12 (21). Yel Kanadı 1.0.13 zaten incelemede.
+- Kervan, Tamga, YR, KM, CBM yeni gerçekçi simgeyle (G153) yeniden derlendi; Gök Yolu 1.1.12 eski simgeyle (yeni simge sonraki sürümde).
+- KM ve CBM: beta → main (#133), champion-beta → champion-4 (#134) birleştirildi, derlemeler ana dallardan.
+- Yaşam Rehberi: v17 iPhone kareleri 6,9" setine taşındı (yasam-rehberi, iphone67); App Store'da İngilizce sayfa yok, EN seti bekliyor.
+- Yokuş Yolu Play: yükleme anahtarı kayıptı; yeni anahtar Emre'nin Mac'inde (Belgeler/Yokus-Yolu/imza-anahtari), Play sıfırlama talebi 25 Ara 22:32'de geçerli; imzalı 1.0.12 builds dalında, o akşam yüklenecek.
+- Not: KM ve CBM'in App Store gizlilik bağlantısı claude.ai artifact adresi; kural vitrin adresi (emreanduv.github.io/...). Sonraki sürümde düzeltilecek.
+
 ## 23 Aralık 2026: Tamga Yolu 1.0.11 (Testers Community raporu: G158 geri tuşu, G159 dinamik rehber, Play ASO)
 - Google Play kapalı test (alpha): 1.0.11 (17) incelemede; mağaza girişi "Tamga Yolu: Monster RPG" + yeni TR/EN açıklamalar aynı gönderimde. Kapalı test 10/14. gün; üretime başvuru ~27 Aralık (cevaplar `store/play-uretim-erisimi.md`).
 - App Store: 1.0.10 incelemede (dokunulmadı); 1.0.11 TestFlight'ta, onaydan sonra gönderilir.
