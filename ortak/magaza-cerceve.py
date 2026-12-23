@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+# Mr. Anduv! ortak: açıklamalı mağaza görselleri (Pazarlama Defteri P19; Testers Community, Aralık 2026).
+# Oyundan alınmış ham kareyi, üstte başlık + altta açıklama + "Bir Mr. Anduv! yapımıdır." ile
+# App Store / Google Play ölçüsünde çerçeveler. Kare oyun içinden olmalı (yapay zekâ ya da sahte kare değil).
+# Kullanım: python3 magaza-cerceve.py tanitim.json
+#   tanitim.json: {"kok": ".", "cikti": "store/tanitim", "tema": {...}, "yazi": [[aile, kalınlık, woff2], ...],
+#                  "kareler": [{"ad": "01-sefer", "ham": {"iphone-6.9": {"tr": "yol.png", "en": ...}, "ipad-13": {...}},
+#                               "tr": ["Başlık", "Açıklama"], "en": ["Title", "Caption"]}]}
+#   tema: arka (CSS background), baslik, metin, imza (renkler), cerceve (kenar rengi), golge, baslikYazi, metinYazi
+# Çıktı: <cikti>/<cihaz>/<dil>/<ad>.png  (iphone-6.9 1320x2868, ipad-13 2064x2752, play 1080x1920)
+import asyncio, base64, json, pathlib, sys
+from playwright.async_api import async_playwright
+CIHAZ = {"iphone-6.9": (1320, 2868), "ipad-13": (2064, 2752), "play": (1080, 1920)}
+IMZA = {"tr": "Bir Mr. Anduv! yapımıdır.", "en": "A Mr. Anduv! production"}
+def ust(s, dil):
+    return (s.replace('i', 'İ').replace('ı', 'I') if dil == 'tr' else s).upper()
+async def main(spec):
+    S = json.load(open(spec, encoding='utf-8')); kok = (pathlib.Path(spec).parent / S.get('kok', '.')).resolve()
+    T = S['tema']; ff = ''.join(f"@font-face{{font-family:'{a}';font-weight:{w};src:url('{(kok/f).as_uri()}')}}" for a, w, f in S['yazi'])
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        for k in S['kareler']:
+            for cihaz, diller in k['ham'].items():
+                W, H = CIHAZ[cihaz]; o = W / 1320
+                for dil, ham in diller.items():
+                    im = (kok / ham); from PIL import Image; iw, ih = Image.open(im).size
+                    UH = int(H * .19); AH = int(H * .055)  # başlık ve açıklama + imza bandı
+                    KH = H - UH - AH - int(H * .025); KW = int(KH * iw / ih)
+                    if KW > W * .88: KW = int(W * .88); KH = int(KW * ih / iw)
+                    h, a = k[dil if dil in k else 'en']
+                    html = f"""<!doctype html><html><head><meta charset=utf-8><style>{ff}
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
+body{{background:{T['arka']};display:flex;flex-direction:column;align-items:center;font-family:'{T['metinYazi']}'}}
+.u{{height:{UH}px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 {int(70*o)}px {int(38*o)}px;box-sizing:border-box;width:100%}}
+h1{{font-family:'{T['baslikYazi']}';font-weight:{T.get('baslikKalin',800)};color:{T['baslik']};font-size:{int(T.get('boy',104)*o)}px;line-height:1.02;margin:0;text-shadow:0 {int(6*o)}px 0 {T['golge']},0 {int(10*o)}px {int(30*o)}px rgba(0,0,0,.45)}}
+p{{color:{T['metin']};font-weight:600;font-size:{int(50*o)}px;line-height:1.22;margin:{int(20*o)}px 0 0}}
+.k{{width:{KW}px;height:{KH}px;border:{int(9*o)}px solid {T['cerceve']};border-radius:{int(60*o)}px;overflow:hidden;box-shadow:0 0 0 {int(5*o)}px {T['golge']},0 {int(24*o)}px {int(70*o)}px rgba(0,0,0,.55)}}
+.k img{{width:100%;height:100%;display:block;object-fit:cover}}
+.i{{flex:1;display:flex;align-items:center;color:{T['imza']};font-size:{int(30*o)}px;letter-spacing:.05em}}
+</style></head><body><div class=u><h1>{ust(h,dil)}</h1><p>{a}</p></div>
+<div class=k><img src="data:image/png;base64,{base64.b64encode(im.read_bytes()).decode()}"></div><div class=i>{IMZA[dil]}</div></body></html>"""
+                    c = await b.new_context(viewport={"width": W, "height": H}); pg = await c.new_page()
+                    t = pathlib.Path('/tmp/_cerceve.html'); t.write_text(html, encoding='utf-8'); await pg.goto(t.as_uri())
+                    await pg.evaluate(f"document.fonts.load(\"800 80px '{T['baslikYazi']}'\",'ıİşŞğĞçÇöÖüÜ').then(()=>document.fonts.load(\"600 40px '{T['metinYazi']}'\",'ıİşŞğĞçÇöÖüÜ')).catch(()=>0)")
+                    await pg.wait_for_timeout(300)
+                    out = kok / S['cikti'] / cihaz / dil; out.mkdir(parents=True, exist_ok=True)
+                    await pg.screenshot(path=str(out / f"{k['ad']}.png")); await c.close()
+                    print('✓', cihaz, dil, k['ad'])
+        await b.close()
+asyncio.run(main(sys.argv[1]))
