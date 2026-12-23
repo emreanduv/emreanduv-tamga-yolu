@@ -17,7 +17,7 @@ var=[x for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get(
 if var: I=var[0]['id']; ok('ürün zaten var: %s (%s)'%(I,var[0]['attributes'].get('state')))
 else:
     r=api('POST','v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':'Tam Sürüm','productId':URUN,'inAppPurchaseType':'NON_CONSUMABLE','familySharable':False,
-        'reviewNote':"Oyun ücretsiz indirilir. Birinci yol (Ak Oba, Söğüt, Kayın Ormanı, Kızılkaya) ücretsizdir; Kara Tümen yenilip BİRİNCİ YOL SONU ekranı geçilince ve Ergenekon kapısına girilmek istenince Tam Sürüm ekranı açılır. Satın alma her zaman başlık ekranındaki TAM SÜRÜM ve Ayarlar > TAM SÜRÜM ile yapılır; SATIN ALIMI GERİ YÜKLE Ayarlar'dadır. / Free to download; the first road is free. The Full Version screen appears at Ergenekon's gate after chapter 1, and is always available from the title screen (TAM SÜRÜM / FULL VERSION) and Settings, with Restore Purchase in Settings."},
+        'reviewNote':"Oyun ücretsiz indirilir. İlk 38 harita ücretsizdir; 38. harita bitince Tam Sürüm ekranı açılır. Satın alma her zaman başlık ekranındaki TAM SÜRÜM ve Ayarlar > TAM SÜRÜM ile yapılır; SATIN ALIMI GERİ YÜKLE Ayarlar'dadır. / Free to download; the first 38 maps are free. The Full Version screen appears after map 38, and is always available from the title screen (TAM SÜRÜM / FULL VERSION) and Settings, with Restore Purchase in Settings."},
         'relationships':{'app':{'data':{'type':'apps','id':A}}}}})
     if not r: raise SystemExit(open('/tmp/rapor.txt','w').write('\n'.join(out)) and 1)
     I=r['data']['id']; ok('ürün oluşturuldu '+I)
