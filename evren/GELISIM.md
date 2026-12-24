@@ -370,7 +370,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G153 gerçek görsel (ana ve arka plan) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 | G154 okunurluk (zemin/yazı kontrastı) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 | G157 sadelik (bulunan sorulmaz, tek düğme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ? |
-| G158 Android geri tuşu: çıkış onayı | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G158 Android geri tuşu: çıkış onayı | ⏳ | ✓ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G159 dinamik rehber (hedef şeridi, "A: KONUŞ") | ⏳ | ? | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ? |
 | G160 Ayarlar'da Arkadaşına öner | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G161 10 kayıt yuvası | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? |
