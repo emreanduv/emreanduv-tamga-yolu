@@ -346,7 +346,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G129 Maçın akışı (baskı + xG yarışı) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G130 Duran top tahtası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G131 Maç içinde değişen hava | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G132 Bilet fiyatı / maç günü geliri | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G132 Bilet fiyatı / maç günü geliri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G133 Studio sinema görselleri | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ⏳ |
 | G134 Başlıksız ortak açılış | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G135 mağazada en son sürüm (App Store + Google Play) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
