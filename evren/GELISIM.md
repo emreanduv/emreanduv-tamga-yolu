@@ -344,7 +344,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G127 ses ve his katmanı (foley, ortam, müzik, replik, sarsıntı; Dönen Sofra ✓, MA ✓ 15 Ara, KY ✓ 15 Ara, TY ✓ 16 Ara: replikler, KV ✓ 16 Ara: çarpma + teslim sesi) | ⏳ | ⏳ | ✓ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G128 mola + ana menü + arka planda kendiliğinden mola | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G129 Maçın akışı (baskı + xG yarışı) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G130 Duran top tahtası | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G130 Duran top tahtası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G131 Maç içinde değişen hava | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G132 Bilet fiyatı / maç günü geliri | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G133 Studio sinema görselleri | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ⏳ |
