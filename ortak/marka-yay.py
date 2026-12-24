@@ -4,9 +4,9 @@ CLAUDE.md'ye kural bölümü, araclar/yayin-kontrol*.sh'e kanca (son '[ $hata -e
 Kullanım: python3 ortak/marka-yay.py <repo kökü> [...]"""
 import os, re, shutil, sys
 B = os.path.dirname(os.path.abspath(__file__))
-KANCA = ('# Marka denetimi (HUKUK 6, G162; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok\n'
-         'if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >/tmp/marka-denetimi.txt 2>&1; then echo "✓ marka denetimi (G162)"; '
-         'else tail -25 /tmp/marka-denetimi.txt; echo "::error::Başka oyun/marka adı var (araclar/marka-denetimi.py)"; hata=1; HATA=1; fi\n')
+KANCA = ('# Marka denetimi (HUKUK 6, G162; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok. Bulgu ya da araç hatası derlemeyi durdurur.\n'
+         '_MD=$(mktemp 2>/dev/null || echo marka-denetimi.txt); if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >"$_MD" 2>&1; then echo "✓ marka denetimi (G162)"; '
+         'else tail -25 "$_MD"; echo "::error::Başka oyun/marka adı var ya da denetim çalışmadı (araclar/marka-denetimi.py)"; exit 1; fi\n')
 for kok in sys.argv[1:]:
     a = os.path.join(kok, "araclar"); os.makedirs(a, exist_ok=True)
     shutil.copy(os.path.join(B, "marka-denetimi.py"), os.path.join(a, "marka-denetimi.py"))
@@ -18,9 +18,15 @@ for kok in sys.argv[1:]:
         if not re.match(r"yayin-kontrol.*\.sh$", ad):
             continue
         p = os.path.join(a, ad); s = open(p, encoding="utf-8").read()
-        if "marka-denetimi" in s:
-            continue
         L = s.split("\n")
+        eski = [k for k, x in enumerate(L) if "marka-denetimi.py" in x]
+        if eski:   # eski kanca (hata=1; HATA=1, derlemeyi durdurmuyordu) yenisiyle değişir, yeri korunur
+            i = eski[0] - (1 if eski[0] > 0 and L[eski[0] - 1].startswith("# Marka denetimi") else 0)
+            del L[i:eski[-1] + 1]
+            L.insert(i, KANCA.rstrip("\n"))
+            open(p, "w", encoding="utf-8").write("\n".join(L))
+            print(f"{kok}: kanca yenilendi → {ad} (satır {i+1})")
+            continue
         i = max((k for k, x in enumerate(L) if re.match(r"\s*\[\s*\"?\$\{?(hata|HATA)\}?\"?\s*(-eq|=|==)\s*0\s*\]", x)), default=None)
         if i is None:
             i = max((k for k, x in enumerate(L) if re.match(r"\s*exit\b", x) or "Yayın kontrol" in x), default=len(L))
