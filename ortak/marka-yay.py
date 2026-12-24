@@ -33,3 +33,21 @@ for kok in sys.argv[1:]:
         L.insert(i, KANCA.rstrip("\n"))
         open(p, "w", encoding="utf-8").write("\n".join(L))
         print(f"{kok}: kanca → {ad} (satır {i+1})")
+    # Elle başlatılan Play yüklemesi de sürüm notunu bu checkout'tan okur: yüklemeden önce denetim (ChatGPT incelemesi, yokus-yolu #8)
+    w = os.path.join(kok, ".github", "workflows", "play-yukle.yml")
+    if os.path.exists(w):
+        s = open(w, encoding="utf-8").read()
+        if "marka-denetimi.py" not in s:
+            L = s.split("\n")
+            k = next((j for j, x in enumerate(L) if "actions/checkout@" in x), None)
+            if k is not None:
+                ic = L[k][:len(L[k]) - len(L[k].lstrip())]
+                j = k + 1
+                while j < len(L) and L[j].strip() and not L[j].lstrip().startswith("- "):
+                    j += 1
+                L[j:j] = [f"{ic}- name: Marka denetimi (sürüm notu dahil; G162)",
+                          f"{ic}  run: python3 araclar/marka-denetimi.py ."]
+                open(w, "w", encoding="utf-8").write("\n".join(L))
+                print(f"{kok}: denetim adımı → play-yukle.yml (satır {j+1})")
+            else:
+                print(f"{kok}: uyarı: play-yukle.yml'de checkout bulunamadı")
