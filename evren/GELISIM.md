@@ -345,7 +345,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G128 mola + ana menü + arka planda kendiliğinden mola | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G129 Maçın akışı (baskı + xG yarışı) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G130 Duran top tahtası | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| G131 Maç içinde değişen hava | ⏳ | ⏳ | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| G131 Maç içinde değişen hava | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G132 Bilet fiyatı / maç günü geliri | ⏳ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G133 Studio sinema görselleri | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ⏳ |
 | G134 Başlıksız ortak açılış | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
