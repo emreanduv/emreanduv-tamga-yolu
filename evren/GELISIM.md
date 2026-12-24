@@ -301,7 +301,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ | ? |
 | G84 cihazlar arası kayıt (iCloud) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
 | G85 menüler kutuya sığar | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
-| G82 açılış serbest modda | ⏳ | ⏳ | ✓ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ | ✓ |
+| G82 açılış serbest modda | ⏳ | ✓ | ✓ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ | ✓ |
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — | — |
 | G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — |
 | G88 iPad dikte çerçeve sığar | — | — | — | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ? | ? | ? | — |
@@ -372,7 +372,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G157 sadelik (bulunan sorulmaz, tek düğme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ? |
 | G158 Android geri tuşu: çıkış onayı | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G159 dinamik rehber (hedef şeridi, "A: KONUŞ") | ⏳ | ? | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ? |
-| G160 Ayarlar'da Arkadaşına öner | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G160 Ayarlar'da Arkadaşına öner | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G161 10 kayıt yuvası | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? |
 | G155 akıcılık (gözcü döngüsü, uçan yazı, ağır sahne ölçümü; gözcü düzeltmesi 21 Ara'da hepsinde) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G156 ses katmanı G140 öncesine (ses-kurtarici v8, dış ses denetimi yok), müzik açıkken akıcılık ölçümü | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
