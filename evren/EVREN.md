@@ -386,3 +386,14 @@ Emre: "Evrenimize ve kurallarımıza da yazalım burada öğrendiklerimizi ve ne
 ## 18. Sadelik: Nokia 3310 sağlamlığı, iPhone kolaylığı
 
 Emre, 23 Aralık 2026: "Kendi kendini süren Tesla'ların çağında insanlara manuel vites araba satamayız." Evrenin bütün ürünleri kullanıcıya zahmet vermez: bulunabilen hiçbir şey sorulmaz, varsayılan doğru olandır, istisna tek dokunuşla düzeltilir, bir iş tek düğmeyle biter, internet ya da izin yokken de ürün çalışır. Ayrıntı ve denetim: CLAUDE.md "Sadelik" bölümü, Gelişim Defteri G157.
+
+## 19. Ayarlar ekranı standardı (Emre'nin yönü, 25 Aralık 2026)
+
+Emre: "tüm oyun ve uygulamalarımızda ayarlar kısmında bir standardımız olsun; Champion Battle Manager'daki settings kısmı standart olarak uygulansın ve 'Değişiklikleri kaydet' butonu içerisinde bir değişiklik yapıldığında aktive olsun." Her ürünün Ayarlar'ı aynı düzendedir; oyuncu bir oyundan ötekine geçince yolunu bilir. Gelişim Defteri G162, ortak çekirdek `ortak/ayarlar.js` (AyarEkrani).
+- **Düzen:** başlıklı paneller ("🎮 Oyun", uygulamada "⚙️ Genel"; ürüne özel paneller; en altta "💬 Yardım ve destek"). Her satır solda başlık + tek cümle açıklama, sağda seçenek hapları; seçili olan yeşil çerçeveli. Sıra: Dil, Tema, ürüne özel ayarlar, Müzik, Ses efektleri, Konuşmalar, Grafik, Bildirimler, Tam Sürüm; yardımda Nasıl Oynanır, Arkadaşına öner, Diğer oyunlarımız, Puan ver, Bize yaz, Lisanslar ve kaynaklar, Verilerimi sil. En altta "Bir Mr. Anduv! yapımıdır.".
+- **Taslak ve kaydet:** ayar seçmek hemen uygulanmaz; değişen satır turuncu çizgiyle vurgulanır. Altta yapışkan çubuk: "Kaydedilmemiş değişiklik yok" ya da "N değişiklik kaydedilmedi", **Vazgeç** ve **"✔ Değişiklikleri kaydet"**. İkisi de değişiklik yokken pasiftir, bir değişiklik yapılınca etkinleşir. Kaydedince "✔ Ayarlar kaydedildi".
+- **Kaydetmeden çıkış sorulur:** geri, sekme, Android geri tuşu: "Değişiklikler kaydedilmedi. Kaydet (öne seçili) / Kaydetmeden çık". Değişiklik yoksa soru yok.
+- **Eylemler taslağa girmez:** Nasıl Oynanır, Paylaş, Puan ver, Bize yaz, Satın al, Geri yükle, Verilerimi sil (kendi iki dokunuşlu onayıyla) hemen çalışır.
+- **Mola ekranı:** moladaki hızlı ses düğmeleri (G128) hemen çalışır; tam Ayarlar molada da bu ekrandır.
+- **Motorlar:** web ürünleri `ortak/ayarlar.js` ile; Godot (KM3), Unity ve Unreal ürünleri aynı düzeni kendi arayüzünde kurar.
+
