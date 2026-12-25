@@ -1,4 +1,4 @@
-/* Mr. Anduv! ortak çekirdek — Ayarlar ekranı standardı (v1, 25 Aralık 2026; Gelişim Defteri G161)
+/* Mr. Anduv! ortak çekirdek — Ayarlar ekranı standardı (v1, 25 Aralık 2026; Gelişim Defteri G162)
  * Emre'nin kuralı: bütün oyun ve uygulamaların Ayarlar'ı Champion Battle Manager'ın Ayarlar'ı gibidir.
  * "Değişiklikleri kaydet" düğmesi yalnız bir değişiklik yapılınca etkinleşir. Kaynak: emreanduv/emreanduv-tamga-yolu
  * ortak/ayarlar.js (birebir kopyalanır; ses-ayar.js ve grafik-ayar.js'ten sonra yüklenir).
