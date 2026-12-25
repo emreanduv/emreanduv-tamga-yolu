@@ -13,7 +13,7 @@ Oyuncu evrenin yaratıklarını (YARATIK listesi) yoldaş edinir, tiplerin birbi
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Dokunmatik; klasik kumanda; WASD/oklar |
 | Session | Uzun macera; 1923 basamak |
-| Engine | Kendi tuval motoru + Vite, Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Kendi tuval motoru + Vite, Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | Klasik yaratık toplama RPG'leri; evren kitabı |
 
