@@ -300,7 +300,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G82 piksel cilası (keskin büyütme, ışık/sis/yağmur/yansıma) | ? | — | — | — | — | — | — | — | — | — | ✓ | — | — | — | — |
 | G83 VR rahatlığı (kararma, kenar gölgesi) | ? | — | — | — | ✓ | — | — | — | — | — | — | ? | — | ⏳ | ? |
 | G84 cihazlar arası kayıt (iCloud) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ? | ✓ |
-| G85 menüler kutuya sığar | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
+| G85 menüler kutuya sığar | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 | G82 açılış serbest modda | ⏳ | ✓ | ✓ | ? | ? | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | — | ✓ | ✓ |
 | G86 dik kumandada güvenli alan | — | — | — | ✓ | ✓ | ? | ⏳ | ✓ | ✓ | — | — | — | — | — | — |
 | G87 piksel yazıda büyük İ noktası | ? | ? | ? | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | — |
@@ -310,7 +310,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G91 uyarı ne yapılacağını söyler | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ✓ |
 | G92 Mr. Anduv! FM (açılış teması + radyo) | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? | ? | ✓ | ✓ |
 | G93 fotoğraf modu | — | — | ? | ⏳ | ⏳ | ⏳ | ? | ⏳ | ? | ? | — | — | — | ⏳ | ✓ |
-| G94 yayın kontrolünde betik söz dizimi (node --check) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
+| G94 yayın kontrolünde betik söz dizimi (node --check) | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ |
 | G95 gerçekçi trafik araçları kiti (araclar.js) | — | — | — | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G96 uyarı gerçek olaya bağlı (sahte uyarı yok) | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? | ✓ |
 | G97 köy hayatı: çay masasında el sallayan yaşlılar | — | — | — | — | ? | ? | — | — | — | — | — | — | — | ⏳ | ✓ |
@@ -353,7 +353,7 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G136 gerçek fotoğraf dokusu | ⏳ | — | ⏳ | — | — | — | — | — | — | — | — | — | — | ⏳ | ✓ |
 | G137 kalite ve profesyonellik taraması | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G138 açık kaynak taraması (KAYNAKLAR.md) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| G139 yükseltme etkisi görünür ve gerçek | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ✓ |
+| G139 yükseltme etkisi görünür ve gerçek | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ✓ |
 | G140 kendi müziğinle oyna (Spotify/YouTube) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G142 ortak çalışma ChatGPT + Claude (AGENTS.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G141 yüzde yüz otomasyon (Quest yüklemesi, mağaza gönderimi, derleme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
@@ -368,13 +368,13 @@ Pazarlama, panolar, mağaza sayfaları ve sosyal medya işleri ayrı defterde: `
 | G151 1923 Yolu (1923 maçlık meydan okuma) | ✓ | ✓ | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | G152 grafik ayarı: Otomatik / Düşük / Orta / Yüksek | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | G153 gerçek görsel (ana ve arka plan) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
-| G154 okunurluk (zemin/yazı kontrastı) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
+| G154 okunurluk (zemin/yazı kontrastı) | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ? |
 | G157 sadelik (bulunan sorulmaz, tek düğme) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ? |
 | G158 Android geri tuşu: çıkış onayı | ✓ | ✓ | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G159 dinamik rehber (hedef şeridi, "A: KONUŞ") | ⏳ | ? | ⏳ | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | — | — | ⏳ | ? |
 | G160 Ayarlar'da Arkadaşına öner | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G161 10 kayıt yuvası | ⏳ | ✓ | ? | ? | ? | ? | ? | ? | ? | ? | ? | ? | — | — | ? |
-| G155 akıcılık (gözcü döngüsü, uçan yazı, ağır sahne ölçümü; gözcü düzeltmesi 21 Ara'da hepsinde) | ⏳ | ⏳ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| G155 akıcılık (gözcü döngüsü, uçan yazı, ağır sahne ölçümü; gözcü düzeltmesi 21 Ara'da hepsinde) | ⏳ | ✓ | ✓ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | G156 ses katmanı G140 öncesine (ses-kurtarici v8, dış ses denetimi yok), müzik açıkken akıcılık ölçümü | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Notlar
