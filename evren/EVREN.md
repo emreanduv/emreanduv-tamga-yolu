@@ -289,6 +289,18 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - *Yazı tipi ve simge:* Google Fonts'taki OFL yazı tipleri (Noto, Türkçe karakterlerin hepsi tam), Lucide (ISC) ve Tabler (MIT) arayüz simgeleri.
 - *Gerçek veri (gerçekçilik kuralı için):* OpenStreetMap (ODbL), Natural Earth (kamu malı; dünya haritası), SRTM yükseklik verisi (kamu malı), Wikidata (CC0), Vikikaynak ve Project Gutenberg (telifi bitmiş metinler). Wikimedia Commons'ta her dosyanın lisansına tek tek bakılır.
 
+**Adobe yerine (Emre'nin kararı, 25 Aralık 2026)**
+Adobe üyeliği alınmaz; karşılıkları açık kaynak araçlardır. Sebep: Claude bu araçları komutla, ekransız ve her cihazdan sürebilir (Adobe yalnız ekran başında, fareyle çalışır); ödeme ve abonelik yok; ürettiğimiz her şey tamamen bizim. Mac'e Homebrew ile (mranduv-studio `mac-uygulama-kur.yml`), MrAnduvOS'a Karşılama → Uygulamalar / Stüdyo paketiyle kurulur.
+- Photoshop → GIMP (fotoğraf, rötuş), Krita (boyama, çizim); fotoğraf işleme ve RAW için darktable (GPL)
+- Illustrator → Inkscape (vektör, simge, logo)
+- Premiere Pro → Kdenlive ya da Shotcut; elle kurgu için DaVinci Resolve'un ücretsiz sürümü (açık kaynak değil, aşağıda); otomatik kurgu FFmpeg ile
+- After Effects → Blender (hareketli grafik, kompozit, 3B), Natron (GPL; düğümlü kompozit)
+- Audition → Audacity
+- InDesign → Scribus (GPL; broşür, kitap kapağı, baskı)
+- Acrobat Pro → PDF birleştirme, bölme, form, imza alanı, OCR Claude'da komutla (qpdf, pypdf, ocrmypdf); elle bakmak için Mac'te Önizleme
+- Lightroom → darktable
+- Adobe Stock / Firefly → Poly Haven, ambientCG, Openverse (CC0 / kamu malı); yapay zekâ görseli ChatGPT, Gemini, Canva (HUKUK 14)
+
 **Ücretsiz ama açık kaynak değil (şartları okunarak, dikkatle)**
 - Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur. Repolarda `unity/` klasörü hazır.
 - Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur. Repolarda `unreal/` klasörü hazır.
