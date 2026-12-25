@@ -9,7 +9,7 @@ def api(m,p,b=None):
     except urllib.error.HTTPError as e: print(f'::warning::{m} {p} -> {e.code} {e.read().decode()[:400]}'); return None
 AID=api('GET','v1/apps?filter[bundleId]=com.anduv.tamgayolu')['data'][0]['id']
 users=api('GET','v1/users?limit=50') or {'data':[]}
-print('::notice::ekip kullanıcıları', [(u['attributes'].get('username'),u['attributes'].get('roles')) for u in users['data']])
+print('::notice::ekip kullanıcısı:', len(users['data']))   # adres yazılmaz: kayıtlar herkese açık
 g=[x for x in api('GET',f'v1/apps/{AID}/betaGroups')['data'] if x['attributes'].get('isInternalGroup')]
 if g: gid=g[0]['id']
 else:
@@ -19,8 +19,8 @@ if gid:
     for u in users['data']:
         em=u['attributes'].get('username')
         r=api('POST','v1/betaTesters',{'data':{'type':'betaTesters','attributes':{'email':em,'firstName':u['attributes'].get('firstName') or 'Emre','lastName':u['attributes'].get('lastName') or 'Anduv'},'relationships':{'betaGroups':{'data':[{'type':'betaGroups','id':gid}]}}}})
-        print('::notice::iç testçi', em, r is not None)
+        print('::notice::iç testçi eklendi:', r is not None)
     b=api('GET',f'v1/builds?filter[app]={AID}&limit=1&sort=-uploadedDate')['data'][0]
     api('POST',f'v1/betaGroups/{gid}/relationships/builds',{'data':[{'type':'builds','id':b['id']}]})
     t=api('GET',f'v1/betaGroups/{gid}/betaTesters')
-    print('::notice::iç grup testçileri', [x['attributes'].get('email')+':'+str(x['attributes'].get('state')) for x in (t or {}).get('data',[])])
+    print('::notice::iç grup testçileri', [str(x['attributes'].get('state')) for x in (t or {}).get('data',[])])

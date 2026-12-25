@@ -16,4 +16,4 @@ for b in api(f'v1/builds?filter[app]={AID}&limit=5&sort=-uploadedDate')['data']:
     print(f"::notice::derleme {a['version']} işlenme={a['processingState']} şifreleme={a.get('usesNonExemptEncryption')} beta-inceleme={(st or {}).get('data') and st['data']['attributes'].get('betaReviewState')} dış={d and d['data']['attributes'].get('externalBuildState')} iç={d and d['data']['attributes'].get('internalBuildState')}")
 for g in api(f'v1/apps/{AID}/betaGroups')['data']:
     t=api(f"v1/betaGroups/{g['id']}/betaTesters?limit=50")
-    print(f"::notice::grup {g['attributes']['name']} iç={g['attributes'].get('isInternalGroup')} testçi={[x['attributes'].get('email')+':'+str(x['attributes'].get('state')) for x in (t or {}).get('data',[])]}")
+    print(f"::notice::grup {g['attributes']['name']} iç={g['attributes'].get('isInternalGroup')} testçi={[str(x['attributes'].get('state')) for x in (t or {}).get('data',[])]}")
