@@ -3,10 +3,13 @@
  * Ayarlar'da Yazı boyutu: Otomatik / Küçük / Normal / Büyük / Çok büyük. Kaynak: emreanduv/emreanduv-tamga-yolu
  * ortak/yazi-boyutu.js (birebir kopyalanır; ayarlar.js'ten önce, oyunun stil dosyalarından sonra yüklenir).
  *
+ * Yerleşimi elden geçmiş ürün YaziBoyutu.kur({ hazir: true }) der; demeyen üründe Otomatik = Normal'dir ve 12 px tabanı uygulanmaz
+ * (oyuncunun elle seçtiği kademe her zaman geçerli). Hazır demenin ölçüsü: beş seçenekte bütün ekranlarda tasanlar() boş.
+ *
  * Varsayılan Otomatik: telefonda Büyük, tablet ve bilgisayarda Normal; iPhone'un kendi yazı boyutu (Ayarlar › Ekran ve
  * Parlaklık › Metin Puntosu) ya da tarayıcının yazı boyu büyütülmüşse bir ya da iki kademe daha büyür.
  *
- * Kendiliğinden yapılan: sayfanın stil dosyalarındaki sabit font-size değerleri (px, pt, rem, vw, clamp…) çarpana bağlanır,
+ * Kendiliğinden yapılan: sayfanın stil dosyalarındaki sabit font-size değerleri (px, pt, rem, vw, clamp, var…) ve sabit line-height çarpana bağlanır,
  * telefonda hiçbir yazı 12 px'in altına inmez. em ve % olanlar üst öğeden zaten büyür. Yalnız yazı büyür, resim ve tuval büyümez.
  *
  * Oyunun yapacağı:
@@ -22,6 +25,7 @@
  *   YaziBoyutu.etiket('oto', 'tr') → 'Otomatik (Büyük)'
  *   Ayarlar satırı: AyarEkrani.ortak.yazi()
  *   Kapsam dışı bırakmak: YaziBoyutu.kur({ atla: secici => /\.logo/.test(secici) })
+ *   Rozet, forma numarası gibi sabit kutular 12 px tabanından muaf: YaziBoyutu.kur({ tabanAtla: secici => /\.rozet/.test(secici) })
  * Seçim cihazda kalır; "Verilerimi sil" Otomatik'e döndürür.
  */
 (function () {
@@ -51,6 +55,7 @@
     return px ? px / (IOS ? 17 : 16) : 1;
   }
   function oto() {
+    if (!O.hazir) return 'normal';
     if (otoSev) return otoSev;
     var r = cihazOrani(), i = (telefon() ? 3 : 2) + (r >= 1.45 ? 2 : r >= 1.1 ? 1 : 0);
     return (otoSev = SIRA[Math.min(i, 4)]);
@@ -59,7 +64,12 @@
   function carpan() { return CARPAN[seviye()]; }
 
   /* ---- stil dosyalarını çarpana bağla ---- */
-  var SABIT = /[\d.](px|pt|rem|vw|vh|vmin|vmax|cqw|cqh)\b/;
+  var SABIT = /[\d.](px|pt|rem|vw|vh|vmin|vmax|cqw|cqh)\b|var\(/;
+  var BAGLI = [];   // bağlanan kuralların özgün değerleri: kur({atla, tabanAtla}) sonradan gelince geri alınır
+  function geriAl() {
+    BAGLI.forEach(function (b) { b[0].setProperty('font-size', b[1], b[2]); if (b[3]) b[0].setProperty('line-height', b[3], b[4]); });
+    BAGLI = []; for (var i = 0; i < document.styleSheets.length; i++) document.styleSheets[i].__yazi = -1;
+  }
   function kural(r) {
     if (r.cssRules && r.cssRules.length) { for (var i = 0; i < r.cssRules.length; i++) kural(r.cssRules[i]); }
     var s = r.style; if (!s || !r.selectorText) return;
@@ -67,7 +77,11 @@
     if (O.atla && O.atla(r.selectorText)) return;
     // rem yalnız kökten büyür; kökün kendisi (html) sabitse iki kez çarpılmasın
     if (/(^|,)\s*(html|:root)\s*(,|$)/.test(r.selectorText)) return;
-    s.setProperty('font-size', 'max(var(--yazi-taban,0px),calc((' + f + ')*var(--yazi,1)))', s.getPropertyPriority('font-size'));
+    var lh = s.lineHeight; BAGLI.push([s, f, s.getPropertyPriority('font-size'), lh, s.getPropertyPriority('line-height')]);
+    var c = 'calc((' + f + ')*var(--yazi,1))';
+    s.setProperty('font-size', O.tabanAtla && O.tabanAtla(r.selectorText) ? c : 'max(var(--yazi-taban,0px),' + c + ')', s.getPropertyPriority('font-size'));
+    // sabit satır yüksekliği yazıyla büyümezse satırlar üst üste biner; birimsiz ve em olan zaten büyür
+    if (lh && /[\d.](px|pt|rem)\b/.test(lh) && lh.indexOf('--yazi') < 0) s.setProperty('line-height', 'calc((' + lh + ')*var(--yazi,1))', s.getPropertyPriority('line-height'));
   }
   function tara() {
     var l = document.styleSheets;
@@ -79,7 +93,7 @@
   function uygula() {
     var h = document.documentElement;
     h.style.setProperty('--yazi', carpan());
-    h.style.setProperty('--yazi-taban', telefon() ? '12px' : '0px');
+    h.style.setProperty('--yazi-taban', telefon() && (O.hazir || secim !== 'oto') ? '12px' : '0px');
     h.dataset.yazi = seviye();
     tara();
   }
@@ -123,18 +137,18 @@
   // sonradan eklenen stil dosyaları (yalnız <head>; oyun ekranı izlenmez, G155)
   function izle() {
     tara();
-    try { new MutationObserver(tara).observe(document.head, { childList: true }); } catch (e) {}
+    try { new MutationObserver(tara).observe(document.head, { childList: true, subtree: true, characterData: true }); } catch (e) {}
     document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'LINK') tara(); }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', izle); else izle();
   window.addEventListener('load', tara);
   document.addEventListener('visibilitychange', function () {   // telefonun yazı boyu arkada değişmiş olabilir
-    if (document.hidden || secim !== 'oto') return;
+    if (document.hidden || secim !== 'oto' || !O.hazir) return;
     var once = otoSev; otoSev = null; if (oto() !== once) ayarla('oto');
   });
 
   window.YaziBoyutu = {
-    kur: function (o) { for (var k in o) O[k] = o[k]; uygula(); },
+    kur: function (o) { for (var k in o) O[k] = o[k]; if (o && (o.atla || o.tabanAtla)) geriAl(); uygula(); },
     secim: function () { return secim; }, seviye: seviye, carpan: carpan, ayarla: ayarla, etiket: etiket, tasanlar: tasanlar,
     secenekler: function () { return SIRA.slice(); }, surum: 1
   };

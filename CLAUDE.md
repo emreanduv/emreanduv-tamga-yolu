@@ -6,7 +6,15 @@ Emre, iPhone'da Kervan Yolu Modern ekran görüntüsüyle: "yazılar falan aşı
 - **Kutular yazıya göre açılır:** sabit yükseklik yerine en az yükseklik, uzun metin alt satıra sarılır, kartlar üst üste binmez. Sığmıyorsa sütun sayısı azalır; yazı en son çare küçülür. Düğmeler yazıyla birlikte büyür, dokunma alanı da.
 - **Seçim cihazda kalır;** "Verilerimi sil" Otomatik'e döndürür.
 - **Tek kaynak (web ürünleri):** emreanduv/emreanduv-tamga-yolu `ortak/yazi-boyutu.js` (stil dosyalarındaki sabit yazı boylarını kendiliğinden ölçekler) ve `AyarEkrani.ortak.yazi()` satırı; ikisi birebir kopyalanır. Tuvale yazan oyunlar boyu `YaziBoyutu.carpan()` ile çarpar. Unreal örneği: emreanduv/ayaz-unreal `ATurHUD` (`Boy`, `Sigdir`). Godot ve Unity aynı beş kademeyi kendi temasında kurar.
+- **Hazır bildirimi:** web ürünü yerleşimi beş boyda denetlenince `YaziBoyutu.kur({hazir:true})` der; demeden Otomatik Normal'de kalır, dosyayı kopyalamak ekranları bozmaz.
 - **Denetim:** telefonda dikey ve yatay (390×844, 844×390) beş seçeneğin hepsinde her ekran gözle bakılır; web'de `YaziBoyutu.tasanlar()` boş döner, Unreal'da `-KvArayuz` turu uyarısız biter.
+
+### Başka motora taşınan oyun: önce eksik listesi (Emre'nin kuralı, 25 Aralık 2026; Unreal, Unity, Godot ile yapılan bütün sürümler)
+Emre, Kervan Yolu Modern'i iPhone'da oynarken: "birebir aynı özelliklerinin unreal engine versiyonu olarak konuşmuştuk hem bu oyun için hem de bu yöntemle yapacağımız tüm diğer oyun ve uygulamalarımız için … ne şerit takip sistemi gelmiş ne hız sabitleme gelmiş ne hız limitleme gelmiş." Gelişim Defteri G165.
+- Yeni motordaki sürüm, kaynağındaki **bütün özelliklerin** karşılığıdır; yalnız çizim farklıdır.
+- İşe **eşlik listesiyle** başlanır: kaynak oyunun dosyaları tek tek okunur, oyuncunun gördüğü ve kullandığı her özellik `[ ]` satırı olur (örnek: emreanduv/ayaz-unreal `KERVAN-ESLIK.md`).
+- Bir bölüm test ekibine açılmadan önce o bölümde oyuncunun göreceği `[ ]` ve `[~]` maddeler Emre'ye tek tek söylenir; söylenmeden "hazır" denmez.
+- Sürüşte, maçta her an kullanılan özellikler (sürüş destekleri, kumanda, kamera) süslemeden önce gelir.
 
 
 ## Test geri bildirim standardı (Mr. Anduv!, bütün oyun ve uygulamalar)
