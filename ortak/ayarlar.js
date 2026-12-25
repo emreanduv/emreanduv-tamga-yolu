@@ -1,4 +1,4 @@
-/* Mr. Anduv! ortak çekirdek — Ayarlar ekranı standardı (v1, 25 Aralık 2026; Gelişim Defteri G162)
+/* Mr. Anduv! ortak çekirdek — Ayarlar ekranı standardı (v1.1, 25 Aralık 2026; Gelişim Defteri G162, Yazı boyutu satırı G164)
  * Emre'nin kuralı: bütün oyun ve uygulamaların Ayarlar'ı Champion Battle Manager'ın Ayarlar'ı gibidir.
  * "Değişiklikleri kaydet" düğmesi yalnız bir değişiklik yapılınca etkinleşir. Kaynak: emreanduv/emreanduv-tamga-yolu
  * ortak/ayarlar.js (birebir kopyalanır; ses-ayar.js ve grafik-ayar.js'ten sonra yüklenir).
@@ -21,6 +21,7 @@
  *       { baslik: '🎮 Oyun', satirlar: [
  *           { k: 'dil', baslik: '🌐 Dil · Language', aciklama: '…', secenekler: [['tr','🇹🇷 Türkçe'],['en','🇬🇧 English']],
  *             oku: () => dil, yaz: v => dilAyarla(v), son: true },          // son: kaydederken en sona (dil, ekranı yeniden kurar)
+ *           AyarEkrani.ortak.yazi(),            // Yazı boyutu (G164; yazi-boyutu.js yüklüyse görünür)
  *           AyarEkrani.ortak.muzik(), AyarEkrani.ortak.efekt(), AyarEkrani.ortak.grafik(),
  *       ]},
  *       { baslik: '💬 Yardım ve destek', satirlar: [
@@ -53,6 +54,7 @@
       efekt: '🔊 Ses efektleri', efektA: 'Dokunuş, ödül ve oyun içi sesler.',
       konusma: '🗣️ Konuşmalar', konusmaA: 'Karakterlerin kısa konuşmaları.',
       grafik: '🖼 Grafik', grafikA: 'Otomatik cihaza göre seçer, takılırsa bir kademe iner. Düşük pil ve ısı için hafif çizer; Yüksek en keskin görüntü.',
+      yazi: '🔠 Yazı boyutu', yaziA: 'Otomatik telefonuna göre seçer. Yazılar küçük geliyorsa Büyük ya da Çok büyük yap.',
       ac: 'Açık', kap: 'Kapalı' },
     en: { yok: 'No unsaved changes', var: ' unsaved change(s)', vazgec: 'Discard', kaydet: '✔ Save changes',
       kaydedildi: '✔ Settings saved', soruB: 'Unsaved changes', soruT: 'Save the changes you made in Settings?',
@@ -61,6 +63,7 @@
       efekt: '🔊 Sound effects', efektA: 'Taps, rewards and in-game sounds.',
       konusma: '🗣️ Voice lines', konusmaA: 'Short lines spoken by the characters.',
       grafik: '🖼 Graphics', grafikA: 'Auto picks for your device and steps down if it stutters. Low saves battery and heat; High is the sharpest.',
+      yazi: '🔠 Text size', yaziA: 'Auto picks for your device. If the text looks small, choose Large or Extra large.',
       ac: 'On', kap: 'Off' }
   };
 
@@ -229,6 +232,18 @@
       muzik: function (o) { return Object.assign(canli(sesSatir('muzik'), 'muzik', 'muzikA'), o || {}); },
       efekt: function (o) { return Object.assign(canli(sesSatir('efekt'), 'efekt', 'efektA'), o || {}); },
       konusma: function (o) { return Object.assign(canli(sesSatir('konusma'), 'konusma', 'konusmaA'), o || {}); },
+      yazi: function (o) {   // G164: yazi-boyutu.js
+        var s = { k: 'yazi', goster: function () { return !!window.YaziBoyutu; },
+          oku: function () { return window.YaziBoyutu.secim(); },
+          yaz: function (v) { window.YaziBoyutu.ayarla(v); } };
+        Object.defineProperty(s, 'baslik', { get: function () { return T('yazi'); }, enumerable: true });
+        Object.defineProperty(s, 'aciklama', { get: function () { return T('yaziA'); }, enumerable: true });
+        Object.defineProperty(s, 'secenekler', { get: function () {
+          var Y = window.YaziBoyutu; if (!Y) return [];
+          return Y.secenekler().map(function (l) { return [l, Y.etiket(l, dil())]; });
+        }, enumerable: true });
+        return Object.assign(s, o || {});
+      },
       grafik: function (o) {
         var s = { k: 'grafik', goster: function () { return !!window.GrafikAyar; },
           oku: function () { return window.GrafikAyar.secim(); },
@@ -242,6 +257,6 @@
         return Object.assign(s, o || {});
       }
     },
-    surum: 1
+    surum: 1.1
   };
 })();

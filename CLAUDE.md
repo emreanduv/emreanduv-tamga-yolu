@@ -1,3 +1,13 @@
+### Yazı boyutu seçimi (Emre'nin kuralı, 25 Aralık 2026; bütün oyun, uygulama ve projeler, mevcut ve yeni)
+Emre, iPhone'da Kervan Yolu Modern ekran görüntüsüyle: "yazılar falan aşırı küçük bence her oyun ve uygulamalarımızın settings kısmına ölçek seçimleri de gelmeli baksana şu yazılara karınca duası gibi." Gelişim Defteri G164.
+- **Ayarlar'da "🔠 Yazı boyutu" satırı:** Otomatik / Küçük / Normal / Büyük / Çok büyük. Yeri Dil ve Tema'dan sonra, ürüne özel ayarlardan önce (G162 düzeni). Varsayılan Otomatik, seçtiğini satırda gösterir: "Otomatik (Büyük)" (G163).
+- **Otomatik:** telefonda Büyük, tablet ve bilgisayarda Normal; telefonun kendi yazı boyutu büyütülmüşse bir ya da iki kademe daha büyük.
+- **Taban ayardan önce gelir:** oyuncu hiçbir şeye dokunmadan telefonda her yazı okunur. Telefonda hiçbir yazı 12 px'ten (iOS'ta 12 nokta) küçük olmaz; sürüş, maç gibi göz ucuyla okunan yazılar daha büyüktür.
+- **Kutular yazıya göre açılır:** sabit yükseklik yerine en az yükseklik, uzun metin alt satıra sarılır, kartlar üst üste binmez. Sığmıyorsa sütun sayısı azalır; yazı en son çare küçülür. Düğmeler yazıyla birlikte büyür, dokunma alanı da.
+- **Seçim cihazda kalır;** "Verilerimi sil" Otomatik'e döndürür.
+- **Tek kaynak (web ürünleri):** emreanduv/emreanduv-tamga-yolu `ortak/yazi-boyutu.js` (stil dosyalarındaki sabit yazı boylarını kendiliğinden ölçekler) ve `AyarEkrani.ortak.yazi()` satırı; ikisi birebir kopyalanır. Tuvale yazan oyunlar boyu `YaziBoyutu.carpan()` ile çarpar. Unreal örneği: emreanduv/ayaz-unreal `ATurHUD` (`Boy`, `Sigdir`). Godot ve Unity aynı beş kademeyi kendi temasında kurar.
+- **Denetim:** telefonda dikey ve yatay (390×844, 844×390) beş seçeneğin hepsinde her ekran gözle bakılır; web'de `YaziBoyutu.tasanlar()` boş döner, Unreal'da `-KvArayuz` turu uyarısız biter.
+
 
 ## Test geri bildirim standardı (Mr. Anduv!, bütün oyun ve uygulamalar)
 
