@@ -397,3 +397,17 @@ Emre: "tüm oyun ve uygulamalarımızda ayarlar kısmında bir standardımız ol
 - **Mola ekranı:** moladaki hızlı ses düğmeleri (G128) hemen çalışır; tam Ayarlar molada da bu ekrandır.
 - **Motorlar:** web ürünleri `ortak/ayarlar.js` ile; Godot (KM3), Unity ve Unreal ürünleri aynı düzeni kendi arayüzünde kurar.
 
+
+## 20. Önce masaüstü, sonra mobil (Emre'nin yönü, 25 Aralık 2026)
+
+Emre: "biz aslında mranduvosa oyunlar yapıyormuşuz dolayısıyla Windows ve macosa da yapıyormuşuz dolayısıyla da Steame de yapıyormuşuz da madem bunları yapıyorken mobile de yapalım demişiz gibi düşünebilirsin." Mevcut ve gelecekteki bütün oyun ve uygulamalar için geçerlidir. Gelişim Defteri G166.
+
+- **Sıra:** MrAnduvOS → Windows ve macOS → Steam → mobil (iOS, Android). Tasarım masaüstünde başlar, mobil o ürünün uyarlamasıdır. Mobil bırakılmaz ve ikinci sınıf olmaz: mobil kuralların hepsi (okunur yazı, dokunmatik kumanda, güvenli alan, geri tuşu, 38 kuralı) aynen sürer.
+
+Uygulaması (Claude'un önerisi, Emre'nin düzeltmesine açık):
+- **Ekran:** ana tasarım yatay 16:9 geniş ekrandır; pencere boyutu değişince ve tam ekranda düzgün durur. Boş yanları olan büyütülmüş telefon ekranı masaüstü sürümü sayılmaz. Telefon düzeni ayrıca kurulur.
+- **Kumanda:** klavye, fare ve oyun kolu tam desteklenir; hiçbir iş yalnız dokunmayla yapılmaz. Ekrandaki düğmeler ve ipuçları o an kullanılan kumandayı gösterir.
+- **Motor ve grafik:** motor, masaüstünde hedeflenen kaliteye göre seçilir. Grafik "Yüksek" kademesi masaüstü içindir, telefon bir alt kademeyle çalışır. Telefonda akıcı olmayan büyük oyun durmaz: önce masaüstünde ve Steam'de çıkar.
+- **Deneme:** yeni özellik önce masaüstünde, sonra telefonda denenir; ikisi de geçmeden bitmiş sayılmaz.
+- **Uygulamalar:** aynı mantık; masaüstü penceresinde geniş yerleşim ve klavye kısayolları. Yalnız telefonda anlamlı olan özellik (titreşim, pusula, bildirim) masaüstünde kibarca gizlenir.
+- **Yayındaki ürünler:** mağazadaki sürümler ve incelemeler durdurulmaz; eksikler sıradaki güncellemelerle kapanır.
