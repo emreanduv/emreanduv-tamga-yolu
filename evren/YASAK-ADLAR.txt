@@ -16,6 +16,14 @@ BUYUK:\bFootball Manager\b
 \bPro Evolution Soccer\b
 \bPES ?20\d\d\b
 BUYUK:\bFIFA(\b|\d)
+BUYUK:\bEURO\b
+(?<!new )\bWorld Cup\b
+(?<!yeni )Dünya Kupas
+\bAsian Cup\b
+\bGold Cup\b
+\bCopa Am[eé]rica\b
+BUYUK:\bCONCACAF\b
+BUYUK:\bCONMEBOL\b
 \bEA (Sports|FC)\b
 (?i)\bKafa Topu\b
 (?i)\bHead[ -]?Ball\b
