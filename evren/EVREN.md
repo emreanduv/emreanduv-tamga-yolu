@@ -302,8 +302,8 @@ Adobe üyeliği alınmaz; karşılıkları açık kaynak araçlardır. Sebep: Cl
 - Adobe Stock / Firefly → Poly Haven, ambientCG, Openverse (CC0 / kamu malı); yapay zekâ görseli ChatGPT, Gemini, Canva (HUKUK 14)
 
 **Ücretsiz ama açık kaynak değil (şartları okunarak, dikkatle)**
-- Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur. Repolarda `unity/` klasörü hazır.
-- Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur. Repolarda `unreal/` klasörü hazır.
+- Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur.
+- Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur.
 - Mixamo: 3B karakterlere hazır hareketler; oyunda telifsiz kullanılır, Adobe hesabı ister.
 - DaVinci Resolve (ücretsiz sürüm), CapCut: kurgu. CapCut'ın hazır şablon, müzik ve efektleri kullanılmaz; yalnız kendi görüntümüz ve Emre'nin şarkıları.
 - DeepL (ücretsiz): çeviri kontrolü. İş belgesi ve kişisel veri yapıştırılmaz.
