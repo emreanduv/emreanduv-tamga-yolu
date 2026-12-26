@@ -15,7 +15,7 @@ grep -q "SATIN ALIMI GERİ YÜKLE" src/rehber.js || hata "Ayarlar'da 'Satın al�
 grep -q "native-purchases" package.json || hata "Uygulama içi satın alma eklentisi yok."
 grep -q 'id="hac"' index.html || hata "Klasik kumanda yok."
 python3 araclar/turkce-yazi-kontrol.py src || hata "Türkçe yazı / iOS işaret denetimi tutmadı."
-SURUM="${SURUM:-$(node -p "require('./package.json').version")}"   # iş akışı derlenecek sürümü verir
+SURUM="${SURUM-$(node -p "require('./package.json').version")}"   # iş akışı derlenecek sürümü verir
 [[ "$SURUM" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || hata "Sürüm adı üç sayı olmalı (ör. 1.0.12): $SURUM"
 SON=$(cat store/SON-SURUM)
 node -e "const a='$SURUM'.split('.').map(Number),b='$SON'.split('.').map(Number);for(let i=0;i<3;i++){if(a[i]>b[i])process.exit(0);if(a[i]<b[i])process.exit(1)}process.exit(0)" \
