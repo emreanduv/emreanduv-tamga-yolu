@@ -20,7 +20,7 @@ DILLER, TEMALAR = os.environ.get("DIL", "tr en").split(), os.environ.get("TEMA",
 EN = json.load(open(os.path.join(KOK, "src/dil-en.json"), encoding="utf-8"))
 HAMLE = {t: h for h, t in re.findall(r"^  (\w+): +\{ ad: '[^']+', +tip: '(\w+)', +guc: [1-9]", open(os.path.join(KOK, "src/veri.js"), encoding="utf-8").read(), re.M)}   # her tipten bir vuruş
 ADRES = ""
-NOKTASIZ = str.maketrans("İÖÜ", "IOU")   # oyun bu harfleri noktasız yazıp noktasını ayrı çizer
+NOKTASIZ = str.maketrans("İÖÜĞ", "IOUG")   # oyun bu harfleri noktasız yazıp noktasını ayrı çizer
 JS = r"""(kok) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
   const oranla = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
@@ -136,7 +136,7 @@ TUVAL = r"""(() => {
   S.sec = async (i) => { const s = __G.ust(); if (S.tur(s) !== 'seçim') throw new Error('seçim kutusu açık değil'); while (s.i !== i) await S.bas('ArrowDown'); await S.bas('KeyZ') };
   let O = null, ustte = false; const P = CanvasRenderingContext2D.prototype, F = P.fillText;
   for (const ad of ['fill', 'stroke', 'fillRect', 'strokeRect', 'drawImage']) { const asil = P[ad]; P[ad] = function () {
-    const b = O && ad === 'fillRect' && O.at(-1), a = arguments;   // büyük İ, Ö, Ü'nün noktası yazının hemen ardından, aynı renkte ayrı çizilir: harfin parçasıdır, zemin sayılmaz
+    const b = O && ad === 'fillRect' && O.at(-1), a = arguments;   // büyük İ, Ö, Ü'nün noktası, Ğ'nin kavisi yazının hemen ardından, aynı renkte ayrı çizilir: harfin parçasıdır, zemin sayılmaz
     if (b && b.nokta && b.c === this && b.renk === this.fillStyle && a[2] <= 4 && a[3] <= 2) { const m = this.getTransform(); b.nokta.push([m.a * a[0] + m.e - b.X, m.d * a[1] + m.f - b.Y, m.a * a[2], m.d * a[3]]) }
     if (O || !this.canvas.isConnected) return asil.apply(this, a) } }   // ölçülmeyen karelerde oyun ilerler ama çizilmez (yalnız hız için)
   const lin = []; for (let v = 0; v < 256; v++) { const x = v / 255; lin[v] = x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }
@@ -173,7 +173,7 @@ TUVAL = r"""(() => {
     }
     return { oran: kotu && kotu[0], zemin: kotu && kotu[1], acik, ortulu };
   }
-  const duz = s => String(s).replace(/İ/g, 'I').replace(/Ö/g, 'O').replace(/Ü/g, 'U').trim();   // oyun İ, Ö, Ü'yü noktasız harf + nokta olarak çizer
+  const duz = s => String(s).replace(/İ/g, 'I').replace(/Ö/g, 'O').replace(/Ü/g, 'U').replace(/Ğ/g, 'G').trim();   // oyun İ, Ö, Ü, Ğ'yi noktasız harf + nokta olarak çizer
   S.olc = async () => {
     const u = __G.ust(), ciz = u.ciz, oz = Object.hasOwn(u, 'ciz'); u.ciz = function () { ustte = true; try { return ciz.apply(this, arguments) } finally { ustte = false } };
     const L = O = []; try { await S.kare(1) } finally { O = null; if (oz) u.ciz = ciz; else delete u.ciz } (window.__gorulen = window.__gorulen || []).push(...L.map(b => b.yazi)); const s = __G.ust(), tur = S.tur(s);
