@@ -56,3 +56,15 @@ Her ürün bitince aynı gün iki mağazaya ve MrAnduvOS'a gider. MrAnduvOS saat
 | Kaptan Mecit Klasik (main, 31 dosya) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | tam-surum.js |
 
 Eksik hücre: 137 · kaynaktan farklı çekirdek: 6
+
+### Elle doğrulanan: Unreal (Ayaz Unreal ve Kervan Modern aynı panel; ayaz-unreal main 638ff36, `Tur.cpp` AyarPaneli; Dell oturumu koddan okudu, 26 Ara)
+- **Var:**
+  - Dil (Türkçe / English; Otomatik yok, ama G163'e göre dil satırı Otomatik'ten muaf).
+  - Yazı boyutu (Otomatik / Küçük / Normal / Büyük / Çok büyük).
+  - Konuşmalar ("Telsiz anonsları").
+  - Müzik (Mr. Anduv! FM aç/kapa).
+  - Nasıl Oynanır (lisanslar içinde).
+  - Sarsıntı ve titreşim.
+- **Kısmen:** Ses tek aç/kapa; Ses efektleri ayrı satır değil.
+- **Yok:** Tema, Ekran ölçeği, Grafik/çözünürlük, Bildirimler, Tam Sürüm, Değişiklikleri kaydet (G162).
+- **Bekleyen:** Panel `Tur.cpp`'de, ayaz-unreal PR 42 aynı dosyayı değiştiriyor. Unreal'ın hedefi Klasik'in birebiri olduğundan eklenecek satırlar Klasik'le aynı tutulur. Dell, Emre'ye soruyor.
