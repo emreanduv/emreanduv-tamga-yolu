@@ -359,7 +359,7 @@ function adetSec(enCok, fiyat) {
   });
 }
 
-// ---- AĞIL SANDIĞI (Pokémon'daki bilgisayar kutularının karşılığı) ----
+// ---- AĞIL SANDIĞI (takım dolunca yoldaşlar burada bekler) ----
 export async function agil() {
   const d = D();
   await G.soyle('Ağıl sandığını açtın. Buradan obadaki ağıla haber salınır.');
