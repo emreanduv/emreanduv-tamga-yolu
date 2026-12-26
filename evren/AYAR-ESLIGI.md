@@ -18,6 +18,9 @@ Satırlar:
 
 Seçenekli her satırda Otomatik bulunur (G163). Android geri tuşu oyunu sorusuz kapatmaz (G158).
 
+**"Ekran ölçeği":** Bilerek ayrı tutuldu (26 Ara). Ekranı sayfa gibi yerleşen ürünlerde ayrı satırdır: CBM, KM, uygulamalar ve DOM menülü oyunlar. Bu satır sayfanın bütününü büyütür.
+Bütün ekranı kaplayan tuval ya da 3B oyunlarda (Yel Kanadı, Unreal, Unity) ölçek zaten ekrana sığdırılarak hesaplanır. Ayrı bir ölçek satırı orada yalnız görüntüyü kırpar ya da küçültür. Bu oyunlarda okunurluğu Yazı boyutu satırı karşılar: menü ve açıklama yazıları büyür, sığmayan küçülür. Araç bu oyunlarda Ölçek hücresini ✗ gösterir; ürün satırına "tam ekran, Yazı boyutu karşılar" yazılır.
+
 **"Çözünürlük":** Web ürünlerinde Grafik satırının piksel oranı koludur (G152). Ayrı satır yalnız masaüstü/Steam derlemesinde açılır (G166).
 
 ## Sıra
