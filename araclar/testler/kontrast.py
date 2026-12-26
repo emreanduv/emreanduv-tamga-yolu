@@ -192,6 +192,9 @@ class Olcum:
         """sart: görünür olması gereken seçici (ekran/pencere gerçekten açıldı mı). kok: yalnız bu öğenin içi sayılır. en_az: en az kaç yazı."""
         f = pg.main_frame
         pg.wait_for_timeout(120)
+        for _ in range(20):   # yavaş makinede pencere geç açılabilir ya da daha belirmekte olabilir: en çok 3 sn beklenir
+            if pg.locator(sart).first.is_visible() and (lambda s: s["olculen"] + len(s["piksel"]))(f.evaluate(JS, kok)) >= en_az: break
+            pg.wait_for_timeout(150)
         if not pg.locator(sart).first.is_visible():
             self.sorun.append((ekran, dict(yazi="EKRAN AÇILMADI", oran=0, esik=1, renk="", zemin=sart, sinif=""))); return
         if os.environ.get("KARE"):
