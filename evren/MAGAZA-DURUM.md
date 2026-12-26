@@ -9,7 +9,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 - Google Play'e gönderildi: Kaptan Mecit 1.8.4 (54) kapalı test, Champion Battle Soccer Manager 4.29.10 (81) kapalı test (ikisi Play Console'a sayfa içinden), Kervan Yolu 1.3.31 (31) üretim, Yaşam Rehberi 1.8.3 (54) kapalı test (play-yukle).
 - Play'de zaten aynı sürüm: Malazgirt 2.5.10, Kurt Yolu 1.6.11, Nutuk Salonu 1.2.12, Dönen Sofra 1.1.9, Yel Kanadı 1.0.13, Gök Yolu 1.1.12 (9), Tamga Yolu 1.0.11 (17), Kırmızı Yalı 1.4.2, Legend Heads 1.6.3, Topçular 1.5.3, Hisar 1.3.12, Demir Kağnı 1.0.4.
 - Tamga Yolu ve Gök Yolu'nun yeni simgeli derlemeleri imzasız çıkıyor (depoda yükleme anahtarı sırrı yok); Play'deki 1.0.11 ve 1.1.12 aynı sürüm, yalnız simge eski. Sırların GitHub'a girmesi Emre'nin adımı.
-- Yokuş Yolu: Play yükleme anahtarı sıfırlaması 25 Ara 22:32'de geçerli; 1.0.12 o akşam.
+- Yokuş Yolu: yeni yükleme anahtarı geçerli; 1.0.12 (10) 25 Ara 22:47'de Google Play kapalı teste (alpha) yüklendi, Google incelemesinde.
 - Yeni denetim: `ortak/iki-magaza-denetimi.py` + `.github/workflows/iki-magaza.yml` (günde iki kez): main'deki son iOS derlemesi son Android derlemesinden yeniyse KIRMIZI. App Store'a gönderimden sonra Android paketi unutulamaz.
 
 ## 23 Aralık 2026 gece: 6 sürüm App Store incelemesinde (Emre'nin onayı: "gönderebilirsin")
@@ -17,7 +17,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 - Kervan, Tamga, YR, KM, CBM yeni gerçekçi simgeyle (G153) yeniden derlendi; Gök Yolu 1.1.12 eski simgeyle (yeni simge sonraki sürümde).
 - KM ve CBM: beta → main (#133), champion-beta → champion-4 (#134) birleştirildi, derlemeler ana dallardan.
 - Yaşam Rehberi: v17 iPhone kareleri 6,9" setine taşındı (yasam-rehberi, iphone67); App Store'da İngilizce sayfa yok, EN seti bekliyor.
-- Yokuş Yolu Play: yükleme anahtarı kayıptı; yeni anahtar Emre'nin Mac'inde (Belgeler/Yokus-Yolu/imza-anahtari), Play sıfırlama talebi 25 Ara 22:32'de geçerli; imzalı 1.0.12 builds dalında, o akşam yüklenecek.
+- Yokuş Yolu Play: yükleme anahtarı kayıptı; yeni anahtar Emre'nin Mac'inde (Belgeler/Yokus-Yolu/imza-anahtari), Play sıfırlama talebi 25 Ara 22:32'de geçerli; imzalı 1.0.12 (10) play-yukle.yml ile alpha kanalına yüklendi (25 Ara 22:47), incelemede.
 - Not: KM ve CBM'in App Store gizlilik bağlantısı claude.ai artifact adresi; kural vitrin adresi (emreanduv.github.io/...). Sonraki sürümde düzeltilecek.
 
 ## 23 Aralık 2026: Tamga Yolu 1.0.11 (Testers Community raporu: G158 geri tuşu, G159 dinamik rehber, Play ASO)

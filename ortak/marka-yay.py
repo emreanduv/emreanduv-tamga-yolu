@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Marka denetimini (G162) bir repoya kurar: araclar/marka-denetimi.py + araclar/YASAK-ADLAR.txt (birebir kopya),
+"""Marka denetimini (G167) bir repoya kurar: araclar/marka-denetimi.py + araclar/YASAK-ADLAR.txt (birebir kopya),
 CLAUDE.md'ye kural bölümü, araclar/yayin-kontrol*.sh'e kanca (son '[ $hata -eq 0 ]' satırından önce).
 Kullanım: python3 ortak/marka-yay.py <repo kökü> [...]"""
 import os, re, shutil, sys
 B = os.path.dirname(os.path.abspath(__file__))
-KANCA = ('# Marka denetimi (HUKUK 6, G162; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok. Bulgu ya da araç hatası derlemeyi durdurur.\n'
-         '_MD=$(mktemp 2>/dev/null || echo marka-denetimi.txt); if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >"$_MD" 2>&1; then echo "✓ marka denetimi (G162)"; '
+KANCA = ('# Marka denetimi (HUKUK 6, G167; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok. Bulgu ya da araç hatası derlemeyi durdurur.\n'
+         '_MD=$(mktemp 2>/dev/null || echo marka-denetimi.txt); if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >"$_MD" 2>&1; then echo "✓ marka denetimi (G167)"; '
          'else tail -25 "$_MD"; echo "::error::Başka oyun/marka adı var ya da denetim çalışmadı (araclar/marka-denetimi.py)"; exit 1; fi\n')
 for kok in sys.argv[1:]:
     a = os.path.join(kok, "araclar"); os.makedirs(a, exist_ok=True)
     shutil.copy(os.path.join(B, "marka-denetimi.py"), os.path.join(a, "marka-denetimi.py"))
     shutil.copy(os.path.join(B, "..", "evren", "YASAK-ADLAR.txt"), os.path.join(a, "YASAK-ADLAR.txt"))
     c = os.path.join(kok, "CLAUDE.md")
-    if os.path.exists(c) and "G162" not in open(c, encoding="utf-8").read():
+    if os.path.exists(c) and "G167" not in open(c, encoding="utf-8").read():
         open(c, "a", encoding="utf-8").write(open(os.path.join(B, "marka-kurali.md"), encoding="utf-8").read())
     for ad in sorted(os.listdir(a)):
         if not re.match(r"yayin-kontrol.*\.sh$", ad):
@@ -45,7 +45,7 @@ for kok in sys.argv[1:]:
                 j = k + 1
                 while j < len(L) and L[j].strip() and not L[j].lstrip().startswith("- "):
                     j += 1
-                L[j:j] = [f"{ic}- name: Marka denetimi (sürüm notu dahil; G162)",
+                L[j:j] = [f"{ic}- name: Marka denetimi (sürüm notu dahil; G167)",
                           f"{ic}  run: python3 araclar/marka-denetimi.py ."]
                 open(w, "w", encoding="utf-8").write("\n".join(L))
                 print(f"{kok}: denetim adımı → play-yukle.yml (satır {j+1})")

@@ -289,9 +289,21 @@ Lisans parantez içinde. CC0 ve kamu malı: kaynak gösterme bile gerekmez. CC B
 - *Yazı tipi ve simge:* Google Fonts'taki OFL yazı tipleri (Noto, Türkçe karakterlerin hepsi tam), Lucide (ISC) ve Tabler (MIT) arayüz simgeleri.
 - *Gerçek veri (gerçekçilik kuralı için):* OpenStreetMap (ODbL), Natural Earth (kamu malı; dünya haritası), SRTM yükseklik verisi (kamu malı), Wikidata (CC0), Vikikaynak ve Project Gutenberg (telifi bitmiş metinler). Wikimedia Commons'ta her dosyanın lisansına tek tek bakılır.
 
+**Adobe yerine (Emre'nin kararı, 25 Aralık 2026)**
+Adobe üyeliği alınmaz; karşılıkları açık kaynak araçlardır. Sebep: Claude bu araçları komutla, ekransız ve her cihazdan sürebilir (Adobe yalnız ekran başında, fareyle çalışır); ödeme ve abonelik yok; ürettiğimiz her şey tamamen bizim. Mac'e Homebrew ile (mranduv-studio `mac-uygulama-kur.yml`), MrAnduvOS'a Karşılama → Uygulamalar / Stüdyo paketiyle kurulur.
+- Photoshop → GIMP (fotoğraf, rötuş), Krita (boyama, çizim); fotoğraf işleme ve RAW için darktable (GPL)
+- Illustrator → Inkscape (vektör, simge, logo)
+- Premiere Pro → Kdenlive ya da Shotcut; elle kurgu için DaVinci Resolve'un ücretsiz sürümü (açık kaynak değil, aşağıda); otomatik kurgu FFmpeg ile
+- After Effects → Blender (hareketli grafik, kompozit, 3B), Natron (GPL; düğümlü kompozit)
+- Audition → Audacity
+- InDesign → Scribus (GPL; broşür, kitap kapağı, baskı)
+- Acrobat Pro → PDF birleştirme, bölme, form, imza alanı, OCR Claude'da komutla (qpdf, pypdf, ocrmypdf); elle bakmak için Mac'te Önizleme
+- Lightroom → darktable
+- Adobe Stock / Firefly → Poly Haven, ambientCG, Openverse (CC0 / kamu malı); yapay zekâ görseli ChatGPT, Gemini, Canva (HUKUK 14)
+
 **Ücretsiz ama açık kaynak değil (şartları okunarak, dikkatle)**
-- Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur. Repolarda `unity/` klasörü hazır.
-- Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur. Repolarda `unreal/` klasörü hazır.
+- Unity (Personal, ücretsiz): Unity Hub ve Unity hesabı ister; ücretsiz planın gelir sınırı vardır, sınır aşılırsa ücretli plana geçmek gerekir. Kullanmadan önce güncel şartlar okunur.
+- Unreal Engine (ücretsiz): bir ürünün ömür boyu brüt geliri 1 milyon doları aşana kadar pay yok, aşınca %5 telif payı. Epic hesabı ister; Fab'daki malzemelerin her birinin lisansı ayrıca okunur.
 - Mixamo: 3B karakterlere hazır hareketler; oyunda telifsiz kullanılır, Adobe hesabı ister.
 - DaVinci Resolve (ücretsiz sürüm), CapCut: kurgu. CapCut'ın hazır şablon, müzik ve efektleri kullanılmaz; yalnız kendi görüntümüz ve Emre'nin şarkıları.
 - DeepL (ücretsiz): çeviri kontrolü. İş belgesi ve kişisel veri yapıştırılmaz.
@@ -374,3 +386,28 @@ Emre: "Evrenimize ve kurallarımıza da yazalım burada öğrendiklerimizi ve ne
 ## 18. Sadelik: Nokia 3310 sağlamlığı, iPhone kolaylığı
 
 Emre, 23 Aralık 2026: "Kendi kendini süren Tesla'ların çağında insanlara manuel vites araba satamayız." Evrenin bütün ürünleri kullanıcıya zahmet vermez: bulunabilen hiçbir şey sorulmaz, varsayılan doğru olandır, istisna tek dokunuşla düzeltilir, bir iş tek düğmeyle biter, internet ya da izin yokken de ürün çalışır. Ayrıntı ve denetim: CLAUDE.md "Sadelik" bölümü, Gelişim Defteri G157.
+
+## 19. Ayarlar ekranı standardı (Emre'nin yönü, 25 Aralık 2026)
+
+Emre: "tüm oyun ve uygulamalarımızda ayarlar kısmında bir standardımız olsun; Champion Battle Manager'daki settings kısmı standart olarak uygulansın ve 'Değişiklikleri kaydet' butonu içerisinde bir değişiklik yapıldığında aktive olsun." Her ürünün Ayarlar'ı aynı düzendedir; oyuncu bir oyundan ötekine geçince yolunu bilir. Gelişim Defteri G162, ortak çekirdek `ortak/ayarlar.js` (AyarEkrani).
+- **Düzen:** başlıklı paneller ("🎮 Oyun", uygulamada "⚙️ Genel"; ürüne özel paneller; en altta "💬 Yardım ve destek"). Her satır solda başlık + tek cümle açıklama, sağda seçenek hapları; seçili olan yeşil çerçeveli. Sıra: Dil, Tema, ürüne özel ayarlar, Müzik, Ses efektleri, Konuşmalar, Grafik, Bildirimler, Tam Sürüm; yardımda Nasıl Oynanır, Arkadaşına öner, Diğer oyunlarımız, Puan ver, Bize yaz, Lisanslar ve kaynaklar, Verilerimi sil. En altta "Bir Mr. Anduv! yapımıdır.".
+- **Taslak ve kaydet:** ayar seçmek hemen uygulanmaz; değişen satır turuncu çizgiyle vurgulanır. Altta yapışkan çubuk: "Kaydedilmemiş değişiklik yok" ya da "N değişiklik kaydedilmedi", **Vazgeç** ve **"✔ Değişiklikleri kaydet"**. İkisi de değişiklik yokken pasiftir, bir değişiklik yapılınca etkinleşir. Kaydedince "✔ Ayarlar kaydedildi".
+- **Kaydetmeden çıkış sorulur:** geri, sekme, Android geri tuşu: "Değişiklikler kaydedilmedi. Kaydet (öne seçili) / Kaydetmeden çık". Değişiklik yoksa soru yok.
+- **Eylemler taslağa girmez:** Nasıl Oynanır, Paylaş, Puan ver, Bize yaz, Satın al, Geri yükle, Verilerimi sil (kendi iki dokunuşlu onayıyla) hemen çalışır.
+- **Mola ekranı:** moladaki hızlı ses düğmeleri (G128) hemen çalışır; tam Ayarlar molada da bu ekrandır.
+- **Motorlar:** web ürünleri `ortak/ayarlar.js` ile; Godot (KM3), Unity ve Unreal ürünleri aynı düzeni kendi arayüzünde kurar.
+
+
+## 20. Önce masaüstü, sonra mobil (Emre'nin yönü, 25 Aralık 2026)
+
+Emre: "biz aslında mranduvosa oyunlar yapıyormuşuz dolayısıyla Windows ve macosa da yapıyormuşuz dolayısıyla da Steame de yapıyormuşuz da madem bunları yapıyorken mobile de yapalım demişiz gibi düşünebilirsin." Mevcut ve gelecekteki bütün oyun ve uygulamalar için geçerlidir. Gelişim Defteri G166.
+
+- **Sıra:** MrAnduvOS → Windows ve macOS → Steam → mobil (iOS, Android). Tasarım masaüstünde başlar, mobil o ürünün uyarlamasıdır. Mobil bırakılmaz ve ikinci sınıf olmaz: mobil kuralların hepsi (okunur yazı, dokunmatik kumanda, güvenli alan, geri tuşu, 38 kuralı) aynen sürer.
+
+Uygulaması (Claude'un önerisi, Emre'nin düzeltmesine açık):
+- **Ekran:** ana tasarım yatay 16:9 geniş ekrandır; pencere boyutu değişince ve tam ekranda düzgün durur. Boş yanları olan büyütülmüş telefon ekranı masaüstü sürümü sayılmaz. Telefon düzeni ayrıca kurulur.
+- **Kumanda:** klavye, fare ve oyun kolu tam desteklenir; hiçbir iş yalnız dokunmayla yapılmaz. Ekrandaki düğmeler ve ipuçları o an kullanılan kumandayı gösterir.
+- **Motor ve grafik:** motor, masaüstünde hedeflenen kaliteye göre seçilir. Grafik "Yüksek" kademesi masaüstü içindir, telefon bir alt kademeyle çalışır. Telefonda akıcı olmayan büyük oyun durmaz: önce masaüstünde ve Steam'de çıkar.
+- **Deneme:** yeni özellik önce masaüstünde, sonra telefonda denenir; ikisi de geçmeden bitmiş sayılmaz.
+- **Uygulamalar:** aynı mantık; masaüstü penceresinde geniş yerleşim ve klavye kısayolları. Yalnız telefonda anlamlı olan özellik (titreşim, pusula, bildirim) masaüstünde kibarca gizlenir.
+- **Yayındaki ürünler:** mağazadaki sürümler ve incelemeler durdurulmaz; eksikler sıradaki güncellemelerle kapanır.
