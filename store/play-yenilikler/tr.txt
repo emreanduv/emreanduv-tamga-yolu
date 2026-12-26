@@ -1,3 +1,3 @@
 Yazılar her ekranda daha okunur: aydınlık ve koyu temada, telefonda ve bilgisayarda.
 
-Adlardaki büyük Ö ve Ü artık doğru boyda yazılıyor. Heybe ve Ayarlar listeleri uzayınca kayıyor, uzun adlar kutusuna sığıyor.
+Adlardaki büyük Ö ve Ü artık doğru boyda yazılıyor. Heybe listesi uzayınca kayıyor, uzun adlar kutusuna sığıyor.
