@@ -7,7 +7,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
 import { G, GIRIS } from './motor.js';
-import { D } from './durum.js';
+import { D, kaydiKapat } from './durum.js';
 import { SES, konusmaAcik, konusmaDegistir, muzikAcik, muzikDegistir, efektAcik, efektDegistir } from './ses.js';
 import { temaAl, temaSirada } from './grafik.js';
 import { bulutSil } from './bulut.js';
@@ -153,6 +153,7 @@ export async function verileriSil() {
   if (c !== 1) return;
   const c2 = await G.sor('Emin misin? Bütün yoldaşların ve tamgaların gider.', ['HAYIR', 'SİL']);
   if (c2 !== 1) return;
+  kaydiKapat();
   await bulutSil();
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('tamga')) localStorage.removeItem(k); } catch { /* */ }
   try { window.GrafikAyar && window.GrafikAyar.ayarla('oto'); } catch { /* */ }
