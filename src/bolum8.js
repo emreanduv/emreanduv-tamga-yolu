@@ -210,7 +210,7 @@ const KEL = [
     'KELOĞLAN: Yine karşılaştık! Devin ağzından, cadının kazanından kurtuldum da geldim.',
     'KELOĞLAN: Obanın yetimlerine balık tuttum. Kimsesizin kimsesi olmak kelin işidir.'] },
   { harita: 'kasgar', x: 18, y: 15, gor: () => tsay() >= 6, sozler: [
-    'KELOĞLAN: Kaşgar\'a kadar geldim, daha da giderim! Duydum ki uzak diyarlarda efsaneler kafa topu oynuyormuş.',
+    'KELOĞLAN: Kaşgar\'a kadar geldim, daha da giderim! Duydum ki uzak diyarlarda efsaneler top oynuyormuş.',
     'KELOĞLAN: Bir gün hepsine meydan okuyacağım. Kel kafa parlar, top ağlara gider!'] },
 ];
 KEL.forEach((k, i) => HARITA[k.harita].kisiler.push({ id: 'kel' + i, kisi: 'keloglan', ad: 'KELOĞLAN', x: k.x, y: k.y, gez: true, gorunur: k.gor, konus: async () => {
