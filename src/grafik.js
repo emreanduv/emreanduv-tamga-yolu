@@ -322,8 +322,9 @@ export function yaz(ctx, metin, x, y, renk = 'murekkep', boy = 8, hiza = 'left')
 export function yaziEni(ctx, metin, boy = 8) { ctx.font = `${boy}px ${FONT}`; return Math.ceil(ctx.measureText(t(metin)).width); }
 // Uzun ad kutuya sığmazsa yazı küçülür (tuval gerçek pikselde; 5 px'e kadar okunur kalır). "VAN GÖLÜ CANAVARI" gibi.
 export function yazSig(ctx, metin, x, y, genislik, renk = 'murekkep', boy = 8, hiza = 'left') {
-  ctx.font = `${boy}px ${FONT}`; const w = ctx.measureText(t(metin)).width;
-  const b = w > genislik ? Math.max(5, boy * genislik / w) : boy;
+  const en = (b) => { ctx.font = `${b}px ${FONT}`; return ctx.measureText(t(metin)).width; }, w = en(boy);
+  let b = w > genislik ? Math.max(5, boy * genislik / w) : boy;
+  while (b > 5 && en(b) > genislik + 0.5) b = Math.max(5, b - 0.25);   // bazı cihazlar harf enini tam sayıya yuvarlar: küçülen yazı yeniden ölçülür
   yaz(ctx, metin, x, y + (boy - b) / 2, renk, b, hiza);
 }
 // Kutu (menü/diyalog): HD vektör çerçeve — koyu mürekkep kenar, parşömen ya da gece zemini, ince altın/ceviz iç çerçeve,
