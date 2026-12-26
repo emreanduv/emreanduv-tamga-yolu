@@ -60,7 +60,7 @@ class Cihaz {
     this.olayVer = (o, e = {}) => { let dur = false; const ev = { type: o, target: null, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() { dur = true; }, ...e }; for (const f of din[o] || []) { if (dur) break; try { f(ev); } catch (h) { if (h !== OLDU) throw h; } } };
     const el = () => ({ style: {}, at: {}, ch: [], setAttribute(a, b) { this.at[a] = b; }, getAttribute(a) { return this.at[a] ?? null; }, appendChild(x) { this.ch.push(x); x.parentNode = this; if (x.id === 'esitle-soru') { c.soru = x; c.sorulan.push(x.ch[0].ch[0].textContent); if (c.secim) c.d.sonra(500, () => { if (canli() && c.soru === x) c.yanitla(c.secim); }); } }, removeChild(x) { x.parentNode = null; if (c.soru === x) c.soru = null; }, focus() {} });
     this.soru = null;
-    const doc = { visibilityState: 'visible', readyState: 'complete', documentElement: { lang: 'tr' }, body: el(), createElement: el, addEventListener: dinle }; this.doc = doc;
+    const doc = { visibilityState: 'visible', readyState: this.yukleme ? 'loading' : 'complete', documentElement: { lang: 'tr' }, body: el(), createElement: el, addEventListener: dinle }; this.doc = doc;
     const sar = (f) => () => { if (!canli()) return; try { f(); } catch (e) { if (e !== OLDU) throw e; } };
     const w = { localStorage: ls, sessionStorage: ss, Storage, document: doc, navigator: { language: 'tr-TR' }, console,
       setTimeout: (f, ms) => { const i = c.d.sonra(ms, () => { zaman.delete(i.n); sar(f)(); }); zaman.add(i.n); return i.n; }, clearTimeout: (n) => { const i = c.d.kuyruk.findIndex((x) => x.n === n); if (i >= 0) c.d.kuyruk.splice(i, 1); zaman.delete(n); },
@@ -79,6 +79,7 @@ class Cihaz {
     w.Capacitor = { isNativePlatform: () => true, Plugins: { Esitle: plugin } };
     this.w = vm.createContext(w); this.ls = ls; vm.runInContext('Math', this.w).random = () => c.d.r();
     this.dene(() => { this.betik.runInContext(this.w); this.oyunBasla(); });
+    if (this.yukleme) this.d.sonra(this.yukleme, () => { if (canli()) { doc.readyState = 'complete'; this.olayVer('load'); } });
     if (this.ilk && !this.indi) this.d.sonra(this.ilk, () => this.ilkIndir());
     return this;
   }
@@ -246,6 +247,9 @@ sen('Cihazdan çıkmayacak kaydın tek kopyası buluttaysa önce bu cihaza alın
 sen('ESITLE_HARIC yerleşik listeye eklenir; ESITLE_ANAHTARLAR\'dan da üstündür', async (d) => {
   const a = new Cihaz(d, 'a', { ayar: { ESITLE_HARIC: /gizli/g } }).ac(), b = new Cihaz(d, 'b', { ayar: { ESITLE_HARIC: ['acik1'], ESITLE_ANAHTARLAR: ['acik1', 'acik2'] } }).ac(); await d.bekle(61000);
   for (const c of [a, b]) { c.dokun(); for (const k of ['gizli1', 'gizli2', 'oyun-kumanda', 'x·eski']) c.ls.setItem(k, '1'); } a.ls.setItem('acik3', '1'); b.ls.setItem('acik1', '1'); b.ls.setItem('acik2', '1'); await d.bekle(9000); esit(Object.keys(d.sunucu).sort(), ['acik2', 'acik3'], 'bulut');
+});
+sen('Yavaş yükleme (20 sn): geç gelen açılış yazışı ilerleme sayılmaz', async (d) => {
+  v1Bulut(d, 40, T0 - GUN); const c = new Cihaz(d, 'yavaş', { oku: 25000, yukleme: 20000, secim: null }); v1Koy(c, 5, T0 - 9 * GUN); c.ac(); await d.bekle(18000); c.S.v = 2; c.kaydet(); await d.bekle(60000); esit([c.yerel(), bulut(d), c.sorulan.length], [40, 40, 0], 'yerel, bulut, soru');
 });
 sen('Web\'de (eklenti yok) hiçbir şey değişmez', async (d) => {
   const c = new Cihaz(d, 'web'); c.ac(); const w = c.w, S = w.Storage.prototype; delete w.Capacitor; const y = Object.getOwnPropertyDescriptor(S, 'setItem').value; c.betik.runInContext(w); dogru(S.setItem === y && w.ESITLE.durum === 'yok', 'web');

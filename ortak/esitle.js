@@ -34,6 +34,10 @@
   var ONEK = 'esitle·', META = ONEK + 'm·';
   var ILK_BEKLE = 60000, BOS_TEKRAR = 600000, BOS_GUN = 864e5, ACILIS = 10000, SORU_PAYI = 15000, CEVAP = 15000, SINIR = 1000000;
   var dogus = Date.now(), hareket = false, donus = 0;            // hareket: oyuncu bu açılışta bir şeye dokundu mu
+  // Açılış süresi sayfa yüklendikten sonra başlar: yavaş cihazda uzun yükleme oyun oynanmış sayılmaz
+  var yuklendi = document.readyState === 'complete' ? dogus : 0;
+  window.addEventListener('load', function () { yuklendi = yuklendi || Date.now(); });
+  function gecen() { return yuklendi ? Date.now() - yuklendi : 0; }
   var hazir = false, bayat = true, bilinen = {}, okuNo = 0, okunan = 0, acikTur = 0, yine = false, tekrar = 0, tekrarZ = 0, zamanlayici = 0, bosZ = 0, kilit = false, pencere = null;
   var bekleyenIs = {}, ertelenen = {}, sonYaz = {}, sonIs = [[], []];              // karar bekleyen anahtarlar; bu açılışta "sonra" denenler
 
@@ -103,7 +107,7 @@
   function oynuyor() { return hareket || (hareket = kol()); }
   // İlk karşılaştırma bitmeden, oyuncu dokunmadan yapılan yazış açılış yazışıdır (sürüm göçü, varsayılan)
   // Hiç eşitlenmemiş yeni kayıt, bulut cevap vermiş olsa da oyuncu dokunmadan ilerleme sayılmaz: dokunulmamış varsayılan buluta gitmez
-  function gercekMi(yeni) { return (hazir && !yeni) || oynuyor() || Date.now() - dogus > ACILIS; }
+  function gercekMi(yeni) { return (hazir && !yeni) || oynuyor() || gecen() > ACILIS; }
   // İşaret değerden ÖNCE yazılır: arada kapanırsa açılış yazışı ilerleme sanılmaz, gerçek değişiklik de unutulmaz
   function isaretle(k, silme) {
     var m = guncel(k), eski = m.d, g = gercekMi(m.b == null && !m.x && (oku(k) == null || m.d === 'y')), simdi = Date.now();
@@ -301,7 +305,7 @@
 
   // ---- Buluttaki kayıt ne zaman yerleşir: oyuncu dokunmadıysa hemen; dokunduysa yalnız açılışta ya da uygulamaya dönüşte, sorularak
   function coz(alinan, soru) {
-    var simdi = Date.now(), dokundu = oynuyor(), sirasi = !dokundu || simdi - dogus < SORU_PAYI || simdi - donus < SORU_PAYI;
+    var simdi = Date.now(), dokundu = oynuyor(), sirasi = !dokundu || gecen() < SORU_PAYI || simdi - donus < SORU_PAYI;
     if (document.visibilityState === 'hidden' || pencere) return;
     if (!soru.length && !dokundu) { yerlestir(alinan); return; }
     var buyuk = soru.length ? soru : alinan.filter(function (k) { return onemli(k, oku(k), (kayit(k) || {}).v); });
