@@ -304,19 +304,20 @@ export function koyudaRenk(renk) {
   for (let o = 0; parlaklik(k) < esik; o += 0.04) k = kanal(renk).map((v) => Math.round(v + (255 - v) * o));
   return (acikOnbellek[renk] = `rgb(${k})`);
 }
-const NOKTASIZ = { İ: 'I', Ö: 'O', Ü: 'U' };
+const NOKTASIZ = { İ: 'I', Ö: 'O', Ü: 'U', Ğ: 'G' };
 export function yaz(ctx, metin, x, y, renk = 'murekkep', boy = 8, hiza = 'left') {
   renk = renkAl(renk);
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
   const s = t(metin);
-  if (typeof s !== 'string' || !/[İÖÜ]/.test(s)) { ctx.fillText(s, x, y); return; }
-  // Piksel yazı dosyasında büyük İ, Ö, Ü küçük harf boyunda çiziliyor (DİL → "DiL", GÖK → "GöK"): noktasızı yazılır, noktası üstüne konur
-  const d = s.replace(/[İÖÜ]/g, (h) => NOKTASIZ[h]); ctx.fillText(d, x, y);
+  if (typeof s !== 'string' || !/[İÖÜĞ]/.test(s)) { ctx.fillText(s, x, y); return; }
+  // Piksel yazı dosyasında büyük İ, Ö, Ü, Ğ küçük harf boyunda çiziliyor (DİL → "DiL", GÖK → "GöK", YAĞIZ → "YAğIZ"): yalını yazılır, noktası ya da kavisi üstüne konur
+  const d = s.replace(/[İÖÜĞ]/g, (h) => NOKTASIZ[h]); ctx.fillText(d, x, y);
   const w = ctx.measureText(d).width, x0 = hiza === 'center' ? x - w / 2 : hiza === 'right' ? x - w : x;
   const n = Math.max(1, Math.round(boy / 8)), kalem = boy / 8;
   for (let i = 0; i < s.length; i++) if (NOKTASIZ[s[i]]) {
     const bas = x0 + ctx.measureText(d.slice(0, i)).width;
     if (s[i] === 'İ') ctx.fillRect(Math.round(bas + ctx.measureText('I').width / 2 - n), Math.round(y - n * 2), n * 2, n);
+    else if (s[i] === 'Ğ') for (const [a, b, e] of [[1.5, -2, 1], [2.5, -1.5, 2], [4.5, -2, 1]]) ctx.fillRect(bas + a * kalem, y + b * kalem, e * kalem, 0.8 * kalem);   // kavis, noktalarla aynı yükseklikte
     else for (const k of [1, 4]) ctx.fillRect(bas + k * kalem, y - 2 * kalem, 2 * kalem, 1.2 * kalem);   // harf 7 piksel enindedir: iki nokta 1-2 ve 4-5. pikselde
   }
 }
