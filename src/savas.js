@@ -1,6 +1,6 @@
 // Sıra tabanlı dövüş: hamleler, tip üstünlüğü, kementle yakalama, deneyim, yeni hamle ve dönüşüm
 import { G, GIRIS } from './motor.js';
-import { GW, GH, GH0, GHR, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, GH0, GHR, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, ustYazi, koyudaRenk } from './grafik.js';
 import { HARITA } from './haritalar.js';
 import { savasZemini, savasBolgesi } from './cizim/savaszemin.js';
 import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
@@ -453,22 +453,22 @@ class Savas {
     // bilgi kutuları
     if (d && this.dg.gor) {
       kutu(ctx, 6, 8, 118, 34);
-      yazSig(ctx, YARATIK[d.id].ad, 12, 14, 104);
-      yaz(ctx, ':S' + d.lv, 118, 24, '#1a120a', 8, 'right');
+      yazSig(ctx, YARATIK[d.id].ad, 12, 14, 97);
+      yaz(ctx, ':S' + d.lv, d.durum ? 86 : 118, 23, 'murekkep', d.durum ? 6.5 : 8, 'right');
       canCubugu(ctx, 12, 33, 72, this.ekCan.d / d.maxCan);
       if (D().bitig.yakalanan[d.id] && this.ayar.yabani) { ctx.fillStyle = '#a8322a'; ctx.fillRect(112, 13, 6, 6); }
-      durumEtiket(ctx, d, 90, 32);
+      durumEtiket(ctx, d, 90, 24);
     }
     if (b && this.bg.gor) {
       kutu(ctx, 118, 120, 120, 46);
       yazSig(ctx, YARATIK[b.id].ad, 124, 126, 108);
-      yaz(ctx, ':S' + b.lv, 232, 136, '#1a120a', 8, 'right');
+      yaz(ctx, ':S' + b.lv, 232, 136, 'murekkep', 8, 'right');
       canCubugu(ctx, 124, 146, 76, this.ekCan.b / b.maxCan);
-      yaz(ctx, `${Math.ceil(this.ekCan.b)}/${b.maxCan}`, 232, 154, '#1a120a', 6, 'right');
+      yaz(ctx, `${Math.ceil(this.ekCan.b)}/${b.maxCan}`, 232, 154, 'murekkep', 6, 'right');
       const xa = xpSeviye(b.lv), xb = xpSeviye(b.lv + 1);
       ctx.fillStyle = '#1a120a'; ctx.fillRect(124, 161, 108, 2);
       ctx.fillStyle = '#3f7fb5'; ctx.fillRect(124, 161, 108 * Math.max(0, Math.min(1, (b.xp - xa) / (xb - xa))), 2);
-      durumEtiket(ctx, b, 124, 154);
+      durumEtiket(ctx, b, 124, 152.5);
     }
     // alt kutu
     kutu(ctx, 0, 174, GW, 50);
@@ -482,12 +482,12 @@ class Savas {
       if (this.hamleSecili >= this.biz.hamle.length) this.hamleSecili = 0;
       const h = this.biz.hamle[this.hamleSecili], H = HAMLE[h.id];
       yaz(ctx, 'TİP/', 8, 122, '#f6d37a');
-      yaz(ctx, TIP[H.tip].ad, 16, 136, TIP[H.tip].renk === '#a89a80' ? '#f3e6c8' : TIP[H.tip].renk);
+      yaz(ctx, TIP[H.tip].ad, 16, 136, koyudaRenk(TIP[H.tip].renk));
       yaz(ctx, `GÜÇ ${H.guc || '-'}`, 8, 150, '#f3e6c8');
       yaz(ctx, `${h.pp}/${H.pp}`, 102, 150, '#f3e6c8', 8, 'right');
       const e = etki(H.tip, YARATIK[this.dusman.id].t);
-      if (H.guc && D().bitig.gorulen[this.dusman.id] && e !== 1) yaz(ctx, e > 1 ? 'ÇOK ETKİLİ' : 'ZAYIF', 8, 162, e > 1 ? '#9ad04a' : '#e0602a', 6);
-      this.biz.hamle.forEach((hm, i) => yaz(ctx, HAMLE[hm.id].ad, 20, 180 + i * 11, hm.pp ? '#1a120a' : '#a0703a', 7));
+      if (H.guc && D().bitig.gorulen[this.dusman.id] && e !== 1) yaz(ctx, e > 1 ? 'ÇOK ETKİLİ' : 'ZAYIF', 8, 162, e > 1 ? '#9ad04a' : koyudaRenk('#e0602a'), 6);
+      this.biz.hamle.forEach((hm, i) => yaz(ctx, HAMLE[hm.id].ad, 20, 180 + i * 11, hm.pp ? 'murekkep' : 'soluk', 7));
       ok(ctx, 10, 180 + this.hamleSecili * 11);
     } else {
       const s = sar(this.mesaj, 26).slice(0, 2);
@@ -499,7 +499,7 @@ class Savas {
 
 export function canCubugu(ctx, x, y, w, oran) {
   oran = Math.max(0, Math.min(1, oran));
-  yaz(ctx, 'CAN', x, y - 2, '#a8322a', 6);
+  yaz(ctx, 'CAN', x, y - 2, 'kirmizi', 6);
   ctx.fillStyle = '#1a120a'; ctx.fillRect(x + 20, y - 2, w - 18, 6);
   ctx.fillStyle = '#f3e6c8'; ctx.fillRect(x + 21, y - 1, w - 20, 4);
   ctx.fillStyle = oran > 0.5 ? '#4fa050' : oran > 0.2 ? '#e0a83a' : '#c94a35';
@@ -508,8 +508,9 @@ export function canCubugu(ctx, x, y, w, oran) {
 function durumEtiket(ctx, m, x, y) {
   if (!m.durum) return;
   const t = { uyku: 'UYK', zehir: 'ZHR', felc: 'FLÇ', yanik: 'YNK', donma: 'DNM' }[m.durum] || '';
-  ctx.fillStyle = { uyku: '#5a5f66', zehir: '#6a4a9a', felc: '#b8893e', yanik: '#c94a35', donma: '#3f7fb5' }[m.durum] || '#5a5f66'; ctx.fillRect(x, y - 1, 26, 9);
-  yaz(ctx, t, x + 2, y, '#fff', 7);
+  const zemin = { uyku: '#5a5f66', zehir: '#6a4a9a', felc: '#b8893e', yanik: '#c94a35', donma: '#3f7fb5' }[m.durum] || '#5a5f66';
+  ctx.fillStyle = zemin; ctx.fillRect(x, y - 1.6, 26, 10.2);
+  yaz(ctx, t, x + 2, y, ustYazi(zemin), 7);
 }
 
 // Eşyanın etkisi; mesaj döner (etkisizse null)
@@ -560,7 +561,7 @@ export function donustur(m, hedef) {
         }
       },
       ciz(ctx) {
-        ctx.fillStyle = '#f3ead2'; ctx.fillRect(0, 0, GW, GH);
+        kagit(ctx);
         const goster = this.t < 200 ? (this.t > 40 && (this.t >> (this.t > 140 ? 1 : 3)) % 2 ? yeniId : eskiId) : yeniId;
         const im = kalip('y_' + goster, YARATIK[goster].c, YARATIK[goster].r);
         const sc = Math.max(2, Math.floor(80 / Math.max(im.width, im.height)));

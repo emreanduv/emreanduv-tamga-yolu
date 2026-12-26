@@ -151,7 +151,8 @@ export class Secim {
     secenekler = secenekler.map(t);
     this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = 0; this.iptal = iptal;
     this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
-    this.h = secenekler.length * 16 + 12;
+    this.ara = Math.min(16, Math.floor((GH0 - 12) / secenekler.length));   // uzun liste (mağaza sürümünde Ayarlar) ekrandan taşmasın
+    this.h = secenekler.length * this.ara + 12;
     this.x = x ?? GW - this.w; this.y = y ?? GH - 50 - this.h;
   }
   guncelle() {
@@ -162,8 +163,8 @@ export class Secim {
   }
   ciz(ctx) {
     kutu(ctx, this.x, this.y, this.w, this.h);
-    this.s.forEach((s, i) => yaz(ctx, s, this.x + 16, this.y + 8 + i * 16));
-    ok(ctx, this.x + 6, this.y + 8 + this.i * 16);
+    this.s.forEach((s, i) => yaz(ctx, s, this.x + 16, this.y + 8 + i * this.ara));
+    ok(ctx, this.x + 6, this.y + 8 + this.i * this.ara);
   }
 }
 

@@ -1,6 +1,6 @@
 // Harita sahnesi: karo karo yürüme, peşinden gelen yoldaş, kişiler, eğiticiler, uzun otta karşılaşma
 import { G, GIRIS } from './motor.js';
-import { GW, GH, KARO, karoCiz, otOrtu, binaCiz, BINA_OLCU, kisiKalip, kalip, KAROLAR, yaz, yazSig, kutu } from './grafik.js';
+import { GW, GH, KARO, karoCiz, otOrtu, binaCiz, BINA_OLCU, kisiKalip, kalip, KAROLAR, yaz, yazSig, yaziEni, kutu } from './grafik.js';
 import { YARATIK, ESYA } from './veri.js';
 import { D, kaydet, ayakta, hepsiniIyilestir, esyaEkle, yakala } from './durum.js';
 import { SES, muzik } from './ses.js';
@@ -505,7 +505,7 @@ export class Dunya {
     this.rehberCiz(ctx);
     if (this.bolgeYazi > 0) {
       const y = this.bolgeYazi > 100 ? -(this.bolgeYazi - 100) * 1.4 : this.bolgeYazi < 20 ? -(20 - this.bolgeYazi) * 1.4 : 0;
-      kutu(ctx, 4, 4 + y, this.h.ad.length * 8 + 20, 24);
+      kutu(ctx, 4, 4 + y, yaziEni(ctx, this.h.ad) + 20, 24);
       yaz(ctx, this.h.ad, 14, 12 + y);
     }
   }
@@ -522,7 +522,7 @@ export class Dunya {
       kutu(ctx, 6, alt - 18, GW - 12, 18); yazSig(ctx, hedef, GW / 2, alt - 13, GW - 28, undefined, 8, 'center');
       ctx.restore(); alt -= 22;
     }
-    if (eylem) { const w = eylem.length * 8 + 16; kutu(ctx, GW / 2 - w / 2, alt - 18, w, 18); yaz(ctx, eylem, GW / 2, alt - 13, undefined, 8, 'center'); }
+    if (eylem) { const w = yaziEni(ctx, eylem) + 16; kutu(ctx, GW / 2 - w / 2, alt - 18, w, 18); yaz(ctx, eylem, GW / 2, alt - 13, undefined, 8, 'center'); }
   }
   dunyaCiz(ctx, GW, GH) {
     const [ppx, ppy] = this.pikselKonum(this.p);

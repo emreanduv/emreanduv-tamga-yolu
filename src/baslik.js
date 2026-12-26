@@ -1,6 +1,6 @@
 // Başlık ekranı ve Dede Korkut'un açılış konuşması
 import { G, GIRIS } from './motor.js';
-import { GW, GH, yaz, ok, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, yaz, ok, kalip, kisiKalip, kagit } from './grafik.js';
 import { D, kayitVar, yukle, yeniOyun } from './durum.js';
 import { YARATIK } from './veri.js';
 import { SES, muzik, vox } from './ses.js';
@@ -119,7 +119,7 @@ class Giris {
     await G.ac(0.05);
   }
   ciz(ctx) {
-    ctx.fillStyle = '#f3ead2'; ctx.fillRect(0, 0, GW, GH);
+    kagit(ctx);
     let im;
     if (this.goster === 'korkut') im = kisiKalip('korkut', 'asagi');
     else if (this.goster === 'yoldas') {
