@@ -4,7 +4,7 @@ CLAUDE.md'ye kural bölümü, araclar/yayin-kontrol*.sh'e kanca (son '[ $hata -e
 Kullanım: python3 ortak/marka-yay.py <repo kökü> [...]"""
 import os, re, shutil, sys
 B = os.path.dirname(os.path.abspath(__file__))
-KANCA = ('# Marka denetimi (HUKUK 6, G167; Emre, 24 Aralık 2026): başka oyun/marka adı ve "X hissi" yok. Bulgu ya da araç hatası derlemeyi durdurur.\n'
+KANCA = ('# Marka denetimi (HUKUK 6, G167): başka oyun/marka adı yok. Bulgu ya da araç hatası derlemeyi durdurur.\n'
          '_MD=$(mktemp 2>/dev/null || echo marka-denetimi.txt); if python3 "$(dirname "$0")/marka-denetimi.py" --liste "$(dirname "$0")/YASAK-ADLAR.txt" . >"$_MD" 2>&1; then echo "✓ marka denetimi (G167)"; '
          'else tail -25 "$_MD"; echo "::error::Başka oyun/marka adı var ya da denetim çalışmadı (araclar/marka-denetimi.py)"; exit 1; fi\n')
 for kok in sys.argv[1:]:
@@ -33,7 +33,7 @@ for kok in sys.argv[1:]:
         L.insert(i, KANCA.rstrip("\n"))
         open(p, "w", encoding="utf-8").write("\n".join(L))
         print(f"{kok}: kanca → {ad} (satır {i+1})")
-    # Elle başlatılan Play yüklemesi de sürüm notunu bu checkout'tan okur: yüklemeden önce denetim (ChatGPT incelemesi, yokus-yolu #8)
+    # Elle başlatılan Play yüklemesi de sürüm notunu bu checkout'tan okur: yüklemeden önce denetim
     w = os.path.join(kok, ".github", "workflows", "play-yukle.yml")
     if os.path.exists(w):
         s = open(w, encoding="utf-8").read()
