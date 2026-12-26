@@ -94,12 +94,12 @@ export const G = {
   async ac(hiz = 0.1) { while (this.karanlik > 0) { this.karanlik = Math.max(0, this.karanlik - hiz); await this.bekle(1); } },
   // Metin gösterir, A ile sayfa sayfa ilerler
   soyle(metin, ayar = {}) { return new Promise((r) => this.ekle(new Diyalog(metin, r, ayar))); },
-  // Metin + seçenek kutusu; seçilen sırayı döndürür (B ile vazgeçince son seçenek)
+  // Metin + seçenek kutusu; seçilen sırayı döndürür (B ve Android geri tuşuyla vazgeçince son seçenek; ayar.vazgec ile başka bir sıra)
   async sor(metin, secenekler, ayar = {}) {
     const d = new Diyalog(metin, () => {}, { tut: true, ...ayar });
     this.ekle(d);
     await d.yazildi;
-    const i = await new Promise((r) => this.ekle(new Secim(secenekler, r, ayar.secimX, ayar.secimY)));
+    const i = await new Promise((r) => this.ekle(new Secim(secenekler, r, ayar.secimX, ayar.secimY, true, ayar.vazgec, ayar.bas)));
     this.cikar(d);
     return i;
   },
@@ -147,9 +147,9 @@ Diyalog.prototype.sayac = 0;
 
 // ---- SEÇİM KUTUSU ----
 export class Secim {
-  constructor(secenekler, bitti, x, y, iptal = true) {
+  constructor(secenekler, bitti, x, y, iptal = true, vazgec = secenekler.length - 1, bas = 0) {
     secenekler = secenekler.map(t);
-    this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = 0; this.iptal = iptal;
+    this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = bas; this.iptal = iptal; this.vazgec = vazgec;
     this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
     // Uzun liste ekrandan taşmasın: biraz uzunsa (mağaza sürümünde Ayarlar) aralık daralır, çok uzunsa (dolu heybeyi satmak) heybe gibi kayar
     const yer = GH0 - 12, n = secenekler.length, dar = Math.floor(yer / n);
@@ -162,7 +162,7 @@ export class Secim {
     if (GIRIS.basildi.asagi) { this.i = (this.i + 1) % this.s.length; SES.tik(); }
     if (this.i < this.ust) this.ust = this.i; if (this.i >= this.ust + this.satir) this.ust = this.i - this.satir + 1;
     if (GIRIS.basildi.a) { SES.tik(); G.cikar(this); this.bitti(this.i); }
-    else if (GIRIS.basildi.b && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.s.length - 1); }
+    else if (GIRIS.basildi.b && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.vazgec); }
   }
   ciz(ctx) {
     kutu(ctx, this.x, this.y, this.w, this.h);

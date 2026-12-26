@@ -7,7 +7,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import { InAppReview } from '@capacitor-community/in-app-review';
 import { G, GIRIS } from './motor.js';
-import { D } from './durum.js';
+import { D, kaydiKapat } from './durum.js';
 import { SES, konusmaAcik, konusmaDegistir, muzikAcik, muzikDegistir, efektAcik, efektDegistir } from './ses.js';
 import { temaAl, temaSirada } from './grafik.js';
 import { bulutSil } from './bulut.js';
@@ -71,7 +71,7 @@ export async function ipucu(k) {
   if (d.kapali || d.gor[k]) return false;
   d.gor[k] = 1; kaydetR(d);
   await kartGoster(k);
-  const c = await G.sor('REHBER', ['ANLADIM', 'REHBERİ ATLA']);
+  const c = await G.sor('REHBER', ['ANLADIM', 'REHBERİ ATLA'], { vazgec: 0 });
   if (c === 1) { const d2 = durum(); d2.kapali = true; kaydetR(d2); await G.soyle('Rehber kapandı. MENÜ → AYARLAR → NASIL OYNANIR ile istediğin an bakabilirsin.'); }
   return true;
 }
@@ -149,12 +149,13 @@ export function bizeYaz() {
 }
 
 export async function verileriSil() {
-  const c = await G.sor('Kayıt, ayarlar ve rehber silinsin mi? Bu geri alınamaz!', ['HAYIR', 'EVET, SİL']);
+  const c = await G.sor('Kayıt, ayarlar ve rehber silinsin mi? Bu geri alınamaz!', ['HAYIR', 'EVET, SİL'], { vazgec: 0 });   // geri tuşu hiçbir zaman SİL demez
   if (c !== 1) return;
-  const c2 = await G.sor('Emin misin? Bütün yoldaşların ve tamgaların gider.', ['HAYIR', 'SİL']);
+  const c2 = await G.sor('Emin misin? Bütün yoldaşların ve tamgaların gider.', ['HAYIR', 'SİL'], { vazgec: 0 });
   if (c2 !== 1) return;
+  kaydiKapat();
   await bulutSil();
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('tamga')) localStorage.removeItem(k); } catch { /* */ }
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('tamga') || k === 'mranduv_ses_ayar') localStorage.removeItem(k); } catch { /* */ }
   try { window.GrafikAyar && window.GrafikAyar.ayarla('oto'); } catch { /* */ }
   try { sessionStorage.clear(); } catch { /* */ }
   await G.soyle('Bütün veriler silindi. Oyun baştan açılıyor.');

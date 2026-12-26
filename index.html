@@ -44,6 +44,8 @@
   }
   body.dik-telefon #kabuk { padding: max(8px, calc(env(safe-area-inset-top) + 6px)) 6px max(8px, env(safe-area-inset-bottom)); }
   body.dik-telefon #cerceve { width: 100%; padding: 7px; border-radius: 16px 16px 30px 16px; box-shadow: 0 0 0 3px #4a3218, 0 0 0 5px #b8862e, 0 8px 30px #000a; }
+  body.dik-telefon #alt { flex-direction: column; align-items: center; gap: 7px; padding-bottom: 4px; }
+  body.dik-telefon #kimza { position: static; }   /* MENÜ'nün altında, ortada: yanında durunca düğmeye değiyordu */
   body:not(.dik-telefon) #kbaslik, body:not(.dik-telefon) #kimza { display: none; }
   @media (max-width: 370px) { #kimza { display: none; } }
   @media (orientation: landscape) and (pointer: coarse) {

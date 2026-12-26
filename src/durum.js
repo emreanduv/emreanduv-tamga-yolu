@@ -20,7 +20,13 @@ export const yeniDurum = () => ({
 let durum = yeniDurum();
 export const D = () => durum;
 
+// "Verilerimi sil"den sonra sayfa yeniden açılana kadar hiçbir otomatik kayıt yazılmaz: yeniden açılırken gelen
+// "arka plana atıldı" olayı bellekteki eski yolculuğu geri yazıyordu, DEVAM silinmemiş gibi duruyordu.
+let silindi = false;
+export function kaydiKapat() { silindi = true; durum = yeniDurum(); }
+
 export function kaydet() {
+  if (silindi) return false;
   durum.kayitZamani = Date.now();
   const json = JSON.stringify(durum);
   bulutYaz(json, durum.kayitZamani);
