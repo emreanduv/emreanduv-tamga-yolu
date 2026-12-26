@@ -6,7 +6,7 @@ import { Baslik } from './baslik.js';
 import { bulutBaslat } from './bulut.js';
 import { ANAHTAR } from './durum.js';
 import { dilDegisince, dilAl } from './dil.js';
-import { D, kaydet } from './durum.js';
+import { D, kaydet, kaydiKapat } from './durum.js';
 import { HARITA } from './haritalar.js';
 import './acilis.js';
 import './bolum2.js';
@@ -114,6 +114,8 @@ async function ac() {
   bulutBaslat(ANAHTAR);
   // Uygulama arka plana atılınca kaydet (telefonda oyun kapanabilir)
   document.addEventListener('visibilitychange', () => { if (document.hidden && D().takim.length) kaydet(); });
+  // Tarayıcıda ikinci sekme: ötekinde veriler silinince bu sekme eski yolculuğu geri yazmasın
+  addEventListener('storage', (e) => { if ((e.key === ANAHTAR || e.key === null) && e.newValue === null && D().takim.length) { kaydiKapat(); location.reload(); } });
   // Android geri tuşu (G158, Testers Community Ara 2026): ana ekranda çıkış onayı, oyunda MENÜ, menüde GERİ.
   // MainActivity geri tuşunda window.mrGeri() çağırır; 'cik' dönerse uygulama kapanır.
   let cikisSoruluyor = false;
@@ -122,7 +124,7 @@ async function ac() {
     if (u instanceof Baslik || u instanceof DilSecimi) {
       if (cikisSoruluyor || (u && u.mesgul)) return 'tamam';
       cikisSoruluyor = true; if (u) u.mesgul = true;
-      G.sor('Oyundan çıkılsın mı?', ['HAYIR', 'EVET']).then((c) => {
+      G.sor('Oyundan çıkılsın mı?', ['HAYIR', 'EVET'], { vazgec: 0 }).then((c) => {
         cikisSoruluyor = false; if (u) u.mesgul = false;
         if (c === 1) { try { if (D().takim.length) kaydet(); } catch (e) { /* */ } if (window.MrAndroid) window.MrAndroid.cik(); }
       });

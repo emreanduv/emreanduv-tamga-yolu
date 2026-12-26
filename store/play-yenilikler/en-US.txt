@@ -1,3 +1,3 @@
-Text is easier to read on every screen, in light and dark themes, on phones and computers.
+"Delete my data" now really erases your journey, and the game starts over.
 
-Long bag lists now scroll, and long names fit their boxes.
+Text is easier to read in light and dark themes, on phones and computers. The title screen now fits tall phones better.

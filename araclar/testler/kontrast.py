@@ -129,7 +129,7 @@ TUVAL = r"""(() => {
   const S = window.__S = {};
   S.kare = async (n = 1) => { for (let i = 0; i < n; i++) { T += 16.7; for (const f of q.splice(0)) f(T); for (let k = 0; k < 12; k++) await null } };   // oyunun async akışı kareler arasında yürür
   S.bas = async (kod) => { dispatchEvent(new KeyboardEvent('keydown', { code: kod })); await S.kare(1); dispatchEvent(new KeyboardEvent('keyup', { code: kod })); await S.kare(1) };
-  S.tur = (s = __G.ust()) => !s ? '' : 'satirlar' in s ? 'konuşma' : 'iptal' in s ? 'seçim' : 'dusmanTakim' in s ? 'dövüş' : s.tamEkran ? 'harita' : 'ekran';
+  S.tur = (s = __G.ust()) => !s ? '' : 'satirlar' in s ? 'konuşma' : 'iptal' in s ? 'seçim' : 'dusmanTakim' in s ? 'dövüş' : s.tamEkran && 'kilit' in s ? 'harita' : 'ekran';
   S.dur = async (en = 900) => { let t; for (let i = 0; i < en; i += 2) { const s = __G.ust(); t = S.tur(s);
     if (!__G.karanlik && t === 'konuşma' && s.ayar.tut && s.harf >= s.sayfaSatir().join('').length && (s.sayfa + 1) * 2 < s.satirlar.length) return 'uzun soru';   // sorunun ilk sayfası, A bekler
     if (!__G.karanlik && (t === 'konuşma' ? !s.ayar.tut && s.harf >= s.sayfaSatir().join('').length : t === 'dövüş' ? !!s.mod : t === 'seçim' || (t === 'harita' && !s.kilit) || (t === 'ekran' && s.guncelle && !('n' in s)))) return t; await S.kare(2) } return 'takıldı: ' + t };
