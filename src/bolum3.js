@@ -1,5 +1,5 @@
-// 3. bölüm: İdil (Yellow'daki Cerulean bölgesi)
-// Kayıkçı → Beş Yiğit Köprüsü (Nugget Köprüsü) → İdil Obası (SU tamgası, Aysu Hatun) → Kıyı Yolu → Bilge Kayra'nın evi (Bill)
+// 3. bölüm: İdil
+// Kayıkçı → Beş Yiğit Köprüsü → İdil Obası (SU tamgası, Aysu Hatun) → Kıyı Yolu → Bilge Kayra'nın evi
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
 import { SES, muzik, vox } from './ses.js';

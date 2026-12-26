@@ -20,6 +20,7 @@ DILLER, TEMALAR = os.environ.get("DIL", "tr en").split(), os.environ.get("TEMA",
 EN = json.load(open(os.path.join(KOK, "src/dil-en.json"), encoding="utf-8"))
 HAMLE = {t: h for h, t in re.findall(r"^  (\w+): +\{ ad: '[^']+', +tip: '(\w+)', +guc: [1-9]", open(os.path.join(KOK, "src/veri.js"), encoding="utf-8").read(), re.M)}   # her tipten bir vuruş
 ADRES = ""
+NOKTASIZ = str.maketrans("İÖÜ", "IOU")   # oyun bu harfleri noktasız yazıp noktasını ayrı çizer
 JS = r"""(kok) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
   const oranla = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
@@ -135,7 +136,7 @@ TUVAL = r"""(() => {
   S.sec = async (i) => { const s = __G.ust(); if (S.tur(s) !== 'seçim') throw new Error('seçim kutusu açık değil'); while (s.i !== i) await S.bas('ArrowDown'); await S.bas('KeyZ') };
   let O = null, ustte = false; const P = CanvasRenderingContext2D.prototype, F = P.fillText;
   for (const ad of ['fill', 'stroke', 'fillRect', 'strokeRect', 'drawImage']) { const asil = P[ad]; P[ad] = function () {
-    const b = O && ad === 'fillRect' && O.at(-1), a = arguments;   // büyük İ'nin noktası yazının hemen ardından, aynı renkte ayrı çizilir: harfin parçasıdır, zemin sayılmaz
+    const b = O && ad === 'fillRect' && O.at(-1), a = arguments;   // büyük İ, Ö, Ü'nün noktası yazının hemen ardından, aynı renkte ayrı çizilir: harfin parçasıdır, zemin sayılmaz
     if (b && b.nokta && b.c === this && b.renk === this.fillStyle && a[2] <= 4 && a[3] <= 2) { const m = this.getTransform(); b.nokta.push([m.a * a[0] + m.e - b.X, m.d * a[1] + m.f - b.Y, m.a * a[2], m.d * a[3]]) }
     if (O || !this.canvas.isConnected) return asil.apply(this, a) } }   // ölçülmeyen karelerde oyun ilerler ama çizilmez (yalnız hız için)
   const lin = []; for (let v = 0; v < 256; v++) { const x = v / 255; lin[v] = x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }
@@ -172,7 +173,7 @@ TUVAL = r"""(() => {
     }
     return { oran: kotu && kotu[0], zemin: kotu && kotu[1], acik, ortulu };
   }
-  const duz = s => String(s).replace(/İ/g, 'I').trim();   // oyun İ'yi I + nokta olarak çizer
+  const duz = s => String(s).replace(/İ/g, 'I').replace(/Ö/g, 'O').replace(/Ü/g, 'U').trim();   // oyun İ, Ö, Ü'yü noktasız harf + nokta olarak çizer
   S.olc = async () => {
     const u = __G.ust(), ciz = u.ciz, oz = Object.hasOwn(u, 'ciz'); u.ciz = function () { ustte = true; try { return ciz.apply(this, arguments) } finally { ustte = false } };
     const L = O = []; try { await S.kare(1) } finally { O = null; if (oz) u.ciz = ciz; else delete u.ciz } (window.__gorulen = window.__gorulen || []).push(...L.map(b => b.yazi)); const s = __G.ust(), tur = S.tur(s);
@@ -231,7 +232,7 @@ class Olcum:
 
     def tuval(self, pg, ekran, tur, gerek=(), en_az=1):
         """tur: en üstteki ekranın türü (gerçekten açıldı mı). gerek: ayrıca ölçülmüş olması gereken yazılar (Türkçesi; İngilizcede sözlükten)."""
-        s = pg.evaluate("__S.olc()"); liste, sorun = s["liste"], []; duz = lambda y: y.replace("İ", "I").strip()
+        s = pg.evaluate("__S.olc()"); liste, sorun = s["liste"], []; duz = lambda y: y.translate(NOKTASIZ).strip()
         if os.environ.get("KARE"): pg.screenshot(path=os.path.join(os.environ["KARE"], "".join(c if c.isalnum() else "-" for c in f"{self.ad} {ekran}") + ".png"))
         if s["tur"] != tur: sorun.append(dict(yazi="EKRAN AÇILMADI", oran=0, esik=1, renk="", zemin=f"beklenen {tur}, açık olan {s['tur']}", sinif="tuval"))
         olculdu = {duz(x["yazi"]) for x in liste if x["acik"]}
@@ -349,7 +350,7 @@ def dovus(o, ev, m, kare, bas, dur, sec, sozler):
     for t, h in HAMLE.items():   # hamle listesi: her tip, her tipten rakibe karşı (ÇOK ETKİLİ / ZAYIF)
         ev("([t, h]) => { const s = __G.ust(); s.biz.hamle = [{ id: h, pp: 5 }, { id: h, pp: 0 }, ...s.biz.hamle.slice(2)]; s.hamleSecili = 0 }", [t, h])
         for r in HAMLE: ev("r => { const Y = __T.YARATIK, s = __G.ust(); s.dusmanTakim[0].id = Object.keys(Y).find(k => Y[k].t[0] === r) || Object.keys(Y).find(k => Y[k].t.includes(r)); __D().bitig.gorulen[s.dusmanTakim[0].id] = true }", r); m("hamle listesi", "dövüş", ["TİP/"], 7)
-    if not {o.t("ÇOK ETKİLİ").replace("İ", "I"), o.t("ZAYIF")} <= {x for x in ev("[...new Set(window.__gorulen || [])]")}: o.sorun.append(("hamle listesi", dict(yazi="ÇOK ETKİLİ / ZAYIF ölçülmedi", oran=0, esik=1, renk="", zemin="", sinif="")))
+    if not {o.t("ÇOK ETKİLİ").translate(NOKTASIZ), o.t("ZAYIF")} <= {x for x in ev("[...new Set(window.__gorulen || [])]")}: o.sorun.append(("hamle listesi", dict(yazi="ÇOK ETKİLİ / ZAYIF ölçülmedi", oran=0, esik=1, renk="", zemin="", sinif="")))
     bas("KeyZ"); kare(40); m("dövüş, vuruş mesajı", "dövüş", [], 4); kapat()
     ac({"egitici": {"ad": "TARHAN", "kisi": "tarhan", "para": 100, "takim": [["dogancik", 5]]}}); kare(80); m("dövüş, eğitici", "dövüş", [], 1); kapat()
     ev("__D().surek = { kement: 30, adim: 500 }"); ac({"yabani": {"id": "yarasa", "lv": 9}, "surek": True}); dur(); m("sürek avı", "dövüş", ["KEMENT", "YEM", "TAŞ", "KAÇ"], 6); kapat()

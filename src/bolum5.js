@@ -1,4 +1,4 @@
-// 5. bölüm: Kaya Tüneli → Balballar Ovası → Sekizinci Yol → Ötüken (Yellow'daki Rock Tunnel, Lavender, Route 8 ve Celadon)
+// 5. bölüm: Kaya Tüneli → Balballar Ovası → Sekizinci Yol → Ötüken
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
 import { SES, muzik, vox } from './ses.js';

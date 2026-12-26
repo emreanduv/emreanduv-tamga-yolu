@@ -1,4 +1,4 @@
-// Açılış: Yellow'daki Viridian ve Viridian Ormanı'nın karşılıkları
+// Açılış: Yeşil Oba ve Kayın Ormanı
 // Bozkır Yolu → Yeşil Oba (Dede Korkut'un emaneti, kilitli tamga otağı) → Kayın Ormanı → Orhun Obası
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan } from './durum.js';

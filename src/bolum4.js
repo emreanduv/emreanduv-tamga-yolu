@@ -1,4 +1,4 @@
-// 4. bölüm: İtil Limanı (Yellow'daki Vermilion, S.S. Anne ve Lt. Surge)
+// 4. bölüm: İtil Limanı
 // İdil Obası → Yeraltı Yolu → İtil Limanı → Kara Tümen'in gemisi (KES) → fidan kesilir → GÖK tamga otağı (çömlek bulmacası)
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';

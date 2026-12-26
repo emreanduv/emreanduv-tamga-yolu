@@ -50,41 +50,25 @@ src/
 araclar/       otomatik doğrulama ve oynanış testleri (Playwright)
 ```
 
-## 1. bölüm (Yellow sırasıyla)
-Ak Oba (Pallet) → Dede Korkut'un otağı (yoldaş seçimi, Tarhan ile ilk savaş) → Bozkır Yolu (1. yol) →
-Yeşil Oba (Viridian: pazardan Dede Korkut'un emaneti, kilitli tamga otağı, yolu kesen yaşlı) → emanet teslim, Bitig ve kement →
-Kayın Ormanı (Viridian Ormanı: arıcılar, İpekçik → Koza → İpek Kelebeği) → Orhun Obası (Pewter) →
+## 1. bölüm
+Ak Oba → Dede Korkut'un otağı (yoldaş seçimi, Tarhan ile ilk savaş) → Bozkır Yolu →
+Yeşil Oba (pazardan Dede Korkut'un emaneti, kilitli tamga otağı, yolu kesen yaşlı) → emanet teslim, Bitig ve kement →
+Kayın Ormanı (arıcılar, İpekçik → Koza → İpek Kelebeği) → Orhun Obası →
 Basat'ın Tamga Otağı (YER TAMGASI) → Kızılkaya Yolu (Tarhan ile ikinci savaş, Kara Tümen) → bölüm sonu.
 
 ## Yol haritası: sekiz tamga, üç çağ
 Oyun tarihin akışıyla ilerler: İslam öncesi bozkır ve mitoloji → geçiş çağı → Türk-İslam sentezi.
 Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kervansaray, darüşşifa.
 
-| Pokémon RBY'deki işlev | Tamga Yolu karşılığı |
-|---|---|
-| Profesör Oak | Bilge Dede Korkut (iki çağın arasındaki köprü) |
-| Rakip Gary | Tarhan (hep seninkine üstün yoldaşı alır; Kurultay'ın şampiyonu olur) |
-| Team Rocket / Giovanni | Kara Tümen / Karaçor Han (son tamga liderinin de kendisi) |
-| Poké Ball / Pokédex | Kement / Bitig |
-| Pokémon Center / Mart | Otacı yurdu ve pazar → sonraki çağda Darüşşifa ve bedesten |
-| Yolu kapatan Snorlax | Uyuyan Tepegöz; Dede Korkut'un kopuzuyla uyanır |
-| Lavender hayalet kulesi + Silph Scope | Balballar Ovası'nda Erlik gölgeleri + Kam aynası (kuzgu) |
-| HM'ler (Cut/Surf/Strength/Fly) | Töre bilgileri: KES, YÜZ, İT, UÇ (Tulpar ile) |
-| Bisiklet | Binek at |
-| Safari Zone | Sürek avı bozkırı |
-| Efsanevi kuşlar | Karakuş, Zümrüdüanka, Hüma |
-| Mewtwo / Mew | Evren / Ak Geyik |
-| Elite Four | Kurultay: Kam, Ozan, Alp, Bilge |
-
-1. **Orhun Obası** (Pewter) – Basat – YER ✔
-2. **Ergenekon** (Ay Dağı) – Demirci Kayan – DEMİR ✔
-3. **İdil** (Cerulean, Nugget Köprüsü, Bill) – Aysu Hatun – SU ✔
-4. **İtil Limanı** (Vermilion, S.S. Anne, KES, bisiklet) – Toygar Bey – GÖK ✔ (çömlek bulmacası)
-5. **Ötüken** (Rock Tunnel, Lavender, Route 8, Celadon: Büyük Pazar, evrim taşları, Kopuz Evi altında gizli yer, Karaçor Han, Kam Aynası, Karsak) – Aygül Hatun – AĞAÇ ✔
-6. **Balballar Ovası** (Pokémon Tower → 3 katlı kurgan, Ruh Ata, Eski Kopuz; Snorlax → uyuyan Tepegöz; Safari → Sürek Avı; Surf → YÜZ ve sal; Koga → görünmez duvarlı otağ) – Karabuğa Bey – KARA ✔
-7. **Kaşgar** (Saffron: susamış nöbetçi ve kımız, Silph Co. → 3 katlı Kara Tümen kalesi, Demir Anahtar, Tarhan 6, Karaçor Han 2, Lapras → Kaşgar Hanı'nın Kar İyesi; Sabrina → ışınlanma taşlı otağ; geçiş çağı: Darüşşifa, bedesten, kümbet, Hoca, Derviş, Ahi) – Şahin Bey – YEL ✔
-8. **Yeşil Oba'nın kilitli otağı** (Cinnabar laboratuvarı → Kaşgar'ın Bilgi Evi: Kanat Taşı → TAŞKANAT, Pul Taşı → PULCUK / KAYA KABUK; Fly → Kuşçu Baba'nın Kartal Tüyü; Viridian otağı → kaydıran oklu OD otağı, Giovanni → Karaçor Han ve ALAZ KURT, Kara Tümen dağılır) – Karaçor Han – OD ✔
-9. **Kurultay** (22. ve 23. yol → Kurultay Yolu, Tarhan 7 ve tamga bekçisi; Victory Road → Kurultay Mağarası; Indigo Plateau → Kurultay otağı; Elite Four → Ozan (SU), Alp (YER), Kam (KARA), Bilge (GÖK); şampiyon Tarhan; Hall of Fame → Şeref Defteri; jenerik) ✔
+1. **Orhun Obası** – Basat – YER ✔
+2. **Ergenekon** – Demirci Kayan – DEMİR ✔
+3. **İdil** – Aysu Hatun – SU ✔
+4. **İtil Limanı** (KES bilgisi, binek at) – Toygar Bey – GÖK ✔ (çömlek bulmacası)
+5. **Ötüken** (Kaya Tüneli, Büyük Pazar, evrim taşları, Kopuz Evi altında gizli yer, Karaçor Han, Kam Aynası, Karsak) – Aygül Hatun – AĞAÇ ✔
+6. **Balballar Ovası** (3 katlı kurgan, Ruh Ata, Eski Kopuz; uyuyan Tepegöz; Sürek Avı; YÜZ ve sal; görünmez duvarlı otağ) – Karabuğa Bey – KARA ✔
+7. **Kaşgar** (susamış nöbetçi ve kımız, 3 katlı Kara Tümen kalesi, Demir Anahtar, Tarhan 6, Karaçor Han 2, Kaşgar Hanı'nın Kar İyesi; ışınlanma taşlı otağ; geçiş çağı: Darüşşifa, bedesten, kümbet, Hoca, Derviş, Ahi) – Şahin Bey – YEL ✔
+8. **Yeşil Oba'nın kilitli otağı** (Kaşgar'ın Bilgi Evi: Kanat Taşı → TAŞKANAT, Pul Taşı → PULCUK / KAYA KABUK; Kuşçu Baba'nın Kartal Tüyü; kaydıran oklu OD otağı, Karaçor Han ve ALAZ KURT, Kara Tümen dağılır) – Karaçor Han – OD ✔
+9. **Kurultay** (Kurultay Yolu, Tarhan 7 ve tamga bekçisi; Kurultay Mağarası; Kurultay otağı; dört bilge: Ozan (SU), Alp (YER), Kam (KARA), Bilge (GÖK); şampiyon Tarhan; Şeref Defteri; jenerik) ✔
 10. **Korkut'un Yolu** (oyun sonrası): Dede Korkut'un otağından açılan 1923 basamak. 20 kat; her 25 basamakta bir yiğit, her 100 basamakta eski bir tanıdık (tamga beyleri, Karaçor, bilgeler, Tarhan...), her katın sahanlığında Otacı. Efsaneler: 552 Ak Geyik, 777 Hüma, 1071 Zümrüdüanka, 1299 Alaz Kurt, 1453 Evren. 1923. basamakta Dede Korkut ✔
 
 `src/ileri.js`: sonraki çağların kişileri (Hoca ve eşeği, Derviş, Ahi Usta); kendi bölgelerine yerleştirilecek.
@@ -98,11 +82,11 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 - İlk karşılaşmada ipucu kartları (ANLADIM / REHBERİ KAPAT), başlıkta ve MENÜ → AYARLAR'da NASIL OYNANIR.
 - AYARLAR: ses, puan ver (yalnız telefonda; 1. ve 4. tamgada ve şampiyonlukta, en çok iki kez sorulur), arkadaşına öner, bize yaz (sürüm ve ilerleme hazır yazılı e-posta), verilerimi sil.
 
-## Savaş kuralları (birinci nesil gibi)
+## Savaş kuralları
 - SALDIRI / SAVUNMA / ÖZEL / HIZ. OD, SU, AĞAÇ ve GÖK hamleleri ÖZEL'i, diğerleri SALDIRI ve SAVUNMA'yı kullanır.
 - Durumlar: uyku, zehir, yanık (saldırı yarıya iner), felç (hız dörtte bire iner, bazen kıpırdayamaz), donma, sersemlik.
-- Öğreti taşları (TM): tamga liderleri verir, pazarlarda satılır; bir kez kullanılır.
-- Ağıl sandığı (Pokémon'daki bilgisayar kutuları): Otacı yurtlarında.
+- Öğreti taşları: tamga liderleri verir, pazarlarda satılır; bir kez kullanılır.
+- Ağıl sandığı: Otacı yurtlarında.
 
 ## Mağazalar
 App Store, Google Play, Meta Quest (Horizon Store), Steam (Windows/Mac/Linux); her birinde 1,99 USD. Ayrıntı: `YAYIN-DURUMU.md`.

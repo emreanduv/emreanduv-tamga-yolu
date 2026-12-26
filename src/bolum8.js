@@ -1,4 +1,4 @@
-// 8. bölüm: Yellow'daki Cinnabar laboratuvarı, Fly ve Viridian otağı (Giovanni)
+// 8. bölüm: Bilgi Evi, Kartal Tüyü ve OD otağı
 // Kaşgar'ın Bilgi Evi Ergenekon taşlarını canlandırır → Kuşçu Baba'nın Kartal Tüyü → Yeşil Oba'daki OD otağı: Karaçor Han
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan, yakala } from './durum.js';

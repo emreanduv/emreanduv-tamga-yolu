@@ -1,4 +1,4 @@
-// 6. bölüm: Balballar kurganı (Pokémon Tower), Eski Kopuz, KARA tamgası (Koga), uyuyan Tepegöz (Snorlax), Sürek Avı (Safari) ve YÜZ
+// 6. bölüm: Balballar kurganı, Eski Kopuz, KARA tamgası, uyuyan Tepegöz, Sürek Avı ve YÜZ
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle } from './durum.js';
 import { SES, muzik, vox } from './ses.js';
