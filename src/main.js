@@ -114,8 +114,8 @@ async function ac() {
   bulutBaslat(ANAHTAR);
   // Uygulama arka plana atılınca kaydet (telefonda oyun kapanabilir)
   document.addEventListener('visibilitychange', () => { if (document.hidden && D().takim.length) kaydet(); });
-  // Tarayıcıda ikinci sekme: ötekinde veriler silinince bu sekme eski yolculuğu geri yazmasın
-  addEventListener('storage', (e) => { if ((e.key === ANAHTAR || e.key === null) && e.newValue === null && D().takim.length) { kaydiKapat(); location.reload(); } });
+  // Tarayıcıda ikinci sekme: ötekinde veriler silinince bu sekme eski yolculuğu geri yazmasın, başlık ekranında DEVAM kalmasın
+  addEventListener('storage', (e) => { if ((e.key === ANAHTAR || e.key === null) && e.newValue === null) { kaydiKapat(); location.reload(); } });
   // Android geri tuşu (G158, Testers Community Ara 2026): ana ekranda çıkış onayı, oyunda MENÜ, menüde GERİ.
   // MainActivity geri tuşunda window.mrGeri() çağırır; 'cik' dönerse uygulama kapanır.
   let cikisSoruluyor = false;
