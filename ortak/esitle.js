@@ -7,7 +7,8 @@
      window.ESITLE_ANAHTARLAR = ['kayit-v1'];                → yalnız bu anahtarlar (isteğe bağlı, betikten önce)
      window.ESITLE_HARIC = /not|.../ ya da ['a', 'b']        → cihazdan hiç çıkmayacak anahtarlar; yerleşik listeye EKLENİR, onun yerine geçmez
      window.ESITLE_BULUTTAN_SIL = ['a'] ya da /^a/           → cihazdan çıkmaz ve iCloud'a önceden gitmiş kopyası da boşaltılır; hiçbir cihazın
-                                                               kendi kaydı silinmez (bulutta kalmış tek kopya önce bu cihaza alınır)
+                                                               kendi kaydı silinmez (bulutta kalmış tek kopya önce bu cihaza alınır).
+                                                               Ürün boşaltmayı kendisi yapıyorsa yalnız ESITLE_HARIC yeter; ikisi aynı işareti kullanır
      window.ESITLE_SORULAN = /kayit|.../                     → çakışınca oyuncuya sorulacak kayıtlar (isteğe bağlı)
    KURAL: saat tek başına karar vermez. Buluttaki her kayıt hangi cihazın kaçıncı yazışını içerdiğini taşır ("c": {cihaz: sayaç}).
      - Bulut bizim durumumuzu içeriyorsa alınır; biz bulutu içeriyorsak bizimki gönderilir.
@@ -53,6 +54,9 @@
 
   var CIKTI = ONEK + 'c·', BOSALDI = '{"t":"-","v":null,"haric":1}', acilisAnahtar = [];
   for (var ai = 0; ai < LS.length; ai++) acilisAnahtar.push(LS.key(ai));
+
+  // Biçime bakılır, yazıya değil: v'si null, t'si sayı olmayan her değer "boşaltılmış" sayılır; üstüne yazılmaz, o kayıt yüklenmez
+  function bosalmis(ham) { var x = json(ham); return !!x && x.v === null && typeof x.t !== 'number'; }
 
   // ---- Bu cihazın kimliği ve yazış sayacı
   var ben = json(oku(ONEK + 'cihaz'));
@@ -177,7 +181,7 @@
     var d = {}, ks = anahtarlar(), n = 0, k, toplam = 0, adet = 0, sigmadi = false;
     for (k in bilinen) { toplam += bayt(k) + bayt(bilinen[k]); adet++; }
     for (k in ks) {
-      if (bekleyenIs[k] || bilinen[k] === BOSALDI) continue;        // başka cihazda "buluta gitmez" denmiş kayıt yeniden yüklenmez
+      if (bekleyenIs[k] || bosalmis(bilinen[k])) continue;        // başka cihazda "buluta gitmez" denmiş kayıt yeniden yüklenmez
       var m = guncel(k), z = zorla[k], b = kayit(k);
       if (!z && m.d !== 'g' && m.d !== 'x') continue;
       var v = m.d === 'x' || (m.x && m.d === 'y') ? null : oku(k), h = ozet(v);
@@ -235,7 +239,7 @@
   function bosalt(b) {
     var d = {}, n = 0, yerlesti = 0, bekle = false;
     for (var k in b) {
-      if (!silinecek(k) || b[k] === BOSALDI || !kisa(k)) continue;
+      if (!silinecek(k) || bosalmis(b[k]) || !kisa(k)) continue;
       var x = json(b[k]), v = x && typeof x.v === 'string' ? x.v : null, y = oku(k);
       if (v != null && !oku(CIKTI + k) && y !== v) {                // ilk karşılaşma: kaydın tek kopyası bulutta olabilir
         if (acilisAnahtar.indexOf(k) < 0 && !oynuyor()) { if ((y != null && !yedekle(k, y, v)) || !koy(k, v)) continue; yerlesti++; }
@@ -285,7 +289,7 @@
     bekleyenIs = {}; for (k in bilinen) ks[k] = 1;
     for (k in ks) {
       var m = guncel(k), v = m.d === 'x' || (m.x && m.d === 'y') ? null : oku(k), b = kayit(k);
-      if (bilinen[k] === BOSALDI) continue;
+      if (bosalmis(bilinen[k])) continue;
       // Bulutta yok (hesap değişmiş, yazış ulaşmamış): yerel kayda dokunulmaz, eşitlenmiş olan yeniden gönderilir
       if (!b) { if (!bilinen[k] && (m.x || (v != null && m.b != null))) zorla[k] = 1; continue; }
       var ne = karar(k, m, v, b);

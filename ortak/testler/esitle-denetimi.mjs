@@ -251,6 +251,14 @@ sen('ESITLE_HARIC yerleşik listeye eklenir; ESITLE_ANAHTARLAR\'dan da üstünd�
 sen('Yavaş yükleme (20 sn): geç gelen açılış yazışı ilerleme sayılmaz', async (d) => {
   v1Bulut(d, 40, T0 - GUN); const c = new Cihaz(d, 'yavaş', { oku: 25000, yukleme: 20000, secim: null }); v1Koy(c, 5, T0 - 9 * GUN); c.ac(); await d.bekle(18000); c.S.v = 2; c.kaydet(); await d.bekle(60000); esit([c.yerel(), bulut(d), c.sorulan.length], [40, 40, 0], 'yerel, bulut, soru');
 });
+sen('Başkasının boşalttığı kayıt (işaretin her biçimi): üstüne yazılmaz, yüklenmez, v1 yerel kaydını silmez', async (d) => {
+  for (const isaret of ['{"t":"-","v":null,"haric":1}', '{"v":null}', '{"t": "-", "v": null}']) {
+    d.sunucu = { [SAGLIK]: isaret }; const l = [new Cihaz(d, 'sil', { ayar: HC }), new Cihaz(d, 'haric', { ayar: { ESITLE_HARIC: [SAGLIK] } }), new Cihaz(d, 'eski ürün'), new Cihaz(d, 'v1', { betik: V1 })];
+    for (const c of l) { c.disk.set(SAGLIK, sg(3)); c.disk.set(SAGLIK + '·t', '1000'); c.disk.set(SAGLIK + '·h', ozet(sg(3))); c.kv = { ...d.sunucu }; c.ac(); } await d.bekle(5000);
+    for (const c of l.slice(0, 3)) { c.dokun(); c.ls.setItem(SAGLIK, sg(4)); } await d.bekle(9000); for (const c of l) { c.arka(); await d.bekle(3000); c.ac(); await d.bekle(6000); }
+    esit([d.sunucu[SAGLIK], ...l.map((c) => c.disk.get(SAGLIK))], [isaret, sg(4), sg(4), sg(4), sg(3)], isaret);
+  }
+});
 sen('Web\'de (eklenti yok) hiçbir şey değişmez', async (d) => {
   const c = new Cihaz(d, 'web'); c.ac(); const w = c.w, S = w.Storage.prototype; delete w.Capacitor; const y = Object.getOwnPropertyDescriptor(S, 'setItem').value; c.betik.runInContext(w); dogru(S.setItem === y && w.ESITLE.durum === 'yok', 'web');
 });
