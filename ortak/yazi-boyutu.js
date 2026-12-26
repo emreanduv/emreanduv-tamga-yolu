@@ -43,7 +43,7 @@
   var ua = navigator.userAgent || '';
   var IOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   function telefon() {
-    var kisa = Math.min(screen.width, screen.height);
+    var kisa = Math.min(window.screen.width, window.screen.height);   // window.: oyunun kendi "screen" değişkeni gölgelemesin (Yel Kanadı)
     return kisa < 600 && (IOS || /Android|Mobi/i.test(ua) || (window.matchMedia && matchMedia('(pointer:coarse)').matches));
   }
   // Cihazın kendi yazı boyu: iOS'ta -apple-system-body (varsayılanı 17 px), öbürlerinde tarayıcının kök yazı boyu (16 px)
