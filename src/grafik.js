@@ -269,8 +269,8 @@ function binaUret(tur) {
 }
 
 // ---- YAZI VE KUTU ----
-// Tema (G125): Sistem / Aydınlık / Koyu. Aydınlık parşömen kutular (varsayılan); Koyu'da kutular gece zeminine,
-// kutu içindeki mürekkep yazı açık renge döner. Oyun dünyası kendi renginde kalır.
+// Tema (G125): Sistem / Aydınlık / Koyu. Aydınlık parşömen kâğıt (varsayılan); Koyu'da kutular ve düz sayfalar gece zeminine,
+// üstlerindeki bütün yazı renkleri de onunla birlikte açık renge döner (RENK). Oyun dünyası kendi renginde kalır.
 const TEMA_ANAHTAR = 'tamga-yolu-tema';
 let temaSecim = 'aydinlik';
 try { temaSecim = localStorage.getItem(TEMA_ANAHTAR) || 'aydinlik'; } catch (e) { /* */ }
@@ -282,9 +282,30 @@ export function temaSirada() {
   try { localStorage.setItem(TEMA_ANAHTAR, temaSecim); } catch (e) { /* */ }
   return temaSecim;
 }
-const MUREKKEP = '#1a120a';
-export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') {
-  if (renk === MUREKKEP && temaKoyu()) renk = '#f1e7d0';
+// Okunurluk (G154): kâğıt üstüne yazılan her renk bir ADLA istenir ve kâğıtla birlikte temaya uyar: [parşömen, gece].
+// Kâğıt = kutu() ve kagit() ile boyanan zemin. Kendi sabit zemini olan yerler (başlık, dil sorusu, jenerik) düz renk kodu verir, tema onlara dokunmaz.
+const RENK = {
+  murekkep: ['#1a120a', '#f1e7d0'], soluk: ['#7a5228', '#e0b880'], toprak: ['#5a3a1c', '#e0b880'],
+  kirmizi: ['#a02c24', '#ffab98'], yesil: ['#286830', '#9ad04a'], mor: ['#6a4a9a', '#d8c0f8'],
+  kagit: ['#f3ead2', '#2a1c10'], vurgu: ['#f6d37a', '#6a4616'],   // zeminler: düz sayfa, seçili satır
+};
+export const renkAl = (ad) => (RENK[ad] ? RENK[ad][temaKoyu() ? 1 : 0] : ad);
+export function kagit(ctx, x = 0, y = 0, w = GW, h = GH, ad = 'kagit') { ctx.fillStyle = renkAl(ad); ctx.fillRect(x, y, w, h); }
+const KUTU_KOYU = ['#4e3219', '#2e1c0c'];
+const kanal = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const parlaklik = (k) => k.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+// Renkli rozetin (tip, durum) üstündeki yazı: beyaz ya da siyah, hangisi daha okunaklıysa
+export const ustYazi = (zemin) => (parlaklik(kanal(zemin)) > 0.179 ? '#000000' : '#ffffff');
+// Koyu kutudaki renkli yazı: rengin kendisi, okunana kadar beyaza yaklaştırılır
+const acikOnbellek = {};
+export function koyudaRenk(renk) {
+  if (acikOnbellek[renk]) return acikOnbellek[renk];
+  const esik = 4.8 * (parlaklik(kanal(KUTU_KOYU[0])) + 0.05) - 0.05; let k = kanal(renk);
+  for (let o = 0; parlaklik(k) < esik; o += 0.04) k = kanal(renk).map((v) => Math.round(v + (255 - v) * o));
+  return (acikOnbellek[renk] = `rgb(${k})`);
+}
+export function yaz(ctx, metin, x, y, renk = 'murekkep', boy = 8, hiza = 'left') {
+  renk = renkAl(renk);
   ctx.font = `${boy}px ${FONT}`; ctx.fillStyle = renk; ctx.textBaseline = 'top'; ctx.textAlign = hiza;
   const s = t(metin);
   if (typeof s !== 'string' || !s.includes('İ')) { ctx.fillText(s, x, y); return; }
@@ -297,10 +318,13 @@ export function yaz(ctx, metin, x, y, renk = '#1a120a', boy = 8, hiza = 'left') 
     ctx.fillRect(Math.round(px - n), Math.round(y - n * 2), n * 2, n);
   }
 }
+// Ekranda görünen (çevrilmiş) yazının eni: kutusu yazıya göre açılsın, İngilizcede taşmasın
+export function yaziEni(ctx, metin, boy = 8) { ctx.font = `${boy}px ${FONT}`; return Math.ceil(ctx.measureText(t(metin)).width); }
 // Uzun ad kutuya sığmazsa yazı küçülür (tuval gerçek pikselde; 5 px'e kadar okunur kalır). "VAN GÖLÜ CANAVARI" gibi.
-export function yazSig(ctx, metin, x, y, genislik, renk = '#1a120a', boy = 8, hiza = 'left') {
-  ctx.font = `${boy}px ${FONT}`; const w = ctx.measureText(t(metin)).width;
-  const b = w > genislik ? Math.max(5, boy * genislik / w) : boy;
+export function yazSig(ctx, metin, x, y, genislik, renk = 'murekkep', boy = 8, hiza = 'left') {
+  const en = (b) => { ctx.font = `${b}px ${FONT}`; return ctx.measureText(t(metin)).width; }, w = en(boy);
+  let b = w > genislik ? Math.max(5, boy * genislik / w) : boy;
+  while (b > 5 && en(b) > genislik + 0.5) b = Math.max(5, b - 0.25);   // bazı cihazlar harf enini tam sayıya yuvarlar: küçülen yazı yeniden ölçülür
   yaz(ctx, metin, x, y + (boy - b) / 2, renk, b, hiza);
 }
 // Kutu (menü/diyalog): HD vektör çerçeve — koyu mürekkep kenar, parşömen ya da gece zemini, ince altın/ceviz iç çerçeve,
@@ -311,7 +335,7 @@ export function kutu(ctx, x, y, w, h, koyu = false) {
   ctx.save();
   yuvarlak(ctx, x, y, w, h, 2.2); ctx.fillStyle = '#1a120a'; ctx.fill();
   const d = ctx.createLinearGradient(0, y, 0, y + h);
-  if (koyu) { d.addColorStop(0, '#4e3219'); d.addColorStop(1, '#2e1c0c'); } else { d.addColorStop(0, '#fbf2dc'); d.addColorStop(0.55, '#f3e6c8'); d.addColorStop(1, '#e6d3a8'); }
+  if (koyu) { d.addColorStop(0, KUTU_KOYU[0]); d.addColorStop(1, KUTU_KOYU[1]); } else { d.addColorStop(0, '#fbf2dc'); d.addColorStop(0.55, '#f3e6c8'); d.addColorStop(1, '#e6d3a8'); }
   yuvarlak(ctx, x + 0.9, y + 0.9, w - 1.8, h - 1.8, 1.6); ctx.fillStyle = d; ctx.fill();
   // üst ışık, alt gölge
   ctx.fillStyle = koyu ? 'rgba(255,220,150,0.12)' : 'rgba(255,255,255,0.55)'; ctx.fillRect(x + 2.4, y + 1.2, w - 4.8, 0.5);
@@ -327,7 +351,8 @@ export function kutu(ctx, x, y, w, h, koyu = false) {
   ctx.restore();
 }
 // Seçim oku: yuvarlatılmış üçgen, ışıklı kenar
-export function ok(ctx, x, y, renk = '#1a120a') {
+export function ok(ctx, x, y, renk = 'murekkep') {
+  renk = renkAl(renk);
   ctx.save();
   ctx.beginPath(); ctx.moveTo(x + 0.2, y + 0.3); ctx.lineTo(x + 4.2, y + 3.5); ctx.lineTo(x + 0.2, y + 6.7); ctx.closePath();
   ctx.fillStyle = renk; ctx.fill(); ctx.lineJoin = 'round'; ctx.strokeStyle = renk; ctx.lineWidth = 0.5; ctx.stroke();

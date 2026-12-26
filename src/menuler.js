@@ -1,6 +1,6 @@
 // Menüler: Start menüsü, yoldaş takımı, özet, heybe, Bitig, yiğit kartı, bedesten
 import { G, GIRIS } from './motor.js';
-import { GW, GH, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip } from './grafik.js';
+import { GW, GH, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, ustYazi } from './grafik.js';
 import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye, ogrenebilir } from './veri.js';
 import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
@@ -17,8 +17,7 @@ const yukariAsagi = (i, n) => {
 };
 function sahne(ozellik) { const s = { opak: true, ...ozellik }; G.ekle(s); return s; }
 const kapat = (s) => G.cikar(s);
-function arkaPlan(ctx) { ctx.fillStyle = '#f3ead2'; ctx.fillRect(0, 0, GW, GH); }
-function tipRozet(ctx, t, x, y) { const T = TIP[t]; ctx.fillStyle = T.renk; ctx.fillRect(x, y, 40, 10); yaz(ctx, T.ad, x + 20, y + 2, '#fff', 6, 'center'); }
+function tipRozet(ctx, t, x, y) { const T = TIP[t]; ctx.fillStyle = T.renk; ctx.fillRect(x, y, 40, 10); yaz(ctx, T.ad, x + 20, y + 2, ustYazi(T.renk), 6, 'center'); }
 export function kucukIkon(ctx, id, x, y, boy = 16) {
   const im = kalip('y_' + id, YARATIK[id].c, YARATIK[id].r);
   const s = boy / Math.max(im.width, im.height);
@@ -46,16 +45,16 @@ export function takimSec(ayar = {}) {
         });
       },
       ciz(ctx) {
-        arkaPlan(ctx);
+        kagit(ctx);
         D().takim.forEach((m, j) => {
           const y = 4 + j * 28;
-          if (j === tasinan) { ctx.fillStyle = '#f6d37a'; ctx.fillRect(4, y, GW - 8, 26); }
+          if (j === tasinan) kagit(ctx, 4, y, GW - 8, 26, 'vurgu');
           kucukIkon(ctx, m.id, 18, y + 4, 18);
-          yazSig(ctx, YARATIK[m.id].ad, 42, y + 3, 156, m.can > 0 ? '#1a120a' : '#a0703a');
-          yaz(ctx, ':S' + m.lv, 232, y + 3, '#1a120a', 8, 'right');
+          yazSig(ctx, YARATIK[m.id].ad, 42, y + 3, m.durum ? 112 : 156, m.can > 0 ? 'murekkep' : 'soluk');
+          yaz(ctx, ':S' + m.lv, 232, y + 3, 'murekkep', 8, 'right');
           canCubugu(ctx, 42, y + 18, 110, m.can / m.maxCan);
-          yaz(ctx, `${m.can}/${m.maxCan}`, 232, y + 16, '#1a120a', 7, 'right');
-          if (m.durum) yaz(ctx, { uyku: 'UYK', zehir: 'ZHR', felc: 'FLÇ', yanik: 'YNK', donma: 'DNM' }[m.durum], 160, y + 3, '#6a4a9a', 7);
+          yaz(ctx, `${m.can}/${m.maxCan}`, 232, y + 16, 'murekkep', 7, 'right');
+          if (m.durum) yaz(ctx, { uyku: 'UYK', zehir: 'ZHR', felc: 'FLÇ', yanik: 'YNK', donma: 'DNM' }[m.durum], 160, y + 3, 'mor', 7);
         });
         ok(ctx, 6, 8 + i * 28);
         kutu(ctx, 0, GH - 34, GW, 34);
@@ -71,23 +70,23 @@ export function ozet(m) {
     const s = sahne({
       guncelle() { if (GIRIS.basildi.a || GIRIS.basildi.b) { SES.tik(); kapat(s); bitti(); } },
       ciz(ctx) {
-        arkaPlan(ctx);
+        kagit(ctx);
         const Y = YARATIK[m.id];
         kutu(ctx, 4, 4, 80, 80);
         kucukIkon(ctx, m.id, 12, 12, 64);
-        yaz(ctx, `No.${String(Y.no).padStart(3, '0')}`, 92, 8, '#a0703a');
+        yaz(ctx, `No.${String(Y.no).padStart(3, '0')}`, 92, 8, 'soluk');
         yaz(ctx, Y.ad, 92, 22);
         yaz(ctx, `:S${m.lv}`, 92, 36);
         Y.t.forEach((t, i) => tipRozet(ctx, t, 92 + i * 44, 50));
-        canCubugu(ctx, 92, 70, 110, m.can / m.maxCan);
-        yaz(ctx, `${m.can}/${m.maxCan}`, 236, 68, '#1a120a', 7, 'right');
+        canCubugu(ctx, 92, 70, 90, m.can / m.maxCan);
+        yaz(ctx, `${m.can}/${m.maxCan}`, 236, 68, 'murekkep', 7, 'right');
         kutu(ctx, 4, 88, 108, 70);
-        [['SALDIRI', m.atk], ['SAVUNMA', m.def], ['ÖZEL', m.ozel], ['HIZ', m.hiz]].forEach(([a, v], i) => { yaz(ctx, a, 10, 94 + i * 11, '#1a120a', 7); yaz(ctx, String(v), 106, 94 + i * 11, '#1a120a', 7, 'right'); });
-        yaz(ctx, 'SONRAKİ SV.', 10, 138, '#a0703a', 6); yaz(ctx, String(Math.max(0, xpSeviye(m.lv + 1) - m.xp)), 106, 146, '#1a120a', 7, 'right');
+        [['SALDIRI', m.atk], ['SAVUNMA', m.def], ['ÖZEL', m.ozel], ['HIZ', m.hiz]].forEach(([a, v], i) => { yaz(ctx, a, 10, 94 + i * 11, 'murekkep', 7); yaz(ctx, String(v), 106, 94 + i * 11, 'murekkep', 7, 'right'); });
+        yaz(ctx, 'SONRAKİ SV.', 10, 138, 'soluk', 6); yaz(ctx, String(Math.max(0, xpSeviye(m.lv + 1) - m.xp)), 106, 146, 'murekkep', 7, 'right');
         kutu(ctx, 116, 88, 120, 70);
-        m.hamle.forEach((h, i) => { yaz(ctx, HAMLE[h.id].ad, 122, 94 + i * 16, '#1a120a', 7); yaz(ctx, `${h.pp}/${HAMLE[h.id].pp}`, 230, 102 + i * 16, '#a0703a', 6, 'right'); });
+        m.hamle.forEach((h, i) => { yaz(ctx, HAMLE[h.id].ad, 122, 94 + i * 15, 'murekkep', 7); yaz(ctx, `${h.pp}/${HAMLE[h.id].pp}`, 230, 102 + i * 15, 'soluk', 6, 'right'); });
         kutu(ctx, 0, 162, GW, 62);
-        { const l = sar(Y.b, 29); if (l.length <= 4) l.forEach((sl, i) => yaz(ctx, sl, 8, 170 + i * 12, '#1a120a', 7)); else sar(Y.b, 34).slice(0, 5).forEach((sl, i) => yaz(ctx, sl, 8, 168 + i * 10, '#1a120a', 6)); }
+        { const l = sar(Y.b, 29); if (l.length <= 4) l.forEach((sl, i) => yaz(ctx, sl, 8, 170 + i * 12, 'murekkep', 7)); else sar(Y.b, 34).slice(0, 5).forEach((sl, i) => yaz(ctx, sl, 8, 168 + i * 10, 'murekkep', 6)); }
       },
     });
   });
@@ -96,7 +95,8 @@ export function ozet(m) {
 // ---- HEYBE ----
 export function heybeAc(ayar = {}) {
   return new Promise((bitti) => {
-    let i = 0;
+    let i = 0, ust = 0;
+    const SATIR = 9;   // kutuya sığan satır; çanta dolunca liste kayar, yazı sahnenin üstüne taşmaz
     const liste = () => [...Object.keys(D().heybe).filter((k) => !ayar.savasta || ESYA[k].savasta), null];
     const s = sahne({
       opak: false,
@@ -104,6 +104,7 @@ export function heybeAc(ayar = {}) {
         const l = liste();
         i = Math.min(i, l.length - 1);
         i = yukariAsagi(i, l.length);
+        if (i < ust) ust = i; if (i >= ust + SATIR) ust = i - SATIR + 1;
         if (GIRIS.basildi.b) { SES.tik(); kapat(s); bitti(null); return; }
         if (!GIRIS.basildi.a) return;
         SES.tik();
@@ -148,11 +149,11 @@ export function heybeAc(ayar = {}) {
       ciz(ctx) {
         const l = liste();
         kutu(ctx, 32, 8, 208, 150);
-        l.forEach((id, j) => {
-          yaz(ctx, id ? ESYA[id].ad : 'KAPAT', 52, 18 + j * 16);
-          if (id) yaz(ctx, '×' + D().heybe[id], 230, 18 + j * 16, '#1a120a', 8, 'right');
+        l.slice(ust, ust + SATIR).forEach((id, j) => {
+          yazSig(ctx, id ? ESYA[id].ad : 'KAPAT', 52, 15.5 + j * 16, 148);
+          if (id) yaz(ctx, '×' + D().heybe[id], 230, 15.5 + j * 16, 'murekkep', 8, 'right');
         });
-        ok(ctx, 42, 18 + i * 16);
+        ok(ctx, 42, 15.5 + (i - ust) * 16);
         kutu(ctx, 0, GH - 50, GW, 50);
         const id = l[i];
         sar(id ? ESYA[id].a : 'Heybeyi kapat.', 26).slice(0, 2).forEach((sl, j) => yaz(ctx, sl, 10, GH - 38 + j * 16));
@@ -179,7 +180,7 @@ export function bitigAc() {
         }
       },
       ciz(ctx) {
-        arkaPlan(ctx);
+        kagit(ctx);
         ctx.fillStyle = '#a8322a'; ctx.fillRect(0, 0, GW, 24);
         yaz(ctx, 'BİTİG', 10, 8, '#f6d37a');
         const g = Object.keys(D().bitig.gorulen).length, y = Object.keys(D().bitig.yakalanan).length;
@@ -188,7 +189,7 @@ export function bitigAc() {
           const k = ust + j; if (k >= BITIG_SIRA.length) break;
           const id = BITIG_SIRA[k], Y = YARATIK[id], gorul = D().bitig.gorulen[id];
           const yy = 30 + j * 20;
-          yaz(ctx, String(Y.no).padStart(3, '0'), 22, yy + 5, '#a0703a', 7);
+          yaz(ctx, String(Y.no).padStart(3, '0'), 22, yy + 5, 'soluk', 7);
           if (D().bitig.yakalanan[id]) { ctx.drawImage(kalip('tamgaK', C.TAMGA), 52, yy + 4); }
           if (gorul) kucukIkon(ctx, id, 64, yy, 16);
           yazSig(ctx, gorul ? Y.ad : '----------', 86, yy + 5, 140);
@@ -203,14 +204,14 @@ function bitigSayfa(id) {
     const s = sahne({
       guncelle() { if (GIRIS.basildi.a || GIRIS.basildi.b) { SES.tik(); kapat(s); bitti(); } },
       ciz(ctx) {
-        arkaPlan(ctx);
+        kagit(ctx);
         const Y = YARATIK[id], yak = D().bitig.yakalanan[id];
         kutu(ctx, 8, 8, 96, 96);
         kucukIkon(ctx, id, 16, 16, 80);
-        yaz(ctx, `No.${String(Y.no).padStart(3, '0')}`, 112, 14, '#a0703a');
+        yaz(ctx, `No.${String(Y.no).padStart(3, '0')}`, 112, 14, 'soluk');
         yazSig(ctx, Y.ad, 112, 30, 122);
         Y.t.forEach((t, k) => tipRozet(ctx, t, 112 + k * 44, 46));
-        yaz(ctx, yak ? 'YOLDAŞIN' : 'GÖRÜLDÜ', 112, 66, yak ? '#4fa050' : '#a0703a', 7);
+        yaz(ctx, yak ? 'YOLDAŞIN' : 'GÖRÜLDÜ', 112, 66, yak ? 'yesil' : 'soluk', 7);
         kutu(ctx, 0, 112, GW, 112);
         sar(yak ? Y.b : 'Daha yakından tanımak için yoldaş edinmelisin.', 26).forEach((sl, k) => yaz(ctx, sl, 10, 124 + k * 16));
       },
@@ -224,10 +225,10 @@ function kartAc() {
     const s = sahne({
       guncelle() { if (GIRIS.basildi.a || GIRIS.basildi.b) { SES.tik(); kapat(s); bitti(); } },
       ciz(ctx) {
-        arkaPlan(ctx);
+        kagit(ctx);
         const d = D();
         kutu(ctx, 8, 8, GW - 16, 120);
-        yaz(ctx, 'YİĞİT KARTI', 18, 18, '#a8322a');
+        yaz(ctx, 'YİĞİT KARTI', 18, 18, 'kirmizi');
         yaz(ctx, `AD: ${d.ad}`, 18, 40);
         yaz(ctx, `AKÇE: ${d.akce}`, 18, 58);
         yaz(ctx, `BİTİG: ${Object.keys(d.bitig.yakalanan).length}`, 18, 76);
@@ -236,7 +237,7 @@ function kartAc() {
         const im = kisiKalip(d.kisi, 'asagi');
         ctx.drawImage(im, 172, 30, im.width * 4, im.height * 4);
         kutu(ctx, 8, 136, GW - 16, 80);
-        yaz(ctx, 'TAMGALAR', 18, 146, '#a8322a');
+        yaz(ctx, 'TAMGALAR', 18, 146, 'kirmizi');
         for (let k = 0; k < 8; k++) {
           const x = 22 + (k % 4) * 52, y = 164 + (k >> 2) * 26;
           if (d.tamgalar[k]) ctx.drawImage(kalip('tamga', C.TAMGA), x, y, 21, 21);
@@ -350,9 +351,9 @@ function adetSec(enCok, fiyat) {
       ciz(ctx) {
         kutu(ctx, 112, 136, 128, 36);
         yaz(ctx, `×${String(n).padStart(2, '0')}`, 122, 150);
-        yaz(ctx, `${n * fiyat}`, 232, 150, '#1a120a', 8, 'right');
+        yaz(ctx, `${n * fiyat}`, 232, 150, 'murekkep', 8, 'right');
         kutu(ctx, 0, GH - 50, 112, 50);
-        yaz(ctx, `AKÇE`, 10, GH - 38, '#a0703a'); yaz(ctx, `${D().akce}`, 10, GH - 22);
+        yaz(ctx, `AKÇE`, 10, GH - 38, 'soluk'); yaz(ctx, `${D().akce}`, 10, GH - 22);
       },
     });
   });

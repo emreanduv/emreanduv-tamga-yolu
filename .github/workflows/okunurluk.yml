@@ -1,0 +1,41 @@
+name: Okunurluk denetimi
+# G154 "açık zeminde açık yazı yok": oyunu gerçek tarayıcıda gezer, DOM ve tuval yazılarını zeminine karşı ölçer; bulgu varsa ya da
+# bir ekran açılıp ölçülemediyse kırmızı biter. Yalnız denetler: derleme, imza, mağaza adımı ve gizli anahtar yok.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'public/**'
+      - 'ortak/ayarlar.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'araclar/testler/kontrast.py'
+      - '.github/workflows/okunurluk.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: okunurluk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  kontrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        boy: ['390x844', '844x390', '1280x800']
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Derle (web)
+        run: npm ci --ignore-scripts && npx vite build
+      - name: Tarayıcı
+        run: python3 -m pip install --quiet --break-system-packages playwright && python3 -m playwright install --with-deps chromium
+      - name: Yazılar okunuyor mu
+        env: { BOY: "${{ matrix.boy }}" }
+        run: python3 araclar/testler/kontrast.py dist

@@ -117,7 +117,7 @@ function katUret(k) {
       const s = Math.max(0, Math.min(n, H - 2 - w.p.y)) + k * 100;
       const m = `BASAMAK ${s} / ${SON}`;
       kutu(ctx, GW - m.length * 7 - 18, GH - 70, m.length * 7 + 14, 18);
-      yaz(ctx, m, GW - m.length * 7 - 11, GH - 65, '#5a3a1c', 6);
+      yaz(ctx, m, GW - m.length * 7 - 11, GH - 65, 'toprak', 6);
     },
   };
 }

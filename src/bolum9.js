@@ -1,7 +1,7 @@
 // 9. bölüm: Yellow'daki 22. ve 23. yol, Victory Road, Indigo Plateau, Elite Four, şampiyon, Hall of Fame ve jenerik
 // Kurultay Yolu (Tarhan 7, tamga bekçisi) → Kurultay Mağarası → Kurultay Otağı → Ozan, Alp, Kam, Bilge → şampiyon Tarhan
 import { G, GIRIS } from './motor.js';
-import { GW, GH, yaz, kalip } from './grafik.js';
+import { GW, GH, yaz, sar, kalip } from './grafik.js';
 import { D, kaydet, hepsiniIyilestir } from './durum.js';
 import { SES, muzik } from './ses.js';
 import { YARATIK } from './veri.js';
@@ -273,8 +273,9 @@ function serefDefteri(no) {
           const o = Math.min(1.6, 40 / Math.max(im.width, im.height));
           if (t > 20 + i * 15) {
             ctx.drawImage(im, x + 26 - (im.width * o) / 2, y + 40 - im.height * o, im.width * o, im.height * o);
-            yaz(ctx, Y.ad, x + 26, y + 46, '#3a2a1c', 5, 'center');
-            yaz(ctx, `SV ${m.lv}`, x + 26, y + 55, '#7a5230', 5, 'center');
+            const ad = sar(Y.ad, 12);   // komşu adla üst üste binmesin: uzun ad iki satır
+            ad.forEach((sl, j) => yaz(ctx, sl, x + 26, y + 46 + j * 7, '#3a2a1c', 5, 'center'));
+            yaz(ctx, `SV ${m.lv}`, x + 26, y + 48 + ad.length * 7, '#7a5230', 5, 'center');
           }
         });
         if (t > 140 && (t >> 4) % 2) yaz(ctx, 'A: DEVAM', GW / 2, GH - 16, '#e0a83a', 7, 'center');
