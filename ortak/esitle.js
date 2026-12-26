@@ -5,7 +5,9 @@
    Kullanım (oyun betiklerinden ÖNCE):
      <script src="esitle.js"></script>                       → bütün kayıtlar eşitlenir (cihaza özgü olanlar hariç)
      window.ESITLE_ANAHTARLAR = ['kayit-v1'];                → yalnız bu anahtarlar (isteğe bağlı, betikten önce)
-     window.ESITLE_HARIC = /kumanda|.../                     → eşitlenmeyecek anahtarlar (isteğe bağlı)
+     window.ESITLE_HARIC = /not|.../ ya da ['a', 'b']        → cihazdan hiç çıkmayacak anahtarlar; yerleşik listeye EKLENİR, onun yerine geçmez
+     window.ESITLE_BULUTTAN_SIL = ['a'] ya da /^a/           → cihazdan çıkmaz ve iCloud'a önceden gitmiş kopyası da boşaltılır; hiçbir cihazın
+                                                               kendi kaydı silinmez (bulutta kalmış tek kopya önce bu cihaza alınır)
      window.ESITLE_SORULAN = /kayit|.../                     → çakışınca oyuncuya sorulacak kayıtlar (isteğe bağlı)
    KURAL: saat tek başına karar vermez. Buluttaki her kayıt hangi cihazın kaçıncı yazışını içerdiğini taşır ("c": {cihaz: sayaç}).
      - Bulut bizim durumumuzu içeriyorsa alınır; biz bulutu içeriyorsak bizimki gönderilir.
@@ -22,7 +24,9 @@
   function kisa(k) { return unescape(encodeURIComponent(k)).length <= 64; }
   var LISTE = window.ESITLE_ANAHTARLAR ? window.ESITLE_ANAHTARLAR.filter(kisa) : null;
   // Cihaza özgü olanlar eşitlenmez: kumanda ölçüsü, VR görünüşü, ekran/ses aygıt ayarları, eşitlemenin kendi işaretleri
-  var HARIC = window.ESITLE_HARIC || /kumanda|gbW|gorunum|vr[_-]|ekran|olcu|·\w+$|^esitle|^_|capacitor|^CapacitorStorage/i;
+  var HARIC = /kumanda|gbW|gorunum|vr[_-]|ekran|olcu|·\w+$|^esitle|^_|capacitor|^CapacitorStorage/i;
+  function uyar(kural, k) { return !!kural && (kural.test ? k.search(kural) >= 0 : kural.indexOf(k) >= 0); }
+  function silinecek(k) { return typeof k === 'string' && k.indexOf('esitle·') !== 0 && uyar(window.ESITLE_BULUTTAN_SIL, k); }
   var E = window.ESITLE = { surum: 2, durum: P ? 'bekliyor' : 'yok', son: 0, bekleyen: false };
   if (!P) return;
 
@@ -37,11 +41,14 @@
   function koy(k, v) { try { setI.call(LS, k, v); return true; } catch (e) { return false; } }
   function kaldir(k) { try { remI.call(LS, k); } catch (e) {} }
   function json(s) { try { return JSON.parse(s); } catch (e) { return null; } }
-  function izli(k) { return typeof k === 'string' && k.indexOf(ONEK) !== 0 && (LISTE ? LISTE.indexOf(k) >= 0 : !HARIC.test(k) && kisa(k)); }
+  function izli(k) { return typeof k === 'string' && k.indexOf(ONEK) !== 0 && !silinecek(k) && !uyar(window.ESITLE_HARIC, k) && (LISTE ? LISTE.indexOf(k) >= 0 : !HARIC.test(k) && kisa(k)); }
   function ozet(v) { if (v == null) return 'yok'; var h = 5381; for (var i = 0; i < v.length; i++) h = ((h << 5) + h + v.charCodeAt(i)) | 0; return v.length + ':' + h; }
   function bayt(s) { var n = 0; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); n += c < 128 ? 1 : c < 2048 ? 2 : c >= 0xd800 && c < 0xe000 ? 2 : 3; } return n; }
   // İzlenen bütün anahtarlar: yerelde duranlar ve yalnız işareti kalanlar (silinmiş)
   function anahtarlar() { var r = {}; for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k.indexOf(META) === 0) k = k.slice(META.length); if (izli(k)) r[k] = 1; } return r; }
+
+  var CIKTI = ONEK + 'c·', BOSALDI = '{"t":"-","v":null,"haric":1}', acilisAnahtar = [];
+  for (var ai = 0; ai < LS.length; ai++) acilisAnahtar.push(LS.key(ai));
 
   // ---- Bu cihazın kimliği ve yazış sayacı
   var ben = json(oku(ONEK + 'cihaz'));
@@ -131,7 +138,7 @@
   SP.removeItem = function (k) {
     k = String(k); if (this !== LS) return remI.call(this, k);
     if (k.indexOf(ONEK) === 0) return;                             // bütün anahtarları gezen silme, silme kaydını götürmesin
-    if (!izli(k)) return remI.call(this, k);
+    if (!izli(k)) { if (silinecek(k) && !kilit) koy(CIKTI + k, '1'); return remI.call(this, k); }
     if (kilit || oku(k) == null) return;
     isaretle(k, true); remI.call(LS, k); if (hazir) gonder(); else tur();
   };
@@ -140,7 +147,7 @@
     if (kilit) return;
     var ks = [], sakla = {}, i, k;
     for (i = 0; i < LS.length; i++) ks.push(LS.key(i));
-    ks.forEach(function (a) { if (izli(a)) isaretle(a, true); });
+    ks.forEach(function (a) { if (izli(a)) isaretle(a, true); else if (silinecek(a)) koy(CIKTI + a, '1'); });
     for (i = 0; i < LS.length; i++) { k = LS.key(i); if (k.indexOf(ONEK) === 0) sakla[k] = oku(k); }
     clr.call(LS); for (k in sakla) koy(k, sakla[k]);
     if (hazir) gonder(); else tur();
@@ -166,7 +173,7 @@
     var d = {}, ks = anahtarlar(), n = 0, k, toplam = 0, adet = 0, sigmadi = false;
     for (k in bilinen) { toplam += bayt(k) + bayt(bilinen[k]); adet++; }
     for (k in ks) {
-      if (bekleyenIs[k]) continue;
+      if (bekleyenIs[k] || bilinen[k] === BOSALDI) continue;        // başka cihazda "buluta gitmez" denmiş kayıt yeniden yüklenmez
       var m = guncel(k), z = zorla[k], b = kayit(k);
       if (!z && m.d !== 'g' && m.d !== 'x') continue;
       var v = m.d === 'x' || (m.x && m.d === 'y') ? null : oku(k), h = ozet(v);
@@ -194,11 +201,12 @@
     if (kilit) return; if (acikTur) { yine = true; return; }
     var no = acikTur = ++okuNo; yine = false; bayat = false;
     var zs = setTimeout(function () { if (acikTur === no) { acikTur = 0; yenidenDene(); } }, CEVAP);
-    P.oku({ anahtarlar: LISTE || [] }).then(function (r) {
+    P.oku({ anahtarlar: (!window.ESITLE_BULUTTAN_SIL && LISTE) || [] }).then(function (r) {
       clearTimeout(zs); if (no < okunan || kilit) return; okunan = no;
       acikTur = 0; tekrar = 0; if (tekrarZ) { clearTimeout(tekrarZ); tekrarZ = 0; }
       var b = (r && r.degerler) || {}, dolu = false, k, eskiB = bilinen; bilinen = {}; E.icloud = !!(r && r.icloud);
       for (k in b) if (izli(k) && typeof b[k] === 'string') { bilinen[k] = b[k]; dolu = true; }
+      if (bosalt(b)) return;
       if (!hazir) {
         // Boş cevap "kayıt yok" demek değildir: iCloud ilk indirmeyi bitirmemiş olabilir. 'degisti' olayı beklenir; bu cihaz daha önce
         // eşitlenmişse boş cevap büsbütün şüphelidir, bir gün boyunca hiçbir şey gönderilmez.
@@ -216,6 +224,26 @@
       if (yine) { bilinen = eskiB; tur(); return; }                // bu arada yeni haber geldi: karar en son cevaba göre
       E.durum = 'esit'; E.son = Date.now(); karsilastir();
     }, function () { clearTimeout(zs); if (acikTur === no) { acikTur = 0; yenidenDene(); } });
+  }
+  /* Artık cihazdan çıkmayacak kaydın buluttaki kopyası boşaltılır. Eklenti anahtar kaldıramaz; {v: null} yazılsa v1 kendi yerel kaydını
+     silerdi, boş yazı yazılsa v1 yeniden yüklerdi. Sayı olmayan "t" ile v1 ikisini de yapmaz (hiçbir karşılaştırma doğru çıkmaz).
+     v1'li cihazda kayıt sonradan değişirse v1 onu yine yükler: v2 her okuyuşta yeniden boşaltır. */
+  function bosalt(b) {
+    var d = {}, n = 0, yerlesti = 0, bekle = false;
+    for (var k in b) {
+      if (!silinecek(k) || b[k] === BOSALDI || !kisa(k)) continue;
+      var x = json(b[k]), v = x && typeof x.v === 'string' ? x.v : null, y = oku(k);
+      if (v != null && !oku(CIKTI + k) && y !== v) {                // ilk karşılaşma: kaydın tek kopyası bulutta olabilir
+        if (acilisAnahtar.indexOf(k) < 0 && !oynuyor()) { if ((y != null && !yedekle(k, y, v)) || !koy(k, v)) continue; yerlesti++; }
+        else if (y == null) { bekle = true; continue; }             // oyuncu uygulamadayken yerleştirilmez, bulutta durur: sonraki açılışta
+        else if (!yedekle(k, v, y)) continue;
+      }
+      if (!koy(CIKTI + k, '1')) continue;
+      d[k] = BOSALDI; n++;
+    }
+    if (n) P.yaz({ degerler: d }).then(function () {}, function () { bayat = true; });
+    if (!yerlesti) return false;
+    kilit = true; setTimeout(function () { location.reload(); }, 50); return true;
   }
   function esitlenmisti() { for (var k in anahtarlar()) { var m = meta(k); if (m.c[ben.id] || (m.b && m.b !== 'yok')) return true; } return false; }
 
@@ -253,6 +281,7 @@
     bekleyenIs = {}; for (k in bilinen) ks[k] = 1;
     for (k in ks) {
       var m = guncel(k), v = m.d === 'x' || (m.x && m.d === 'y') ? null : oku(k), b = kayit(k);
+      if (bilinen[k] === BOSALDI) continue;
       // Bulutta yok (hesap değişmiş, yazış ulaşmamış): yerel kayda dokunulmaz, eşitlenmiş olan yeniden gönderilir
       if (!b) { if (!bilinen[k] && (m.x || (v != null && m.b != null))) zorla[k] = 1; continue; }
       var ne = karar(k, m, v, b);
@@ -377,10 +406,11 @@
   window.addEventListener('pagehide', function () { gonder(); });
 
   // ---- Yedekler (Ayarlar'a bağlamak isteyen ürün için)
-  E.yedekler = function () { var r = []; for (var i = 0; i < LS.length; i++) { var k = LS.key(i), e = /^(.*)·eski\d?$/.exec(k); if (e && izli(e[1])) r.push({ ad: k, anahtar: e[1] }); } return r; };
+  E.yedekler = function () { var r = []; for (var i = 0; i < LS.length; i++) { var k = LS.key(i), e = /^(.*)·eski\d?$/.exec(k); if (e && (izli(e[1]) || silinecek(e[1]))) r.push({ ad: k, anahtar: e[1] }); } return r; };
   E.yedekYukle = function (ad) {
-    var e = /^(.*)·eski\d?$/.exec(ad), v = e && oku(ad); if (v == null || !izli(e[1])) return false;
-    var k = e[1], m = guncel(k); kaldir(ad); if (!yedekle(k, oku(k))) { koy(ad, v); return false; }
+    var e = /^(.*)·eski\d?$/.exec(ad), v = e && oku(ad); if (v == null || !(izli(e[1]) || silinecek(e[1]))) return false;
+    var k = e[1]; if (!izli(k)) { var su = oku(k); kaldir(ad); if (!yedekle(k, su) || !koy(k, v)) { koy(ad, v); return false; } kilit = true; location.reload(); return true; }
+    var m = guncel(k); kaldir(ad); if (!yedekle(k, oku(k))) { koy(ad, v); return false; }
     m.d = 'g'; m.t = Date.now(); m.f = 0; delete m.x; metaYaz(k, m); if (!koy(k, v)) return false;
     gonder(); kilit = true; location.reload(); return true;
   };

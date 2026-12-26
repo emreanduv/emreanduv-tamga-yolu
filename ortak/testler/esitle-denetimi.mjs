@@ -27,7 +27,7 @@ class Dunya {
 const OLDU = { oldu: 1 };
 class Cihaz {
   constructor(d, ad, o = {}) {
-    Object.assign(this, { d, ad, betik: YENI, saat: 0, oku: 5, yaz: 5, ag: 200, ilk: 0, cevrimici: true, yazHata: 0, okuHata: 0, icloud: true, secim: 'cihaz', surum: 1, goc: false, sinir: Infinity }, o);
+    Object.assign(this, { d, ad, betik: YENI, saat: 0, oku: 5, yaz: 5, ag: 200, ilk: 0, ayar: null, cevrimici: true, yazHata: 0, okuHata: 0, icloud: true, secim: 'cihaz', surum: 1, goc: false, sinir: Infinity }, o);
     this.disk = new Map(); this.kv = {}; this.indi = !this.ilk; if (this.indi) this.kv = { ...d.sunucu }; this.bekleyen = {}; this.sorulan = []; this.yenileme = 0; this.no = 0; this.olu = true; d.cihazlar.push(this);
   }
   simdi() { return T0 + this.d.t + this.saat; }
@@ -66,7 +66,7 @@ class Cihaz {
       setTimeout: (f, ms) => { const i = c.d.sonra(ms, () => { zaman.delete(i.n); sar(f)(); }); zaman.add(i.n); return i.n; }, clearTimeout: (n) => { const i = c.d.kuyruk.findIndex((x) => x.n === n); if (i >= 0) c.d.kuyruk.splice(i, 1); zaman.delete(n); },
       setInterval: () => 0, clearInterval: () => {}, addEventListener: dinle,
       location: { reload() { if (!canli()) return; c.yenileme++; c.olayVer('pagehide'); c.d.sonra(20, () => { if (c.no === no) c.ac(); }); } } };
-    w.window = w;
+    Object.assign(w, this.ayar || {}); w.window = w;
     class Tarih extends Date { constructor(...a) { if (a.length) super(...a); else super(c.simdi()); } static now() { return c.simdi(); } } w.Date = Tarih;
     // Yerel cevap her zaman eşzamansızdır; sayfa kapandıysa gelmez
     const cevap = (ms, is) => ({ then(a, b) { return new Promise((x, y) => { if (ms === Infinity) return; c.d.sonra(ms, () => { if (!canli()) return; let r, h; try { r = is(); } catch (e) { h = e; } try { x(h ? b && b(h) : a && a(r)); } catch (e) { y(e); } }); }); }, catch() {} });
@@ -229,6 +229,23 @@ sen('Silmeden hemen sonra oyun yeni varsayılan yazar; clear() ve önek gezen si
 sen('Oyunun kendi yazdığı "·t" damgası (v1 arayüzü) erken silmeyi gerçek sayar', async (d) => {
   d.sunucu.mranduv_yazi = JSON.stringify({ t: T0 - GUN, v: 'buyuk' }); const c = new Cihaz(d, 'c', { oku: 3000 }); c.disk.set('mranduv_yazi', 'buyuk'); c.ac(); await d.bekle(50); c.ls.removeItem('mranduv_yazi'); c.ls.setItem('mranduv_yazi·t', String(c.simdi())); await d.bekle(100); c.ac(); await d.bekle(20000);
   esit([c.ls.getItem('mranduv_yazi'), JSON.parse(d.sunucu.mranduv_yazi).v], [null, null], 'yerel, bulut');
+});
+const SAGLIK = 'sofra.v1', sg = (n) => JSON.stringify({ kayit: Array(n).fill({ tansiyon: 120 }) }), HC = { ESITLE_BULUTTAN_SIL: [SAGLIK] };
+const sizan = (d) => [d.sunucu, ...d.cihazlar.map((c) => c.kv)].some((x) => Object.entries(x).some(([k, v]) => k.includes('sofra') && /tansiyon/.test(v)));
+sen('Cihazdan çıkmayacak kayıt: buluttaki kopya boşalır, v1 ve v2 cihazlar yerel kaydını yitirmez', async (d) => {
+  const a = new Cihaz(d, 'v2'), b = new Cihaz(d, 'v1', { betik: V1 }), e = new Cihaz(d, 'v2 eski ürün'); for (const c of [a, b, e]) { c.disk.set(SAGLIK, sg(3)); c.disk.set(SAGLIK + '·t', '1000'); c.disk.set(SAGLIK + '·h', ozet(sg(3))); }
+  d.sunucu[SAGLIK] = JSON.stringify({ t: 1000, v: sg(3) }); for (const c of [a, b, e]) c.kv = { ...d.sunucu }; b.ac(); e.ac(); await d.bekle(5000); a.ayar = HC; a.ac(); await d.bekle(5000); dogru(!sizan(d), 'bulutta kaldı');
+  for (const c of [b, e, a, b, e]) { c.arka(); await d.bekle(6000); c.on(); await d.bekle(3000); c.ac(); await d.bekle(6000); } dogru(!sizan(d), 'yeniden yüklendi'); for (const c of [a, b, e]) esit(c.disk.get(SAGLIK), sg(3), c.ad + ' yerel');
+  a.dokun(); a.ls.setItem(SAGLIK, sg(4)); e.dokun(); e.ls.setItem(SAGLIK, sg(5)); await d.bekle(9000); dogru(!sizan(d), 'v2 yazdı');
+  b.dokun(); b.ls.setItem(SAGLIK, sg(6)); await d.bekle(9000); dogru(!sizan(d), 'v1 yeniden yükledi, v2 açıkken boşaltmadı'); esit([a, b, e].map((c) => c.disk.get(SAGLIK)), [sg(4), sg(6), sg(5)], 'yerel');
+});
+sen('Cihazdan çıkmayacak kaydın tek kopyası buluttaysa önce bu cihaza alınır; silinmişse geri gelmez', async (d) => {
+  d.sunucu[SAGLIK] = JSON.stringify({ t: 1000, v: sg(3) }); const a = new Cihaz(d, 'yeni', { ayar: HC, oku: 300 }).ac(); a.ls.setItem(SAGLIK, sg(0)); await d.bekle(5000); esit([a.ls.getItem(SAGLIK), sizan(d)], [sg(3), false], 'yerel, bulut'); a.dokun(); a.ls.removeItem(SAGLIK); await d.bekle(3000);
+  d.sunucu[SAGLIK] = JSON.stringify({ t: 9e15, v: sg(8) }); a.in(); await d.bekle(3000); a.ac(); await d.bekle(3000); esit([a.ls.getItem(SAGLIK), sizan(d)], [null, false], 'silindikten sonra');
+});
+sen('ESITLE_HARIC yerleşik listeye eklenir; ESITLE_ANAHTARLAR\'dan da üstündür', async (d) => {
+  const a = new Cihaz(d, 'a', { ayar: { ESITLE_HARIC: /gizli/g } }).ac(), b = new Cihaz(d, 'b', { ayar: { ESITLE_HARIC: ['acik1'], ESITLE_ANAHTARLAR: ['acik1', 'acik2'] } }).ac(); await d.bekle(61000);
+  for (const c of [a, b]) { c.dokun(); for (const k of ['gizli1', 'gizli2', 'oyun-kumanda', 'x·eski']) c.ls.setItem(k, '1'); } a.ls.setItem('acik3', '1'); b.ls.setItem('acik1', '1'); b.ls.setItem('acik2', '1'); await d.bekle(9000); esit(Object.keys(d.sunucu).sort(), ['acik2', 'acik3'], 'bulut');
 });
 sen('Web\'de (eklenti yok) hiçbir şey değişmez', async (d) => {
   const c = new Cihaz(d, 'web'); c.ac(); const w = c.w, S = w.Storage.prototype; delete w.Capacitor; const y = Object.getOwnPropertyDescriptor(S, 'setItem').value; c.betik.runInContext(w); dogru(S.setItem === y && w.ESITLE.durum === 'yok', 'web');
