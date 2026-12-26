@@ -1,0 +1,29 @@
+name: Eşitleme denetimi
+# G84 kayıt eşitleme (esitle.js): sahte iCloud ve sahte saatle çok cihazlı deneme. Oyuncunun ilerlemesi seçimsiz kaybolursa kırmızı biter.
+# Yalnız denetler: derleme, imza, mağaza adımı ve gizli anahtar yok.
+on:
+  pull_request:
+    paths:
+      - 'ortak/esitle.js'
+      - 'public/esitle.js'
+      - 'ortak/testler/**'
+      - '.github/workflows/esitleme-denetimi.yml'
+permissions:
+  contents: read
+jobs:
+  esitle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Oyundaki kopya kaynakla birebir
+        run: cmp ortak/esitle.js public/esitle.js
+      - name: Senaryolar ve rastgele uzun koşular
+        run: KOSU=500 node ortak/testler/esitle-denetimi.mjs
+      - name: Tezgâh eski sürümün hatalarını görüyor (A, B, D, silme)
+        run: |
+          if KOSU=0 DOSYA=ortak/testler/esitle-v1.js node ortak/testler/esitle-denetimi.mjs > v1.txt; then echo "v1 yeşil çıktı"; exit 1; fi
+          for h in "✗ A " "✗ B " "✗ C " "✗ D "; do grep -q "$h" v1.txt || { echo "$h görülmedi"; exit 1; }; done
