@@ -41,6 +41,10 @@ function cevir(s) {
   if (kesin.has(s)) return kesin.get(s);
   const sayi = /^(\d+ ×? ?)(.+)$/.exec(s);
   if (sayi && kesin.has(sayi[2])) return sayi[1] + kesin.get(sayi[2]);
+  // Listelerde adın yanına eklenenler: "•DÖVÜŞ" (okunmamış), "KEMENT 200" / "KEMENT ×3" (dükkân), "KARSAK :S12" (ağıl)
+  if (s[0] === '•') return '•' + t(s.slice(1));
+  const ek = /^(.+?)( ×?\d+| :S\d+)$/.exec(s);
+  if (ek && (ek[2][1] === ':' || kesin.has(ek[1]))) return t(ek[1]) + ek[2].replace(':S', ':L');
   for (const d of desen) {
     const x = d.re.exec(s);
     if (!x) continue;

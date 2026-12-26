@@ -33,7 +33,7 @@ import './cizim/bolum3_2d.js';
 import './cizim/sugok2d.js';
 import './cizim/otuken2d.js';
 import './cizim/son2d.js';
-import { YARATIK, yeniYoldas, hesapla } from './veri.js';
+import { YARATIK, ESYA, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
 import { muzik, muzikBilgi } from './ses.js';
@@ -132,6 +132,6 @@ async function ac() {
     sanalBas('b');
     return 'tamam';
   };
-  window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, Dunya, savas, yeniYoldas, hesapla, kaydet };
+  window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, ESYA, Dunya, savas, yeniYoldas, hesapla, kaydet };
 }
 ac();
