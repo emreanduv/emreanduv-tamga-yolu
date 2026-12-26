@@ -84,6 +84,11 @@ Kural: bir ürünün adı her mağazada, panoda ve belgede aynıdır. Ad, evrene
 
 Karar (11 Kasım 2026): yayındaki hiçbir ad değişmedi; yalnız tutarsızlıklar düzeltildi.
 
+### Üç karar (Emre'nin onayı, 26 Aralık 2026; "Mr. Anduv CEO yetkileri" oturumunun ilettiği)
+- **Denge'nin adı kalır;** mağaza aramasında bulunsun diye yanına tanımlayıcı kelime gelir. Öneri, ASO kalıbıyla: TR **"Denge: Kalori ve Su Takibi"** (26 karakter), EN **"Denge: Calorie & Water Tracker"** (30 karakter). Dört testin mağaza hesabı isteyen ikisi (kelime popülerliği, adın boşta olması) yapılmadı; mağazaya gönderilmedi.
+- **Oyuncu kartı ücretsizdir** (Denge, "Günlük yaşam"): Tam Sürüm'e bağlanmaz. 26 Aralık'ta koda bakıldı: kart henüz yok, yani kilitli bir şey de yok. Yapılınca `needProg` / `needFull` denetiminin dışında kurulur.
+- **Yeni oyunların sırası:** önce **Kepçe Usta**, sonra **Karakol**. İkisi de eldeki oyunların işleri toparlanınca başlar; şimdi başlanmaz.
+
 ## 3. Ortak karakterler
 
 Aynı ad, aynı görünüş, aynı kişilik. Bir oyunda değişirse burada da değişir.
