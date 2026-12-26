@@ -1,4 +1,4 @@
-// 9. bölüm: Yellow'daki 22. ve 23. yol, Victory Road, Indigo Plateau, Elite Four, şampiyon, Hall of Fame ve jenerik
+// 9. bölüm: Kurultay Yolu, Kurultay Mağarası, dört bilge, şampiyon, Şeref Defteri ve jenerik
 // Kurultay Yolu (Tarhan 7, tamga bekçisi) → Kurultay Mağarası → Kurultay Otağı → Ozan, Alp, Kam, Bilge → şampiyon Tarhan
 import { G, GIRIS } from './motor.js';
 import { GW, GH, yaz, sar, kalip } from './grafik.js';

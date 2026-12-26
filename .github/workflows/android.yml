@@ -4,7 +4,7 @@ on:
     inputs:
       version_name:
         description: "Sürüm adı (ör. 1.0.0)"
-        default: "1.0.11"
+        default: "1.0.12"
       hedef:
         description: "play = Google Play (.aab), quest = Meta Horizon Store (.apk, yatay pencere)"
         type: choice

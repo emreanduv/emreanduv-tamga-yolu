@@ -1,4 +1,4 @@
-// 7. bölüm: Kaşgar (Yellow'daki Saffron City, Silph Co. ve Sabrina)
+// 7. bölüm: Kaşgar
 // Susamış nöbetçi → Kaşgar (geçiş çağı: Darüşşifa, bedesten, kümbet; Hoca, Derviş, Ahi Usta) → Kara Tümen kalesi → YEL otağı
 import { G } from './motor.js';
 import { D, kaydet, esyaEkle, esyaKullan } from './durum.js';

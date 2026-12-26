@@ -449,7 +449,7 @@ export const YARATIK = {
     b: 'Gözlerinde kor yanan kara kurt. Yolunu kaybetmiş bir börünün öfkesinden doğduğu söylenir.' },
 };
 
-// ---- Öğrenme listelerini doldur (Yellow'daki gibi: her tür seviye atladıkça 7 kadar yeni hamle öğrenir) ----
+// ---- Öğrenme listelerini doldur (her tür seviye atladıkça 7 kadar yeni hamle öğrenir) ----
 // Elle yazılmış hamleler aynen kalır; eksikler türün kendi tiplerinden (az da BOZ'dan), güçsüzden güçlüye, boş seviyelere eklenir.
 (function ogrenmeDoldur() {
   const EFS = ['evren', 'akgeyik', 'anka', 'huma', 'alazkurt'];

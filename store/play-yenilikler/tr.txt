@@ -1,3 +1,3 @@
-Yeni başlayana yol gösterme: ilk tamgaya kadar ekranda sıradaki hedef, bir kişiye ya da tabelaya bakınca "A: KONUŞ / BAK / AL". Rehberi kapatırsan ikisi de kalkar.
+Yazılar her ekranda daha okunur: aydınlık ve koyu temada, telefonda ve bilgisayarda.
 
-Geri tuşu artık oyunu birden kapatmıyor: menüde geri gider, oyunda menüyü açar, ana ekranda "Oyundan çıkılsın mı?" diye sorar.
+Adlardaki büyük Ö ve Ü artık doğru boyda yazılıyor. Heybe listesi uzayınca kayıyor, uzun adlar kutusuna sığıyor.
