@@ -18,7 +18,3 @@
 - [ ] Bağımlılık ve lisans taraması; bulgular önem derecesiyle kaydedilir.
 - [ ] Gerçek sır ifşasında önce anahtar yenilenir (Emre), sonra geçmiş temizliği planlanır.
 - [ ] Her düzeltme ayrı dal ve PR ile; test kanıtı olmadan tamamlandı sayılmaz.
-
-## Bulgu kaydı
-- 13 Aralık 2026: 35 deponun dosya adı ön taramasında beş eski Bolt.new projesinde izlenen `.env` bulundu (değişken adları Supabase URL ve anon anahtarı; değerler hiçbir yere aktarılmadı). Bu projeler aynı gün kapsam dışı bırakıldı; takip Issue #2'de açık. 26 Aralık itibarıyla bu depolar oturumların erişiminde değil; RLS ve geçmiş taraması yapılmadı.
-- Kalan depolarda izlenen `.env` bulunmadı (dosya adı taraması; içerik ve geçmiş taraması ayrı iştir).
