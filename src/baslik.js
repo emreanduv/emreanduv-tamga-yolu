@@ -38,7 +38,7 @@ export class Baslik {
         if (s === 'TAM SÜRÜM') { await tamSurumEkrani(); this.secenekKur(); this.mesgul = false; return; }
         if (s === 'DEVAM') { yukle(); await G.karart(0.08); G.degistir(new Dunya()); await G.ac(0.08); setTimeout(() => vox('basla'), 1200); return; }
         if (kayitVar()) {
-          const c = await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR']);
+          const c = await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR'], { bas: 1 });
           if (c !== 0) { this.mesgul = false; return; }
         }
         await G.karart(0.08); G.degistir(new Giris()); await G.ac(0.08);
