@@ -151,20 +151,26 @@ export class Secim {
     secenekler = secenekler.map(t);
     this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = 0; this.iptal = iptal;
     this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
-    this.ara = Math.min(16, Math.floor((GH0 - 12) / secenekler.length));   // uzun liste (mağaza sürümünde Ayarlar) ekrandan taşmasın
-    this.h = secenekler.length * this.ara + 12;
+    // Uzun liste ekrandan taşmasın: biraz uzunsa (mağaza sürümünde Ayarlar) aralık daralır, çok uzunsa (dolu heybeyi satmak) heybe gibi kayar
+    const yer = GH0 - 12, n = secenekler.length, dar = Math.floor(yer / n);
+    this.ara = dar >= 13 ? Math.min(16, dar) : 16; this.satir = Math.min(n, Math.floor(yer / this.ara)); this.ust = 0;
+    this.h = this.satir * this.ara + 12;
     this.x = x ?? GW - this.w; this.y = y ?? GH - 50 - this.h;
   }
   guncelle() {
     if (GIRIS.basildi.yukari) { this.i = (this.i + this.s.length - 1) % this.s.length; SES.tik(); }
     if (GIRIS.basildi.asagi) { this.i = (this.i + 1) % this.s.length; SES.tik(); }
+    if (this.i < this.ust) this.ust = this.i; if (this.i >= this.ust + this.satir) this.ust = this.i - this.satir + 1;
     if (GIRIS.basildi.a) { SES.tik(); G.cikar(this); this.bitti(this.i); }
     else if (GIRIS.basildi.b && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.s.length - 1); }
   }
   ciz(ctx) {
     kutu(ctx, this.x, this.y, this.w, this.h);
-    this.s.forEach((s, i) => yaz(ctx, s, this.x + 16, this.y + 8 + i * this.ara));
-    ok(ctx, this.x + 6, this.y + 8 + this.i * this.ara);
+    this.s.slice(this.ust, this.ust + this.satir).forEach((s, i) => yaz(ctx, s, this.x + 16, this.y + 8 + i * this.ara));
+    ok(ctx, this.x + 6, this.y + 8 + (this.i - this.ust) * this.ara);
+    // yukarıda / aşağıda daha var
+    for (const [var_, y, yon] of [[this.ust > 0, this.y + 9, -1], [this.ust + this.satir < this.s.length, this.y + this.h - 9, 1]])
+      if (var_) { ctx.save(); ctx.translate(this.x + this.w - 8, y); ctx.rotate(yon * Math.PI / 2); ok(ctx, -2.2, -3.5); ctx.restore(); }
   }
 }
 

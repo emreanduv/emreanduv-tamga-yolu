@@ -290,6 +290,8 @@ const RENK = {
   kagit: ['#f3ead2', '#2a1c10'], vurgu: ['#f6d37a', '#6a4616'],   // zeminler: düz sayfa, seçili satır
 };
 export const renkAl = (ad) => (RENK[ad] ? RENK[ad][temaKoyu() ? 1 : 0] : ad);
+// Koyu sayfada koyu yaratık (KÖRYARASA) kaybolmasın: yalnız resmin altına açık levha. Aydınlık temada sayfa zaten açık.
+export function resimAlti(ctx, x, y, w, h) { if (!temaKoyu()) return; ctx.save(); yuvarlak(ctx, x, y, w, h, Math.min(w, h) * 0.14); ctx.fillStyle = '#d9c49a'; ctx.fill(); ctx.restore(); }
 export function kagit(ctx, x = 0, y = 0, w = GW, h = GH, ad = 'kagit') { ctx.fillStyle = renkAl(ad); ctx.fillRect(x, y, w, h); }
 const KUTU_KOYU = ['#4e3219', '#2e1c0c'];
 const kanal = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

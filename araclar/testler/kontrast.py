@@ -18,9 +18,18 @@ WWW = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(KOK, "
 BOYLAR = [tuple(map(int, b.split("x"))) for b in os.environ.get("BOY", "390x844 844x390 1280x800").split()]
 DILLER, TEMALAR = os.environ.get("DIL", "tr en").split(), os.environ.get("TEMA", "aydinlik koyu").split()
 EN = json.load(open(os.path.join(KOK, "src/dil-en.json"), encoding="utf-8"))
+NOKTASIZ = str.maketrans("İÖÜĞ", "IOUG")   # oyun bu harfleri noktasız yazıp noktasını ayrı çizer
+# İngilizcede Türkçe kalan yazı: sözlükte karşılığı olan bir metin ("KEMENT 200") ya da özel ad olmayan Türkçe harfli sözcük ("ANA MENÜ").
+# Ortak evrenin adları (yaratık, kişi, yer) İngilizcede de aynı kalır.
+_i = lambda y: y.replace("İ", "I").strip(); _soz = lambda y: re.findall(r"[^\W\d_]+", _i(y))
+KALIR = {k for y in EN.values() for k in _soz(y)} | set(_soz("TEMÜR AYBİKE TÜRKÇE yapımıdır")) | {k for y in re.findall(r"no: \d+, ad: '([^']+)'", open(os.path.join(KOK, "src/veri.js"), encoding="utf-8").read()) for k in _soz(y)}
+_n = lambda y: y.translate(NOKTASIZ).strip(); CEVRILEN = {_n(k) for k, v in EN.items() if _n(k) != _n(v)} - {_n(v) for v in EN.values()}
+def turkce_kaldi(y):
+    y = re.sub(r"( ×?\d+| :S\d+)$", "", _i(y).lstrip("•"))
+    return _n(y) in CEVRILEN or any(re.search("[ÇĞÖŞÜçğıöşü]", k) and not any(a.startswith(k) or a.translate(NOKTASIZ).startswith(k) for a in KALIR) for k in _soz(y))
+
 HAMLE = {t: h for h, t in re.findall(r"^  (\w+): +\{ ad: '[^']+', +tip: '(\w+)', +guc: [1-9]", open(os.path.join(KOK, "src/veri.js"), encoding="utf-8").read(), re.M)}   # her tipten bir vuruş
 ADRES = ""
-NOKTASIZ = str.maketrans("İÖÜĞ", "IOUG")   # oyun bu harfleri noktasız yazıp noktasını ayrı çizer
 JS = r"""(kok) => {
   const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126*f(c[0]) + .7152*f(c[1]) + .0722*f(c[2]); };
   const oranla = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
@@ -173,13 +182,22 @@ TUVAL = r"""(() => {
     }
     return { oran: kotu && kotu[0], zemin: kotu && kotu[1], acik, ortulu };
   }
+  // Yaratık resmi zemininden ayrılıyor mu: resmin (alfa > 200) zeminine karşı en az 1,5:1 olan noktalarının payı. Resim çizilmeden önceki zemin ölçülür.
+  let R = null; const DI = P.drawImage;
+  P.drawImage = function (im, x, y, w, h) {
+    if (!R || !this.canvas.isConnected || !(w > 10)) return DI.apply(this, arguments);
+    const m = this.getTransform(), X = Math.round(m.a * x + m.e), Y = Math.round(m.d * y + m.f), W = Math.round(m.a * w), H = Math.round(m.d * h), once = this.getImageData(X, Y, W, H).data, c = tuval(W, H);
+    c.imageSmoothingEnabled = true; DI.call(c, im, 0, 0, W, H); const d = c.getImageData(0, 0, W, H).data; let n = 0, iyi = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { n++; if (oran(lum(d, i), lum(once, i)) >= 1.5) iyi++ }
+    R.push(n ? iyi / n : 0); return DI.apply(this, arguments) };
+  S.resim = async () => { O = []; R = []; try { await S.kare(1) } finally { O = null; const r = R; R = null; return r } };
   const duz = s => String(s).replace(/İ/g, 'I').replace(/Ö/g, 'O').replace(/Ü/g, 'U').replace(/Ğ/g, 'G').trim();   // oyun İ, Ö, Ü, Ğ'yi noktasız harf + nokta olarak çizer
   S.olc = async () => {
     const u = __G.ust(), ciz = u.ciz, oz = Object.hasOwn(u, 'ciz'); u.ciz = function () { ustte = true; try { return ciz.apply(this, arguments) } finally { ustte = false } };
     const L = O = []; try { await S.kare(1) } finally { O = null; if (oz) u.ciz = ciz; else delete u.ciz } (window.__gorulen = window.__gorulen || []).push(...L.map(b => b.yazi)); const s = __G.ust(), tur = S.tur(s);
     const golge = (b, i) => L.slice(i + 1, i + 3).some(o => o.yazi === b.yazi && Math.abs(o.x - b.x) + Math.abs(o.y - b.y) <= 5);   // aynı yazının altına basılan gölgesi
     const liste = L.filter((b, i) => !b.disarida && !golge(b, i)).map(b => ({ yazi: b.yazi, renk: b.renk, px: +b.px.toFixed(1), esik: b.esik, ...enKotu(b) }));
-    return { tur, liste, disarida: L.filter(b => b.disarida).map(b => b.yazi), gerek: (tur === 'seçim' ? s.s : tur === 'konuşma' ? s.sayfaSatir() : []).map(duz).filter(Boolean) };
+    return { tur, liste, disarida: L.filter(b => b.disarida).map(b => b.yazi), ara: tur === 'seçim' ? s.ara : 16, ham: tur === 'seçim' ? s.s : tur === 'konuşma' ? s.sayfaSatir() : [], gerek: (tur === 'seçim' ? s.s.slice(s.ust || 0, (s.ust || 0) + (s.satir || 99)) : tur === 'konuşma' ? s.sayfaSatir() : []).map(duz).filter(Boolean) };
   };
 })();"""
 
@@ -240,6 +258,8 @@ class Olcum:
             if y not in olculdu: sorun.append(dict(yazi=y, oran=0, esik=1, renk="", zemin="ekranda yok ya da örtülü", sinif="tuval"))
         olculen = [x for x in liste if x["oran"] is not None]; self.say[ekran] += len(olculen)
         if len(olculen) < en_az: sorun.append(dict(yazi="EKRAN ÖLÇÜLEMEDİ", oran=0, esik=en_az, renk="", zemin=f"{len(olculen)} yazı", sinif="tuval"))
+        if self.dil == "en": sorun += [dict(yazi=y, oran=0, esik=1, renk="", zemin="İngilizcede Türkçe kaldı", sinif="tuval") for y in sorted({y for y in [*s["ham"], *(x["yazi"] for x in liste)] if turkce_kaldi(y)})]
+        if s["ara"] < 13: sorun.append(dict(yazi=f"SATIR ARALIĞI {s['ara']}", oran=0, esik=13, renk="", zemin="liste kaymalı, satırlar sıkışmamalı", sinif="tuval"))
         self.olculemeyen += [(ekran, x["yazi"]) for x in liste if x["ortulu"]]   # yazılır, bulgu sayılmaz: üstüne kutu açılan menü olağandır, çakışma gözle ayıklanır
         sorun += [{**x, "oran": round(x["oran"], 2), "sinif": f"tuval {x['px']}px"} for x in olculen if x["oran"] < x["esik"]]
         for x in sorun: self.sorun.append((ekran, x))
@@ -313,6 +333,9 @@ def oyun(o, b):
     ctx.close()
 
 
+RESIM_PAY = 0.3   # ölçü: levhasız koyu sayfada yarasa 0,08, kuzgun 0,15; levhayla en düşük yaratık 0,33
+
+
 def menu(o, ev, m, kare, bas, dur, sec, sozler):
     ev("(() => { const h = __D().heybe; 'kement akement ot kimiz tutsu dirilt og_kafa tas_su tas_gok tas_od olta binek tuy balkaymak derman og_gokcarp kulce'.split(' ').forEach((k, i) => h[k] = i + 1) })()")
     bas("Enter"); dur(); m("MENÜ", "seçim", ["YOLDAŞ", "BİTİG", "HEYBE", "AYARLAR", "ANA MENÜ"], 9)
@@ -320,6 +343,9 @@ def menu(o, ev, m, kare, bas, dur, sec, sozler):
     bas("KeyZ"); dur(); m("yoldaş seçenekleri", "seçim", ["ÖZET", "SIRALA"]); sec(0)
     for t in HAMLE:   # her tipten bir yaratığın özeti (tip rozetleri)
         ev("t => { const Y = __T.YARATIK; __D().takim[0].id = Object.keys(Y).find(k => Y[k].t[0] === t) || Object.keys(Y).find(k => Y[k].t.includes(t)) }", t); m("yoldaş özeti", "ekran", ["SALDIRI", "SAVUNMA", "SONRAKİ SV."], 15)
+    for k in ev("Object.keys(__T.YARATIK)") if o.tema == "koyu" else []:   # Koyu temada bütün yaratıklar özet sayfasında: koyu resim koyu sayfada kaybolmasın
+        ev("k => { __D().takim[0].id = k }", k); p = min(ev("__S.resim()"), default=0)
+        if p < RESIM_PAY: o.sorun.append(("yoldaş özeti", dict(yazi="RESİM " + k, oran=round(p, 2), esik=RESIM_PAY, renk="", zemin="yaratık sayfanın renginde kayboluyor", sinif="tuval")))
     ev("__D().takim[0].id = 'bozboru'"); bas("KeyZ"); bas("KeyZ"); dur(); sec(1); bas("ArrowDown"); m("yoldaş taşıma", "ekran", ["Nereye taşınsın?"], 20); bas("KeyX"); bas("KeyX"); dur()
     sec(1); m("Bitig listesi", "ekran", ["BİTİG", "----------"], 18); bas("KeyZ"); m("Bitig, yoldaşın", "ekran", ["YOLDAŞIN"], 5); bas("KeyZ"); bas("ArrowDown"); bas("KeyZ"); m("Bitig, görüldü", "ekran", ["GÖRÜLDÜ"], 5); bas("KeyZ"); bas("KeyX"); dur()
     sec(2); sozler("YOL"); sec(3); m("heybe", "ekran", ["KEMENT", "ŞİFALI OT"], 8)
@@ -331,7 +357,8 @@ def menu(o, ev, m, kare, bas, dur, sec, sozler):
     # bedesten ve ağıl: oyunun kendi satıcısı ve sandığı
     ev("(() => { const w = __G.ust(); __D().donus = { harita: 'demirciObasi', x: 5, y: 5, yon: 'asagi' }; w.yukle('bedestenIc', 1, 4, 'yukari'); w.kilitli(() => __T.HARITA.bedestenIc.kisiler[0].konus(w)) })()")
     dur(); m("bedesten", "seçim", ["AL", "SAT", "ÇIK"]); sec(0); m("bedesten, mallar", "seçim", ["VAZGEÇ"], 6); sec(0); m("bedesten, kaç tane", "ekran", ["AKÇE"], 4); bas("KeyZ"); dur(); m("bedesten, onay", "seçim", ["EVET"]); sec(1); bas("KeyX"); dur()
-    sec(1); m("bedesten, satış", "seçim", ["VAZGEÇ"], 8); bas("KeyX"); dur(); sec(2); sozler("bedesten, veda")
+    ev("(() => { const h = __D().heybe; window.__h = { ...h }; for (const k of Object.keys(__T.ESYA)) h[k] = h[k] || 7 })()")   # heybe tıka basa: satış listesi kaymalı
+    sec(1); m("bedesten, satış", "seçim", [], 8); bas("ArrowUp"); m("bedesten, satış sonu", "seçim", ["VAZGEÇ"], 8); bas("KeyX"); dur(); ev("__D().heybe = window.__h"); sec(2); sozler("bedesten, veda")
     ev("(() => { const w = __G.ust(), d = __D(); d.agil = ['yarasa', 'atmaca', 'aktay'].map(k => __T.yeniYoldas(k, 9)); w.yukle('sifaIc', 1, 4, 'yukari'); w.kilitli(() => __T.HARITA.sifaIc.etkilesim['0,2'](w)) })()")
     sozler("ağıl"); m("ağıl", "seçim", ["YOLDAŞ AL"]); sec(1); m("ağıla kim gitsin", "ekran", ["Kim ağıla gitsin?"], 15); bas("KeyX"); dur(); sec(2)
 
@@ -403,7 +430,7 @@ if __name__ == "__main__":
     if not os.path.isfile(os.path.join(WWW, "index.html")): sys.exit("dist yok: önce npx vite build")
     if os.environ.get("KARE"): os.makedirs(os.environ["KARE"], exist_ok=True)
     toplam, gorulen = 0, set()
-    with ThreadPoolExecutor(2) as h:
+    with ThreadPoolExecutor(int(os.environ.get("ISCI", 2))) as h:
         for o in h.map(kos, [(d, boy, t) for boy in BOYLAR for d in DILLER for t in TEMALAR]):
             toplam += len(o.sorun); print(f"== {o.ad}: {len(o.say)} ekranda {sum(o.say.values())} yazı ölçüldü, {len(o.sorun)} bulgu, {len(set(o.olculemeyen))} yazının üstünde başka kutu var", flush=True)
             if os.environ.get("ORTULU"):

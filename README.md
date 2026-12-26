@@ -29,7 +29,7 @@ src/
   motor.js     döngü, giriş (klavye/dokunma/oyun kolu), sahne yığını, diyalog ve seçim kutuları
   grafik.js    karolar, binalar (yurt, otağ, Darüşşifa, bedesten, tamga otağı), kişiler, yazı
   cizimler.js  Kurt Yolu ile ortak piksel çizimler
-  veri.js      9 tip, 53 hamle, 45 yaratık, eşyalar
+  veri.js      9 tip, 80 hamle, 114 yaratık, eşyalar
   savas.js     sıra tabanlı dövüş, kementle yakalama, deneyim, yeni hamle, dönüşüm
   dunya.js     harita: yürüme, peşinden gelen yoldaş, eğiticiler, uzun ot, basamaktan atlama
   haritalar.js haritalar ve hikâye (1. bölüm)
@@ -92,5 +92,4 @@ Yapılar da çağla değişir: yurt ve otağ → taş kentler → kümbet, kerva
 App Store, Google Play, Meta Quest (Horizon Store), Steam (Windows/Mac/Linux); her birinde 1,99 USD. Ayrıntı: `YAYIN-DURUMU.md`.
 
 ## Sırada
-- Ergenekon mağarası ve 2. tamga, ağıldan yoldaş alma, takma ad
-- Capacitor ile iOS / Android paketleri (Kurt Yolu'ndaki kurulumla aynı), Steam ve Quest için masaüstü/VR kabuğu
+- Yoldaşa takma ad verme

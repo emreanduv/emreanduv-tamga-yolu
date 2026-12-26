@@ -1,6 +1,6 @@
 // Menüler: Start menüsü, yoldaş takımı, özet, heybe, Bitig, yiğit kartı, bedesten
 import { G, GIRIS } from './motor.js';
-import { GW, GH, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, ustYazi } from './grafik.js';
+import { GW, GH, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, resimAlti, ustYazi } from './grafik.js';
 import { YARATIK, HAMLE, TIP, ESYA, BITIG_SIRA, xpSeviye, ogrenebilir } from './veri.js';
 import { D, kaydet, esyaKullan, esyaEkle } from './durum.js';
 import { SES } from './ses.js';
@@ -20,7 +20,8 @@ const kapat = (s) => G.cikar(s);
 function tipRozet(ctx, t, x, y) { const T = TIP[t]; ctx.fillStyle = T.renk; ctx.fillRect(x, y, 40, 10); yaz(ctx, T.ad, x + 20, y + 2, ustYazi(T.renk), 6, 'center'); }
 export function kucukIkon(ctx, id, x, y, boy = 16) {
   const im = kalip('y_' + id, YARATIK[id].c, YARATIK[id].r);
-  const s = boy / Math.max(im.width, im.height);
+  const s = boy / Math.max(im.width, im.height), p = boy * 0.05;
+  resimAlti(ctx, x - p, y - p, boy + p * 2, boy + p * 2);
   ctx.drawImage(im, x + (boy - im.width * s) / 2, y + (boy - im.height * s) / 2, im.width * s, im.height * s);
 }
 

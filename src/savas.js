@@ -1,6 +1,6 @@
 // Sıra tabanlı dövüş: hamleler, tip üstünlüğü, kementle yakalama, deneyim, yeni hamle ve dönüşüm
 import { G, GIRIS } from './motor.js';
-import { GW, GH, GH0, GHR, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, ustYazi, koyudaRenk } from './grafik.js';
+import { GW, GH, GH0, GHR, kutu, yaz, yazSig, ok, sar, kalip, kisiKalip, kagit, resimAlti, ustYazi, koyudaRenk } from './grafik.js';
 import { HARITA } from './haritalar.js';
 import { savasZemini, savasBolgesi } from './cizim/savaszemin.js';
 import { YARATIK, HAMLE, TIP, ESYA, etki, hesapla, xpSeviye, yeniYoldas, OZEL_TIP } from './veri.js';
@@ -565,6 +565,7 @@ export function donustur(m, hedef) {
         const goster = this.t < 200 ? (this.t > 40 && (this.t >> (this.t > 140 ? 1 : 3)) % 2 ? yeniId : eskiId) : yeniId;
         const im = kalip('y_' + goster, YARATIK[goster].c, YARATIK[goster].r);
         const sc = Math.max(2, Math.floor(80 / Math.max(im.width, im.height)));
+        resimAlti(ctx, GW / 2 - 60, 40, 120, 120);
         if (this.t < 200 && this.t > 40) ctx.filter = 'brightness(0)';
         ctx.drawImage(im, GW / 2 - im.width * sc / 2, 100 - im.height * sc / 2, im.width * sc, im.height * sc);
         ctx.filter = 'none';
