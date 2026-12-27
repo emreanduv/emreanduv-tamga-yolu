@@ -3,6 +3,8 @@
 Kaynak: Testers Community raporları (`com.anduv.tamgayolu`, Testers Feedback Report + Production Access Questionnaire, 23 Aralık 2026). Çökme ve hata yok; öneriler: ASO (daha çok anahtar kelime, madde madde özellikler), yeni kullanıcıya dinamik rehber (atlanabilir, bağlama göre ipucu), ana ekranda Android geri tuşuna çıkış onayı; ek öneriler: düzenli güncelleme ve görüş, başarıyı/yoldaşı paylaşma, görsel-ses cilası, topluluk alanı.
 Kural (CLAUDE.md 8. madde): kalıp metin değil, gerçek süreç ve testten sonra gerçekten yapılan değişiklikler yazılır. Raporun hazır cevapları "yapıyoruz" diyor; biz yaptıklarımızı yazıyoruz. Formu gönderen son adım Emre'nin.
 
+**Gönderildi: 27 Aralık 2026, 10:11 (Play'in alındı bildirimi; sonuç e-postayla, genelde ≤7 gün).** Formda her cevap en çok 300 karakter; aşağıdaki uzun metinler kısaltılarak, anlam değişmeden girildi. Formda 7 soru vardı (bu dosyadaki 6 ve 10 numaralı sorular formda yoktu).
+
 Kapalı test: 12 Aralık 2026'da başladı; 23 Aralık'ta 12 testçi 10 gündür kesintisiz kayıtlı. 14 gün dolunca (≈27 Aralık) "Üretime başvur" açılır.
 
 Durum (23 Aralık 2026), öneri öneri:

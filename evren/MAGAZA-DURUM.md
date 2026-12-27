@@ -21,7 +21,7 @@ App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek sef
 - Not: KM ve CBM'in App Store gizlilik bağlantısı claude.ai artifact adresi; kural vitrin adresi (emreanduv.github.io/...). Sonraki sürümde düzeltilecek.
 
 ## 23 Aralık 2026: Tamga Yolu 1.0.11 (Testers Community raporu: G158 geri tuşu, G159 dinamik rehber, Play ASO)
-- Google Play kapalı test (alpha): 1.0.11 (17) incelemede; mağaza girişi "Tamga Yolu: Monster RPG" + yeni TR/EN açıklamalar aynı gönderimde. Kapalı test 10/14. gün; üretime başvuru ~27 Aralık (cevaplar `store/play-uretim-erisimi.md`).
+- Google Play kapalı test (alpha): 1.0.11 (17) incelemede; mağaza girişi "Tamga Yolu: Monster RPG" + yeni TR/EN açıklamalar aynı gönderimde. Kapalı test 14 günü doldurdu; üretime başvuru 27 Aralık 10:11'de gönderildi, Google incelemesinde (cevaplar `store/play-uretim-erisimi.md`).
 - App Store: 1.0.10 incelemede (dokunulmadı); 1.0.11 TestFlight'ta, onaydan sonra gönderilir.
 - Not: depoda ANDROID_KEYSTORE sırları yok; 1.0.11 AAB yükleme anahtarıyla oturumda imzalanıp `builds` dalına kondu (1.0.2 ile aynı sertifika). Sırların GitHub'a girmesi Emre'nin adımı.
 
