@@ -51,6 +51,10 @@ export function dokunmaBagla() {
   }
 }
 
+// Kopan kol dönünce onu uyandıran basış menüde seçim yapmasın: bütün düğmeler bırakılana kadar kol okunmaz (kopmayı oyun-kolu.js bildirir)
+let kolBekle = false;
+export function kolBeklet() { kolBekle = true; }
+
 function kolOku() {
   const k = {};
   const pads = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -66,6 +70,7 @@ function kolOku() {
     if (b(1)) k.b = true;
     if (b(9) || b(3)) k.start = true;
   }
+  if (kolBekle) { if (Object.keys(k).length) return {}; if ([...pads].some(Boolean)) kolBekle = false; }
   return k;
 }
 
@@ -78,6 +83,7 @@ function girisGuncelle() {
     GIRIS.tutuluyor[t] = basili[t];
     onceki[t] = basili[t];
   }
+  GIRIS.kolMenu = GIRIS.basildi.start && !!kol.start;   // koldaki Start açtığı menüyü kapatır da; Enter ve ekrandaki MENÜ değişmedi
 }
 
 // ---- SAHNE YIĞINI ----
@@ -103,7 +109,7 @@ export const G = {
     this.cikar(d);
     return i;
   },
-  secim(secenekler, x, y, iptal = true) { return new Promise((r) => this.ekle(new Secim(secenekler, r, x, y, iptal))); },
+  secim(secenekler, x, y, iptal = true, kolKapat = false) { return new Promise((r) => this.ekle(new Secim(secenekler, r, x, y, iptal, undefined, undefined, kolKapat))); },
 };
 
 // ---- DİYALOG ----
@@ -147,9 +153,9 @@ Diyalog.prototype.sayac = 0;
 
 // ---- SEÇİM KUTUSU ----
 export class Secim {
-  constructor(secenekler, bitti, x, y, iptal = true, vazgec = secenekler.length - 1, bas = 0) {
+  constructor(secenekler, bitti, x, y, iptal = true, vazgec = secenekler.length - 1, bas = 0, kolKapat = false) {
     secenekler = secenekler.map(t);
-    this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = bas; this.iptal = iptal; this.vazgec = vazgec;
+    this.opak = false; this.s = secenekler; this.bitti = bitti; this.i = bas; this.iptal = iptal; this.vazgec = vazgec; this.kolKapat = kolKapat;
     this.w = Math.max(...secenekler.map((s) => s.length)) * 8 + 24;
     // Uzun liste ekrandan taşmasın: biraz uzunsa (mağaza sürümünde Ayarlar) aralık daralır, çok uzunsa (dolu heybeyi satmak) heybe gibi kayar
     const yer = GH0 - 12, n = secenekler.length, dar = Math.floor(yer / n);
@@ -162,7 +168,7 @@ export class Secim {
     if (GIRIS.basildi.asagi) { this.i = (this.i + 1) % this.s.length; SES.tik(); }
     if (this.i < this.ust) this.ust = this.i; if (this.i >= this.ust + this.satir) this.ust = this.i - this.satir + 1;
     if (GIRIS.basildi.a) { SES.tik(); G.cikar(this); this.bitti(this.i); }
-    else if (GIRIS.basildi.b && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.vazgec); }
+    else if ((GIRIS.basildi.b || (this.kolKapat && GIRIS.kolMenu)) && this.iptal) { SES.tik(); G.cikar(this); this.bitti(this.vazgec); }
   }
   ciz(ctx) {
     kutu(ctx, this.x, this.y, this.w, this.h);

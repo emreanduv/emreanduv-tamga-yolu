@@ -1,6 +1,6 @@
 import '@fontsource/press-start-2p';
 import { hazirla, ekranAyarla, GHR, GW } from './grafik.js';
-import { baslat, dokunmaBagla, G, tuvaliYenile, sanalBas } from './motor.js';
+import { baslat, dokunmaBagla, G, tuvaliYenile, sanalBas, kolBeklet } from './motor.js';
 import { DilSecimi } from './dilsecim.js';
 import { Baslik } from './baslik.js';
 import { bulutBaslat } from './bulut.js';
@@ -137,6 +137,8 @@ async function ac() {
     sanalBas('b');
     return 'tamam';
   };
+  // Oynarken oyun kolu koparsa yolculukta MENÜ açılır (yarım adım bitince, en geç 1 sn içinde); savaş, konuşma ve menü zaten oyuncuyu bekler
+  window.kolKoptu = () => { kolBeklet(); const u = G.ust(); if (u instanceof Dunya && !u.kilit) u.kolKoptu = G.kare + 60; };
   window.__G = G; window.__D = D; window.__T = { muzik, muzikBilgi, HARITA, YARATIK, ESYA, Dunya, savas, yeniYoldas, hesapla, kaydet };
 }
 ac();

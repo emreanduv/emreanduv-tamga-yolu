@@ -70,7 +70,7 @@
     <div id="alt"><div class="kucuk" data-tus="start">MENÜ</div><span id="kimza">Bir Mr. Anduv! yapımıdır.</span></div>
   </div>
 </div>
-<script type="module" src="/src/main.js"></script><script src="./bildirim-ortak.js"></script><script src="./vitrin.js"></script><script src="./bildirim-paket.js"></script>
+<script type="module" src="/src/main.js"></script><script src="./oyun-kolu.js"></script><script>/* Oynarken kol koparsa mola: ortak çekirdek burada yalnız kopmayı dinler. Tuşları oyunun kendi kodu okur; çekirdeğin taklit tuşları oyuna ulaşmadan durdurulur. */(function(){if(!window.OyunKolu)return;var esle={};['a','b','x','y','lb','rb','lt','rt','geri','baslat'].forEach(function(k){esle[k]='Unidentified'});['keydown','keyup'].forEach(function(t){addEventListener(t,function(e){if(e._oyunKolu)e.stopImmediatePropagation()},true)});OyunKolu.kur({esle:esle,koptu:function(){if(window.kolKoptu)window.kolKoptu()}})})();</script><script src="./bildirim-ortak.js"></script><script src="./vitrin.js"></script><script src="./bildirim-paket.js"></script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
 </body>
 </html>
