@@ -5,12 +5,14 @@ Kaynak: emreanduv/emreanduv-tamga-yolu ortak/play/play-yukle.py (birebir kopyala
 Giriş anahtarsız: GitHub OIDC -> Workload Identity -> mranduv-play-yayin (hesap düzeyinde yayın izni).
 
 Kullanım: play-yukle.py <aab|--deneme> [kanal] [sürüm adı]
-Ortam: PAKET (zorunlu), KANAL (otomatik | production | beta | alpha | internal | <özel kanal>)
-- otomatik: üretimde sürüm varsa production; yoksa en büyük sürüm kodunu taşıyan test kanalı
-  (kapalı test önce), hiçbiri yoksa internal. Yani ürünün "en ileri kanalı" (G135).
+Ortam: PAKET (zorunlu), KANAL (otomatik | production | beta | alpha | internal | <özel kanal>), ONAY
+- otomatik: en çok kapalı test. En büyük sürüm kodunu taşıyan kapalı test kanalı (alpha önce), yoksa internal.
+  Üretimi (production) ve açık testi (beta) hiçbir zaman seçmez.
+- production: yalnız biri kanala "production", ONAY'a "EVET" yazarsa; yoksa Google'a hiç bağlanmadan kırmızı.
 - Yenilikler: store/play-yenilikler/{tr,en-US}.txt, yoksa store/appstore-metadata/<dil>/release_notes.txt
   ("1.2.3:" başlık satırı atılır, Play sınırı 500).
-- İncelemedeki sürüme dokunulmaz (ERROR_IF_IN_REVIEW): uyarı yazılır, iş kırılmaz.
+- İncelemedeki sürüme dokunulmaz (ERROR_IF_IN_REVIEW): yalnız Google'ın "zaten incelemede" yanıtı uyarıdır;
+  başka her gönderme hatası ("incelemeye kendiliğinden gönderilemez" dahil) kırmızı biter.
 - Aynı ya da küçük sürüm kodu zaten o kanaldaysa yüklenmez.
 """
 import json, os, sys, pathlib
@@ -50,10 +52,33 @@ def ozet(m):
         f.write(m + "\n")
 
 
+def uretim_mi(kanal):
+    return kanal.lower().split(":")[-1] == "production"   # "wear:production" gibi cihaz kanalları da üretimdir
+
+
+def otomatik_kanal(en_buyuk):
+    kapali = {k: v for k, v in en_buyuk.items() if v and ":" not in k and k not in ("production", "beta", "internal", "qa")}
+    return max(kapali, key=lambda k: (kapali[k], k == "alpha")) if kapali else "internal"
+
+
+def incelemede_mi(r):
+    """Google'ın ERROR_IF_IN_REVIEW yanıtı (edits.commit belgesindeki örnek): 400, CHANGES_ALREADY_IN_REVIEW."""
+    try:
+        h = r.json()["error"]
+        return r.status_code == 400 and (any(d.get("reason") == "CHANGES_ALREADY_IN_REVIEW" for d in h.get("details", []))
+                                         or h.get("message", "").startswith("You already have changes in review."))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def main():
     deneme = sys.argv[1] == "--deneme"
     aab = None if deneme else sys.argv[1]
     kanal = (sys.argv[2] if len(sys.argv) > 2 else "") or os.environ.get("KANAL") or "otomatik"
+    kanal = kanal.strip()
+    if uretim_mi(kanal) and not deneme and os.environ.get("ONAY", "").strip() != "EVET":
+        print("::error::Üretim kanalına yalnız elle ve onayla gönderilir: kanal 'production', onay 'EVET'. Hiçbir şey gönderilmedi.")
+        sys.exit(1)
     surum = sys.argv[3] if len(sys.argv) > 3 else ""
     paket = os.environ["PAKET"]
     kapsam = ["https://www.googleapis.com/auth/androidpublisher"]
@@ -82,11 +107,7 @@ def main():
         for rel in t.get("releases", []):
             print(f"  {t['track']:>12}: {rel.get('name')} kod {rel.get('versionCodes')} {rel.get('status')}")
     if kanal == "otomatik":
-        if en_buyuk.get("production"):
-            kanal = "production"
-        else:
-            testler = {k: v for k, v in en_buyuk.items() if v and k != "internal"}
-            kanal = max(testler, key=lambda k: (testler[k], k != "alpha")) if testler else "internal"
+        kanal = otomatik_kanal(en_buyuk)
     eski = en_buyuk.get(kanal, 0)
     print(f"Hedef kanal: {kanal} (orada en büyük kod {eski})")
     if deneme:
@@ -108,8 +129,7 @@ def main():
     kontrol(s.put(f"{E}/tracks/{kanal}", json={"track": kanal, "releases": [kayit]}), "Kanal güncellenemedi")
     r = s.post(f"{E}:commit", params={"changesInReviewBehavior": "ERROR_IF_IN_REVIEW"})
     if r.status_code >= 300:
-        t = r.text.lower()
-        if "review" in t:
+        if incelemede_mi(r):
             print("::warning::Google Play'de bu uygulamanın bir sürümü incelemede; dokunulmadı. Onay gelince bu iş akışını yeniden çalıştır.")
             s.delete(E)
             return

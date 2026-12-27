@@ -1,7 +1,8 @@
 name: Google Play'e yükle
 # Yüzde yüz otomasyon (Emre, 15 ve 17 Aralık 2026; Gelişim Defteri G141). Android paketi main'de derlenince
 # builds dalındaki en son İMZALI AAB, anahtarsız girişle (GitHub OIDC -> Workload Identity ->
-# mranduv-play-yayin, Play Console'da hesap düzeyinde yayın izni) ürünün en ileri Play kanalına gider.
+# mranduv-play-yayin, Play Console'da hesap düzeyinde yayın izni) ürünün kapalı test kanalına gider.
+# Üretime (production) kendiliğinden gitmez: elle başlatılır, kanala production, onaya EVET yazılır.
 # Ortak betik: emreanduv/emreanduv-tamga-yolu ortak/play/ (birebir kopyalanır). Repoda anahtar yoktur.
 # Giriş kurulamazsa ya da imzalı paket yoksa iş kırmızı biter: Play'e hiçbir şey gitmemiştir.
 # Aynı kod zaten kanaldaysa ya da bir sürüm incelemedeyse uyarı yazılır, iş yeşil kalır.
@@ -12,7 +13,8 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      kanal: { description: "otomatik (en ileri kanal), production, beta, alpha, internal", default: "otomatik" }
+      kanal: { description: "otomatik (en çok kapalı test), alpha, beta, internal, production (onay ister)", default: "otomatik" }
+      onay: { description: "Yalnız production için: EVET yaz", default: "" }
       deneme: { description: "Yalnız bağlantı denemesi (yükleme yok)", type: boolean, default: false }
 permissions:
   contents: read
@@ -25,6 +27,7 @@ jobs:
     env:
       PAKET: com.anduv.tamgayolu
       KANAL: ${{ github.event.inputs.kanal || vars.PLAY_KANAL || 'otomatik' }}
+      ONAY: ${{ github.event.inputs.onay }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
