@@ -1,0 +1,15 @@
+{
+  "_": "Quest yükleme kaydı; quest-denet.py yalnız main'deki halini okur. imza: sertifikanın SHA-256 izi (gizli değil). son_kod: yeni paketin aşması gereken kod (Meta'ya yüklenen ya da paketlenen en büyük kod). onay: Emre'nin 'tamam' dediği sürüm; ALPHA dışındaki her kanal bunu ister. Örnek onay: {\"surum\": \"1.4.0\", \"kod\": 17, \"commit\": \"40 hane\", \"apk_sha256\": \"kunye.json'daki 64 hane\", \"kanallar\": [\"LIVE\"], \"tarih\": \"2027-01-05\", \"soz\": \"Emre'nin sözü\"}",
+  "com.anduv.kervanyolu.vr": {
+    "uygulama": "1546350141888922",
+    "imza": "06d1cdd6e708751e29fe20cc54bd383db3cb63a9d5c0a0b70857a175855f755c",
+    "son_kod": 16,
+    "onay": null
+  },
+  "com.anduv.kaptanmecit3": {
+    "uygulama": "1488865890970681",
+    "imza": "92aebf83f6091ea6ad1898af35e8bedbe605479162b82dd0f2ab20e097146d5b",
+    "son_kod": 9,
+    "onay": null
+  }
+}

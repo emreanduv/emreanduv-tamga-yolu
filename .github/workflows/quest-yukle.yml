@@ -1,0 +1,89 @@
+name: Quest yükleme (ortak)
+# Bütün ürünlerin Quest yüklemesi bu akıştan geçer; ürünün deposunda yalnız çağıran kısa akış durur ve elle başlatılır.
+# Kapı: ortak/quest-onay.json (main) + ortak/quest-denet.py. İmza, sürüm kodu ve commit her kanalda; ALPHA dışında Emre'nin yazılı onayı da aranır.
+# Atlanan adım yok: sır, paket ya da sürüm tutmazsa iş kırmızı biter.
+on:
+  workflow_call:
+    inputs:
+      etiket: { description: "Releases etiketi", type: string, required: true }
+      paket: { description: "Beklenen paket adı", type: string, required: true }
+      surum: { description: "Beklenen sürüm adı", type: string, required: true }
+      kanal: { description: "ALPHA, BETA, RC ya da LIVE", type: string, required: true }
+      yas: { description: "Yaş grubu", type: string, default: "TEENS_AND_ADULTS" }
+      not: { description: "Sürüm notu (İngilizce)", type: string, required: true }
+    secrets:
+      META_APP_SECRET: { required: false }
+permissions:
+  contents: write # gönderilen sürüme "Meta'ya gönderildi" işareti konur
+concurrency:
+  group: quest-yukle-${{ inputs.paket }}
+  cancel-in-progress: false
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ETIKET: ${{ inputs.etiket }}
+      PAKET: ${{ inputs.paket }}
+      SURUM: ${{ inputs.surum }}
+      KANAL: ${{ inputs.kanal }}
+      YAS: ${{ inputs.yas }}
+      NOT: ${{ inputs.not }}
+    steps:
+      - name: Girdiler ve sır
+        env: { S: "${{ secrets.META_APP_SECRET }}" }
+        run: |
+          dur() { echo "::error::$1"; exit 1; }
+          [ -n "$S" ] || dur "Meta uygulama sırrı yok; hiçbir şey yüklenmedi"
+          case "$KANAL" in ALPHA|BETA|RC|LIVE) ;; *) dur "Kanal yanlış: $KANAL" ;; esac
+          [ -n "$NOT" ] || dur "Sürüm notu boş"
+      - name: Onay kaydı ve denetçi
+        uses: actions/checkout@v5
+        with: { repository: emreanduv/emreanduv-tamga-yolu, ref: main, path: kapi, sparse-checkout: ortak, persist-credentials: false }
+      - name: Paketi al ve denetle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          dur() { echo "::error::$1"; exit 1; }
+          mkdir "$RUNNER_TEMP/apk"
+          gh release download "$ETIKET" -R "$GITHUB_REPOSITORY" -p '*.apk' -p kunye.json -D "$RUNNER_TEMP/apk"
+          mapfile -t D < <(ls "$RUNNER_TEMP"/apk/*.apk)
+          [ ${#D[@]} = 1 ] || dur "Etikette tek APK olmalı, ${#D[@]} var"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "${D[0]}" > "$RUNNER_TEMP/imza.txt" || dur "APK imzasız"
+          IZ=$(grep -m1 -oiE 'SHA-256 digest: [0-9a-f]{64}' "$RUNNER_TEMP/imza.txt" | awk '{print tolower($3)}')
+          "$BT/aapt" dump badging "${D[0]}" > "$RUNNER_TEMP/kunye.txt"; grep -m1 '^package:' "$RUNNER_TEMP/kunye.txt"
+          # Künye APK'nın kendisiyle aynı olmalı
+          python3 - "$RUNNER_TEMP/apk/kunye.json" "$RUNNER_TEMP/kunye.txt" "${D[0]}" "$IZ" <<'PY' || dur "Künye pakete uymuyor"
+          import hashlib, json, os, re, sys
+          k = json.load(open(sys.argv[1]))
+          m = re.match(r"package: name='([^']*)' versionCode='([0-9]+)' versionName='([^']*)'", open(sys.argv[2]).read())
+          apk = [*m.groups(), sys.argv[4], hashlib.sha256(open(sys.argv[3], "rb").read()).hexdigest()]
+          kunye = [k["paket"], str(k["kod"]), k["surum"], k["imza"], k["apk_sha256"]]
+          print("APK  ", apk, "\nKünye", kunye, k["commit"])
+          sys.exit(0 if apk == kunye and apk[0] == os.environ["PAKET"] and apk[2] == os.environ["SURUM"] else 1)
+          PY
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].assets[].name' > "$RUNNER_TEMP/varliklar.txt"
+          Y=$(sed -nE "s/^meta-${PAKET//./\\.}-([0-9]+)-[A-Z]+\.json$/\1/p" "$RUNNER_TEMP/varliklar.txt" | paste -sd, -)
+          UYGULAMA=$(python3 kapi/ortak/quest-denet.py yukle "$RUNNER_TEMP/apk/kunye.json" "$KANAL" "$Y")
+          KOD=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["kod"])' "$RUNNER_TEMP/apk/kunye.json")
+          { echo "UYGULAMA=$UYGULAMA"; echo "KOD=$KOD"; } >> "$GITHUB_ENV"
+          echo "APK=${D[0]}" >> "$GITHUB_ENV"
+      - name: Meta komut satırı aracı
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/ovr-platform-util" "https://www.oculus.com/download_app/?id=5159709737372459"
+          chmod +x "$RUNNER_TEMP/ovr-platform-util"; "$RUNNER_TEMP/ovr-platform-util" version
+      # İşaret yüklemeden önce konur: yükleme yarıda kalsa da aynı kod ikinci kez kapıdan geçmez, yeni kodla paketlenir.
+      - name: Gönderildi işareti
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          M="$RUNNER_TEMP/meta-$PAKET-$KOD-$KANAL.json"
+          cp "$RUNNER_TEMP/apk/kunye.json" "$M"
+          gh release upload "$ETIKET" "$M" -R "$GITHUB_REPOSITORY"
+      - name: Yükle
+        env: { S: "${{ secrets.META_APP_SECRET }}" }
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/ovr-platform-util" upload-quest-build --app-id "$UYGULAMA" --app-secret "$S" \
+            --apk "$APK" --channel "$KANAL" --age-group "$YAS" --notes "$NOT" --disable-progress-bar true
+          echo "### $PAKET $SURUM → $KANAL kanalına yüklendi" >> "$GITHUB_STEP_SUMMARY"

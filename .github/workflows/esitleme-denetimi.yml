@@ -7,6 +7,7 @@ on:
       - 'ortak/esitle.js'
       - 'public/esitle.js'
       - 'ortak/testler/**'
+      - 'ortak/quest-*'
       - '.github/workflows/esitleme-denetimi.yml'
 permissions:
   contents: read
@@ -17,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }
+      - name: Quest yükleme kapısı
+        run: python3 ortak/testler/quest-denet-dene.py
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Oyundaki kopya kaynakla birebir
