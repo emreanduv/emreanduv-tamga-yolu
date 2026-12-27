@@ -6,17 +6,19 @@ import jwt, time, json, os, urllib.request, urllib.error
 KID=os.environ['ASC_KEY_ID']; ISS=os.environ['ASC_ISSUER_ID']
 KEY=open(os.path.expanduser(f'~/private_keys/AuthKey_{KID}.p8')).read()
 out=[]
-def api(m,p,b=None):
+def api(m,p,b=None,yok=False):   # yok: kayıt henüz yoksa Apple 404 döner, bu hata sayılmaz
     t=jwt.encode({'iss':ISS,'exp':int(time.time())+600,'aud':'appstoreconnect-v1'},KEY,algorithm='ES256',headers={'kid':KID})
     r=urllib.request.Request(p if p.startswith('http') else 'https://api.appstoreconnect.apple.com/'+p,method=m,data=json.dumps(b).encode() if b else None,headers={'Authorization':'Bearer '+t,'Content-Type':'application/json'})
     try:
         with urllib.request.urlopen(r) as f: x=f.read(); return json.loads(x) if x else {}
-    except urllib.error.HTTPError as e: out.append(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:6000]}'); return None
+    except urllib.error.HTTPError as e:
+        if yok and e.code==404: return None
+        out.append(f'HATA {m} {p.split("?")[0]} {e.code} {e.read().decode()[:6000]}'); return None
 def ok(s): out.append('OK '+s)
 try:
     A=api('GET','v1/apps?filter[bundleId]=com.anduv.tamgayolu')['data'][0]['id']
     # Satış ülkeleri
-    if api('GET',f'v1/apps/{A}/appAvailabilityV2') is None:
+    if api('GET',f'v1/apps/{A}/appAvailabilityV2',yok=True) is None:
         ter=[]; yol='v1/territories?limit=200'
         while yol:
             t=api('GET',yol)
@@ -63,10 +65,9 @@ try:
         if 'appStoreVersion' not in tur:
             r=api('POST','v1/reviewSubmissionItems',{'data':{'type':'reviewSubmissionItems','relationships':{'reviewSubmission':{'data':{'type':'reviewSubmissions','id':RS}},'appStoreVersion':{'data':{'type':'appStoreVersions','id':VID}}}}})
             if r is not None: ok('başvuruya sürüm %s eklendi'%v['attributes']['versionString'])
-        if os.environ.get('GONDER')=='1':
-            r=api('PATCH',f'v1/reviewSubmissions/{RS}',{'data':{'type':'reviewSubmissions','id':RS,'attributes':{'submitted':True}}})
-            if r is not None: ok('İNCELEMEYE GÖNDERİLDİ (Emre onayıyla)')
         s=api('GET',f'v1/reviewSubmissions/{RS}?include=items')
         ok('başvuru durumu: %s, öğe: %d (GÖNDERİLMEDİ: son düğme Emre\'nin)'%(s['data']['attributes'].get('state'),len(s.get('included',[]))) if s else 'başvuru okunamadı')
+    if not I: out.append('HATA Tam Sürüm ürünü bulunamadı')
 finally:
     open('/tmp/rapor.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))
+if any(x.startswith('HATA') for x in out): raise SystemExit('::error::yapılamayan adım var, rapora bak')
