@@ -1,4 +1,4 @@
-/* Mr. Anduv! eşitleme v2 (G84): oyun/uygulama kaydı cihazlar arasında kaldığı yerden devam eder.
+/* Mr. Anduv! eşitleme v2.1 (G84): oyun/uygulama kaydı cihazlar arasında kaldığı yerden devam eder.
    Tek kaynak: emreanduv/emreanduv-tamga-yolu ortak/esitle.js; bütün ürünlere birebir kopyalanır. Denetim: ortak/testler/esitle-denetimi.mjs
    iPhone, iPad, Mac: Apple'ın iCloud anahtar-değer deposu (yerel eklenti "Esitle": oku, yaz, 'degisti' olayı; kurulum araclar/esitle_kur.py).
    Sunucu yok, üyelik yok; veri kullanıcının kendi iCloud hesabında durur. Android: Google'ın kendi yedeği (android:allowBackup).
@@ -24,6 +24,8 @@
        Bulut cevap vermeden eski kayıtla oynanmaya başlanması da buna girer.
      - Açılışta oyunun kendi yazdığı (sürüm göçü, varsayılan kayıt) oyuncunun ilerlemesi sayılmaz: buluta gitmez, buluttakini ezmez.
      - Silme, bulut onaylayana kadar mezar taşı olarak saklanır (yeniden açılışta ve internetsiz de).
+     - Silme öteki cihazların yedeklerine ("·eski") de ulaşır (2.1): sayaçların yanında "sil" (silme anı) taşınır; araya v2 girse, silmeden sonra
+       oynansa da kaybolmaz. Bu cihazın ilk kez gördüğü bir silmeyi içeren kayıt yerleşince eski yedekler kalkar. Yeni silme yoksa hiçbir yedek kalkmaz.
    Buluttaki biçim: {t, v, c}. v1 yalnız t ve v'yi okur; v1'in yazdığı kayıtta c yoktur, o zaman içerik karşılaştırılır. */
 (function () {
   'use strict';
@@ -36,7 +38,7 @@
   var HARIC = /kumanda|gbW|gorunum|vr[_-]|ekran|olcu|·\w+$|^esitle|^_|capacitor|^CapacitorStorage/i;
   function uyar(kural, k) { return !!kural && (kural.test ? k.search(kural) >= 0 : kural.indexOf(k) >= 0); }
   function silinecek(k) { return typeof k === 'string' && k.indexOf('esitle·') !== 0 && uyar(window.ESITLE_BULUTTAN_SIL, k); }
-  var E = window.ESITLE = { surum: 2, durum: P ? 'bekliyor' : 'yok', son: 0, bekleyen: false };
+  var E = window.ESITLE = { surum: 2.1, durum: P ? 'bekliyor' : 'yok', son: 0, bekleyen: false };
   if (!P) return;
 
   var LS = window.localStorage, SP = Storage.prototype, setI = SP.setItem, remI = SP.removeItem, getI = SP.getItem, clr = SP.clear;
@@ -72,7 +74,7 @@
 
   /* Anahtar başına durum: c içerilen yazışlar, b son ortak değerin özeti (yoksa hiç eşitlenmedi), t son gerçek değişiklik,
      d '' temiz | 'y' yalnız açılış yazışı | 'g' gerçek değişiklik | 'x' silindi, henüz gönderilmedi;
-     x silme anı (bulut onaylayana kadar), f kaydın bu cihazda sıfırdan doğduğu açılış (bulutla buluşunca kalkar) */
+     x silme anı (bulut onaylayana kadar), s silme henüz "sil" sayacına işlenmedi, f kaydın bu cihazda sıfırdan doğduğu açılış (bulutla buluşunca kalkar) */
   function meta(k) {
     var m = json(oku(META + k)); if (m && m.c) return m;
     m = { c: {}, b: null, t: +(oku(k + '·t') || 0), d: '', f: 0 };
@@ -130,7 +132,7 @@
     var m = guncel(k), eski = m.d, g = gercekMi(m.b == null && !m.x && (oku(k) == null || m.d === 'y')), simdi = Date.now();
     if (silme) {
       if (!g && !onemli(k, oku(k), null)) { if (!m.d) { m.d = 'y'; metaYaz(k, m); } return; }
-      m.d = 'x'; m.t = m.x = simdi; metaYaz(k, m); delete bekleyenIs[k]; yedekSil(k);
+      m.d = 'x'; m.t = m.x = simdi; m.s = 1; metaYaz(k, m); delete bekleyenIs[k]; yedekSil(k);
       return;
     }
     if (oku(k) == null && m.b == null && !m.x && !m.d) m.f = dogus;
@@ -141,9 +143,9 @@
   /* Kaydı kaldırmadan yerine yenisini koyan silme (Kervan Yolu js/silme.js): yeni kayıt yeni bir "silIz" taşır ya da oyun
      "anahtar·h" işaretine 'silindi' yazar. İkisi de silmedir: buluttaki eski kayıt geri gelmez, sorulmaz. */
   function silIzi(v) { var i = v == null ? -1 : v.indexOf('"silIz":"'); return i < 0 ? '' : v.slice(i + 9, v.indexOf('"', i + 9)); }
-  function yerineSilindi(k) { var m = guncel(k); m.x = m.t = Date.now(); m.d = 'g'; m.f = 0; metaYaz(k, m); delete bekleyenIs[k]; yedekSil(k); }
+  function yerineSilindi(k) { var m = guncel(k); m.x = m.t = Date.now(); m.s = 1; m.d = 'g'; m.f = 0; metaYaz(k, m); delete bekleyenIs[k]; yedekSil(k); }
   // Oyun "anahtar·t" damgasını kendisi yazarsa (v1 arayüzü) değişiklik ya da silme gerçektir, bulut henüz cevap vermemiş olsa da
-  function damgalandi(k) { var m = guncel(k); if (m.d === 'x') return; m.t = Date.now(); if (oku(k) == null) { m.d = 'x'; m.x = m.t; } else m.d = 'g'; metaYaz(k, m); }
+  function damgalandi(k) { var m = guncel(k); if (m.d === 'x') return; m.t = Date.now(); if (oku(k) == null) { m.d = 'x'; m.x = m.t; m.s = 1; } else m.d = 'g'; metaYaz(k, m); }
   function planla(ms) { if (!zamanlayici) zamanlayici = setTimeout(function () { zamanlayici = 0; gonder(); }, ms); }
 
   SP.setItem = function (k, v) {
@@ -201,8 +203,8 @@
       if (v == null && !m.x && m.b !== 'yok') continue;
       if (b && m.x) m.c = birlestir(m.c, sayaclar(b));
       if (b && !z && !m.x && ozet(b.v) === h) { m.d = ''; m.b = h; m.c = birlestir(m.c, sayaclar(b)); metaYaz(k, m); continue; }
-      var t = Math.max(m.t || Date.now(), b ? (+b.t || 0) + 1 : 0), c = Object.assign({}, m.c), yeniYazis = h !== m.b || z === 2 || !c[ben.id];
-      if (yeniYazis) c[ben.id] = ben.n + 1;
+      var t = Math.max(m.t || Date.now(), b ? (+b.t || 0) + 1 : 0), c = Object.assign({}, m.c), yeniYazis = h !== m.b || z === 2 || !c[ben.id] || m.s;
+      if (yeniYazis) { c[ben.id] = ben.n + 1; if (m.s) c.sil = Math.max(m.x, (c.sil || 0) + 1); }
       var s = JSON.stringify({ t: t, v: v, c: c }), yer = toplam - (bilinen[k] ? bayt(k) + bayt(bilinen[k]) : 0) + bayt(k) + bayt(s);
       if (yer > SINIR || (!bilinen[k] && adet >= 1024)) { sigmadi = true; continue; }   // iCloud'a sığmaz: yerel kayıt olduğu gibi kalır
       if (yeniYazis) { ben.n++; if (!koy(ONEK + 'cihaz', JSON.stringify(ben))) { sigmadi = true; break; } }
@@ -268,6 +270,9 @@
   }
   function esitlenmisti() { for (var k in anahtarlar()) { var m = meta(k); if (m.c[ben.id] || (m.b && m.b !== 'yok')) return true; } return false; }
 
+  // Buluttaki kayıt, bu cihazın henüz bilmediği bir silmeyi içeriyor mu (v1 ve v2'nin silmesinde yalnız boş değer görünür)
+  function yeniSilme(m, b) { var s = b.c && +b.c.sil; return s ? s > (m.c.sil || 0) : b.v === null && m.b !== 'yok'; }
+
   // Anahtar için karar: '' yapacak iş yok | 'ayni' | 'gonder' | 'al' | 'sor' | 'kal' (sormadan bu cihazdaki)
   function karar(k, m, v, b) {
     var bh = ozet(b.v), c = b.c && typeof b.c === 'object' ? b.c : null, gercek = m.d === 'g' || m.d === 'x', buyuk = onemli(k, v, b.v), r;
@@ -307,6 +312,7 @@
       if (!b) { if (!bilinen[k] && (m.x || (v != null && m.b != null))) zorla[k] = 1; continue; }
       var ne = karar(k, m, v, b);
       if (ne === 'ayni') {
+        if (!m.x && yeniSilme(m, b)) yedekSil(k);
         var yeni = { c: birlestir(m.c, b.c || {}), b: ozet(v), t: Math.max(m.t, +b.t || 0), d: v == null && oku(k) != null ? 'y' : '', f: 0 };
         if (JSON.stringify(yeni) !== JSON.stringify(m)) metaYaz(k, yeni);
       } else if (ne === 'gonder') zorla[k] = 1;
@@ -364,7 +370,10 @@
     try { var gecen = Date.now() - (+s.getItem(im) || 0); if (gecen >= 0 && gecen < 5000) { setTimeout(tur, 5200 - gecen); return; } } catch (e) {}   // yenileme döngüsü olmaz
     ks.forEach(function (k) {
       var b = kayit(k), m = guncel(k), v = oku(k); if (!b) return;
-      if (v != null && v !== b.v && (m.d || !b.c || !icerir(b.c, m.c))) { if (!yedekle(k, v, b.v)) return; }   // yedeği alınamayan kaydın üstüne yazılmaz
+      var ayri = !b.c || !icerir(b.c, m.c);
+      // Silme bu cihazdaki yedekleri de kapsar; yalnız burada oynanmış, silinen kayda hiç girmemiş ilerleme yine yedeklenir
+      if (yeniSilme(m, b)) { yedekSil(k); if (v != null && v !== b.v && (m.d === 'g' || (b.c && ayri)) && !yedekle(k, v, b.v)) return; }
+      else if (v != null && v !== b.v && (m.d || ayri)) { if (!yedekle(k, v, b.v)) return; }   // yedeği alınamayan kaydın üstüne yazılmaz
       else if (v != null && v !== b.v) koy(k + '·eski0', v);        // buluttaki bunu zaten içeriyor: yine de son hali ayrı yerde durur (sığarsa)
       if (b.v == null) kaldir(k); else if (!koy(k, b.v)) return;
       metaYaz(k, { c: Object.assign({}, sayaclar(b)), b: ozet(b.v), t: +b.t || 0, d: '', f: 0 }); n++;
@@ -474,7 +483,7 @@
     var e = /^(.*)·eski\d?$/.exec(ad), v = e && oku(ad); if (v == null || !(izli(e[1]) || silinecek(e[1]))) return false;
     var k = e[1]; if (!izli(k)) { var su = oku(k); kaldir(ad); if (!yedekle(k, su) || !koy(k, v)) { koy(ad, v); return false; } kilit = true; location.reload(); return true; }
     var m = guncel(k); kaldir(ad); if (!yedekle(k, oku(k))) { koy(ad, v); return false; }
-    m.d = 'g'; m.t = Date.now(); m.f = 0; delete m.x; metaYaz(k, m); if (!koy(k, v)) return false;
+    m.d = 'g'; m.t = Date.now(); m.f = 0; delete m.x; delete m.s; metaYaz(k, m); if (!koy(k, v)) return false;
     gonder(); kilit = true; location.reload(); return true;
   };
 

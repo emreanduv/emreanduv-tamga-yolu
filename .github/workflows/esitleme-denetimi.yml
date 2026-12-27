@@ -27,3 +27,7 @@ jobs:
         run: |
           if KOSU=0 DOSYA=ortak/testler/esitle-v1.js node ortak/testler/esitle-denetimi.mjs > v1.txt; then echo "v1 yeşil çıktı"; exit 1; fi
           for h in "✗ A " "✗ B " "✗ C " "✗ D "; do grep -q "$h" v1.txt || { echo "$h görülmedi"; exit 1; }; done
+      - name: Tezgâh 2.0'da kalan yedekleri görüyor (silme öteki cihazın yedeklerine ulaşmıyordu)
+        run: |
+          if KOSU=0 DOSYA=ortak/testler/esitle-v2.js node ortak/testler/esitle-denetimi.mjs > v2.txt; then echo "2.0 yeşil çıktı"; exit 1; fi
+          grep -q "✗ 6 Silme öteki cihazın yedeklerini de siler" v2.txt
