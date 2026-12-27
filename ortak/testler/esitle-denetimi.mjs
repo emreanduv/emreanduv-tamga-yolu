@@ -306,6 +306,49 @@ sen('Web\'de (eklenti yok) hiçbir şey değişmez', async (d) => {
   const c = new Cihaz(d, 'web'); c.ac(); const w = c.w, S = w.Storage.prototype; delete w.Capacitor; const y = Object.getOwnPropertyDescriptor(S, 'setItem').value; c.betik.runInContext(w); dogru(S.setItem === y && w.ESITLE.durum === 'yok', 'web');
 });
 
+// ---- 2.0.1
+const v2li = async (d, o = {}) => { v1Bulut(d, 20, T0 - GUN); const a = new Cihaz(d, 'a', { secim: null, ...o }), b = new Cihaz(d, 'b', { secim: null, ...o }); v1Koy(a, 20, T0 - 9 * GUN); v1Koy(b, 5, T0 - 9 * GUN); a.ac(); b.ac(); await d.bekle(5000); esit([a.yerel(), b.yerel()], [20, 20], 'ön koşul'); return [a, b]; };
+sen('6 Güncellemeden sonraki ilk çakışma: aynı anda oynanan iki kayıttan ilerideki sessizce geçmez, sorulur', async (d) => {
+  const [a, b] = await v2li(d); await d.bekle(20000); b.ag = 5000; a.oyna(3); b.oyna(6); await d.bekle(12000); a.arka(); await d.bekle(3000); a.on(); await d.bekle(4000); esit([a.yerel(), a.sorulan, a.yedek()], [23, ['İki farklı kayıt var'], []], 'a, soru, yedek');
+});
+const donBak = async (d, c, n = 3) => { let s = 0; for (let i = 0; i < n; i++) { const e = c.sorulan.length; c.arka(); await d.bekle(3000); c.on(); await d.bekle(3000); if (i === 1) { c.ac(); await d.bekle(3000); } s += c.sorulan.length - e; } return s; };
+sen('7 "Bu cihaz" yanıttır: "Daha yeni bir kayıt var" da dönüşte, yeniden açılışta, öteki cihazda bir daha sorulmaz, sessizce yüklenmez', async (d) => {
+  const [a, b] = await v2li(d); a.kapat(); b.oyna(6); await d.bekle(6000); a.oku = 300; a.ac(); a.dokun(); await d.bekle(1000); dogru(a.soru && /Daha yeni/.test(a.sorulan.at(-1)), 'soru yok'); a.yanitla('cihaz'); await d.bekle(4000);
+  esit([await donBak(d, a), a.yerel(), a.yedek()], [0, 20, [26]], 'a: soru, yerel, yedek'); const e = b.sorulan.length; esit([await donBak(d, b), b.yerel(), bulut(d), b.sorulan.length - e], [0, 20, 20, 0], 'b: soru, yerel, bulut');
+  b.oyna(2); await d.bekle(6000); a.arka(); await d.bekle(3000); a.on(); await d.bekle(3000); esit([a.yerel(), a.soru], [22, null], 'sonraki ilerleme gelir');
+});
+sen('7 Çakışan kayıtla birlikte bekleyen ikinci kayıt da aynı yanıtla biter', async (d) => {
+  const U = 'oyun_uzun', u = (n) => JSON.stringify({ rekor: n, liste: Array(40).fill(n) }), [a, b] = await v2li(d); b.dokun(); b.ls.setItem(U, u(1)); await d.bekle(6000); a.arka(); a.on(); await d.bekle(4000); esit(a.disk.get(U), u(1), 'ön koşul'); a.kapat();
+  b.oyna(6); b.ls.setItem(U, u(2)); await d.bekle(6000); a.oku = 300; a.ac(); a.oyna(2); await d.bekle(1000); dogru(a.soru, 'soru yok'); a.yanitla('cihaz'); await d.bekle(4000);
+  esit([await donBak(d, a), a.yerel(), a.disk.get(U)], [0, 22, u(1)], 'a'); esit([await donBak(d, b), b.yerel(), b.disk.get(U)], [0, 22, u(1)], 'b'); esit(a.disk.get(U + '·eski'), u(2), 'yedek');
+});
+sen('7 Yanıttan sonra gerçekten ayrı ilerleme olursa yeniden sorulur; Esc "sonra"dır', async (d) => {
+  const [a, b] = await v2li(d); a.kapat(); b.oyna(6); await d.bekle(6000); a.oku = 300; a.ac(); a.dokun(); await d.bekle(1000); a.olayVer('keydown', { key: 'Escape' }); a.ac(); a.dokun(); await d.bekle(1000); dogru(a.soru, 'Esc sonrası sorulmadı'); a.yanitla('cihaz'); await d.bekle(4000);
+  await donBak(d, b); a.ag_(false); a.oyna(2); await d.bekle(3000); b.oyna(4); await d.bekle(3000); a.ag_(true); await d.bekle(3000); await donBak(d, a, 1); await donBak(d, b, 1); dogru(a.soru || b.soru, 'ayrı ilerleme sorulmadı');
+});
+const H = 'oyun_tam', HAKLI = () => { const o = { anahtar: H, varMi: (k, v) => (k === H ? v === '1' : k === K && /"full":1/.test(v)), geldi() { o.n = (o.n || 0) + 1; } }; return { ESITLE_HAK: o }; };
+const hakKur = async (d, burada, orada, o = {}) => {
+  const koyJ = (sv, h) => kayitJ(sv, h ? { full: 1 } : {}); d.sunucu[K] = JSON.stringify({ t: T0 - GUN, v: koyJ(40, orada) }); const j = koyJ(5, burada), c = new Cihaz(d, 'c', { oku: 300, secim: null, ayar: HAKLI(), ...o });
+  c.disk.set(K, j); c.disk.set(K + '·t', String(T0 - 9 * GUN)); c.disk.set(K + '·h', ozet(j)); return c; };
+const bulutH = (d) => d.sunucu[H] && JSON.parse(d.sunucu[H]).v;
+for (const [burada, orada] of [[1, 0], [0, 1]]) for (const s of ['cihaz', 'bulut']) sen(`8 Satın alma yalnız ${burada ? 'bu cihazda' : 'iCloud\'da'}, "${s}" seçilir, sonra silinir: iki cihazda da hemen ve hep durur`, async (d) => {
+  const c = await hakKur(d, burada, orada); c.ac(); c.oyna(1); await d.bekle(1000); dogru(c.soru, 'soru yok'); esit([c.disk.get(H), c.ayar.ESITLE_HAK.n || 0], ['1', orada], 'yanıttan önce: anahtar, haber'); c.yanitla(s); await d.bekle(4000); esit([c.disk.get(H), bulutH(d)], ['1', '1'], 'seçince');
+  c.dokun(); c.sil(); for (const k of [...c.disk.keys()]) c.ls.removeItem(k); c.ls.clear(); await d.bekle(4000); c.ac(); await d.bekle(4000); esit([c.yerel(), c.disk.get(H), bulutH(d), bulut(d)], [0, '1', '1', 'silindi'], 'silince');
+  const b = new Cihaz(d, 'öteki', { ayar: HAKLI() }).ac(); await d.bekle(4000); esit(b.disk.get(H), '1', 'öteki cihaz');
+});
+sen('8 iCloud cevap vermeden silinir, satın alma yalnız iCloud\'da: geri gelir, ilerleme gelmez', async (d) => {
+  const c = await hakKur(d, 0, 1, { oku: 3000 }); c.ac(); await d.bekle(50); c.sil(); await d.bekle(20000); esit([c.yerel(), bulut(d), c.disk.get(H), bulutH(d), c.ayar.ESITLE_HAK.n], [0, 'silindi', '1', '1', 1], 'sonuç');
+});
+sen('8 Eski sürümlü cihaz satın alma anahtarını siler ya da boş yazar: geri konur; oyunun açılışta yazdığı da gider', async (d) => {
+  const c = new Cihaz(d, 'c', { ayar: HAKLI(), oku: 300 }).ac(); c.ls.setItem(H, '1'); await d.bekle(70000); esit(bulutH(d), '1', 'açılış yazışı');
+  for (const v of [null, '0']) { d.sunucu[H] = JSON.stringify({ t: T0 + c.d.t + 9e6, v }); c.in(); await d.bekle(4000); c.arka(); c.on(); await d.bekle(4000); esit([c.disk.get(H), bulutH(d)], ['1', '1'], String(v)); }
+});
+sen('8 Hak yalnız yedekte kalmışsa açılışta bulunur; hiçbir yerde yoksa verilmez; kanca bozuksa eşitleme sürer', async (d) => {
+  const c = new Cihaz(d, 'c', { ayar: HAKLI() }); c.disk.set(K, kayitJ(5)); c.disk.set(K + '·eski2', kayitJ(3, { full: 1 })); c.ac(); esit(c.disk.get(H), '1', 'yedekten');
+  const e = new Dunya(3), f = await hakKur(e, 0, 0); f.ac(); f.oyna(1); await e.bekle(1000); f.yanitla('cihaz'); await e.bekle(4000); f.sil(); await e.bekle(4000); esit([f.disk.has(H), H in e.sunucu, f.ayar.ESITLE_HAK.n], [false, false, undefined], 'yok');
+  const g = new Dunya(4), h = await hakKur(g, 1, 0, { ayar: { ESITLE_HAK: { anahtar: H, varMi() { throw new Error('x'); }, geldi: 5 } } }); h.ac(); h.oyna(1); await g.bekle(1000); h.yanitla('cihaz'); await g.bekle(4000); esit([h.yerel(), bulut(g)], [6, 6], 'bozuk kanca');
+});
+
 // ---- Rastgele uzun koşular. Her oynanış hamlesinin kimliği var: seçimle bırakılmadıkça bir kopyada yaşamalı
 let v1Hamle = 0, v1Kayip = 0;
 async function rastgele(tohum, adim, karisik) {
@@ -327,7 +370,7 @@ async function rastgele(tohum, adim, karisik) {
     ac: (c) => c.ac(), kapat: (c) => c.kapat(), oyna: (c) => { if (c.olu) c.ac(); else if (c.soru && r() < .5) yanitla(c); c.oyna(); }, oyna2: (c) => { c.oyna(); c.oyna(); }, arka: (c) => c.arka(), on: (c) => c.on(), ag: (c) => c.ag_(!c.cevrimici),
     kes: (c) => { c.kesim = Math.floor(r() * 6); }, yazHata: (c) => { c.yazHata = 1 + Math.floor(r() * 3); }, okuHata: (c) => { c.okuHata = 1; }, saat: (c) => { c.saat = sec(0, 0, -3e10, 3e10, 1e6); }, goc: (c) => { c.kapat(); c.goc = true; c.surum++; c.ac(); },
     yanit: (c) => { if (c.soru) yanitla(c); }, yan: (c) => yanOyna(c) };
-  const yanitla = (c) => { const s = sec('cihaz', 'bulut'), kayip = c.soru.ch[0].ch[0].textContent === 'İki farklı kayıt var'; gun.push(`${c.ad}:${s}`); if (kayip) for (const o of [...yasayan()]) { const y = icindeki(c.disk.get(K)), b = icindeki((JSON.parse(c.kv[K] || '{}').v)); if (y.includes('h' + o) !== b.includes('h' + o)) birak.add(o); } c.yanitla(s); };
+  const yanitla = (c) => { const s = sec('cihaz', 'bulut'), kayip = c.soru.ch[0].ch[0].textContent === 'İki farklı kayıt var'; gun.push(`${c.ad}:${s}`); if (kayip || s === 'cihaz') for (const o of [...yasayan()]) { const y = icindeki(c.disk.get(K)), b = icindeki((JSON.parse(c.kv[K] || '{}').v)); if (y.includes('h' + o) !== b.includes('h' + o)) birak.add(o); } c.yanitla(s); };
   for (let i = 0; i < adim; i++) {
     const c = sec(...cs), a = sec('ac', 'ac', 'kapat', 'oyna', 'oyna', 'oyna', 'oyna2', 'arka', 'on', 'ag', 'kes', 'yazHata', 'okuHata', 'saat', 'goc', 'yanit', 'yanit', 'yan', 'yan'); gun.push(`${Math.round(d.t / 1000)}s ${c.ad}:${a}`); adimlar[a](c);
     await d.bekle(sec(0, 5, 100, 700, 2000, 8000, 70000, 700000)); bak(`${a} sonrası`); if (c.hata && c.betik !== V1) throw c.hata;
