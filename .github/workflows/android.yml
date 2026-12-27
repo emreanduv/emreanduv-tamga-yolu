@@ -75,3 +75,6 @@ jobs:
         with:
           name: tamga-yolu-${{ inputs.hedef }}-${{ inputs.version_name }}-${{ github.run_number }}
           path: /tmp/cikti/*
+      - name: İmzasız paket mağazaya gidemez (paket saklandı, iş kırmızı biter)
+        run: |
+          if ls /tmp/cikti/*-unsigned.* >/dev/null 2>&1; then echo "::error::ANDROID_KEYSTORE_B64 sırrı yok; paket imzasız, mağazaya gönderilmedi."; exit 1; fi
