@@ -21,7 +21,11 @@ for (const [ad, k] of Object.entries(bozuk)) {
   bak(`${ad}: DEVAM yok; kopyası saklanır, söylenir, oyun başlar`, ilk && i.sonuc && i.soyle.length === 1 && !i.sor.length && depo.get(ESKI) === k && depo.get(A) === k);
 }
 depo.clear(); depo.set(ESKI, saglam); depo.set(A, '{}'); await izin();
-bak('açılabilen eski kopya ezilmez', depo.get(ESKI) === saglam && depo.get(ESKI + '2') === '{}');
+bak('açılabilen yedek ezilmez, boş yere yazılır', depo.get(ESKI) === saglam && depo.get(ESKI + '2') === '{}');
+depo.set(ESKI + '3', saglam); depo.set(A, '[]'); await izin();
+bak('yerler doluysa bozuk yedeğin yerine yazılır', depo.get(ESKI) === saglam && depo.get(ESKI + '2') === '[]' && depo.get(ESKI + '3') === saglam);
+depo.set(ESKI + '2', saglam); depo.set(A, '{}'); const dl = await izin(1);
+bak('üç yer de sağlam yedekse hiçbiri ezilmez, sorulur', dl.sor.length === 1 && !dl.sonuc && ['', '2', '3'].every((n) => depo.get(ESKI + n) === saglam));
 depo.clear(); depo.set(A, '{}'); dolu = true; const y = await izin(1); dolu = false;
 bak('kopya saklanamazsa silme sorusu çıkar, HAYIR başlatmaz', y.sor.length === 1 && y.sonuc === false && depo.get(A) === '{}');
 
@@ -38,4 +42,8 @@ for (const [ad, d] of Object.entries(onar)) {
 depo.clear(); depo.set(A, saglam); let i = await izin(1);
 bak('sağlam kayıt: DEVAM var; YENİ OYUN sorar, HAYIR başlatmaz', S.kayitVar() && i.sor.length === 1 && i.sonuc === false && (await izin(0)).sonuc === true && depo.size === 1);
 bak('oyunun kendi yazdığı kayıt açılır', S.yukle() && S.kaydet() && S.kayitVar() && S.yukle() && S.D().akce === 777);
+// eşitleme penceresi
+const oz = (k, dil = 'tr') => S.kayitOzeti({ [A]: k, baska: 'x' }, dil), ileri = yap({ tamgalar: [1, 2], bitig: { gorulen: {}, yakalanan: { bozboru: true } } });
+bak('özet: bozuk < sağlam < ilerideki < daha yeni sürümün', Object.values(bozuk).every((b) => oz(b).puan < oz(saglam).puan) && oz(saglam).puan < oz(ileri).puan && Object.values(yeni).every((y) => oz(y).puan > oz(ileri).puan));
+bak('özet: iki dilde yazar, kayıt yoksa boş', oz(ileri).metin === 'Tamga: 2 · Yoldaş: 1' && oz(ileri, 'en').metin === 'Tamgas: 2 · Companions: 1' && oz('{}').metin === 'Açılamıyor' && oz('{}', 'en').metin === 'Cannot be opened' && S.kayitOzeti({}, 'tr') === null);
 console.log(kotu ? `KALDI (${kotu})` : 'GEÇTİ'); process.exit(kotu ? 1 : 0);

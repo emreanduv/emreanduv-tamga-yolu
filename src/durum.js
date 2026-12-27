@@ -76,7 +76,7 @@ export function kayitHali() {
   if (!s) return 'yok';
   if (s !== cozulen) {
     cozulen = s;
-    try { coz(s); hal = 'acilir'; } catch (e) { hal = e instanceof YeniSurum ? 'yeni' : 'bozuk'; }
+    hal = haliNe(s);
   }
   return hal;
 }
@@ -84,15 +84,28 @@ export const kayitVar = () => kayitHali() === 'acilir';
 export function yukle() {
   try { const d = coz(localStorage.getItem(ANAHTAR)); durum = d; return true; } catch (e) { return false; }
 }
-// Açılamayan kaydın kopyası bu cihazda kalır. "·eski" adı eşitlenmez; orada açılabilen başka bir kopya duruyorsa o ezilmez.
+const haliNe = (s) => { try { coz(s); return 'acilir'; } catch (e) { return e instanceof YeniSurum ? 'yeni' : 'bozuk'; } };
+// Açılamayan kaydın kopyası bu cihazda kalır. Eşitleme de (esitle.js) bu üç yeri kullanır: açılabilen ya da daha yeni sürümden bir yedek ezilmez.
 export function bozuguSakla() {
   try {
     const s = localStorage.getItem(ANAHTAR); if (!s) return true;
-    let ad = ANAHTAR + '·eski'; const o = localStorage.getItem(ad);
-    if (o && o !== s) { try { coz(o); ad += '2'; } catch (e) { if (e instanceof YeniSurum) ad += '2'; } }
-    localStorage.setItem(ad, s);
-    return localStorage.getItem(ad) === s;
+    const yer = ['·eski', '·eski2', '·eski3'].map((a) => ANAHTAR + a), dolu = yer.map((a) => localStorage.getItem(a));
+    if (dolu.includes(s)) return true;
+    let i = dolu.findIndex((v) => !v); if (i < 0) i = dolu.findIndex((v) => haliNe(v) === 'bozuk');
+    if (i < 0) return false;
+    localStorage.setItem(yer[i], s);
+    return localStorage.getItem(yer[i]) === s;
   } catch (e) { return false; }
+}
+// Eşitleme penceresinin (ESITLE_OZET) kayıt özeti: ilerideki kayıt seçili gelir. Bozuk kayıt en geride sayılır; daha yeni sürümünki
+// en ileride: eskisi seçilirse o ilerleme bütün cihazlarda geri giderdi, burada ise güncelleyince açılır.
+export function kayitOzeti(kayitlar, dil) {
+  const s = kayitlar[ANAHTAR], en = dil === 'en'; if (!s) return null;
+  const h = haliNe(s);
+  if (h === 'bozuk') return { metin: en ? 'Cannot be opened' : 'Açılamıyor', puan: -1 };
+  if (h === 'yeni') return { metin: en ? 'From a newer version: update the game' : 'Daha yeni sürümden: oyunu güncelle', puan: 1e9 };
+  const d = coz(s), t = d.tamgalar.filter(Boolean).length, y = Object.keys(d.bitig.yakalanan).length, lv = Math.max(0, ...d.takim.map((m) => m.lv));
+  return { metin: en ? `Tamgas: ${t} · Companions: ${y}` : `Tamga: ${t} · Yoldaş: ${y}`, puan: t * 1e6 + y * 1e4 + Object.keys(d.bayrak).length * 100 + lv };
 }
 // YENİ OYUN'dan önce, iki sürümde de (klasik ve HD) aynı sorular. true: başlayabilir
 export async function yeniOyunIzni(G) {
