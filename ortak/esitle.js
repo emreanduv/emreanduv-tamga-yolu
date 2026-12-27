@@ -10,9 +10,17 @@
                                                                kendi kaydı silinmez (bulutta kalmış tek kopya önce bu cihaza alınır).
                                                                Ürün boşaltmayı kendisi yapıyorsa yalnız ESITLE_HARIC yeter; ikisi aynı işareti kullanır
      window.ESITLE_SORULAN = /kayit|.../                     → çakışınca oyuncuya sorulacak kayıtlar (isteğe bağlı)
+     window.ESITLE_DIL = function () { return 'tr' ya da 'en'; }   → oyunda seçili dil (yoksa <html lang>); pencere açılırken ve açıkken okunur
+     window.ESITLE_OZET = function (kayitlar, dil) { return { metin: 'Bölüm 12 · 30 yıldız', puan: 12030 }; }
+                                                             → kayitlar: {anahtar: yazı}, bir kez bu cihazınki, bir kez iCloud'daki. metin pencerede
+                                                               görünür, puanı büyük olan seçili gelir (eşit ya da belirsizse "Bu cihaz")
+     window.ESITLE_MOLA = function (acik) {...}              → pencere açılınca true, kapanınca false. Yoksa oyuna "arka plana gidildi" denir
+                                                               (document.hidden + visibilitychange): ürün kendi molasına girer, ses kapanınca döner.
+                                                               Her durumda window'a 'mranduv-esitle-soru' olayı gider (detail.acik)
    KURAL: saat tek başına karar vermez. Buluttaki her kayıt hangi cihazın kaçıncı yazışını içerdiğini taşır ("c": {cihaz: sayaç}).
      - Bulut bizim durumumuzu içeriyorsa alınır; biz bulutu içeriyorsak bizimki gönderilir.
-     - İki taraf da ayrı ayrı ilerlediyse hiçbiri ezilmez: oyuncuya sorulur, seçilmeyen "anahtar·eski" olarak saklanır.
+     - İki taraf da ayrı ayrı ilerlediyse hiçbiri ezilmez: oyuncuya sorulur, seçilmeyen "anahtar·eski" (·eski2, ·eski3) olarak saklanır.
+       Bu cihazda gönderilmemiş bir şey yoksa ve açılıştan ya da dönüşten beri dokunulmadıysa sorulmadan yüklenir (önceki hali "·eski0").
        Bulut cevap vermeden eski kayıtla oynanmaya başlanması da buna girer.
      - Açılışta oyunun kendi yazdığı (sürüm göçü, varsayılan kayıt) oyuncunun ilerlemesi sayılmaz: buluta gitmez, buluttakini ezmez.
      - Silme, bulut onaylayana kadar mezar taşı olarak saklanır (yeniden açılışta ve internetsiz de).
@@ -34,7 +42,7 @@
   var LS = window.localStorage, SP = Storage.prototype, setI = SP.setItem, remI = SP.removeItem, getI = SP.getItem, clr = SP.clear;
   var ONEK = 'esitle·', META = ONEK + 'm·';
   var ILK_BEKLE = 60000, BOS_TEKRAR = 600000, BOS_GUN = 864e5, ACILIS = 10000, SORU_PAYI = 15000, CEVAP = 15000, SINIR = 1000000;
-  var dogus = Date.now(), hareket = false, donus = 0;            // hareket: oyuncu bu açılışta bir şeye dokundu mu
+  var dogus = Date.now(), hareket = false, temas = false, donus = 0;   // hareket: oyuncu bu açılışta bir şeye dokundu mu; temas: açılıştan ya da son dönüşten beri
   // Açılış süresi sayfa yüklendikten sonra başlar: yavaş cihazda uzun yükleme oyun oynanmış sayılmaz
   var yuklendi = document.readyState === 'complete' ? dogus : 0;
   window.addEventListener('load', function () { yuklendi = yuklendi || Date.now(); });
@@ -107,7 +115,12 @@
   }
 
   // ---- Oyunun yazışları
-  function kol() { try { var g = navigator.getGamepads ? navigator.getGamepads() : [], i; for (i = 0; i < g.length; i++) if (g[i] && g[i].connected) return true; } catch (e) {} return false; }
+  var gpAl = navigator.getGamepads;
+  function kollar() { try { return Array.prototype.filter.call(gpAl ? gpAl.call(navigator) : [], function (g) { return g && g.connected !== false; }); } catch (e) { return []; } }
+  function basiliMi() { return kollar().some(function (g) { return g.buttons.some(function (b) { return b.pressed; }) || g.axes.some(function (a) { return Math.abs(a) > 0.5; }); }); }
+  function kol() { return kollar().length > 0; }
+  // Kolun basışı olay üretmez: kol takılıysa yalnız dönüşün ilk 3 saniyesinde, hiçbir düğme basılı değilken dokunulmamış sayılır
+  function dokunuldu() { return temas || (kol() && (!donus || Date.now() - donus > 3000 || basiliMi())); }
   function oynuyor() { return hareket || (hareket = kol()); }
   // İlk karşılaştırma bitmeden, oyuncu dokunmadan yapılan yazış açılış yazışıdır (sürüm göçü, varsayılan)
   // Hiç eşitlenmemiş yeni kayıt, bulut cevap vermiş olsa da oyuncu dokunmadan ilerleme sayılmaz: dokunulmamış varsayılan buluta gitmez
@@ -124,7 +137,7 @@
     if (g) { m.t = simdi; m.d = 'g'; if (eski !== 'g' || !(simdi - sonYaz[k] < 5000)) { sonYaz[k] = simdi; metaYaz(k, m); } }
     else if (!m.d) { m.d = 'y'; metaYaz(k, m); }
   }
-  function yedekSil(k) { ['·eski', '·eski2', '·eski3'].forEach(function (s) { kaldir(k + s); }); }   // silinen kaydın yedeği de kalmaz
+  function yedekSil(k) { ['·eski', '·eski2', '·eski3', '·eski0'].forEach(function (s) { kaldir(k + s); }); }   // silinen kaydın yedeği de kalmaz
   /* Kaydı kaldırmadan yerine yenisini koyan silme (Kervan Yolu js/silme.js): yeni kayıt yeni bir "silIz" taşır ya da oyun
      "anahtar·h" işaretine 'silindi' yazar. İkisi de silmedir: buluttaki eski kayıt geri gelmez, sorulmaz. */
   function silIzi(v) { var i = v == null ? -1 : v.indexOf('"silIz":"'); return i < 0 ? '' : v.slice(i + 9, v.indexOf('"', i + 9)); }
@@ -311,7 +324,8 @@
   function coz(alinan, soru) {
     var simdi = Date.now(), dokundu = oynuyor(), sirasi = !dokundu || gecen() < SORU_PAYI || simdi - donus < SORU_PAYI;
     if (document.visibilityState === 'hidden' || pencere) return;
-    if (!soru.length && !dokundu) { yerlestir(alinan); return; }
+    // Bu cihazda bekleyen değişiklik yok ve oyuncu döndüğünden beri dokunmadı: sormadan yüklenir
+    if (!soru.length && (!dokundu || (!dokunuldu() && alinan.every(function (k) { return guncel(k).d === ''; })))) { yerlestir(alinan); return; }
     var buyuk = soru.length ? soru : alinan.filter(function (k) { return onemli(k, oku(k), (kayit(k) || {}).v); });
     if (!buyuk.length || !sirasi) return;                           // küçük ayar ya da oyunun ortası: dönüşte ya da sonraki açılışta
     var imza = buyuk.map(function (k) { return k + ozet((kayit(k) || {}).v); }).join();
@@ -335,7 +349,6 @@
     if (v == null) return true;
     var ad = [k + '·eski', k + '·eski2', k + '·eski3'], y = ad.map(oku).filter(function (x) { return x != null; }), i, j;
     if (y.indexOf(v) >= 0) return true;
-    if (!onemli(k, v, null)) return koy(ad[0], v);
     if (y.length > 2) {
       var hepsi = y.concat([v, gelen == null ? oku(k) : gelen]), dus = 2;
       for (i = 2; i >= 0; i--) { for (j = 0; j < hepsi.length; j++) { if (j === i || hepsi[j] == null) continue; var r = kars(hepsi[j], y[i]); if (r[0] && !r[1]) break; } if (j < hepsi.length) { dus = i; break; } }
@@ -351,7 +364,8 @@
     try { var gecen = Date.now() - (+s.getItem(im) || 0); if (gecen >= 0 && gecen < 5000) { setTimeout(tur, 5200 - gecen); return; } } catch (e) {}   // yenileme döngüsü olmaz
     ks.forEach(function (k) {
       var b = kayit(k), m = guncel(k), v = oku(k); if (!b) return;
-      if (v != null && v !== b.v && (m.d || !b.c || !icerir(b.c, m.c)) && !yedekle(k, v, b.v)) return;   // yedeği alınamayan kaydın üstüne yazılmaz
+      if (v != null && v !== b.v && (m.d || !b.c || !icerir(b.c, m.c))) { if (!yedekle(k, v, b.v)) return; }   // yedeği alınamayan kaydın üstüne yazılmaz
+      else if (v != null && v !== b.v) koy(k + '·eski0', v);        // buluttaki bunu zaten içeriyor: yine de son hali ayrı yerde durur (sığarsa)
       if (b.v == null) kaldir(k); else if (!koy(k, b.v)) return;
       metaYaz(k, { c: Object.assign({}, sayaclar(b)), b: ozet(b.v), t: +b.t || 0, d: '', f: 0 }); n++;
     });
@@ -360,36 +374,74 @@
     location.reload();
   }
 
-  // ---- Soru penceresi (TR/EN; dokunma, klavye, oyun kolu). Öne seçili: bu cihaz. Esc: sonra.
+  // ---- Pencere açıkken oyun durur
+  var sahte = false, eskiTanim = null;
+  function mola(acik) {
+    try { window.dispatchEvent(new CustomEvent('mranduv-esitle-soru', { detail: { acik: acik } })); } catch (e) {}
+    // Pencereye basılan kol düğmesi arkadaki oyuna gitmez; kapanınca düğmeler bırakılana kadar da gitmez
+    if (gpAl) try {
+      if (acik) Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: function () { return []; } });
+      else { var n = 0, z = setInterval(function () { if (pencere) clearInterval(z); else if (!basiliMi() || ++n > 25) { clearInterval(z); delete navigator.getGamepads; } }, 80); }
+    } catch (e) {}
+    if (typeof window.ESITLE_MOLA === 'function') { try { window.ESITLE_MOLA(acik); } catch (e) {} return; }
+    if (acik === sahte) return;
+    try {
+      if (acik) {
+        eskiTanim = ['hidden', 'visibilityState'].map(function (a) { return Object.getOwnPropertyDescriptor(document, a); }); sahte = true;
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return true; } });
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+        document.dispatchEvent(new Event('visibilitychange', { bubbles: true }));
+      } else {
+        ['hidden', 'visibilityState'].forEach(function (a, i) { delete document[a]; if (eskiTanim[i]) Object.defineProperty(document, a, eskiTanim[i]); });
+        document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); sahte = false;
+      }
+    } catch (e) { sahte = false; }
+  }
+
+  // ---- Soru penceresi (TR/EN; dokunma, klavye, oyun kolu). Öne seçili: ileride olan; eşit ya da belirsizse bu cihaz. Esc: sonra.
+  function turkce() { var d = window.ESITLE_DIL; try { if (typeof d === 'function') d = d(); } catch (e) { d = ''; } return /^tr/i.test(d || document.documentElement.lang || navigator.language || 'tr'); }
+  function taraf(bulutta, tr) {
+    var o = {}, k, v, ks = anahtarlar(), r = null; for (k in bilinen) ks[k] = 1;
+    for (k in ks) { v = bulutta ? (kayit(k) || {}).v : oku(k); if (v != null) o[k] = v; }
+    try { r = window.ESITLE_OZET && window.ESITLE_OZET(o, tr ? 'tr' : 'en'); } catch (e) {}
+    return { metin: r && r.metin ? String(r.metin).slice(0, 90) : '', puan: r && typeof r.puan === 'number' && isFinite(r.puan) ? r.puan : null };
+  }
   function sor(ks, cakisma, bitti) {
     pencere = {};
     if (!document.body) { document.addEventListener('DOMContentLoaded', function () { pencere = null; sor(ks, cakisma, bitti); }); return; }
-    var tr = /^tr/i.test(document.documentElement.lang || navigator.language || 'tr'), m = guncel(ks[0]), b = kayit(ks[0]) || {};
-    var tarih = function (t, yok) {
-      var s = !(t > 1e12) || t > Date.now() + 864e5 ? (tr ? 'tarih bilinmiyor' : 'date unknown') : new Date(t).toLocaleString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      return s + (yok ? (tr ? ' · silindi' : ' · deleted') : '');
-    };
+    var m = guncel(ks[0]), b = kayit(ks[0]) || {}, tr = null;
     var d = document.createElement('div'), kart = document.createElement('div');
     d.id = 'esitle-soru'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(0,0,0,.72);font:16px/1.4 system-ui,-apple-system,sans-serif;touch-action:manipulation';
     kart.style.cssText = 'max-width:440px;width:100%;max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:#1b1b1b;border-radius:16px;padding:18px;text-align:left';
-    function ekle(et, yazi, css) { var e = document.createElement(et); e.textContent = yazi; e.style.cssText = css; kart.appendChild(e); return e; }
-    ekle('div', cakisma ? (tr ? 'İki farklı kayıt var' : 'Two different saves') : (tr ? 'Daha yeni bir kayıt var' : 'A newer save is available'), 'font-weight:700;font-size:19px;margin:0 0 6px;color:#1b1b1b');
-    ekle('div', cakisma ? (tr ? 'Bu cihazda ve iCloud\'da ayrı ayrı oynanmış. Hangisiyle devam edelim? Öteki yedek olarak saklanır.' : 'You played on this device and on another one separately. Which save should we continue with? The other is kept as a backup.')
-      : (tr ? 'Başka cihazındaki ilerleme iCloud\'dan geldi. Yüklensin mi?' : 'Progress from your other device arrived from iCloud. Load it?'), 'margin:0 0 12px;color:#1b1b1b');
-    var css = 'display:block;width:100%;box-sizing:border-box;min-height:52px;margin:8px 0 0;padding:8px 12px;border-radius:12px;outline:none;border:3px solid transparent;font:600 16px/1.3 system-ui,-apple-system,sans-serif;text-align:left;cursor:pointer;white-space:pre-line;';
-    var b1 = ekle('button', (tr ? 'Bu cihaz' : 'This device') + '\n' + tarih(m.t, m.d === 'x'), css + 'background:#1d5c3a;color:#fff'), b2 = ekle('button', 'iCloud\n' + tarih(+b.t, b.v == null), css + 'background:#e6e8ec;color:#1b1b1b');
+    function ekle(et, css) { var e = document.createElement(et); e.style.cssText = css; kart.appendChild(e); return e; }
+    var css = 'display:block;width:100%;box-sizing:border-box;min-height:52px;margin:8px 0 0;padding:8px 12px;border-radius:12px;outline:none;border:4px solid transparent;font:600 16px/1.3 system-ui,-apple-system,sans-serif;text-align:left;cursor:pointer;white-space:pre-line;';
+    var bas = ekle('div', 'font-weight:700;font-size:19px;margin:0 0 6px;color:#1b1b1b'), acik = ekle('div', 'margin:0 0 12px;color:#1b1b1b');
+    var b1 = ekle('button', css), b2 = ekle('button', css);
     b1.setAttribute('data-secim', cakisma ? 'cihaz' : 'sonra'); b2.setAttribute('data-secim', 'bulut');
-    d.appendChild(kart); document.body.appendChild(d);
-    var ac = Date.now(), secili = b1, basili = true, z = setInterval(kolBak, 80);
-    function odak(e) { secili = e; [b1, b2].forEach(function (x) { x.style.borderColor = x === e ? '#f0a020' : 'transparent'; }); try { e.focus(); } catch (h) {} }
-    function kapat(s) { if (Date.now() - ac < 400) return; clearInterval(z); if (d.parentNode) d.parentNode.removeChild(d); pencere = null; bitti(s); }   // oyunda yapılan dokunuş yanlışlıkla seçim yapmasın
+    function yaz() {                                                // oyunun dili pencere açıkken değişirse yazılar da değişir
+      var y = turkce(); if (y === tr) return; tr = y;
+      var dugme = function (ad, t, yok, metin) {
+        var s = !(t > 1e12) || t > Date.now() + 864e5 ? (tr ? 'tarih bilinmiyor' : 'date unknown') : new Date(t).toLocaleString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return ad + '\n' + (yok || !metin ? '' : metin + '\n') + s + (yok ? (tr ? ' · silindi' : ' · deleted') : '');
+      };
+      bas.textContent = cakisma ? (tr ? 'İki farklı kayıt var' : 'Two different saves') : (tr ? 'Daha yeni bir kayıt var' : 'A newer save is available');
+      acik.textContent = cakisma ? (tr ? 'Bu cihazda ve iCloud\'da ayrı ayrı oynanmış. Hangisiyle devam edelim? Öteki yedek olarak saklanır.' : 'You played on this device and on another one separately. Which save should we continue with? The other is kept as a backup.')
+        : (tr ? 'Başka cihazındaki ilerleme iCloud\'dan geldi. Yüklensin mi?' : 'Progress from your other device arrived from iCloud. Load it?');
+      b1.textContent = dugme(tr ? 'Bu cihaz' : 'This device', m.t, m.d === 'x', taraf(false, tr).metin); b2.textContent = dugme('iCloud', +b.t, b.v == null, taraf(true, tr).metin);
+    }
+    yaz(); d.appendChild(kart); document.body.appendChild(d);
+    var ac = Date.now(), secili = b1, basili = true, z = setInterval(kolBak, 80), z2 = setInterval(yaz, 400);
+    function odak(e) { secili = e; [b1, b2].forEach(function (x) { x.style.borderColor = x === e ? '#f0a020' : 'transparent'; x.style.background = x === e ? '#1d5c3a' : '#e6e8ec'; x.style.color = x === e ? '#fff' : '#1b1b1b'; x.setAttribute('aria-current', x === e ? 'true' : 'false'); }); try { e.focus(); } catch (h) {} }
+    function kapat(s) {
+      if (Date.now() - ac < 400) return;                            // oyunda yapılan dokunuş yanlışlıkla seçim yapmasın
+      clearInterval(z); clearInterval(z2); if (d.parentNode) d.parentNode.removeChild(d); pencere = null; bitti(s);
+      if (!kilit) mola(false);                                      // buluttaki yerleştiyse sayfa zaten yenileniyor
+    }
     function kolBak() {
-      try {
-        var g = navigator.getGamepads ? navigator.getGamepads() : [], a = 0, y = 0, i, p = function (n) { return g[i].buttons[n] && g[i].buttons[n].pressed; };
-        for (i = 0; i < g.length; i++) if (g[i]) { if (p(0)) a = 1; if (p(12) || g[i].axes[1] < -0.5) y = -1; if (p(13) || g[i].axes[1] > 0.5) y = 1; }
-        if (!basili && y) odak(y < 0 ? b1 : b2); var bas = !basili && a; basili = !!(a || y); if (bas) kapat(secili.getAttribute('data-secim'));
-      } catch (e) {}
+      var a = 0, y = 0;
+      kollar().forEach(function (g) { var p = function (n) { return g.buttons[n] && g.buttons[n].pressed; }; if (p(0)) a = 1; if (p(12) || g.axes[1] < -0.5) y = -1; if (p(13) || g.axes[1] > 0.5) y = 1; });
+      if (!basili && y) odak(y < 0 ? b1 : b2); var bas = !basili && a; basili = !!(a || y); if (bas) kapat(secili.getAttribute('data-secim'));
     }
     pencere.olay = function (e) {
       e.stopImmediatePropagation();                                 // pencere açıkken oyun dokunuş ve tuş almaz
@@ -398,17 +450,20 @@
         if (e.key === 'Escape') kapat('sonra'); else if (/^Arrow|^Tab/.test(e.key)) odak(secili === b1 ? b2 : b1); else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) kapat(secili.getAttribute('data-secim'));
       } else if (e.type === 'click') { var h = e.target; while (h && h !== d) { if (h.getAttribute && h.getAttribute('data-secim')) { kapat(h.getAttribute('data-secim')); return; } h = h.parentNode; } }
     };
-    odak(b1);
+    var p1 = taraf(false, tr).puan, p2 = taraf(true, tr).puan, tam = ks.every(function (k) { return oku(k) != null && (kayit(k) || {}).v != null; });
+    odak(tam && p1 != null && p2 != null && p2 > p1 ? b2 : b1);
+    mola(true);
   }
 
   // ---- Olaylar
   ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'pointerup', 'mouseup', 'touchend', 'keyup', 'click'].forEach(function (o) {
-    window.addEventListener(o, function (e) { if (pencere && pencere.olay) { pencere.olay(e); return; } hareket = true; }, true);
+    window.addEventListener(o, function (e) { if (pencere && pencere.olay) { pencere.olay(e); return; } hareket = temas = true; }, true);
   });
   P.addListener('degisti', function () { bayat = true; tur(); });
   document.addEventListener('visibilitychange', function () {
+    if (sahte) return;                                              // pencerenin oyuna verdiği mola
     if (document.visibilityState === 'hidden') { gonder(); return; }
-    donus = Date.now(); if (hazir && E.bekleyen && !kilit) coz(sonIs[0], sonIs[1]);   // bilinen karar yeni cevabı beklemeden sorulur
+    donus = Date.now(); temas = false; if (hazir && E.bekleyen && !kilit) coz(sonIs[0], sonIs[1]);   // bilinen karar yeni cevabı beklemeden sorulur
     bayat = true; tur();
   });
   window.addEventListener('pagehide', function () { gonder(); });

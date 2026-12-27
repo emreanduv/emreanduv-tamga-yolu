@@ -60,11 +60,13 @@ class Cihaz {
     this.olayVer = (o, e = {}) => { let dur = false; const ev = { type: o, target: null, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() { dur = true; }, ...e }; for (const f of din[o] || []) { if (dur) break; try { f(ev); } catch (h) { if (h !== OLDU) throw h; } } };
     const el = () => ({ style: {}, at: {}, ch: [], setAttribute(a, b) { this.at[a] = b; }, getAttribute(a) { return this.at[a] ?? null; }, appendChild(x) { this.ch.push(x); x.parentNode = this; if (x.id === 'esitle-soru') { c.soru = x; c.sorulan.push(x.ch[0].ch[0].textContent); if (c.secim) c.d.sonra(500, () => { if (canli() && c.soru === x) c.yanitla(c.secim); }); } }, removeChild(x) { x.parentNode = null; if (c.soru === x) c.soru = null; }, focus() {} });
     this.soru = null;
-    const doc = { visibilityState: 'visible', readyState: this.yukleme ? 'loading' : 'complete', documentElement: { lang: 'tr' }, body: el(), createElement: el, addEventListener: dinle }; this.doc = doc;
+    const doc = { __proto__: { get hidden() { return !!doc.arkada; }, get visibilityState() { return doc.arkada ? 'hidden' : 'visible'; } }, readyState: this.yukleme ? 'loading' : 'complete', documentElement: { lang: 'tr' }, body: el(), createElement: el, addEventListener: dinle, dispatchEvent: (e) => c.olayVer(e.type, e) }; this.doc = doc;
+    class Event { constructor(t, o) { Object.assign(this, o, { type: t }); } }
     const sar = (f) => () => { if (!canli()) return; try { f(); } catch (e) { if (e !== OLDU) throw e; } };
     const w = { localStorage: ls, sessionStorage: ss, Storage, document: doc, navigator: { language: 'tr-TR' }, console,
       setTimeout: (f, ms) => { const i = c.d.sonra(ms, () => { zaman.delete(i.n); sar(f)(); }); zaman.add(i.n); return i.n; }, clearTimeout: (n) => { const i = c.d.kuyruk.findIndex((x) => x.n === n); if (i >= 0) c.d.kuyruk.splice(i, 1); zaman.delete(n); },
-      setInterval: () => 0, clearInterval: () => {}, addEventListener: dinle,
+      addEventListener: dinle, dispatchEvent: (e) => c.olayVer(e.type, e), Event, CustomEvent: Event,
+      setInterval: (f, ms) => { if (!c.aralik) return 0; const a = { n: 0 }, don = () => { a.n = w.setTimeout(() => { f(); if (!a.dur) don(); }, ms); }; don(); return a; }, clearInterval: (a) => { if (a) { a.dur = 1; w.clearTimeout(a.n); } },
       location: { reload() { if (!canli()) return; c.yenileme++; c.olayVer('pagehide'); c.d.sonra(20, () => { if (c.no === no) c.ac(); }); } } };
     Object.assign(w, this.ayar || {}); w.window = w;
     class Tarih extends Date { constructor(...a) { if (a.length) super(...a); else super(c.simdi()); } static now() { return c.simdi(); } } w.Date = Tarih;
@@ -85,8 +87,8 @@ class Cihaz {
   }
   dene(f) { try { return f(); } catch (e) { if (e !== OLDU) throw e; } }
   kapat() { this.olu = true; this.no++; this.soru = null; this.olay = null; }
-  arka() { if (this.olu) return; this.dene(() => { this.doc.visibilityState = 'hidden'; this.olayVer('visibilitychange'); }); }
-  on() { if (this.olu) return; this.dene(() => { this.doc.visibilityState = 'visible'; this.olayVer('visibilitychange'); }); }
+  arka() { if (this.olu) return; this.dene(() => { this.doc.arkada = true; this.olayVer('visibilitychange'); }); }
+  on() { if (this.olu) return; this.dene(() => { this.doc.arkada = false; this.olayVer('visibilitychange'); }); }
   dokun() { if (!this.olu) this.olayVer('pointerdown'); }
   yanitla(s) { if (!this.soru) return false; const x = this.soru.ch[0].ch.find((e) => e.at['data-secim'] === s || (s === 'cihaz' && e.at['data-secim'] === 'sonra')); this.soruTipi = this.soru.ch[0].ch[0].textContent; if (this.secince) this.secince(s, this.soruTipi); this.dene(() => this.olayVer('click', { target: x })); return true; }
   // ---- Oyun: gerçek oyunlardaki gibi açılışta kaydı belleğe alır, göç varsa hemen yazar, sonra hep bellektekini yazar
@@ -167,9 +169,9 @@ sen('"Sonra" (Esc): iki kayıt da durur, sonraki açılışta yine sorulur', asy
 sen('Yanlışlıkla dokunma: pencere açılır açılmaz gelen dokunuş seçim yapmaz', async (d) => {
   v1Bulut(d, 40, T0 - GUN); const c = new Cihaz(d, 'c', { oku: 300, secim: null }); v1Koy(c, 5, T0 - 9 * GUN); c.ac(); c.oyna(2); await d.bekle(320); dogru(c.soru, 'soru yok'); c.yanitla('bulut'); await d.bekle(3000); esit([c.yerel(), bulut(d), !!c.soru], [7, 40, true], 'yerel, bulut, soru');
 });
-sen('Oyun ortasında başka cihazdan ilerleme gelir: yenilenmez; dönüşte sorulur', async (d) => {
+sen('Oyun ortasında başka cihazdan ilerleme gelir: yenilenmez; dönüşte yüklenir', async (d) => {
   const a = new Cihaz(d, 'a').ac(), b = new Cihaz(d, 'b', { secim: null }); await d.bekle(61000); a.oyna(5); await d.bekle(4000); b.ac(); await d.bekle(20000); b.dokun(); await d.bekle(1000); a.oyna(3); await d.bekle(9000);
-  const y = b.yenileme; esit([b.yerel(), !!b.soru], [6, false], 'b, soru'); b.arka(); await d.bekle(3000); b.on(); await d.bekle(1000); dogru(b.soru, 'dönüşte sorulmadı'); b.yanitla('bulut'); await d.bekle(5000); esit([b.yerel(), b.yenileme - y], [9, 1], 'b, yenileme');
+  const y = b.yenileme; esit([b.yerel(), !!b.soru], [6, false], 'b, soru'); b.arka(); await d.bekle(3000); b.on(); await d.bekle(5000); esit([b.yerel(), b.yenileme - y], [9, 1], 'b, yenileme');
 });
 for (const [ad, s1, s2] of [['a 5 yıl ileride', 5 * 365 * GUN, 0], ['a 5 yıl geride', -5 * 365 * GUN, 0], ['ikisi de yanlış', -900 * GUN, 900 * GUN]]) sen('Saat yanlış: ' + ad, async (d) => {
   const a = new Cihaz(d, 'a', { saat: s1 }).ac(), b = new Cihaz(d, 'b', { saat: s2 }); await d.bekle(61000); a.oyna(5); await d.bekle(4000); a.kapat();
@@ -259,6 +261,47 @@ sen('Başkasının boşalttığı kayıt (işaretin her biçimi): üstüne yazı
     esit([d.sunucu[SAGLIK], ...l.map((c) => c.disk.get(SAGLIK))], [isaret, sg(4), sg(4), sg(4), sg(3)], isaret);
   }
 });
+// ---- Soru penceresi (1–5)
+const alt = (c) => c.soru.ch[0].ch, seciliMi = (c) => alt(c).filter((e) => /button|secim/.test(Object.keys(e.at).join())).find((e) => /f0a020/i.test(e.style.borderColor || '')).at['data-secim'];
+const OZ = (k, dil) => { const s = JSON.parse(k[K] || '{}'); return { metin: (dil === 'en' ? 'Level ' : 'Bölüm ') + s.seviye, puan: s.seviye }; };
+const cakisma = async (d, o, yerel = 5, uzak = 40) => { v1Bulut(d, uzak, T0 - GUN); const c = new Cihaz(d, 'c', { oku: 300, secim: null, ...o }); v1Koy(c, yerel, T0 - 9 * GUN); c.ac(); c.oyna(1); await d.bekle(1000); dogru(c.soru, 'soru yok'); return c; };
+sen('1 İki cihaz hep açık ve çevrimiçi, sırayla oynanır: dönüşte sormadan yüklenir', async (d) => {
+  const a = new Cihaz(d, 'a').ac(), b = new Cihaz(d, 'b').ac(); await d.bekle(61000);
+  for (let i = 0; i < 5; i++) for (const c of [a, b]) { c.on(); await d.bekle(4000); c.oyna(2); await d.bekle(4000); c.arka(); await d.bekle(60000); }
+  esit([b.yerel(), bulut(d), a.sorulan.length + b.sorulan.length], [21, 21, 0], 'b, bulut, soru');
+});
+sen('1 Döndükten sonra dokunulduysa ya da gönderilmemiş ilerleme varsa sessizce yüklenmez', async (d) => {
+  const a = new Cihaz(d, 'a').ac(), b = new Cihaz(d, 'b', { secim: null }).ac(); await d.bekle(61000); a.oyna(5); await d.bekle(4000); b.arka(); b.on(); await d.bekle(4000); b.dokun(); b.arka(); await d.bekle(1000);
+  b.oku = 3000; a.oyna(1); await d.bekle(3000); b.on(); b.dokun(); await d.bekle(1000); const y = b.yenileme; await d.bekle(6000); esit([b.yenileme - y, !!b.soru, b.yerel()], [0, true, 6], 'dokunulmuş'); b.olayVer('keydown', { key: 'Escape' });
+  b.oku = 5; b.ag_(false); b.oyna(1); await d.bekle(3000); b.arka(); a.oyna(3); await d.bekle(3000); b.on(); b.ag_(true); await d.bekle(3000); esit([!!b.soru, b.yerel(), bulut(d)], [true, 7, 10], 'gönderilmemiş');
+});
+sen('2 Pencere açıkken oyun "arka plana gidildi" sanır, kapanınca döner; eşitleme bundan etkilenmez', async (d) => {
+  v1Bulut(d, 40, T0 - GUN); const iz = [], c = new Cihaz(d, 'c', { oku: 300, secim: null }); v1Koy(c, 5, T0 - 9 * GUN); c.ac(); c.doc.addEventListener('visibilitychange', () => iz.push(c.doc.hidden + c.doc.visibilityState)); c.w.addEventListener('mranduv-esitle-soru', (e) => iz.push(e.detail.acik)); c.oyna(1); await d.bekle(1000);
+  dogru(c.soru, 'soru yok'); esit(iz, [true, 'truehidden'], 'açılış'); c.yanitla('cihaz'); await d.bekle(4000); esit(iz, [true, 'truehidden', false, 'falsevisible'], 'kapanış'); esit([bulut(d), c.doc.hidden, c.doc.visibilityState], [6, false, 'visible'], 'bulut, belge');
+});
+sen('2 ESITLE_MOLA verilirse belge gizli gösterilmez, kancaya açık ve kapalı bildirilir', async (d) => {
+  const iz = [], c = await cakisma(d, { ayar: { ESITLE_MOLA: (a) => iz.push(a) } }); esit([iz, c.doc.hidden], [[true], false], 'açılış'); c.olayVer('keydown', { key: 'Escape' }); esit(iz, [true, false], 'kapanış');
+});
+sen('2 Pencere açıkken kolun düğmesi arkadaki oyuna gitmez; bırakılınca döner', async (d) => {
+  const kol = { connected: true, buttons: Array.from({ length: 16 }, () => ({ pressed: false })), axes: [0, 0] }; v1Bulut(d, 40, T0 - GUN); const c = new Cihaz(d, 'c', { oku: 300, secim: null, aralik: true }); v1Koy(c, 5, T0 - 9 * GUN); c.ayar = { navigator: { language: 'tr', __proto__: { getGamepads: () => [kol] } } };
+  c.ac(); c.oyna(1); await d.bekle(1000); const nav = c.w.navigator; esit([!!c.soru, nav.getGamepads().length], [true, 0], 'açık'); kol.buttons[0].pressed = true; await d.bekle(200); esit([!!c.soru, nav.getGamepads().length], [false, 0], 'basılı'); kol.buttons[0].pressed = false; await d.bekle(200); esit(nav.getGamepads().length, 1, 'bırakıldı');
+});
+sen('3 Pencerenin dili: oyunun seçili dili, <html lang> değil; açıkken değişirse yazılar değişir', async (d) => {
+  let dil = 'en'; const c = await cakisma(d, { aralik: true, ayar: { ESITLE_DIL: () => dil } }); esit(alt(c)[0].textContent, 'Two different saves', 'en'); dogru(/^This device\n/.test(alt(c)[2].textContent), 'düğme'); dil = 'tr'; await d.bekle(1000); esit([alt(c)[0].textContent, alt(c)[2].textContent.split('\n')[0]], ['İki farklı kayıt var', 'Bu cihaz'], 'tr');
+  const e = new Dunya(3), f = await cakisma(e, { aralik: true }); f.doc.documentElement.lang = 'en'; await e.bekle(1000); esit(alt(f)[0].textContent, 'Two different saves', 'kancasız: html lang');
+});
+sen('4 İki tarafın ilerlemesi yazılır, ileride olan seçili gelir; eşit, bilinmeyen ya da kancasızsa "Bu cihaz"', async (d) => {
+  const c = await cakisma(d, { ayar: { ESITLE_OZET: OZ } }); dogru(/^Bu cihaz\nBölüm 6\n.*2026/.test(alt(c)[2].textContent) && /^iCloud\nBölüm 40\n.*2026/.test(alt(c)[3].textContent), JSON.stringify([alt(c)[2].textContent, alt(c)[3].textContent])); esit(seciliMi(c), 'bulut', 'ileride bulut');
+  c.olayVer('keydown', { key: 'Enter' }); await d.bekle(3000); esit([c.yerel(), c.yedek()], [40, [6]], 'Enter: yerel, yedek');
+  for (const [ne, o, y, u, bek] of [['ileride cihaz', OZ, 50, 40, 'cihaz'], ['eşit', OZ, 39, 40, 'cihaz'], ['kancasız', undefined, 5, 40, 'cihaz'], ['bozuk kanca', () => { throw new Error('x'); }, 5, 40, 'cihaz'], ['puansız', () => ({ metin: 'a', puan: NaN }), 5, 40, 'cihaz']]) { const e = new Dunya(3), f = await cakisma(e, { ayar: { ESITLE_OZET: o } }, y, u); esit(seciliMi(f), bek, ne); }
+});
+sen('5 Küçük kaydın da yedeği üç yerde durur; küçük kayıt büyüğün yedeğini ezmez; içerilen kayıt da ayrı saklanır', async (d) => {
+  const Y = 'oyun_yan', c = new Cihaz(d, 'c').ac(), yaz = (o) => { c.dokun(); c.ls.setItem(Y, JSON.stringify(o)); }, uzak = (o, n) => { d.sunucu[Y] = JSON.stringify({ t: T0 + c.d.t + n, v: JSON.stringify(o), c: { cb: n } }); c.kv = { ...d.sunucu }; }; await d.bekle(61000);
+  yaz({ a: 9, b: 1 }); await d.bekle(3000); c.kapat(); uzak({ a: 1, b: 9, x: 3 }, 1); c.ac(); await d.bekle(3000); c.kapat(); uzak({ a: 1, b: 1, z: 1, y: 5, q: 4, w: 4, e: 3 }, 2); yaz2(c, Y, { a: 5, b: 9, x: 4 }); c.ac(); await d.bekle(3000);
+  const y = [...c.disk].filter(([k]) => k.startsWith(Y)).map(([, v]) => v).join(' '); dogru(/"a":9/.test(y) && /"b":9/.test(y) && /"y":5/.test(y), 'yedekler: ' + y);
+  const e = new Dunya(5), a = new Cihaz(e, 'a').ac(), b = new Cihaz(e, 'b').ac(); await e.bekle(61000); a.oyna(5); await e.bekle(4000); b.arka(); b.on(); await e.bekle(3000); a.oyna(2); await e.bekle(3000); b.arka(); b.on(); await e.bekle(3000); esit([b.yerel(), JSON.parse(b.disk.get(K + '·eski0') || '{}').seviye, b.yedek()], [8, 6, []], 'içerilen');
+});
+function yaz2(c, k, o) { c.disk.set(k, JSON.stringify(o)); }
 sen('Web\'de (eklenti yok) hiçbir şey değişmez', async (d) => {
   const c = new Cihaz(d, 'web'); c.ac(); const w = c.w, S = w.Storage.prototype; delete w.Capacitor; const y = Object.getOwnPropertyDescriptor(S, 'setItem').value; c.betik.runInContext(w); dogru(S.setItem === y && w.ESITLE.durum === 'yok', 'web');
 });
@@ -274,16 +317,19 @@ async function rastgele(tohum, adim, karisik) {
   const icindeki = (s) => { try { return Object.keys(JSON.parse(s).h || {}); } catch { return []; } };
   const yasayan = () => { const y = new Set(), ek = (s) => icindeki(s).forEach((h) => y.add(+h.slice(1))); for (const c of cs) { for (const [k, v] of c.disk) if (k.startsWith(K)) ek(v); if (c.kv[K]) ek(JSON.parse(c.kv[K]).v); if (c.bekleyen[K]) ek(JSON.parse(c.bekleyen[K]).v); } if (d.sunucu[K]) ek(JSON.parse(d.sunucu[K]).v); return y; };
   // v1 varken: v1 cihaz kendi üstüne yazdığını saklamaz; ölçülen, v2 cihazda oynanmış EN İLERİ kaydın kaybolmamasıdır (geçilmiş eski yedek düşebilir)
+  const YAN = 'oyun_yan', yan = [], yanKopya = () => cs.flatMap((c) => [...c.disk].filter(([k]) => k.startsWith(YAN)).map(([, v]) => v).concat(JSON.parse(c.kv[YAN] || '{}').v, JSON.parse(c.bekleyen[YAN] || '{}').v)).concat(JSON.parse(d.sunucu[YAN] || '{}').v).filter(Boolean).map((v) => JSON.parse(v));
+  const yanOyna = (c) => { if (c.olu || c.soru || karisik) return; c.dokun(); const o = { a: 0, b: 0, ...JSON.parse(c.disk.get(YAN) || '{}') }; o[sec('a', 'b')] += 1 + Math.floor(r() * 5); const j = JSON.stringify(o); c.dene(() => c.ls.setItem(YAN, j)); if (c.disk.get(YAN) === j) yan.push(o); };
   const enIyi = new Map(), kopyalar = () => cs.flatMap((c) => [...c.disk].filter(([k]) => k === K || k.startsWith(K + '·eski')).map(([, v]) => v)).concat(cs.map((c) => JSON.parse(c.kv[K] || '{}').v), JSON.parse(d.sunucu[K] || '{}').v).filter(Boolean);
   const bak = (ne) => { const y = yasayan(); let enIleri = 0; if (karisik) for (const s of kopyalar()) { const sv = JSON.parse(s).seviye; enIleri = Math.max(enIleri, sv); for (const h of icindeki(s)) enIyi.set(+h.slice(1), Math.max(enIyi.get(+h.slice(1)) || 0, sv)); }
+    if (yan.length) { const kop = yanKopya(), dolu = cs.some((c) => ['·eski', '·eski2', '·eski3'].every((e) => c.disk.has(YAN + e))); if (!dolu) for (const o of yan) if (!kop.some((x) => x.a >= o.a && x.b >= o.b)) throw new Error(`tohum ${tohum}: küçük kayıt ${JSON.stringify(o)} yedeksiz kayboldu, ${ne}\n    ${gun.slice(-14).join(' | ')}`); }
     for (const [o, c] of tut) if (!y.has(o) && !birak.has(o) && !(karisik && (c.betik === V1 || (enIyi.get(o) || 0) <= enIleri))) throw new Error(`tohum ${tohum}: hamle ${o} (${c.ad}) seçimsiz kayboldu, ${ne}\n    ${gun.slice(-14).join(' | ')}`); };
   const adimlar = {
     ac: (c) => c.ac(), kapat: (c) => c.kapat(), oyna: (c) => { if (c.olu) c.ac(); else if (c.soru && r() < .5) yanitla(c); c.oyna(); }, oyna2: (c) => { c.oyna(); c.oyna(); }, arka: (c) => c.arka(), on: (c) => c.on(), ag: (c) => c.ag_(!c.cevrimici),
     kes: (c) => { c.kesim = Math.floor(r() * 6); }, yazHata: (c) => { c.yazHata = 1 + Math.floor(r() * 3); }, okuHata: (c) => { c.okuHata = 1; }, saat: (c) => { c.saat = sec(0, 0, -3e10, 3e10, 1e6); }, goc: (c) => { c.kapat(); c.goc = true; c.surum++; c.ac(); },
-    yanit: (c) => { if (c.soru) yanitla(c); } };
+    yanit: (c) => { if (c.soru) yanitla(c); }, yan: (c) => yanOyna(c) };
   const yanitla = (c) => { const s = sec('cihaz', 'bulut'), kayip = c.soru.ch[0].ch[0].textContent === 'İki farklı kayıt var'; gun.push(`${c.ad}:${s}`); if (kayip) for (const o of [...yasayan()]) { const y = icindeki(c.disk.get(K)), b = icindeki((JSON.parse(c.kv[K] || '{}').v)); if (y.includes('h' + o) !== b.includes('h' + o)) birak.add(o); } c.yanitla(s); };
   for (let i = 0; i < adim; i++) {
-    const c = sec(...cs), a = sec('ac', 'ac', 'kapat', 'oyna', 'oyna', 'oyna', 'oyna2', 'arka', 'on', 'ag', 'kes', 'yazHata', 'okuHata', 'saat', 'goc', 'yanit', 'yanit'); gun.push(`${Math.round(d.t / 1000)}s ${c.ad}:${a}`); adimlar[a](c);
+    const c = sec(...cs), a = sec('ac', 'ac', 'kapat', 'oyna', 'oyna', 'oyna', 'oyna2', 'arka', 'on', 'ag', 'kes', 'yazHata', 'okuHata', 'saat', 'goc', 'yanit', 'yanit', 'yan', 'yan'); gun.push(`${Math.round(d.t / 1000)}s ${c.ad}:${a}`); adimlar[a](c);
     await d.bekle(sec(0, 5, 100, 700, 2000, 8000, 70000, 700000)); bak(`${a} sonrası`); if (c.hata && c.betik !== V1) throw c.hata;
   }
   // Durulma: herkes çevrimiçi, sorular yanıtlanır; bütün v2 cihazlar aynı kayıtta buluşur
