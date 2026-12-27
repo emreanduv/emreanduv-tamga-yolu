@@ -1,0 +1,23 @@
+name: Play yükleme denetimi
+# play-yukle.py sahte Google yanıtlarıyla denenir: kanal seçimi G135'teki gibi kalır, gönderme hatası yeşil bitmez.
+# Yalnız denetler: Google'a bağlanmaz, derleme, mağaza adımı ve gizli anahtar yok.
+on:
+  pull_request:
+    paths:
+      - 'ortak/play/**'
+      - 'araclar/play-yukle.py'
+      - 'ortak/testler/play-yukle-denetimi.py'
+      - '.github/workflows/play-yukle-denetimi.yml'
+permissions:
+  contents: read
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: Oyundaki kopya kaynakla birebir
+        run: cmp ortak/play/play-yukle.py araclar/play-yukle.py
+      - name: Sahte Google yanıtları
+        run: python3 ortak/testler/play-yukle-denetimi.py
