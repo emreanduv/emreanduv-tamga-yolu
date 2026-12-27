@@ -36,7 +36,7 @@ paket = tempfile.NamedTemporaryFile(suffix=".aab")
 
 def kos(kanallar, *arg, gonder=None, kod=50, yukleme=None, yayin="completed", env_kanal=None, bayrak=None):
     durum.clear()
-    durum.update(kanallar=[{"track": t, "releases": [{"versionCodes": [str(v)], "status": yayin}] if v else []} for t, v in kanallar.items()],
+    durum.update(kanallar=[{"track": t, "releases": [{"versionCodes": [str(k)], "status": y} for k, y in (v if isinstance(v, list) else [(v, yayin)] if v else [])]} for t, v in kanallar.items()],
                  yukleme=yukleme or Yanit(200, {"versionCode": kod}), gonder=gonder or Yanit(200, {"id": "d1"}))
     for a in ("KANAL", "PLAY_SERVICE_ACCOUNT_JSON", "GITHUB_STEP_SUMMARY"): os.environ.pop(a, None)
     os.environ["PAKET"] = "com.ornek.deneme"
@@ -68,6 +68,17 @@ for ad, kanallar, hedef in [
     ("hiç sürüm yok → internal", {}, "internal")]:
     c, y, d = kos(kanallar, "otomatik", "1.2.3")
     bak(f"otomatik: {ad}", c == 0 and d.get("kanal") == hedef and "gonderildi" in d)
+for ad, kanallar, hedef in [
+    ("üretimde yalnız taslak 36, kapalı testte yayında 40 → alpha", {"production": [(36, "draft")], "alpha": [(40, "completed")]}, "alpha"),
+    ("üretimde yalnız taslak, başka kanal yok → internal", {"production": [(36, "draft")]}, "internal"),
+    ("üretimde taslak ve yayında sürüm → üretim", {"production": [(36, "completed"), (41, "draft")], "alpha": [(40, "completed")]}, "production"),
+    ("üretim kademeli yayında → üretim", {"production": [(36, "inProgress")], "alpha": [(40, "completed")]}, "production"),
+    ("üretim durdurulmuş → üretim", {"production": [(36, "halted")], "alpha": [(40, "completed")]}, "production"),
+    ("açık testte yalnız büyük taslak → alpha", {"beta": [(45, "draft")], "alpha": [(40, "completed")]}, "alpha"),
+    ("açık testte yayın 30 ve taslak 45, kapalı test 40 → alpha", {"beta": [(30, "completed"), (45, "draft")], "alpha": [(40, "completed")]}, "alpha")]:
+    c, y, d = kos(kanallar, "otomatik", "1.2.3")
+    bak(f"taslak: {ad}", c == 0 and d.get("kanal") == hedef and "gonderildi" in d)
+c, y, d = kos({"alpha": [(40, "completed"), (51, "draft")]}, "otomatik"); bak("seçilen kanalda daha büyük taslak kod varsa yine kırmızı", c == 1 and "::error::" in y and "gonderildi" not in d)
 c, y, d = kos({"production": 40}); bak("kanal verilmezse otomatik", c == 0 and d.get("kanal") == "production")
 c, y, d = kos({"production": 40, "alpha": 20}, "alpha"); bak("elle seçilen kanal geçerli", c == 0 and d.get("kanal") == "alpha")
 c, y, d = kos({"production": 40, "alpha": 20}, env_kanal="alpha"); bak("ortamdan gelen kanal geçerli", c == 0 and d.get("kanal") == "alpha")
