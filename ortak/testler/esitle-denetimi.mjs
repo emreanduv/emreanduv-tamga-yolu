@@ -326,6 +326,22 @@ sen('7 Yanıttan sonra gerçekten ayrı ilerleme olursa yeniden sorulur; Esc "so
   const [a, b] = await v2li(d); a.kapat(); b.oyna(6); await d.bekle(6000); a.oku = 300; a.ac(); a.dokun(); await d.bekle(1000); a.olayVer('keydown', { key: 'Escape' }); a.ac(); a.dokun(); await d.bekle(1000); dogru(a.soru, 'Esc sonrası sorulmadı'); a.yanitla('cihaz'); await d.bekle(4000);
   await donBak(d, b); a.ag_(false); a.oyna(2); await d.bekle(3000); b.oyna(4); await d.bekle(3000); a.ag_(true); await d.bekle(3000); await donBak(d, a, 1); await donBak(d, b, 1); dogru(a.soru || b.soru, 'ayrı ilerleme sorulmadı');
 });
+const gizlideYazan = (c, n = 1) => { c.oyunBasla = function () { Cihaz.prototype.oyunBasla.call(this); this.doc.addEventListener('visibilitychange', () => { if (this.doc.hidden) for (let i = 0; i < n; i++) { this.S.sure = (this.S.sure || 0) + 1; this.kaydet(); this.dene(() => this.ls.setItem('oyun_sure', String(this.S.sure))); } }); }; c.say = 0; c.kvYaz = function (x) { this.say++; Cihaz.prototype.kvYaz.call(this, x); }; return c; };
+sen('10 Oyun arka plana geçerken kaydeder, uygulama donar, öteki cihazda oynanır: dönüşte soru yok, ilerleme gelir', async (d) => {
+  const a = gizlideYazan(new Cihaz(d, 'a', { secim: null })).ac(), b = new Cihaz(d, 'b', { secim: null }); await d.bekle(61000); a.oyna(5); await d.bekle(4000); const n = a.say; a.arka(); await d.bekle(50); esit([a.say - n, JSON.parse(JSON.parse(a.kv[K]).v).sure], [1, 1], 'tek seferde gitti'); a.kapat();
+  await d.bekle(3000); b.ac(); await d.bekle(3000); b.oyna(3); await d.bekle(4000); b.arka(); await d.bekle(3000); a.ac(); await d.bekle(3000); esit([a.yerel(), a.sorulan.length + b.sorulan.length, a.yedek()], [9, 0, []], 'a, soru, yedek');
+});
+sen('10 Arka planda sürekli yazan oyun iCloud\'u boğmaz; son hali yine gider, dönüşte sayaç sıfırlanır; sorunun verdiği mola sayılmaz', async (d) => {
+  const a = gizlideYazan(new Cihaz(d, 'a', { secim: null }), 50).ac(); await d.bekle(61000); a.oyna(5); await d.bekle(4000); let n = a.say; a.arka(); for (let i = 0; i < 600; i++) { a.S.altin++; a.kaydet(); await d.bekle(100); } dogru(a.say - n <= 12, 'yazış sayısı ' + (a.say - n)); await d.bekle(11000); esit(JSON.parse(JSON.parse(d.sunucu[K]).v).altin, a.S.altin, 'son hal');
+  a.on(); await d.bekle(3000); n = a.say; a.arka(); await d.bekle(50); esit(a.say - n, 1, 'dönüşten sonra');
+  const e = new Dunya(3), c = gizlideYazan(new Cihaz(e, 'c', { oku: 300, secim: null })); v1Bulut(e, 40, T0 - GUN); c.kv = { ...e.sunucu }; v1Koy(c, 5, T0 - 9 * GUN); c.ac(); c.oyna(1); await e.bekle(1000); dogru(c.soru, 'soru yok'); await e.bekle(5000); esit(bulut(e), 40, 'yanıt beklerken bulut');
+});
+sen('10 Öne seçilen: ilerleme eşitse yenisi, ilerleme farklıysa saat ne derse desin ileride olan; yanlış saat yalnız seçimi değiştirir', async (d) => {
+  for (const [ne, y, u, saat, t, bek] of [['eşit, bulut yeni', 39, 40, 0, GUN, 'bulut'], ['eşit, bulut eski', 39, 40, 0, -GUN, 'cihaz'], ['eşit, saat 5 yıl geride', 39, 40, -1825 * GUN, -GUN, 'bulut'], ['cihaz ileride, bulut yeni', 50, 40, 0, GUN, 'cihaz'], ['bulut ileride ama eski', 5, 40, 0, -GUN, 'bulut'], ['bulut ileride, saat ileride', 5, 40, 1825 * GUN, -GUN, 'bulut']]) for (const s of ['cihaz', 'bulut']) {
+    const e = new Dunya(3), c = new Cihaz(e, 'c', { oku: 300, secim: null, saat, ayar: { ESITLE_OZET: OZ } }); e.sunucu[K] = JSON.stringify({ t: T0 + t, v: kayitJ(u, { altin: 9 }) }); c.kv = { ...e.sunucu }; v1Koy(c, y, T0 - 9 * GUN); c.ac(); c.oyna(1); await e.bekle(1000); dogru(c.soru, ne + ': soru yok'); esit(seciliMi(c), bek, ne);
+    c.yanitla(s); await e.bekle(4000); esit([c.yerel(), c.yedek(), bulut(e)], s === 'cihaz' ? [y + 1, [u], y + 1] : [u, [y + 1], u], ne + ' ' + s);
+  }
+});
 const ikiV1 = async (d, a5, b5, once) => {                            // ikisi de v1'le çevrimdışı oynadı, sonra güncellendi; "once" ilk çevrimiçi olan
   v1Bulut(d, 20, T0 - GUN); const l = ['a', 'b'].map((ad) => { const c = new Cihaz(d, ad, { secim: null, betik: V1 }); v1Koy(c, 20, T0 - GUN); return c; });
   for (const c of l) c.ac(); await d.bekle(3000); for (const c of l) c.ag_(false); const [a, b] = l; if (a5) a.oyna(a5); await d.bekle(3000); if (b5) b.oyna(b5); if (a5 && b5) { await d.bekle(1000); const c = a5 < b5 ? a : b; c.S.altin += 500; c.kaydet(); } await d.bekle(5000);
