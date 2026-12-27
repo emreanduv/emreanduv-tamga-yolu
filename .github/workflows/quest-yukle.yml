@@ -1,0 +1,66 @@
+name: Quest yükleme (ortak)
+# Bütün ürünlerin Quest yüklemesi bu akıştan geçer; ürünün deposunda yalnız çağıran kısa akış durur ve elle başlatılır.
+# Atlanan adım yok: sır, paket ya da sürüm tutmazsa iş kırmızı biter.
+on:
+  workflow_call:
+    inputs:
+      uygulama: { description: "Meta uygulama kimliği (gizli değil)", type: string, required: true }
+      etiket: { description: "Releases etiketi", type: string, required: true }
+      paket: { description: "Beklenen paket adı", type: string, required: true }
+      surum: { description: "Beklenen sürüm adı", type: string, required: true }
+      kanal: { description: "ALPHA, BETA, RC ya da LIVE", type: string, required: true }
+      yas: { description: "Yaş grubu", type: string, default: "TEENS_AND_ADULTS" }
+      not: { description: "Sürüm notu (İngilizce)", type: string, required: true }
+    secrets:
+      META_APP_SECRET: { required: false }
+permissions:
+  contents: read
+concurrency:
+  group: quest-yukle-${{ inputs.paket }}
+  cancel-in-progress: false
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UYGULAMA: ${{ inputs.uygulama }}
+      ETIKET: ${{ inputs.etiket }}
+      PAKET: ${{ inputs.paket }}
+      SURUM: ${{ inputs.surum }}
+      KANAL: ${{ inputs.kanal }}
+      YAS: ${{ inputs.yas }}
+      NOT: ${{ inputs.not }}
+    steps:
+      - name: Girdiler ve sır
+        env: { S: "${{ secrets.META_APP_SECRET }}" }
+        run: |
+          dur() { echo "::error::$1"; exit 1; }
+          [ -n "$S" ] || dur "Meta uygulama sırrı yok; hiçbir şey yüklenmedi"
+          [[ "$UYGULAMA" =~ ^[0-9]{10,20}$ ]] || dur "Meta uygulama kimliği eksik ya da yanlış"
+          case "$KANAL" in ALPHA|BETA|RC|LIVE) ;; *) dur "Kanal yanlış: $KANAL" ;; esac
+          [ -n "$NOT" ] || dur "Sürüm notu boş"
+      - name: Paketi al ve denetle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          dur() { echo "::error::$1"; exit 1; }
+          mkdir "$RUNNER_TEMP/apk"
+          gh release download "$ETIKET" -R "${{ github.repository }}" -p '*.apk' -D "$RUNNER_TEMP/apk"
+          mapfile -t D < <(ls "$RUNNER_TEMP"/apk/*.apk)
+          [ ${#D[@]} = 1 ] || dur "Etikette tek APK olmalı, ${#D[@]} var"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "${D[0]}" || dur "APK imzasız"
+          "$BT/aapt" dump badging "${D[0]}" > "$RUNNER_TEMP/kunye.txt"; grep -m1 '^package:' "$RUNNER_TEMP/kunye.txt"
+          grep -qE "^package: name='${PAKET//./\\.}' versionCode='[0-9]+' versionName='${SURUM//./\\.}'" "$RUNNER_TEMP/kunye.txt" || dur "Paket $PAKET $SURUM değil"
+          echo "APK=${D[0]}" >> "$GITHUB_ENV"
+      - name: Meta komut satırı aracı
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/ovr-platform-util" "https://www.oculus.com/download_app/?id=5159709737372459"
+          chmod +x "$RUNNER_TEMP/ovr-platform-util"; "$RUNNER_TEMP/ovr-platform-util" version
+      - name: Yükle
+        env: { S: "${{ secrets.META_APP_SECRET }}" }
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/ovr-platform-util" upload-quest-build --app-id "$UYGULAMA" --app-secret "$S" \
+            --apk "$APK" --channel "$KANAL" --age-group "$YAS" --notes "$NOT" --disable-progress-bar true
+          echo "### $PAKET $SURUM → $KANAL kanalına yüklendi" >> "$GITHUB_STEP_SUMMARY"

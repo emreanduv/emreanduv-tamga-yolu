@@ -1,0 +1,62 @@
+name: Quest paketi (imzala, denetle, Releases'a koy)
+description: Bütün ürünlerin Meta Quest APK'sı buradan geçer. İmzasız, yanlış adlı ya da yanlış sürümlü paket kırmızı biter.
+inputs:
+  apk: { description: "Girdi APK", required: true }
+  ad: { description: "Dosya ve etiket ön adı (ör. kaptan-mecit-3)", required: true }
+  baslik: { description: "Releases başlığındaki ürün adı", required: true }
+  paket: { description: "Beklenen paket adı", required: true }
+  surum: { description: "Beklenen sürüm adı", required: true }
+  kod: { description: "Beklenen sürüm kodu", required: true }
+  kaynak: { description: "Paketin alındığı commit ya da web adresi", required: true }
+  anahtar: { description: "Base64 jks; APK derlemede imzalandıysa boş", default: "" }
+  sifre: { description: "Anahtar şifresi", default: "" }
+  assetlinks: { description: "true: web'i saran uygulama, imza assetlinks.json ile eşleşmeli", default: "false" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        K: ${{ inputs.anahtar }}
+        P: ${{ inputs.sifre }}
+        APK: ${{ inputs.apk }}
+        AD: ${{ inputs.ad }}
+        BASLIK: ${{ inputs.baslik }}
+        PAKET: ${{ inputs.paket }}
+        SURUM: ${{ inputs.surum }}
+        KOD: ${{ inputs.kod }}
+        KAYNAK: ${{ inputs.kaynak }}
+        ASSETLINKS: ${{ inputs.assetlinks }}
+      run: |
+        set -euo pipefail
+        dur() { echo "::error::$1"; exit 1; }
+        BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+        T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+        CIK="$T/$AD-quest-$SURUM-$KOD.apk"
+        if [ -n "$K" ]; then
+          [ -n "$P" ] || dur "İmza şifresi boş"
+          printf '%s' "$K" | base64 -d > "$T/k.jks"
+          A=$(keytool -list -keystore "$T/k.jks" -storepass "$P" 2>/dev/null | grep -i PrivateKeyEntry | head -1 | cut -d, -f1 || true)
+          [ -n "$A" ] || dur "İmza anahtarı açılamadı (şifre ya da dosya hatalı)"
+          "$BT/zipalign" -f -p 4 "$APK" "$T/hizali.apk"
+          "$BT/apksigner" sign --ks "$T/k.jks" --ks-pass env:P --key-pass env:P --ks-key-alias "$A" --out "$CIK" "$T/hizali.apk"
+        else
+          cp "$APK" "$CIK"
+        fi
+        "$BT/apksigner" verify --print-certs "$CIK" > "$T/imza.txt" 2>&1 || dur "APK imzasız ya da imzası bozuk; Meta kabul etmez"
+        ! grep -qi 'Android Debug' "$T/imza.txt" || dur "APK deneme anahtarıyla imzalı"
+        IZ=$(grep -m1 -oiE 'SHA-256 digest: [0-9a-f]{64}' "$T/imza.txt" | awk '{print tolower($3)}')
+        "$BT/aapt" dump badging "$CIK" > "$T/kunye.txt"
+        grep -m1 '^package:' "$T/kunye.txt"
+        grep -q "^package: name='$PAKET' versionCode='$KOD' versionName='$SURUM'" "$T/kunye.txt" || dur "Paket adı, sürüm ya da kod beklenenden farklı: $PAKET $SURUM ($KOD)"
+        if [ "$ASSETLINKS" = true ]; then
+          curl -fsS https://emreanduv.github.io/.well-known/assetlinks.json | python3 -c '
+        import json, sys
+        paket, iz = sys.argv[1:]
+        izler = [f.replace(":", "").lower() for x in json.load(sys.stdin) if x["target"].get("package_name") == paket for f in x["target"]["sha256_cert_fingerprints"]]
+        sys.exit(0 if iz in izler else 1)' "$PAKET" "$IZ" || dur "assetlinks.json'da $PAKET için bu imza yok; uygulama tam ekran açılmaz (imza $IZ)"
+        fi
+        ETIKET="quest-$AD-$SURUM-$KOD-${{ github.run_number }}"
+        gh release create "$ETIKET" -R "${{ github.repository }}" --prerelease --title "$BASLIK Quest $SURUM ($KOD)" \
+          --notes "Meta Quest için imzalı APK. Kaynak: $KAYNAK" "$CIK"
+        echo "### $BASLIK Quest $SURUM ($KOD): imzalı paket hazır, etiket \`$ETIKET\`" >> "$GITHUB_STEP_SUMMARY"
