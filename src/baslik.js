@@ -1,7 +1,7 @@
 // Başlık ekranı ve Dede Korkut'un açılış konuşması
 import { G, GIRIS } from './motor.js';
 import { GW, GH, yaz, ok, kalip, kisiKalip, kagit } from './grafik.js';
-import { D, kayitVar, yukle, yeniOyun } from './durum.js';
+import { D, kayitVar, yukle, yeniOyun, yeniOyunIzni } from './durum.js';
 import { YARATIK } from './veri.js';
 import { SES, muzik, vox } from './ses.js';
 import { Dunya } from './dunya.js';
@@ -37,10 +37,7 @@ export class Baslik {
         if (s === 'NASIL OYNANIR') { await nasilOynanir(); this.mesgul = false; return; }
         if (s === 'TAM SÜRÜM') { await tamSurumEkrani(); this.secenekKur(); this.mesgul = false; return; }
         if (s === 'DEVAM') { if (!yukle()) { this.secenekKur(); this.mesgul = false; return; } await G.karart(0.08); G.degistir(new Dunya()); await G.ac(0.08); setTimeout(() => vox('basla'), 1200); return; }
-        if (kayitVar()) {
-          const c = await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR'], { bas: 1 });
-          if (c !== 0) { this.mesgul = false; return; }
-        }
+        if (!(await yeniOyunIzni(G))) { this.mesgul = false; return; }
         await G.karart(0.08); G.degistir(new Giris()); await G.ac(0.08);
       })();
     }
