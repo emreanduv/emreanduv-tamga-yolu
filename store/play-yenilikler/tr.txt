@@ -1,3 +1,7 @@
+Yazılar aydınlık ve koyu temada, telefonda ve bilgisayarda daha okunur.
+
 "Verilerimi sil" artık yolculuğu gerçekten siler; oyun baştan başlar.
 
-Yazılar aydınlık ve koyu temada, telefonda ve bilgisayarda daha okunur. Başlık ekranı uzun telefonlarda yeniden yerleştirildi.
+Kaydın daha güvende: açılamayan bir kayıt varsa yeni oyun başlamadan önce kopyası saklanır.
+
+Başlık ekranı uzun telefonlara daha iyi oturur.

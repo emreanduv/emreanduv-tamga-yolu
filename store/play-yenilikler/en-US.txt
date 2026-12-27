@@ -1,3 +1,7 @@
+Text is easier to read in light and dark themes, on phones and computers. Menu text that was still in Turkish is now in English.
+
 "Delete my data" now really erases your journey, and the game starts over.
 
-Text is easier to read in light and dark themes, on phones and computers. The title screen now fits tall phones better.
+Your save is safer: if a save cannot be opened, a copy is kept before a new game begins.
+
+The title screen fits tall phones better.
