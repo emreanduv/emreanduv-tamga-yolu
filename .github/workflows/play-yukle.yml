@@ -5,7 +5,7 @@ name: Google Play'e yükle
 # Ortak betik: emreanduv/emreanduv-tamga-yolu ortak/play/ (birebir kopyalanır). Repoda anahtar yoktur.
 # Giriş kurulamazsa ya da imzalı paket yoksa iş kırmızı biter: Play'e hiçbir şey gitmemiştir.
 # Bir sürüm incelemedeyse ona dokunulmaz ama yenisi de gitmediği için iş kırmızı biter.
-# Aynı kod zaten kanaldaysa uyarı yazılır, iş yeşil kalır.
+# Aynı kod kanalda zaten yayındaysa iş yeşil kalır; kod daha küçükse ya da yalnız taslaktaysa kırmızı biter.
 on:
   workflow_run:
     workflows: ["Android (Google Play / Meta Quest paketi)"]

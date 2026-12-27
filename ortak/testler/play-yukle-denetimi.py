@@ -34,9 +34,9 @@ modul("google.auth.transport"); modul("google.auth.transport.requests", Request=
 paket = tempfile.NamedTemporaryFile(suffix=".aab")
 
 
-def kos(kanallar, *arg, gonder=None, kod=50, yukleme=None, env_kanal=None, bayrak=None):
+def kos(kanallar, *arg, gonder=None, kod=50, yukleme=None, yayin="completed", env_kanal=None, bayrak=None):
     durum.clear()
-    durum.update(kanallar=[{"track": t, "releases": [{"versionCodes": [str(v)], "status": "completed"}] if v else []} for t, v in kanallar.items()],
+    durum.update(kanallar=[{"track": t, "releases": [{"versionCodes": [str(v)], "status": yayin}] if v else []} for t, v in kanallar.items()],
                  yukleme=yukleme or Yanit(200, {"versionCode": kod}), gonder=gonder or Yanit(200, {"id": "d1"}))
     for a in ("KANAL", "PLAY_SERVICE_ACCOUNT_JSON", "GITHUB_STEP_SUMMARY"): os.environ.pop(a, None)
     os.environ["PAKET"] = "com.ornek.deneme"
@@ -83,6 +83,11 @@ for ad, g in [
     ("yetki yok", hata("The caller does not have permission", 403)), ("403 ile gelen inceleme iletisi", hata(INC, 403)),
     ("sunucu hatası, JSON değil", Yanit(502, "<html>review</html>")), ("biçimsiz JSON", Yanit(400, '["review"]')), ("boş yanıt", Yanit(500, ""))]:
     c, y, d = kos({"alpha": 20}, "otomatik", gonder=g); bak(f"gönderme hatası ({ad}): kırmızı", c == 1 and "::error::" in y and "::warning::" not in y)
-c, y, d = kos({"alpha": 50}, "otomatik"); bak("aynı kod zaten kanalda: uyarı, gönderilmez", c == 0 and "::warning::" in y and "gonderildi" not in d)
+for ad, eski, yayin, kirmizi in [
+    ("aynı kod kanalda yayında", 50, "completed", False), ("aynı kod kademeli yayında", 50, "inProgress", False),
+    ("aynı kod yalnız taslakta", 50, "draft", True), ("aynı kod durdurulmuş", 50, "halted", True),
+    ("kanalda daha büyük kod var", 51, "completed", True), ("taslakta daha büyük kod var", 51, "draft", True)]:
+    c, y, d = kos({"alpha": eski}, "alpha", yayin=yayin)
+    bak(f"{ad}: gönderilmez, {'kırmızı' if kirmizi else 'yeşil'}", c == int(kirmizi) and ("::error::" in y) == kirmizi and ("zaten yayında" in y) != kirmizi and "gonderildi" not in d and d.get("silindi"))
 c, y, d = kos({"alpha": 20}, "otomatik", yukleme=hata("Version code 50 has already been used.", 403)); bak("paket yüklenemezse kırmızı", c == 1 and "gonderildi" not in d)
 print(f"KALDI ({kotu})" if kotu else "GEÇTİ"); sys.exit(1 if kotu else 0)

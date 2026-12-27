@@ -12,7 +12,8 @@ Ortam: PAKET (zorunlu), KANAL (otomatik | production | beta | alpha | internal |
   ("1.2.3:" başlık satırı atılır, Play sınırı 500).
 - İncelemedeki sürüme dokunulmaz (ERROR_IF_IN_REVIEW). Gönderilemeyen her sürüm, "zaten incelemede" yanıtı dahil,
   kırmızı biter: Play'e yeni sürüm gitmemiştir.
-- Aynı ya da küçük sürüm kodu zaten o kanaldaysa yüklenmez.
+- Aynı kod o kanalda zaten yayındaysa yüklenmez, iş yeşil biter. Kod daha küçükse ya da aynı kod yalnız taslaktaysa
+  (yayımlanmamışsa) kırmızı biter.
 """
 import json, os, sys, pathlib
 import requests, google.auth
@@ -99,9 +100,15 @@ def main():
                    headers={"Content-Type": "application/octet-stream"}, timeout=1200)
     kod = int(kontrol(r, "AAB yüklenemedi (imzalı mı, yükleme anahtarı Play'deki ile aynı mı?)")["versionCode"])
     if kod <= eski:
-        print(f"::warning::'{kanal}' zaten kod {eski} taşıyor; {kod} gönderilmedi.")
         s.delete(E)
-        return
+        yayinda = {int(k) for t in kanallar if t["track"] == kanal for rel in t.get("releases", [])
+                   if rel.get("status") in ("completed", "inProgress") for k in rel.get("versionCodes", [])}
+        if kod == eski and kod in yayinda:
+            print(f"::warning::Kod {kod} '{kanal}' kanalında zaten yayında; yeniden gönderilmedi.")
+            return
+        neden = f"kanaldaki en büyük kod {eski}, bu paket daha eski" if kod < eski else "aynı kod kanalda ama yayında değil (taslak ya da durdurulmuş)"
+        print(f"::error::Kod {kod} '{kanal}' kanalına gönderilmedi: {neden}.")
+        sys.exit(1)
     kayit = {"name": f"{surum} ({kod})" if surum else str(kod), "versionCodes": [str(kod)], "status": "completed"}
     n = notlar()
     if n:
