@@ -5,7 +5,7 @@
   quest-denet.py yukle  <kunye.json> <kanal> <yuklenen>   yüklerken: üsttekiler + yazılı onay; uygulama kimliğini yazar
 
 kunye.json: {paket, surum, kod, commit, imza, apk_sha256}, APK'nın kendisinden okunur (commit hariç).
-yuklenen: depoda Meta'ya yüklendi işareti taşıyan sürüm kodları, virgülle (boş olabilir).
+yuklenen: depoda "Meta'ya gönderildi" işareti taşıyan sürüm kodları, virgülle (boş olabilir).
 """
 import datetime, json, os, re, sys
 
@@ -45,7 +45,7 @@ def yukle(kayit, k, kanal, yuklenen=()):
         o = s.get("onay")
         if not isinstance(o, dict):
             raise Dur(f"{kanal} için Emre'nin yazılı onayı kayıtta yok")
-        for alan in ("surum", "kod", "commit"):
+        for alan in ("surum", "kod", "commit", "apk_sha256"):
             if str(o.get(alan)) != str(k[alan]):
                 raise Dur(f"Onaylanan {alan} {o.get(alan)}, paketteki {k[alan]}")
         if not isinstance(o.get("kanallar"), list) or kanal not in o["kanallar"]:

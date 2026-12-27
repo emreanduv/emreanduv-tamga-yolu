@@ -14,7 +14,7 @@ on:
     secrets:
       META_APP_SECRET: { required: false }
 permissions:
-  contents: write # yüklenen sürüme "Meta'ya yüklendi" işareti konur
+  contents: write # gönderilen sürüme "Meta'ya gönderildi" işareti konur
 concurrency:
   group: quest-yukle-${{ inputs.paket }}
   cancel-in-progress: false
@@ -73,6 +73,13 @@ jobs:
         run: |
           curl -fsSL -o "$RUNNER_TEMP/ovr-platform-util" "https://www.oculus.com/download_app/?id=5159709737372459"
           chmod +x "$RUNNER_TEMP/ovr-platform-util"; "$RUNNER_TEMP/ovr-platform-util" version
+      # İşaret yüklemeden önce konur: yükleme yarıda kalsa da aynı kod ikinci kez kapıdan geçmez, yeni kodla paketlenir.
+      - name: Gönderildi işareti
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          M="$RUNNER_TEMP/meta-$PAKET-$KOD-$KANAL.json"
+          cp "$RUNNER_TEMP/apk/kunye.json" "$M"
+          gh release upload "$ETIKET" "$M" -R "$GITHUB_REPOSITORY"
       - name: Yükle
         env: { S: "${{ secrets.META_APP_SECRET }}" }
         run: |
@@ -80,9 +87,3 @@ jobs:
           "$RUNNER_TEMP/ovr-platform-util" upload-quest-build --app-id "$UYGULAMA" --app-secret "$S" \
             --apk "$APK" --channel "$KANAL" --age-group "$YAS" --notes "$NOT" --disable-progress-bar true
           echo "### $PAKET $SURUM → $KANAL kanalına yüklendi" >> "$GITHUB_STEP_SUMMARY"
-      - name: Yüklendi işareti
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          M="$RUNNER_TEMP/meta-$PAKET-$KOD-$KANAL.json"
-          cp "$RUNNER_TEMP/apk/kunye.json" "$M"
-          gh release upload "$ETIKET" "$M" -R "$GITHUB_REPOSITORY"
