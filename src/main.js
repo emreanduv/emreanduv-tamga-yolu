@@ -37,6 +37,7 @@ import { YARATIK, ESYA, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
 import { muzik, muzikBilgi } from './ses.js';
+window.TAMGA_YARATIK = YARATIK; // eşitleme penceresi (index.html): bu sürümün tanımadığı yoldaşı taşıyan kayıt açılamaz sayılır
 
 // Onaylı klasik kumanda ölçüsü (Kurt Yolu 1.3.5): telefonda dik tutulunca ekran, kumandanın (≈236 px) üstünde kalan
 // kutuyu boşluksuz doldurur; görüş yüksekliği 224'ten uzar. Ölçü yerleşim oturunca alınır, cihazda saklanır.

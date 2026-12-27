@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="tr">
 <head><script src="./ses-kurtarici.js?v=6"></script><script src="./ses-ayar.js"></script><script src="./grafik-ayar.js"></script><script src="./web-kilit.js"></script><script src="./his.js"></script><script src="./titresim.js"></script>
-<meta charset="utf-8"><script src="esitle.js"></script>
+<meta charset="utf-8"><script src="esitle.js?v=2"></script>
+<script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
+window.ESITLE_DIL=()=>localStorage.getItem('tamga-yolu-dil')||navigator.language;
+window.ESITLE_OZET=(k,d)=>{const e=d==='en';let s;try{s=JSON.parse(k['tamga-yolu-kayit-v1'])}catch(h){}if(!s||typeof s!=='object')return{metin:k['tamga-yolu-kayit-v1']?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
+if(!Array.isArray(s.takim)||s.takim.concat(s.agil===undefined?[]:s.agil).some(m=>!m||!m.id||(window.TAMGA_YARATIK&&!TAMGA_YARATIK[m.id])))return{metin:e?'Unreadable save':'Açılamayan kayıt',puan:-1};
+const t=(Array.isArray(s.tamgalar)?s.tamgalar:[]).filter(Boolean).length,n=+s.sure||0,q=Math.floor(n/60);return{metin:t+(e?' tamgas · time ':' tamga · süre ')+Math.floor(q/60)+':'+String(q%60).padStart(2,'0'),puan:t*1e9+n}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#120d08">
 <title>Tamga Yolu</title>
