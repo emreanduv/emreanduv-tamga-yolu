@@ -34,13 +34,12 @@ modul("google.auth.transport"); modul("google.auth.transport.requests", Request=
 paket = tempfile.NamedTemporaryFile(suffix=".aab")
 
 
-def kos(kanallar, *arg, onay=None, gonder=None, kod=50, yukleme=None, env_kanal=None, bayrak=None):
+def kos(kanallar, *arg, gonder=None, kod=50, yukleme=None, env_kanal=None, bayrak=None):
     durum.clear()
     durum.update(kanallar=[{"track": t, "releases": [{"versionCodes": [str(v)], "status": "completed"}] if v else []} for t, v in kanallar.items()],
                  yukleme=yukleme or Yanit(200, {"versionCode": kod}), gonder=gonder or Yanit(200, {"id": "d1"}))
-    for a in ("ONAY", "KANAL", "PLAY_SERVICE_ACCOUNT_JSON", "GITHUB_STEP_SUMMARY"): os.environ.pop(a, None)
+    for a in ("KANAL", "PLAY_SERVICE_ACCOUNT_JSON", "GITHUB_STEP_SUMMARY"): os.environ.pop(a, None)
     os.environ["PAKET"] = "com.ornek.deneme"
-    if onay is not None: os.environ["ONAY"] = onay
     if env_kanal: os.environ["KANAL"] = env_kanal
     sys.argv = ["play-yukle.py", bayrak or paket.name, *arg]; cikti, cikis = io.StringIO(), 0
     with contextlib.redirect_stdout(cikti):
@@ -61,29 +60,22 @@ def bak(ad, ok):
 
 
 for ad, kanallar, hedef in [
-    ("üretimde ve kapalı testte sürüm var → alpha", {"production": 40, "beta": 30, "alpha": 20, "internal": 45}, "alpha"),
-    ("yalnız üretimde sürüm var → internal", {"production": 40, "alpha": 0}, "internal"),
-    ("açık test daha ileride → yine alpha", {"beta": 40, "alpha": 20}, "alpha"),
-    ("yalnız açık test → internal", {"beta": 40}, "internal"),
-    ("özel kapalı kanal daha ileride → o", {"alpha": 20, "testciler": 30, "production": 40}, "testciler"),
-    ("eşitse alpha", {"testciler": 30, "alpha": 30}, "alpha"),
-    ("saat, TV üretim kanalı seçilmez", {"wear:production": 48, "alpha": 20}, "alpha"),
+    ("üretimde sürüm var → üretim (G135)", {"production": 40, "beta": 45, "alpha": 20, "internal": 48}, "production"),
+    ("üretim boş, kapalı testte sürüm var → alpha", {"production": 0, "alpha": 20, "internal": 45}, "alpha"),
+    ("açık test daha ileride → beta", {"beta": 40, "alpha": 20}, "beta"),
+    ("özel kapalı kanal daha ileride → o", {"alpha": 20, "testciler": 30}, "testciler"),
+    ("yalnız dahili test → internal", {"internal": 40}, "internal"),
     ("hiç sürüm yok → internal", {}, "internal")]:
-    for o in (None, "EVET"):
-        c, y, d = kos(kanallar, "otomatik", "1.2.3", onay=o)
-        bak(f"otomatik: {ad} (onay {o})", c == 0 and d.get("kanal") == hedef and "gonderildi" in d)
-c, y, d = kos({"production": 40}); bak("kanal hiç verilmezse de üretim değil", d.get("kanal") == "internal")
-for kanal in ("production", "Production", " production ", "wear:production"):
-    for o in (None, "", "evet", "HAYIR", "production"):
-        c, y, d = kos({"production": 40}, kanal, onay=o)
-        bak(f"{kanal!r}, onay {o!r}: kırmızı, Google'a bağlanmaz", c == 1 and "::error::" in y and not d.get("baglandi"))
-c, y, d = kos({"production": 40}, env_kanal="production"); bak("ortamdan gelen production da onaysız gitmez", c == 1 and not d.get("baglandi"))
-c, y, d = kos({"production": 40}, "production", "1.2.3", onay="EVET"); bak("production + EVET: üretime gider", c == 0 and d.get("kanal") == "production" and "gonderildi" in d)
-c, y, d = kos({"production": 40}, "production", bayrak="--deneme"); bak("bağlantı denemesi hiçbir şey yüklemez", c == 0 and "yuklendi" not in d and "gonderildi" not in d and d.get("silindi"))
+    c, y, d = kos(kanallar, "otomatik", "1.2.3")
+    bak(f"otomatik: {ad}", c == 0 and d.get("kanal") == hedef and "gonderildi" in d)
+c, y, d = kos({"production": 40}); bak("kanal verilmezse otomatik", c == 0 and d.get("kanal") == "production")
+c, y, d = kos({"production": 40, "alpha": 20}, "alpha"); bak("elle seçilen kanal geçerli", c == 0 and d.get("kanal") == "alpha")
+c, y, d = kos({"production": 40, "alpha": 20}, env_kanal="alpha"); bak("ortamdan gelen kanal geçerli", c == 0 and d.get("kanal") == "alpha")
+c, y, d = kos({"production": 40}, "otomatik", bayrak="--deneme"); bak("bağlantı denemesi hiçbir şey yüklemez", c == 0 and "yuklendi" not in d and "gonderildi" not in d and d.get("silindi"))
 
 INC = "You already have changes in review. Cancel this review or wait for it to complete before you try again."
 for ad, g in [("belgedeki yanıt", hata(INC, sebep="CHANGES_ALREADY_IN_REVIEW")), ("yalnız ileti", hata(INC)), ("yalnız sebep kodu", hata("…", sebep="CHANGES_ALREADY_IN_REVIEW"))]:
-    c, y, d = kos({"alpha": 20}, "otomatik", gonder=g); bak(f"zaten incelemede ({ad}): uyarı, yeşil", c == 0 and "::warning::" in y and "::error::" not in y and "incelemeye gönderildi" not in y and d.get("silindi"))
+    c, y, d = kos({"alpha": 20}, "otomatik", gonder=g); bak(f"zaten incelemede ({ad}): kırmızı", c == 1 and "::error::" in y and "zaten incelemede" in y and "::warning::" not in y and "incelemeye gönderildi" not in y and d.get("silindi"))
 for ad, g in [
     ("incelemeye kendiliğinden gönderilemez", hata("Changes cannot be sent for review automatically. Please set the query parameter changesNotSentForReview to true. Once committed, the changes in this edit can be sent for review from the Google Play Console UI.")),
     ("changesNotSentForReview verilmemeli", hata("Changes are sent for review automatically. The query parameter changesNotSentForReview must not be set.")),
