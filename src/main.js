@@ -6,7 +6,7 @@ import { Baslik } from './baslik.js';
 import { bulutBaslat } from './bulut.js';
 import { ANAHTAR } from './durum.js';
 import { dilDegisince, dilAl } from './dil.js';
-import { D, kaydet, kaydiKapat } from './durum.js';
+import { D, kaydet, kaydiKapat, kayitOzeti } from './durum.js';
 import { HARITA } from './haritalar.js';
 import './acilis.js';
 import './bolum2.js';
@@ -37,6 +37,9 @@ import { YARATIK, ESYA, yeniYoldas, hesapla } from './veri.js';
 import { Dunya } from './dunya.js';
 import { savas } from './savas.js';
 import { muzik, muzikBilgi } from './ses.js';
+
+// iCloud ile çakışınca açılan pencerede her kaydın yanında ne olduğu yazar, ilerideki seçili gelir (ortak/esitle.js)
+window.ESITLE_OZET = kayitOzeti; window.ESITLE_DIL = dilAl;
 
 // Onaylı klasik kumanda ölçüsü (Kurt Yolu 1.3.5): telefonda dik tutulunca ekran, kumandanın (≈236 px) üstünde kalan
 // kutuyu boşluksuz doldurur; görüş yüksekliği 224'ten uzar. Ölçü yerleşim oturunca alınır, cihazda saklanır.

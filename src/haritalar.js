@@ -2,7 +2,7 @@
 // Karolar: . çimen  , çiçek  " uzun ot  : yol  # ağaç  ~ su  = çit  r kaya  v basamak (yalnız aşağı atlanır)
 //          ^ yar  M mağara  T tabela  b köprü | iç: w duvar z zemin k kilim e çıkış m masa o ocak s sandık y döşek c tezgâh/taş x taş zemin
 import { G, GIRIS } from './motor.js';
-import { D, kaydet, esyaEkle, esyaKullan, hepsiniIyilestir, yakala, gor } from './durum.js';
+import { D, kaydet, esyaEkle, esyaKullan, hepsiniIyilestir, yakala, gor, haritaBildir } from './durum.js';
 import { YARATIK, yeniYoldas } from './veri.js';
 import { SES, muzik, vox } from './ses.js';
 import { kalip, yaz, kutu, GW, GH } from './grafik.js';
@@ -513,6 +513,7 @@ export const HARITA = {
     ],
   },
 };
+haritaBildir(HARITA);
 
 // ---- Senaryo parçaları ----
 async function yoldasSec(w, id) {

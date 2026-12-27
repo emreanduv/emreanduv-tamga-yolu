@@ -19,7 +19,7 @@ import { HARITA, aktifHarita } from './src/harita3d.js';
 import { w, heybeEylemi, akisGuncelle, akisA, serbest, yeniOyunBaslat, devamEt, kayitVar, denemeHazirla } from './src/akis.js';
 import { G, klasikA, klasikTick } from './src/kopru/motor.js';
 import { startMenu } from './src/kopru/menuler.js';
-import { yeniOyun, D } from '../src/durum.js';
+import { yeniOyun, D, yeniOyunIzni } from '../src/durum.js';
 import { yeniYoldas, HAMLE, YARATIK } from '../src/veri.js';
 import { t as klasikT } from '../src/dil.js';
 import { GW, GH } from '../src/grafik.js';
@@ -145,8 +145,8 @@ $('basla').addEventListener('click', async () => {
   if (kayitVar()) {
     const i = await menuAc(null, [{ html: klasikT('DEVAM') }, { html: klasikT('YENİ OYUN') }], { sutun: 1 });
     if (i === 0) yeni = false;
-    else if (await G.sor('Yeni oyun başlarsa eski kayıt silinir. Emin misin?', ['EVET', 'HAYIR']) !== 0) yeni = false;
-  }
+    else if (!(await yeniOyunIzni(G))) yeni = false;
+  } else if (!(await yeniOyunIzni(G))) { location.reload(); return; }   // daha yeni sürümün kaydı: üstüne yazılmaz
   if (yeni) yeniOyunBaslat(); else devamEt();
   await G.ac(0.06);
 });
