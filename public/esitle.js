@@ -314,7 +314,11 @@
       var o = icerir(c, m.c), biz = icerir(m.c, c);
       if (o && biz && bh === m.b) return gercek ? 'gonder' : '';    // bulut bıraktığımız gibi
       if (biz && !o) return 'gonder';                               // bulut bizden eski (yazış ulaşmamış ya da eski kopya gelmiş)
-      if (o && !biz && !gercek && !m.x) return 'al';                // bulut bizim üstümüze ilerlemiş
+      if (o && !biz && !gercek && !m.x) {
+        // v1'den yeni geçmiş cihazın sayacı yoktur: öteki cihaz bu kaydı ('1' damgası) görmeden ilerlemiş olabilir
+        if (buyuk && !m.d && v != null && b.v != null && JSON.stringify(m.c) === '{}' && +c['1'] !== m.t) { r = kars(v, b.v); if (r[0] && r[1]) return 'sor'; }
+        return 'al';                                                // bulut bizim üstümüze ilerlemiş
+      }
     } else if (bh === m.b) return gercek ? 'gonder' : '';
     // Silme, silindiği anda bulutta olan her şeyi kapsar; silmeden sonra başka cihazda oynanmışsa sorulur
     if (m.x) return +b.t > m.x && buyuk ? 'sor' : 'kal';
@@ -324,6 +328,7 @@
     if (!gercek && (!c || (+c['1'] || 0) > (+m.c['1'] || 0))) {
       if (b.v == null) return +b.t > m.t || !buyuk ? 'al' : 'sor';
       if (HAK.test(k) && r[0] !== r[1]) return r[0] > r[1] ? 'kal' : 'al';
+      if (buyuk && !m.d && r[0] && r[1]) return 'sor';              // v1 yazışı ulaşmadan güncellenmiş: iki taraf da ayrı ayrı ileride
       if (!buyuk || r[0] === r[1]) return +b.t > m.t ? 'al' : buyuk && r[0] ? 'sor' : 'kal';
       if (r[1] > r[0]) return 'al';
       return +b.t > m.t ? 'sor' : 'kal';                            // eski sürüm daha geride bir kaydı daha yeni diye yazmışsa sorulur

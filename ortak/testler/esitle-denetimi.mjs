@@ -326,6 +326,19 @@ sen('7 Yanıttan sonra gerçekten ayrı ilerleme olursa yeniden sorulur; Esc "so
   const [a, b] = await v2li(d); a.kapat(); b.oyna(6); await d.bekle(6000); a.oku = 300; a.ac(); a.dokun(); await d.bekle(1000); a.olayVer('keydown', { key: 'Escape' }); a.ac(); a.dokun(); await d.bekle(1000); dogru(a.soru, 'Esc sonrası sorulmadı'); a.yanitla('cihaz'); await d.bekle(4000);
   await donBak(d, b); a.ag_(false); a.oyna(2); await d.bekle(3000); b.oyna(4); await d.bekle(3000); a.ag_(true); await d.bekle(3000); await donBak(d, a, 1); await donBak(d, b, 1); dogru(a.soru || b.soru, 'ayrı ilerleme sorulmadı');
 });
+const ikiV1 = async (d, a5, b5, once) => {                            // ikisi de v1'le çevrimdışı oynadı, sonra güncellendi; "once" ilk çevrimiçi olan
+  v1Bulut(d, 20, T0 - GUN); const l = ['a', 'b'].map((ad) => { const c = new Cihaz(d, ad, { secim: null, betik: V1 }); v1Koy(c, 20, T0 - GUN); return c; });
+  for (const c of l) c.ac(); await d.bekle(3000); for (const c of l) c.ag_(false); const [a, b] = l; if (a5) a.oyna(a5); await d.bekle(3000); if (b5) b.oyna(b5); if (a5 && b5) { await d.bekle(1000); const c = a5 < b5 ? a : b; c.S.altin += 500; c.kaydet(); } await d.bekle(5000);
+  for (const c of l) { c.kapat(); c.betik = YENI; } if (once === 'b') l.reverse(); for (const c of l) { c.ag_(true); await d.bekle(3000); } return [a, b, l];
+};
+for (const [x, y] of [[3, 6], [6, 3]]) for (const once of ['a', 'b']) for (const sira of [0, 1]) for (const oynar of [false, true]) for (const s of ['cihaz', 'bulut']) sen(`9 İki cihaz v1'le çevrimdışı ayrı oynadı (+${x}, +${y}), sonra güncellendi (${once} önce ulaşır, ${sira ? 'a' : 'b'} önce açılır${oynar ? ' ve oynar' : ''}, "${s}"): bir kez sorulur, kendiliğinden yüklenmez`, async (d) => {
+  const [a, b] = await ikiV1(d, x, y, once), l = sira ? [a, b] : [b, a], tum = () => a.sorulan.length + b.sorulan.length, seviye = [a, b].map((c) => c.yerel());
+  for (const c of l) { c.ac(); await d.bekle(3000); if (oynar && !c.soru) { c.oyna(1); await d.bekle(5000); } if (c.soru) { c.yanitla(s); await d.bekle(4000); } c.kapat(); }
+  esit([...a.sorulan, ...b.sorulan], ['İki farklı kayıt var'], 'soru'); const n = tum(); for (const c of [...l, ...l]) { await donBak(d, c, 2); if (c.soru) throw new Error('yeniden soruldu: ' + c.ad); } esit([n, tum(), a.yerel() === b.yerel()], [1, 1, true], 'soru, sonraki soru, buluştu ' + seviye);
+});
+for (const [x, y] of [[4, 0], [0, 4]]) for (const sira of [0, 1]) sen(`9 v1'le yalnız ${x ? 'a' : 'b'} oynadı, sonra ikisi güncellendi (${sira ? 'a' : 'b'} önce açılır): soru yok, ilerleme gelir`, async (d) => {
+  const [a, b] = await ikiV1(d, x, y, 'a'); for (const c of sira ? [a, b, a] : [b, a, b]) { c.ac(); await d.bekle(4000); } esit([a.yerel(), b.yerel(), a.sorulan.length + b.sorulan.length], [24, 24, 0], 'a, b, soru');
+});
 const H = 'oyun_tam', HAKLI = () => { const o = { anahtar: H, varMi: (k, v) => (k === H ? v === '1' : k === K && /"full":1/.test(v)), geldi() { o.n = (o.n || 0) + 1; } }; return { ESITLE_HAK: o }; };
 const hakKur = async (d, burada, orada, o = {}) => {
   const koyJ = (sv, h) => kayitJ(sv, h ? { full: 1 } : {}); d.sunucu[K] = JSON.stringify({ t: T0 - GUN, v: koyJ(40, orada) }); const j = koyJ(5, burada), c = new Cihaz(d, 'c', { oku: 300, secim: null, ayar: HAKLI(), ...o });
