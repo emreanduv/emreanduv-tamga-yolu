@@ -1,13 +1,13 @@
 name: Quest paketi (imzala, denetle, Releases'a koy)
-description: Bütün ürünlerin Meta Quest APK'sı buradan geçer. İmzasız, yanlış adlı ya da yanlış sürümlü paket kırmızı biter.
+description: Bütün ürünlerin Meta Quest APK'sı buradan geçer. İmzasız, yanlış adlı, yanlış sürümlü, başka anahtarlı ya da main dışından paket kırmızı biter.
 inputs:
   apk: { description: "Girdi APK", required: true }
   ad: { description: "Dosya ve etiket ön adı (ör. kaptan-mecit-3)", required: true }
   baslik: { description: "Releases başlığındaki ürün adı", required: true }
   paket: { description: "Beklenen paket adı", required: true }
   surum: { description: "Beklenen sürüm adı", required: true }
-  kod: { description: "Beklenen sürüm kodu", required: true }
-  kaynak: { description: "Paketin alındığı commit ya da web adresi", required: true }
+  kod: { description: "Beklenen sürüm kodu (son yüklenenden büyük)", required: true }
+  kaynak: { description: "Paketin derlendiği commit (40 hane, main'de)", required: true }
   anahtar: { description: "Base64 jks; APK derlemede imzalandıysa boş", default: "" }
   sifre: { description: "Anahtar şifresi", default: "" }
   assetlinks: { description: "true: web'i saran uygulama, imza assetlinks.json ile eşleşmeli", default: "false" }
@@ -30,6 +30,10 @@ runs:
       run: |
         set -euo pipefail
         dur() { echo "::error::$1"; exit 1; }
+        [[ "$KAYNAK" =~ ^[0-9a-f]{40}$ ]] || dur "Kaynak 40 haneli bir commit olmalı: $KAYNAK"
+        [ "$(git rev-parse HEAD)" = "$KAYNAK" ] || dur "Derlenen kod $KAYNAK değil"
+        D=$(gh api "repos/$GITHUB_REPOSITORY/compare/$KAYNAK...main" --jq .status)
+        case "$D" in ahead|identical) ;; *) dur "$KAYNAK main dalında değil ($D)" ;; esac
         BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
         T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
         CIK="$T/$AD-quest-$SURUM-$KOD.apk"
@@ -56,7 +60,14 @@ runs:
         izler = [f.replace(":", "").lower() for x in json.load(sys.stdin) if x["target"].get("package_name") == paket for f in x["target"]["sha256_cert_fingerprints"]]
         sys.exit(0 if iz in izler else 1)' "$PAKET" "$IZ" || dur "assetlinks.json'da $PAKET için bu imza yok; uygulama tam ekran açılmaz (imza $IZ)"
         fi
+        python3 - "$CIK" "$IZ" > "$T/kunye.json" <<'PY'
+        import hashlib, json, os, sys
+        o = os.environ
+        print(json.dumps({"paket": o["PAKET"], "surum": o["SURUM"], "kod": int(o["KOD"]), "commit": o["KAYNAK"], "imza": sys.argv[2],
+                          "apk_sha256": hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()}, indent=1))
+        PY
+        python3 "$GITHUB_ACTION_PATH/../../../ortak/quest-denet.py" paket "$T/kunye.json"
         ETIKET="quest-$AD-$SURUM-$KOD-${{ github.run_number }}"
         gh release create "$ETIKET" -R "${{ github.repository }}" --prerelease --title "$BASLIK Quest $SURUM ($KOD)" \
-          --notes "Meta Quest için imzalı APK. Kaynak: $KAYNAK" "$CIK"
+          --notes "Meta Quest için imzalı APK. Kaynak: $KAYNAK" "$CIK" "$T/kunye.json"
         echo "### $BASLIK Quest $SURUM ($KOD): imzalı paket hazır, etiket \`$ETIKET\`" >> "$GITHUB_STEP_SUMMARY"
