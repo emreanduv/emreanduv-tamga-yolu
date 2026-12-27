@@ -32,16 +32,33 @@ export function kaydet() {
   bulutYaz(json, durum.kayitZamani);
   try { localStorage.setItem(ANAHTAR, json); return true; } catch (e) { return false; }
 }
+// Kayıt açılabiliyorsa durumu, yoksa null verir. Aynı metin bir kez çözülür: başlık ekranı kayıt var mı diye sürekli bakar.
+let cozulen = null, acilir = false;
+function coz() {
+  const s = localStorage.getItem(ANAHTAR);
+  if (!s) return null;
+  const k = JSON.parse(s);
+  if (!k || !Array.isArray(k.takim)) return null;
+  const d = { ...yeniDurum(), ...k };
+  [...d.takim, ...d.agil].forEach(hesapla);
+  return d;
+}
 export function yukle() {
   try {
-    const s = localStorage.getItem(ANAHTAR);
-    if (!s) return false;
-    durum = { ...yeniDurum(), ...JSON.parse(s) };
-    [...durum.takim, ...durum.agil].forEach(hesapla);
+    const d = coz();
+    if (!d) return false;
+    durum = d;
     return true;
   } catch (e) { return false; }
 }
-export function kayitVar() { try { return !!localStorage.getItem(ANAHTAR); } catch (e) { return false; } }
+// Bozuk kayıt "var" sayılmaz: DEVAM görünüyor, basınca hiçbir şey olmuyordu
+export function kayitVar() {
+  try {
+    const s = localStorage.getItem(ANAHTAR);
+    if (s !== cozulen) { cozulen = s; acilir = false; acilir = !!coz(); }
+    return acilir;
+  } catch (e) { return false; }
+}
 export function yeniOyun() { durum = yeniDurum(); }
 
 export function esyaEkle(id, n = 1) { durum.heybe[id] = (durum.heybe[id] || 0) + n; }
