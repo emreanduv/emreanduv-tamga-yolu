@@ -291,7 +291,7 @@ export async function startMenu() {
     sec.push(['AYARLAR', ayarlar]);
     sec.push(['ANA MENÜ', 'ana']);
     sec.push(['KAPAT', null]);
-    const i = await G.secim(sec.map((s) => s[0]), GW - 100, 0);
+    const i = await G.secim(sec.map((s) => s[0]), GW - 100, 0, true, true);
     const f = sec[i][1];
     if (!f) return;
     if (f === 'ana') { /* G128: oyundan ana menüye dönüş; önce kaydedilir */

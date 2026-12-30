@@ -74,7 +74,7 @@ export class Dunya {
     if (p.hareket) return;
     const d = D();
     if (++this.rehberSay % 30 === 0 && !G.karanlik && bekleyenVar()) { this.kilitli(() => bostaKontrol()); return; }
-    if (GIRIS.basildi.start) { SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } if (this.ucusBekle) { this.ucusBekle = false; await this.ucus(); } }); return; }
+    if (GIRIS.basildi.start || G.kare < this.kolKoptu) { this.kolKoptu = 0; SES.tik(); this.kilitli(async () => { await startMenu(); if (this.oltaBekle) { this.oltaBekle = false; await this.balikTut(); } if (this.ucusBekle) { this.ucusBekle = false; await this.ucus(); } }); return; }
     if (GIRIS.basildi.a) { this.kilitli(() => this.etkilesim()); return; }
     const yon = ['yukari', 'asagi', 'sol', 'sag'].find((y) => GIRIS.tutuluyor[y]);
     if (!yon) { this.donusBekle = 0; return; }
