@@ -10,6 +10,9 @@ on:
         type: choice
         options: [play, quest]
         default: play
+      kaynak:
+        description: "Derlenecek commit (40 hane, main'de olmalı). Boşsa main'in ucu. Emre'nin denediği sürümün aynısı için."
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -17,6 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Kaynak commit
+        if: ${{ inputs.kaynak != '' }}
+        env: { KAYNAK: "${{ inputs.kaynak }}" }
+        run: |
+          [[ "$KAYNAK" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::kaynak 40 haneli commit olmalı"; exit 1; }
+          git merge-base --is-ancestor "$KAYNAK" "$GITHUB_SHA" || { echo "::error::$KAYNAK main'de yok"; exit 1; }
+          git checkout -q --detach "$KAYNAK" && git log --oneline -1
       - name: Yayın öncesi kontrol
         shell: bash
         env: { SURUM: "${{ inputs.version_name }}" }
