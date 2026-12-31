@@ -4,6 +4,18 @@ Kural (Emre, 10 Aralık 2026): "mağazada her zaman en son güncel sürüm olur.
 
 App Store durumu `kaptan-mecit` → `asc-durum.yml` (bundle=`hepsi`) ile tek seferde okunur; hazırlanan sürüme derleme `kip=bagla` ile bağlanır. Google Play durumu Play Console → "En yeni sürümler ve paketler".
 
+## 31 Aralık 2026 sabah: 5 oyun Google Play üretimine (Emre: "hepsini canlıya al, en son güncel sürümleriyle")
+Kapalı testi biten ve üretim erişimi verilen 5 oyun, kapalı testteki son sürümleriyle Play Console'da üretime yükseltildi; 178 ülke eklendi, değişiklikler Google incelemesine gönderildi (31 Ara 09:30–10:00):
+- Yokuş Yolu 1.0.13 (13), Tamga Yolu 1.0.14 (20), Yel Kanadı 1.0.15 (8), Dönen Sofra 1.1.12 (47), Karagöz ile Hacivat: Gök Yolu 1.1.14 (11). Yalnız uyarı: R8 eşleme dosyası (yayını durdurmaz).
+- Play'de zaten üretimde: Kervan Yolu, Malazgirt.
+- Play'de hâlâ test kanalında (üretim için 12 test kullanıcısı + 14 gün şartı): Kaptan Mecit (1 kayıtlı), Champion Battle Soccer Manager (0 kayıtlı); Nutuk Salonu, Yaşam Rehberi, Legend Heads, Kırmızı Yalı, Hisar, Topçular kapalı test; Kurt Yolu dahili test. Saat Vitrini taslak.
+
+App Store (asc tüm durum, 31 Ara 06:26 UTC):
+- READY_FOR_SALE (son derleme): Kurt Yolu 1.6.15, Nutuk Salonu 1.2.13, Dönen Sofra 1.1.12, Yokuş Yolu 1.0.13, Yel Kanadı 1.0.15, Kaptan Mecit 1.8.5, Tamga Yolu 1.0.14, Gök Yolu 1.1.13, Yaşam Rehberi 1.8.4, Malazgirt 2.5.12.
+- WAITING_FOR_REVIEW: Champion Battle Soccer Manager 4.34.0 (208; 4.32.0 satışta), Kervan Yolu 1.3.43 (166; 1.3.42 satışta).
+- Fark: Gök Yolu Play'de 1.1.14, App Store'da 1.1.13 (1.1.14 iOS derlemesi alınmamış); sıradaki derlemede eşitlenir.
+- REJECTED: Kırmızı Yalı 1.0.0, Topçular 1.0.0, Legend Heads 1.4.5, Hisar 1.1.0. Gönderilmemiş (TestFlight): Denge, Gökalp, Demir Kağnı, Ayaz, Şehir Turu, Gezi Pasaportu, Fırsat Vitrini, Saat Vitrini.
+
 ## 24 Aralık 2026 gece: Android eksikleri kapatıldı (Emre: "iki mağazaya da gitsin, tüm oyun ve uygulamalarımız")
 23 Aralık gecesi App Store'a giden sürümlerin Android paketleri derlenmemişti; Emre Android'de CBM 4.28.5 ve KM 1.8.3'ü oynadı ("hiçbir düzeltmemiz yansımamış").
 - Google Play'e gönderildi: Kaptan Mecit 1.8.4 (54) kapalı test, Champion Battle Soccer Manager 4.29.10 (81) kapalı test (ikisi Play Console'a sayfa içinden), Kervan Yolu 1.3.31 (31) üretim, Yaşam Rehberi 1.8.3 (54) kapalı test (play-yukle).
